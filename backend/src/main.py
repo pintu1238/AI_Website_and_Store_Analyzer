@@ -1,8 +1,9 @@
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes.health import router as health_router
-from app.core.config import get_settings
+from config.settings import get_settings
+from middlewares.cors import add_cors_middleware
+from modules.auth.router import router as auth_router
+from modules.health.router import router as health_router
 
 
 def create_app() -> FastAPI:
@@ -15,15 +16,9 @@ def create_app() -> FastAPI:
         redoc_url="/redoc",
     )
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=[settings.frontend_origin, "http://127.0.0.1:3000"],
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
-
+    add_cors_middleware(app, settings)
     app.include_router(health_router)
+    app.include_router(auth_router)
 
     @app.get("/")
     def root() -> dict:
@@ -31,6 +26,11 @@ def create_app() -> FastAPI:
             "service": settings.app_name,
             "docs": "/docs",
             "health": "/health",
+            "auth": {
+                "register": "/auth/register",
+                "login": "/auth/login",
+                "me": "/auth/me",
+            },
         }
 
     return app
