@@ -28,7 +28,9 @@ def main() -> int:
             f"{sys.version_info.major}.{sys.version_info.minor}"
         )
 
+    # Import Unsloth before transformers so its patches apply if training later.
     for mod in (
+        "unsloth",
         "torch",
         "transformers",
         "peft",
@@ -36,19 +38,18 @@ def main() -> int:
         "datasets",
         "accelerate",
         "safetensors",
-        "unsloth",
         "yaml",
         "pydantic",
         "pandas",
         "sklearn",
     ):
         try:
-            m = __import__(mod if mod != "yaml" else "yaml")
             if mod == "sklearn":
                 import sklearn  # noqa: F401
 
                 ver = getattr(sklearn, "__version__", "?")
             else:
+                m = __import__(mod)
                 ver = getattr(m, "__version__", "ok")
             print(f"import {mod}: OK ({ver})")
         except Exception as exc:  # noqa: BLE001

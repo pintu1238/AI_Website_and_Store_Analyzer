@@ -31,9 +31,12 @@ from modules.engines.scoring import (  # noqa: E402
 
 
 def main() -> None:
-    assert CHECKLIST_TOTAL_POINTS == 21, CHECKLIST_TOTAL_POINTS
-    assert len(CHECKLIST_POINTS) == 21, len(CHECKLIST_POINTS)
-    assert abs(POINTS_PER_ITEM - (100 / 21)) < 1e-9
+    n = CHECKLIST_TOTAL_POINTS
+    assert n == 23, n
+    assert len(CHECKLIST_POINTS) == n, len(CHECKLIST_POINTS)
+    assert abs(POINTS_PER_ITEM - (100 / n)) < 1e-9
+    assert "express_pay" in CHECKLIST_POINT_BY_CODE
+    assert "photo_reviews" in CHECKLIST_POINT_BY_CODE
 
     codes = [p.code for p in CHECKLIST_POINTS]
     assert len(codes) == len(set(codes)), "duplicate checklist codes"
@@ -51,15 +54,15 @@ def main() -> None:
     weight_sum = sum(CATEGORY_WEIGHTS[k] for k in AUDIT_CATEGORY_KEYS)
     assert abs(weight_sum - 1.0) < 1e-9, weight_sum
 
-    # Point counts drive category weights: 5, 6, 6, 4
+    # Point counts drive category weights: 5, 7, 6, 5
     assert len(group_point_codes("urgency")) == 5
-    assert len(group_point_codes("trust")) == 6
+    assert len(group_point_codes("trust")) == 7
     assert len(group_point_codes("pdp")) == 6
-    assert len(group_point_codes("cart")) == 4
-    assert abs(CATEGORY_WEIGHTS["urgency"] - 5 / 21) < 1e-9
-    assert abs(CATEGORY_WEIGHTS["trust"] - 6 / 21) < 1e-9
-    assert abs(CATEGORY_WEIGHTS["pdp"] - 6 / 21) < 1e-9
-    assert abs(CATEGORY_WEIGHTS["cart"] - 4 / 21) < 1e-9
+    assert len(group_point_codes("cart")) == 5
+    assert abs(CATEGORY_WEIGHTS["urgency"] - 5 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["trust"] - 7 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["pdp"] - 6 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["cart"] - 5 / n) < 1e-9
 
     none_score = compute_checklist_score([])
     assert none_score == Decimal("0.00"), none_score
@@ -69,7 +72,7 @@ def main() -> None:
     assert full == Decimal("100.00"), full
 
     fifteen = compute_checklist_score(all_codes[:15])
-    expected_fifteen = Decimal(str(round(15 * 100 / 21, 2)))
+    expected_fifteen = Decimal(str(round(15 * 100 / n, 2)))
     assert fifteen == expected_fifteen, (fifteen, expected_fifteen)
 
     groups = compute_group_scores(all_codes[:5])  # first 5 points by list order
@@ -77,22 +80,20 @@ def main() -> None:
     for key, value in groups.items():
         assert 0.0 <= value <= 100.0, (key, value)
 
-    # Overall from group scores must match checklist overall when groups are consistent
     overall_from_groups = compute_overall_score(groups)
     overall_direct = compute_checklist_score(all_codes[:5])
     assert overall_from_groups is not None
-    # Allow tiny float drift; both represent same present/21 idea when weights = size/21
     assert abs(float(overall_from_groups) - float(overall_direct)) < 0.05, (
         overall_from_groups,
         overall_direct,
     )
 
-    assert FORMULA_VERSION.startswith("0.5.0-shopify-checklist"), FORMULA_VERSION
+    assert FORMULA_VERSION.startswith("0.5."), FORMULA_VERSION
     print(
         "day1 shopify checklist OK",
         "points",
         CHECKLIST_TOTAL_POINTS,
-        "15/21",
+        "15/" + str(n),
         float(fifteen),
         "formula",
         FORMULA_VERSION,

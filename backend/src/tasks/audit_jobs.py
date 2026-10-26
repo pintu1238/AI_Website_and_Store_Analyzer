@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timezone
 from uuid import UUID
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
+
+logger = logging.getLogger(__name__)
 
 from constants.audit import (
     AUDIT_STATUS_CANCELLED,
@@ -16,8 +19,10 @@ from constants.errors import parse_error_code
 from constants.crawl import (
     CRAWL_STAGE_ANALYZE,
     CRAWL_STAGE_FINALIZE,
+    CRAWL_STAGE_RECOMMEND,
     CRAWL_STAGE_START,
 )
+from modules.ai.service import generate_recommendations_for_audit
 from db.session import get_session_factory
 from modules.audits.models import Audit
 # Worker process must import related tables so SQLAlchemy FK mappers resolve.
@@ -142,6 +147,26 @@ def run_audit_job(self, audit_id: str) -> dict:
                 warning_code=assessment.get("warning_code"),
                 confidence=assessment.get("confidence"),
             )
+
+        # Phase 7 — AI tips (never fail the audit if Ollama is down)
+        _set_progress(db, audit_uuid, CRAWL_STAGE_RECOMMEND)
+        audit = _load_audit(db, audit_uuid)
+        if audit is not None and audit.status != AUDIT_STATUS_CANCELLED:
+            try:
+                audit_full = db.scalar(
+                    select(Audit)
+                    .where(Audit.id == audit_uuid)
+                    .options(
+                        selectinload(Audit.website),
+                        selectinload(Audit.findings),
+                    )
+                )
+                if audit_full is not None:
+                    generate_recommendations_for_audit(db, audit_full)
+            except Exception:  # noqa: BLE001 — AI must not fail audits
+                logger.exception(
+                    "recommendation generation failed for %s", audit_id
+                )
 
         _set_progress(
             db,

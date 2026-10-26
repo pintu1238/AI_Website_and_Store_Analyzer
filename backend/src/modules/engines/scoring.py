@@ -13,15 +13,15 @@ from constants.shopify_checklist import (
 )
 from modules.engines.base import EngineFinding
 
-# Weights match checklist group sizes: urgency 5, trust 6, pdp 6, cart 4.
+# Weights match checklist group sizes: urgency 5, trust 7, pdp 6, cart 5.
 CATEGORY_WEIGHTS: dict[str, float] = {
     "urgency": 5 / CHECKLIST_TOTAL_POINTS,
-    "trust": 6 / CHECKLIST_TOTAL_POINTS,
+    "trust": 7 / CHECKLIST_TOTAL_POINTS,
     "pdp": 6 / CHECKLIST_TOTAL_POINTS,
-    "cart": 4 / CHECKLIST_TOTAL_POINTS,
+    "cart": 5 / CHECKLIST_TOTAL_POINTS,
 }
 
-FORMULA_VERSION = "0.5.0-shopify-checklist"
+FORMULA_VERSION = "0.5.2-shopify-checklist"
 
 
 def _normalize_present_codes(present_codes: list[str] | set[str] | tuple[str, ...]) -> set[str]:
@@ -32,7 +32,7 @@ def _normalize_present_codes(present_codes: list[str] | set[str] | tuple[str, ..
 def compute_checklist_score(
     present_codes: list[str] | set[str] | tuple[str, ...],
 ) -> Decimal:
-    """Overall score = (present / 21) × 100, equal marks per Notes point."""
+    """Overall score = (present / N) × 100, equal marks per checklist point."""
     present = _normalize_present_codes(present_codes)
     raw = len(present) * 100 / CHECKLIST_TOTAL_POINTS
     return Decimal(str(round(raw, 2)))

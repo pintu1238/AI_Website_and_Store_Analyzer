@@ -10,6 +10,7 @@ export const ROUTES = {
   history: "/history",
   settings: "/settings",
   audits: "/audits",
+  sampleReport: "/sample-report",
   tools: "/tools",
   compare: "/compare",
   blog: "/blog",

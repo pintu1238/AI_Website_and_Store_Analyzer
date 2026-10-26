@@ -61,6 +61,12 @@ class Settings(BaseSettings):
     audit_rate_limit_max: int = 10
     audit_rate_limit_window_seconds: int = 60
 
+    # Day 31 / Phase 7 — Ollama explain layer (never changes official scores)
+    ollama_enabled: bool = False
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3.5:9b"
+    ollama_timeout_seconds: float = 180.0
+
     @property
     def broker_url(self) -> str:
         return self.celery_broker_url or self.redis_url

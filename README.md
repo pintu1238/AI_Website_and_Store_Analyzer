@@ -72,7 +72,21 @@ Crawl prioritizes `home` / `product` / `cart` (`audit_pages.page_type`).
 
 - Findings: `GET /audits/{id}/findings?category=urgency`
 - Category report + checklist: `GET /audits/{id}/categories/{category}`
+- Recommendations (explain-only): `GET /audits/{id}/recommendations`
 - Verify scripts: `backend/scripts/day1_shopify_checklist_check.py` … `day8_api_contract_check.py`
+
+## AI recommendations (Phase 7)
+
+Optional Ollama layer explains missing checklist points. **Official scores stay deterministic**; if Ollama is off or fails, the API returns rule-based tips.
+
+```
+OLLAMA_ENABLED=false
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3.5:9b
+OLLAMA_TIMEOUT_SECONDS=60
+```
+
+Default model is the official `qwen3.5:9b` tag (do not overwrite it with specialty GGUF exports). Enable only after `ollama pull qwen3.5:9b`. Health: `GET /health` includes an `ollama` probe.
 
 ## Demo checklist
 

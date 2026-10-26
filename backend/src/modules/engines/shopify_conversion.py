@@ -1,7 +1,7 @@
 """Shopify conversion checklist engines (Day 2+).
 
 Day 2: stub detectors always return False (missing).
-Day 4–7: all 21 checklist points use real HTML detectors.
+Day 4–7+: checklist points use real HTML detectors (incl. express_pay).
 """
 
 from __future__ import annotations

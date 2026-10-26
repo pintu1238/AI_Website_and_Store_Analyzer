@@ -4,7 +4,7 @@ export const CHECKLIST_GROUPS = ["urgency", "trust", "pdp", "cart"] as const;
 
 export type ChecklistGroup = (typeof CHECKLIST_GROUPS)[number];
 
-export const CHECKLIST_TOTAL_POINTS = 21;
+export const CHECKLIST_TOTAL_POINTS = 23;
 export const POINTS_PER_ITEM = 100 / CHECKLIST_TOTAL_POINTS;
 
 export type ChecklistPoint = {
@@ -70,7 +70,15 @@ export const CHECKLIST_POINTS: readonly ChecklistPoint[] = [
     label: "Customer reviews section",
     group: "trust",
     marks: POINTS_PER_ITEM,
-    description: "Reviews with star breakdown, photos, and verified-buyer signals.",
+    description: "Reviews with star breakdown and verified-buyer signals.",
+  },
+  {
+    code: "photo_reviews",
+    label: "Photo reviews",
+    group: "trust",
+    marks: POINTS_PER_ITEM,
+    description:
+      "Customer-uploaded review photos (not only studio images) — e.g. “with photos” filter or UGC gallery in reviews.",
   },
   {
     code: "rating_above_title",
@@ -162,6 +170,14 @@ export const CHECKLIST_POINTS: readonly ChecklistPoint[] = [
     group: "cart",
     marks: POINTS_PER_ITEM,
     description: "Save-to-wishlist control for favourite products.",
+  },
+  {
+    code: "express_pay",
+    label: "Express pay wallets",
+    group: "cart",
+    marks: POINTS_PER_ITEM,
+    description:
+      "One-click wallets near cart/checkout: Shop Pay, Apple Pay, Google Pay, or PayPal.",
   },
 ] as const;
 

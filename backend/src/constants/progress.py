@@ -6,6 +6,7 @@ from constants.crawl import (
     CRAWL_STAGE_FINALIZE,
     CRAWL_STAGE_HOMEPAGE,
     CRAWL_STAGE_LINKS,
+    CRAWL_STAGE_RECOMMEND,
     CRAWL_STAGE_SCREENSHOTS,
     CRAWL_STAGE_SITEMAP,
     CRAWL_STAGE_START,
@@ -33,6 +34,8 @@ def progress_stage_label(status: str, progress: int) -> str:
         return "screenshots"
     if progress < CRAWL_STAGE_ANALYZE:
         return "extracting"
-    if progress < CRAWL_STAGE_FINALIZE:
+    if progress < CRAWL_STAGE_RECOMMEND:
         return "analyzing"
+    if progress < CRAWL_STAGE_FINALIZE:
+        return "recommending"
     return "finalizing"

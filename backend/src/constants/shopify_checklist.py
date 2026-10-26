@@ -1,4 +1,4 @@
-"""Shopify store conversion checklist (Notes PDF → 21 equal-weight points)."""
+"""Shopify store conversion checklist (Notes PDF + express pay → equal-weight)."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ from dataclasses import dataclass
 
 CHECKLIST_GROUPS = ("urgency", "trust", "pdp", "cart")
 
-CHECKLIST_TOTAL_POINTS = 21
-POINTS_PER_ITEM = 100 / CHECKLIST_TOTAL_POINTS  # ≈ 4.7619
+CHECKLIST_TOTAL_POINTS = 23
+POINTS_PER_ITEM = 100 / CHECKLIST_TOTAL_POINTS  # ≈ 4.3478
 
 
 @dataclass(frozen=True)
@@ -75,7 +75,17 @@ CHECKLIST_POINTS: tuple[ChecklistPoint, ...] = (
         label="Customer reviews section",
         group="trust",
         marks=POINTS_PER_ITEM,
-        description="Reviews with star breakdown, photos, and verified-buyer signals.",
+        description="Reviews with star breakdown and verified-buyer signals.",
+    ),
+    ChecklistPoint(
+        code="photo_reviews",
+        label="Photo reviews",
+        group="trust",
+        marks=POINTS_PER_ITEM,
+        description=(
+            "Customer-uploaded review photos (not only studio images) — "
+            "e.g. “with photos” filter or UGC image gallery in reviews."
+        ),
     ),
     ChecklistPoint(
         code="rating_above_title",
@@ -167,6 +177,16 @@ CHECKLIST_POINTS: tuple[ChecklistPoint, ...] = (
         group="cart",
         marks=POINTS_PER_ITEM,
         description="Save-to-wishlist control for favourite products.",
+    ),
+    ChecklistPoint(
+        code="express_pay",
+        label="Express pay wallets",
+        group="cart",
+        marks=POINTS_PER_ITEM,
+        description=(
+            "One-click wallets near cart/checkout: Shop Pay, Apple Pay, "
+            "Google Pay, or PayPal."
+        ),
     ),
 )
 

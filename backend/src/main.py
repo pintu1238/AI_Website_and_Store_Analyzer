@@ -55,10 +55,16 @@ def create_app() -> FastAPI:
                 "pages": "GET /audits/{audit_id}/pages",
                 "page_detail": "GET /audits/{audit_id}/pages/{page_id}",
                 "findings": "GET /audits/{audit_id}/findings?category=",
+                "recommendations": "GET /audits/{audit_id}/recommendations",
                 "category": "GET /audits/{audit_id}/categories/{category}",
                 "retry": "POST /audits/{audit_id}/retry",
                 "cancel": "POST /audits/{audit_id}/cancel",
                 "worker": "python run_worker.py (Redis + Celery)",
+            },
+            "ai": {
+                "ollama_enabled": settings.ollama_enabled,
+                "ollama_model": settings.ollama_model,
+                "note": "Explain-only tips; official scores stay deterministic",
             },
             "security": {
                 "url_ssrf": "normalize_public_url + DNS private-IP block on create/audit start",

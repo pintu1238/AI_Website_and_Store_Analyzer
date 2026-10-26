@@ -48,6 +48,31 @@ _WISHLIST = re.compile(
     r"favorite|favourite|swym|growave",
     re.I,
 )
+# Express / accelerated checkout wallets (not Visa/Mastercard logo strips).
+_EXPRESS_PAY = re.compile(
+    r"shop\s*pay|shopify[-_\s]?pay|apple\s*pay|google\s*pay|\bgpay\b|"
+    r"paypal|pay\s*pal|amazon\s*pay|samsung\s*pay|"
+    r"additional[-_\s]?checkout[-_\s]?buttons?|"
+    r"dynamic[-_\s]?checkout|accelerated[-_\s]?checkout|"
+    r"express[-_\s]?checkout|wallet[-_\s]?button|"
+    r"payment[-_\s]?request[-_\s]?button|"
+    r"shopify-payment-button|more[-_\s]?payment[-_\s]?options",
+    re.I,
+)
+_EXPRESS_SELECTORS = (
+    "[data-shopify='payment-button'],"
+    "shopify-accelerated-checkout,"
+    "shopify-accelerated-checkout-cart,"
+    ".shopify-payment-button,"
+    ".additional-checkout-buttons,"
+    "[class*='shop-pay'],[class*='shopify-pay'],"
+    "[class*='apple-pay'],[class*='apple_pay'],[id*='apple-pay'],"
+    "[class*='google-pay'],[class*='google_pay'],[class*='gpay'],"
+    "[class*='paypal'],[id*='paypal'],"
+    "[data-testid*='apple-pay'],[data-testid*='google-pay'],"
+    "[aria-label*='Shop Pay'],[aria-label*='Apple Pay'],"
+    "[aria-label*='Google Pay'],[aria-label*='PayPal']"
+)
 
 
 def detect_cart_layout(audit: Audit, pages: list[AuditPage]) -> bool:
@@ -148,9 +173,39 @@ def detect_wishlist(audit: Audit, pages: list[AuditPage]) -> bool:
     return False
 
 
+def detect_express_pay(audit: Audit, pages: list[AuditPage]) -> bool:
+    """Shop Pay / Apple Pay / Google Pay / PayPal near cart, PDP, or home."""
+    targets = cart_pages(pages) or product_pages(pages) or home_pages(pages) or pages
+    html = join_html(targets) if targets else join_html(pages)
+    soup, text = soup_and_text(html)
+    if not soup:
+        return False
+    attrs = html_attrs_blob(soup)
+    if soup.select_one(_EXPRESS_SELECTORS):
+        return True
+    if search_any(_EXPRESS_PAY, text, attrs, html):
+        return True
+    # Script / iframe wallet bootstraps often appear without visible copy.
+    for tag in soup.find_all(["script", "iframe", "button", "div", "a"]):
+        blob = " ".join(
+            [
+                " ".join(tag.get("class") or []),
+                str(tag.get("id") or ""),
+                str(tag.get("src") or ""),
+                str(tag.get("aria-label") or ""),
+                str(tag.get("data-testid") or ""),
+                tag.get_text(" ", strip=True)[:200],
+            ]
+        )
+        if _EXPRESS_PAY.search(blob):
+            return True
+    return False
+
+
 SITE_CART_DETECTORS = {
     "cart_layout": detect_cart_layout,
     "footer_faq": detect_footer_faq,
     "related_products": detect_related_products,
     "wishlist": detect_wishlist,
+    "express_pay": detect_express_pay,
 }

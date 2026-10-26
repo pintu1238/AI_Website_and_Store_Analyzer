@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 
 from config.settings import get_settings
 from db.session import check_database_connection
+from modules.ai.ollama_client import ollama_ping
 
 
 def build_health_payload() -> dict:
@@ -15,6 +16,7 @@ def build_health_payload() -> dict:
         database_status = "error"
         database_error = str(exc)
 
+    ollama = ollama_ping(settings)
     overall_status = "ok" if database_status == "ok" else "degraded"
 
     return {
@@ -31,5 +33,6 @@ def build_health_payload() -> dict:
             "status": database_status,
             "error": database_error,
         },
+        "ollama": ollama,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }

@@ -1,0 +1,21 @@
+{
+  "phase": 6,
+  "status": "partial",
+  "ollama_model_name": "shopify-analyzer-qwen35-2b",
+  "never_overwrite": "qwen3.5:9b",
+  "ollama_version": "0.40.16",
+  "artifacts": {
+    "adapter": "outputs/adapters/qwen35_2b",
+    "merged_16bit": "outputs/exports/shopify-analyzer-qwen35-2b/merged_16bit",
+    "gguf_f16": "outputs/exports/shopify-analyzer-qwen35-2b/gguf_f16/shopify-analyzer-qwen35-2b-f16.gguf",
+    "gguf_q8_0": "outputs/exports/shopify-analyzer-qwen35-2b/gguf_q8_0/shopify-analyzer-qwen35-2b-q8_0.gguf",
+    "modelfile": "outputs/exports/shopify-analyzer-qwen35-2b/Modelfile"
+  },
+  "ollama_create": "succeeded",
+  "ollama_run": "failed",
+  "ollama_run_error": "check_tensor_dims: tensor 'blk.0.ssm_beta.weight' not found",
+  "ollama_tag_removed": true,
+  "inference_fallback": "Unsloth/HF FastLanguageModel.from_pretrained(adapter_dir) or merged_16bit",
+  "localhost_only": true,
+  "eval_note": "Phase 5 heuristics did not show LoRA > base; export is experimental."
+}

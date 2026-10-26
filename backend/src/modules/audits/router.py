@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from constants.engine_docs import CATEGORY_HOW_SCORED
@@ -23,12 +24,15 @@ from modules.audits.service import (
     get_audit_category_report,
     get_audit_for_user,
     get_audit_page,
+    get_home_screenshot_path,
     list_audit_findings,
     list_audit_pages,
     list_audits_for_user,
     retry_audit,
     start_audit_for_website,
 )
+from modules.ai.schemas import RecommendationsResponse
+from modules.ai.service import get_recommendations_for_user
 from modules.auth.dependencies import get_current_user
 from modules.auth.models import User
 from modules.engines.scoring import CATEGORY_WEIGHTS, FORMULA_VERSION
@@ -87,6 +91,19 @@ def get_audit_findings(
         total=total,
         category=category,
     )
+
+
+@router.get(
+    "/audits/{audit_id}/recommendations",
+    response_model=RecommendationsResponse,
+)
+def get_audit_recommendations(
+    audit_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> RecommendationsResponse:
+    """Explain-only tips; never changes official checklist scores."""
+    return get_recommendations_for_user(db, current_user.id, audit_id)
 
 
 @router.get(
@@ -149,6 +166,20 @@ def get_audit_page_detail(
 ) -> AuditPageDetail:
     page = get_audit_page(db, current_user.id, audit_id, page_id)
     return AuditPageDetail.model_validate(page)
+
+
+@router.get("/audits/{audit_id}/home-screenshot")
+def get_audit_home_screenshot(
+    audit_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> FileResponse:
+    path = get_home_screenshot_path(db, current_user.id, audit_id)
+    return FileResponse(
+        path,
+        media_type="image/png",
+        filename="home-screenshot.png",
+    )
 
 
 @router.post("/audits/{audit_id}/retry", response_model=AuditResponse, status_code=201)

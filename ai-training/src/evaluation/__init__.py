@@ -1,1 +1,1 @@
-"""Training package namespace."""`n
+"""Evaluation helpers for Phase 5."""

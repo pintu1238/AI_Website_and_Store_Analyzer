@@ -9,31 +9,31 @@ export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = [
   {
     key: "urgency",
     label: "Urgency",
-    weight: "24%",
+    weight: "22%",
     description: "Countdown, limited offers, low stock, quantity deals, sticky ATC",
   },
   {
     key: "trust",
     label: "Trust",
-    weight: "29%",
-    description: "Reviews, payment logos, ratings, brand proof, trust benefits",
+    weight: "30%",
+    description: "Reviews, photo reviews, payment logos, ratings, brand proof, trust benefits",
   },
   {
     key: "pdp",
     label: "Product page",
-    weight: "29%",
+    weight: "26%",
     description: "PDP basics, FAQ, benefits, variants, comparison, how-to-use",
   },
   {
     key: "cart",
     label: "Site & cart",
-    weight: "19%",
-    description: "Cart layout, footer FAQ, related products, wishlist",
+    weight: "22%",
+    description: "Cart layout, footer FAQ, related products, wishlist, express pay",
   },
 ];
 
 export const MARKETING_AUDIT_MODULES = [
-  "Shopify conversion checklist (21 points)",
+  "Shopify conversion checklist (23 points)",
   "Urgency & scarcity signals",
   "Trust & social proof",
   "Product page conversion blocks",

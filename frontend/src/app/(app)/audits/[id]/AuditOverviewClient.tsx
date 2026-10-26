@@ -8,10 +8,15 @@ import {
   auditPagesPath,
   auditProgressPath,
   fetchAuditById,
+  fetchAuditFindings,
+  fetchAuditRecommendations,
+  fetchHomeScreenshotObjectUrl,
   retryAudit,
   type Audit,
+  type RecommendationsResponse,
 } from "@/api/audits";
 import { websiteDetailPath } from "@/api/websites";
+import { AnnotatedScreenshot } from "@/components/audit/AnnotatedScreenshot";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -19,6 +24,7 @@ import { AUDIT_CATEGORIES } from "@/constants/report";
 import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
+import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 
 export default function AuditOverviewClient() {
   const params = useParams<{ id: string }>();
@@ -29,6 +35,10 @@ export default function AuditOverviewClient() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [rescanning, setRescanning] = useState(false);
+  const [missingCodes, setMissingCodes] = useState<string[]>([]);
+  const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
+  const [recommendations, setRecommendations] =
+    useState<RecommendationsResponse | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -42,6 +52,28 @@ export default function AuditOverviewClient() {
         data.status === "running"
       ) {
         router.replace(auditProgressPath(data.id));
+        return;
+      }
+      if (data.status === "completed") {
+        const [findingsRes, shot, tips] = await Promise.all([
+          fetchAuditFindings(data.id).catch(() => null),
+          fetchHomeScreenshotObjectUrl(data.id),
+          fetchAuditRecommendations(data.id).catch(() => null),
+        ]);
+        const fromFindings = findingsRes
+          ? missingCodesFromFindings(findingsRes.items)
+          : [];
+        const fromPreview = missingCodesFromFindings(
+          data.findings_preview ?? [],
+        );
+        setMissingCodes(
+          fromFindings.length > 0 ? fromFindings : fromPreview,
+        );
+        setScreenshotUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return shot;
+        });
+        setRecommendations(tips);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Audit not found");
@@ -52,6 +84,12 @@ export default function AuditOverviewClient() {
 
   useEffect(() => {
     void load();
+    return () => {
+      setScreenshotUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return null;
+      });
+    };
   }, [load]);
 
   async function onRescan() {
@@ -228,6 +266,15 @@ export default function AuditOverviewClient() {
           </div>
         </section>
 
+        {isCompleted ? (
+          <AnnotatedScreenshot
+            title="Annotated homepage"
+            missingCodes={missingCodes}
+            imageUrl={screenshotUrl}
+            storeLabel={audit.website?.domain ?? "Homepage frame"}
+          />
+        ) : null}
+
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -329,6 +376,62 @@ export default function AuditOverviewClient() {
               </ul>
             )}
           </div>
+        </section>
+
+        <section className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-sm font-semibold text-[var(--foreground)]">
+              Recommendations
+            </h3>
+            {recommendations?.source ? (
+              <span className="text-xs uppercase tracking-wide text-[var(--muted)]">
+                {recommendations.source === "ollama"
+                  ? "AI tips"
+                  : recommendations.source === "template_fallback"
+                    ? "Rule-based tips"
+                    : "Unavailable"}
+              </span>
+            ) : null}
+          </div>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            Explain-only guidance. Official checklist scores stay deterministic.
+          </p>
+          {recommendations?.message ? (
+            <p className="mt-2 text-xs text-[var(--muted)]">
+              {recommendations.message}
+            </p>
+          ) : null}
+          {!recommendations || recommendations.items.length === 0 ? (
+            <p className="mt-3 text-sm text-[var(--muted)]">
+              No recommendations yet for this audit.
+            </p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {recommendations.items.map((item, index) => (
+                <li
+                  key={`${item.checklist_code ?? "tip"}-${index}`}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    {item.priority ? (
+                      <span className="text-xs uppercase tracking-wide text-[var(--muted)]">
+                        {item.priority}
+                      </span>
+                    ) : null}
+                    {item.checklist_code ? (
+                      <span className="text-xs text-[var(--muted)]">
+                        {item.checklist_code}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--muted)]">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">

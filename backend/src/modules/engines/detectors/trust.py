@@ -31,6 +31,26 @@ _REVIEWS_SECTION = re.compile(
     r"star[-_ ]?rating|judgeme|yotpo|okendo|loox",
     re.I,
 )
+_PHOTO_REVIEWS = re.compile(
+    r"with\s+photos?|reviews?\s+with\s+(?:photos?|images?)|"
+    r"photo\s+reviews?|customer\s+photos?|buyer\s+photos?|"
+    r"shopper\s+photos?|ugc[-_ ]?(?:photo|image|gallery)|"
+    r"review[-_ ]?(?:photo|image)s?|photos?\s+from\s+customers?|"
+    r"filter.*photos?|photos?\s+only|loox|stamped\.io|"
+    r"okendo.*photo|yotpo.*(?:media|photo|image)|"
+    r"judgeme.*(?:picture|photo|image)",
+    re.I,
+)
+_PHOTO_REVIEW_SELECTORS = (
+    "[class*='review-photo'],[class*='review_photo'],"
+    "[class*='review-image'],[class*='review_image'],"
+    "[class*='photo-review'],[class*='photos-from'],"
+    "[class*='ugc-photo'],[class*='ugc_gallery'],"
+    "[class*='loox'],[data-loox],"
+    "[class*='jdgm-rev'] img,[class*='yotpo'] [class*='media'],"
+    "[aria-label*='with photos'],[aria-label*='photo reviews'],"
+    "button[aria-label*='Photos'],a[href*='with_photos']"
+)
 _RATING_ABOVE = re.compile(
     r"loved\s+by\s+\d+|based\s+on\s+\d+\s+reviews?|"
     r"\d+(?:\.\d+)?\s*/\s*5|\d+(?:\.\d+)?\s+out\s+of\s+5|"
@@ -108,6 +128,47 @@ def detect_reviews_section(audit: Audit, pages: list[AuditPage]) -> bool:
     return multi or len(review_nodes) >= 2
 
 
+def detect_photo_reviews(audit: Audit, pages: list[AuditPage]) -> bool:
+    """Customer-uploaded review photos (UGC), not the product studio gallery."""
+    targets = product_pages(pages) or home_pages(pages) or pages
+    html = join_html(targets)
+    soup, text = soup_and_text(html)
+    if not soup:
+        return False
+    attrs = html_attrs_blob(soup)
+
+    if soup.select_one(_PHOTO_REVIEW_SELECTORS):
+        return True
+    if search_any(_PHOTO_REVIEWS, text, attrs, html):
+        return True
+
+    # Images nested inside review widgets (not the main product gallery alone).
+    review_roots = soup.select(
+        "[class*='review'],[id*='review'],[class*='yotpo'],[class*='judgeme'],"
+        "[class*='okendo'],[class*='loox'],[class*='stamped']"
+    )
+    photo_hits = 0
+    for root in review_roots:
+        for img in root.find_all("img"):
+            classes = img.get("class") or []
+            class_blob = (
+                " ".join(classes) if isinstance(classes, list) else str(classes)
+            )
+            blob = " ".join(
+                [
+                    str(img.get("alt") or ""),
+                    str(img.get("src") or ""),
+                    class_blob,
+                ]
+            ).lower()
+            if re.search(r"star|icon|badge|sprite|pixel|1x1|visa|mastercard", blob):
+                continue
+            photo_hits += 1
+            if photo_hits >= 2:
+                return True
+    return False
+
+
 def detect_rating_above_title(audit: Audit, pages: list[AuditPage]) -> bool:
     targets = product_pages(pages) or pages
     html = join_html(targets)
@@ -163,6 +224,7 @@ TRUST_DETECTORS = {
     "review_videos": detect_review_videos,
     "payment_logos": detect_payment_logos,
     "reviews_section": detect_reviews_section,
+    "photo_reviews": detect_photo_reviews,
     "rating_above_title": detect_rating_above_title,
     "brand_marquee": detect_brand_marquee,
     "trust_benefits": detect_trust_benefits,

@@ -1,0 +1,61 @@
+{
+  "version": "0.3.0",
+  "built_at": "2026-11-18T09:53:48.562768+00:00",
+  "synthetic": true,
+  "system_prompt_chars": 433,
+  "counts": {
+    "train": 42,
+    "val": 4,
+    "test": 10
+  },
+  "coverage": {
+    "n": 56,
+    "by_task": {
+      "explain": 25,
+      "recommend": 22,
+      "refuse_unsupported": 5,
+      "false_positive": 4
+    },
+    "by_category": {
+      "urgency": 12,
+      "trust": 14,
+      "pdp": 14,
+      "cart": 11,
+      "meta": 5
+    },
+    "checklist_codes_covered": [
+      "announcement_countdown",
+      "benefit_bullets",
+      "brand_marquee",
+      "cart_layout",
+      "color_size",
+      "comparison",
+      "footer_faq",
+      "how_to_use",
+      "limited_time_offer",
+      "low_stock",
+      "payment_logos",
+      "pdp_basics",
+      "product_faq",
+      "qty_discount",
+      "rating_above_title",
+      "related_products",
+      "review_videos",
+      "reviews_section",
+      "sticky_atc",
+      "trust_benefits",
+      "wishlist"
+    ],
+    "n_codes": 21
+  },
+  "paths": {
+    "raw": "datasets/raw/seed_examples.jsonl",
+    "train": "datasets/processed/train.jsonl",
+    "val": "datasets/processed/val.jsonl",
+    "test": "datasets/processed/test.jsonl"
+  },
+  "notes": [
+    "Phase 3 only \u2014 no model download, no training.",
+    "Prefer quality; expand with human-reviewed audit exports later."
+  ]
+}

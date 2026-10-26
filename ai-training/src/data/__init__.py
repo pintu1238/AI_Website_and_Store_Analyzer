@@ -1,1 +1,1 @@
-"""Training package namespace."""`n
+"""Dataset schema, seeds, and split helpers."""

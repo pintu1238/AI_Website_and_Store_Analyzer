@@ -1,4 +1,4 @@
-import { apiFetch } from "@/api/client";
+import { apiFetch, getAccessToken, getApiBaseUrl } from "@/api/client";
 
 export type AuditStatus =
   | "pending"
@@ -145,6 +145,31 @@ export type AuditFindingListResponse = {
   category?: string | null;
 };
 
+export type RecommendationItem = {
+  title: string;
+  detail: string;
+  checklist_code?: string | null;
+  priority?: "high" | "medium" | "low" | null;
+};
+
+export type RecommendationsResponse = {
+  audit_id: string;
+  source: "ollama" | "template_fallback" | "unavailable" | string;
+  model?: string | null;
+  items: RecommendationItem[];
+  message?: string | null;
+  created_at?: string | null;
+};
+
+export async function fetchAuditRecommendations(
+  auditId: string,
+): Promise<RecommendationsResponse> {
+  return apiFetch<RecommendationsResponse>(
+    `/audits/${auditId}/recommendations`,
+    { auth: true },
+  );
+}
+
 export async function startWebsiteAudit(websiteId: string): Promise<Audit> {
   return apiFetch<Audit>(`/websites/${websiteId}/audits`, {
     method: "POST",
@@ -182,6 +207,28 @@ export async function fetchAuditFindings(
 
 export async function fetchAuditPages(auditId: string): Promise<AuditPageListResponse> {
   return apiFetch<AuditPageListResponse>(`/audits/${auditId}/pages`, { auth: true });
+}
+
+/** Auth-aware blob URL for homepage capture (caller should revokeObjectURL). */
+export async function fetchHomeScreenshotObjectUrl(
+  auditId: string,
+): Promise<string | null> {
+  try {
+    const token = getAccessToken();
+    const response = await fetch(
+      `${getApiBaseUrl()}/audits/${auditId}/home-screenshot`,
+      {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        cache: "no-store",
+      },
+    );
+    if (!response.ok) return null;
+    const blob = await response.blob();
+    if (!blob.size) return null;
+    return URL.createObjectURL(blob);
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchAuditPageById(

@@ -15,39 +15,31 @@ import {
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
+import { getScanTheaterCopy, THEATER_STAGES } from "@/lib/scanTheater";
 
-const STAGES = [
-  { id: "queued", label: "Queued", minProgress: 0 },
-  { id: "sitemap", label: "Sitemap", minProgress: 5 },
-  { id: "crawling", label: "Crawling pages", minProgress: 15 },
-  { id: "screenshots", label: "Screenshots", minProgress: 55 },
-  { id: "extracting", label: "Extracting", minProgress: 80 },
-  { id: "analyzing", label: "Analyzing", minProgress: 90 },
-  { id: "done", label: "Done", minProgress: 100 },
-] as const;
-
-function currentStageIndex(status: string, progress: number, stage?: string | null): number {
+function currentStageIndex(
+  status: string,
+  progress: number,
+  stage?: string | null,
+): number {
   if (status === "failed" || status === "cancelled") return -1;
-  if (status === "completed" || progress >= 100 || stage === "done") return STAGES.length - 1;
+  if (status === "completed" || progress >= 100 || stage === "done") {
+    return THEATER_STAGES.length - 1;
+  }
   if (status === "queued" || status === "pending" || progress <= 0) return 0;
   if (stage === "sitemap" || stage === "starting" || progress < 25) return 1;
   if (stage === "crawling" || stage === "links_done" || progress < 65) return 2;
   if (stage === "screenshots" || progress < 80) return 3;
   if (stage === "extracting" || progress < 90) return 4;
-  if (stage === "analyzing" || stage === "finalizing" || progress < 100) return 5;
-  return STAGES.length - 1;
-}
-
-function stageHeadline(
-  status: string,
-  progress: number,
-  stage?: string | null,
-): string {
-  if (status === "failed") return "Scan failed";
-  if (status === "cancelled") return "Scan cancelled";
-  if (status === "completed" || progress >= 100) return "Scan complete";
-  const idx = currentStageIndex(status, progress, stage);
-  return STAGES[Math.max(0, idx)]?.label ?? "In progress";
+  if (stage === "analyzing" || progress < 95) return 5;
+  if (
+    stage === "recommending" ||
+    stage === "finalizing" ||
+    progress < 100
+  ) {
+    return 6;
+  }
+  return THEATER_STAGES.length - 1;
 }
 
 export default function AuditProgressClient() {
@@ -60,6 +52,7 @@ export default function AuditProgressClient() {
   const [loading, setLoading] = useState(true);
   const [retrying, setRetrying] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [theaterTick, setTheaterTick] = useState(0);
   const redirectedRef = useRef(false);
 
   const load = useCallback(async () => {
@@ -99,6 +92,17 @@ export default function AuditProgressClient() {
     }, 2500);
     return () => window.clearInterval(timer);
   }, [audit?.id, audit?.status, poll]);
+
+  // Rotate theater lines even when progress % is briefly stuck.
+  useEffect(() => {
+    if (!audit) return;
+    const terminal = ["completed", "failed", "cancelled"].includes(audit.status);
+    if (terminal) return;
+    const timer = window.setInterval(() => {
+      setTheaterTick((n) => n + 1);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [audit?.id, audit?.status]);
 
   useEffect(() => {
     if (!audit || audit.status !== "completed" || redirectedRef.current) return;
@@ -162,11 +166,7 @@ export default function AuditProgressClient() {
   );
   const isDone = audit.status === "completed";
   const isFailed = audit.status === "failed" || audit.status === "cancelled";
-  const headline = stageHeadline(
-    audit.status,
-    audit.progress,
-    audit.progress_stage,
-  );
+  const theater = getScanTheaterCopy(audit.status, audit.progress, theaterTick);
 
   return (
     <AppShell
@@ -175,17 +175,21 @@ export default function AuditProgressClient() {
     >
       <section className="mx-auto max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6 md:p-8">
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-sm text-[var(--muted)]">Current stage</p>
-            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-              {headline}
+          <div className="min-w-0">
+            <p className="text-sm text-[var(--muted)]">Now checking</p>
+            <h2
+              key={`${theater.headline}-${theaterTick}`}
+              className="mt-1 text-2xl font-semibold tracking-tight text-[var(--foreground)] transition-opacity duration-300"
+            >
+              {theater.headline}
             </h2>
-            <p className="mt-2 text-sm text-[var(--muted)]">
+            <p className="mt-2 text-sm text-[var(--muted)]">{theater.detail}</p>
+            <p className="mt-1 truncate text-xs text-[var(--muted)]">
               {audit.website?.url ?? "Store"}
             </p>
           </div>
           <p
-            className={`text-3xl font-semibold tabular-nums ${
+            className={`shrink-0 text-3xl font-semibold tabular-nums ${
               isFailed ? "text-red-600" : "text-[var(--foreground)]"
             }`}
           >
@@ -203,7 +207,7 @@ export default function AuditProgressClient() {
         </div>
 
         <ol className="mt-8 space-y-3">
-          {STAGES.map((stage, index) => {
+          {THEATER_STAGES.map((stage, index) => {
             const reached =
               !isFailed &&
               (isDone || (activeIndex >= 0 && index <= activeIndex));
@@ -249,9 +253,8 @@ export default function AuditProgressClient() {
 
         {!isDone && !isFailed && (
           <p className="mt-6 text-xs text-[var(--muted)]">
-            Polling every 2.5s
-            {audit.progress_stage ? ` · stage: ${audit.progress_stage}` : ""}.
-            Progress maps to real crawl work (sitemap → pages → screenshots).
+            Live checklist pass · updates every few seconds. Progress follows
+            real crawl + scoring work.
           </p>
         )}
 

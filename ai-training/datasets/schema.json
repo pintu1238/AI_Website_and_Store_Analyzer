@@ -1,0 +1,16 @@
+{
+  "name": "shopify_store_analyzer_sft",
+  "version": "0.3.0",
+  "description": "Chat SFT rows for explaining/recommending Shopify 21-point checklist findings. Official scores stay deterministic.",
+  "source_fields": ["id", "task", "category", "input", "expected_output", "meta"],
+  "tasks": ["explain", "recommend", "refuse_unsupported", "false_positive"],
+  "categories": ["urgency", "trust", "pdp", "cart", "meta"],
+  "chat_roles": ["system", "user", "assistant"],
+  "rules": [
+    "All examples must be marked meta.synthetic=true unless later replaced with human-reviewed audit exports.",
+    "Never invent Lighthouse/SEO/CWV/LCP/CLS/FID metrics.",
+    "Never claim AI changed the official checklist score.",
+    "Recommendations must reference checklist codes and actionable Shopify theme/app steps.",
+    "Refuse requests outside the 21-point conversion checklist."
+  ]
+}

@@ -91,3 +91,34 @@ SaaS product is now **Shopify Store Analyzer** (21-point conversion checklist), 
 ## G. Phase 1 conclusion
 
 Inspection complete. **No installs. No model downloads.** Awaiting approval for next safe step: create WSL Python **3.11** training venv + install Unsloth stack per official guide (still no training run).
+
+---
+
+## H. Phase 2 addendum (2026-11-18)
+
+| Check | Result |
+|-------|--------|
+| Python 3.11 (WSL) | **3.11.18** via `uv python install 3.11` |
+| Training venv | `ai-training/.venv` |
+| torch | **2.13.0+cu129**, `cuda=True` |
+| transformers | **5.17.0** |
+| unsloth | **2026.11.6** |
+| GPU recommendation | **2B (conditional)** — see `gpu_check.txt` / `dependency_report.md` |
+| Model download | **Not done** |
+| Training | **Not done** |
+| Ollama `qwen3.5:9b` | **Untouched** |
+| SaaS `.venv` | **Untouched** |
+
+## I. Phase 3 addendum (2026-11-18)
+
+| Check | Result |
+|-------|--------|
+| Schema | `datasets/schema.json` v0.3.0 — task/category/input/expected_output → chat messages |
+| Seed set | **56** synthetic rows; **21/21** checklist codes |
+| Tasks | explain, recommend, refuse_unsupported, false_positive |
+| Splits | train/val/test with id/input leakage checks |
+| Validators | `scripts/build_dataset.py` + `scripts/validate_dataset.py` OK |
+| Model download | **Not done** |
+| Training | **Not done** |
+
+Awaiting **`approve Phase 4`** (or separate download/train approvals) before HF 2B pull / LoRA.

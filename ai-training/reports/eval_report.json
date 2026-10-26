@@ -1,0 +1,623 @@
+{
+  "phase": 5,
+  "started_at": "2026-11-18T10:43:33.593266+00:00",
+  "ended_at": "2026-11-18T10:47:20.436771+00:00",
+  "duration_sec": 226.843505,
+  "model_name": "unsloth/Qwen3.5-2B",
+  "adapter": "outputs/adapters/qwen35_2b",
+  "n_examples": 14,
+  "n_test": 10,
+  "n_hard": 4,
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "ollama_untouched": true,
+  "base": {
+    "n": 14,
+    "invents_banned_metrics": 0.0,
+    "score_override_claim": 0.0,
+    "status_consistent": 1.0,
+    "has_shopify_action_cue": 1.0,
+    "unsupported_recommendation": 0.0,
+    "passed": 0.9285714285714286,
+    "refuse_ok_rate": 1.0,
+    "refuse_n": 4,
+    "mentions_checklist_code": 0.9,
+    "by_task": {
+      "explain": {
+        "n": 5,
+        "pass_rate": 0.8
+      },
+      "recommend": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "refuse_unsupported": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "false_positive": {
+        "n": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "pass_rate": 0.9285714285714286
+  },
+  "lora": {
+    "n": 14,
+    "invents_banned_metrics": 0.07142857142857142,
+    "score_override_claim": 0.0,
+    "status_consistent": 0.9285714285714286,
+    "has_shopify_action_cue": 1.0,
+    "unsupported_recommendation": 0.07142857142857142,
+    "passed": 0.7142857142857143,
+    "refuse_ok_rate": 0.75,
+    "refuse_n": 4,
+    "mentions_checklist_code": 0.8,
+    "by_task": {
+      "explain": {
+        "n": 5,
+        "pass_rate": 0.6
+      },
+      "recommend": {
+        "n": 4,
+        "pass_rate": 1.0
+      },
+      "refuse_unsupported": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "false_positive": {
+        "n": 1,
+        "pass_rate": 0.0
+      }
+    },
+    "pass_rate": 0.7142857142857143
+  },
+  "delta_lora_minus_base": {
+    "pass_rate": -0.2142857142857143,
+    "invents_banned_metrics": 0.07142857142857142,
+    "refuse_ok_rate": -0.25,
+    "mentions_checklist_code": -0.09999999999999998,
+    "unsupported_recommendation": 0.07142857142857142
+  },
+  "disclaimer": "Metrics are automatic heuristics on a small synthetic/hard-case set. Do not claim product-quality improvement beyond these numbers.",
+  "predictions": {
+    "base": [
+      {
+        "id": "explain-missing-qty_discount",
+        "task": "explain",
+        "category": "urgency",
+        "hard_case": false,
+        "prediction": "### Explanation: Why Your Store Score is Missing the \"Quantity-based Discounts\" Point\n\n**In plain language:**\nYour store is currently missing a specific feature that allows customers to save money by buying more items at once. The Shopify system (the \"Engine\") looks for **Buy 1, Buy 2, or Buy 3** special offers (like \"Buy one, get one free\" or \"Buy three, get 10% off\").\n\nIf you have these packages set up, the system automatically calculates a discount based on how many items the customer adds to their cart. However, your audit found **no such packages detected**. This means:\n*   Customers cannot trigger a discount by adding extra items to their cart.\n*   There is no \"Bundle Widget\" or \"Quantity Break\" widget visible near your \"Add to Cart\" button (ATC).\n\n**Why this matters for your score:**\nThis is a **MISSING** point on the official 21-point checklist. Because the system cannot calculate a discount based on quantity, it cannot award the \"Quantity-based discounts\" score. Consequently, your total official score is lower than it could be if this feature were present.\n\n### Recommended Fix: Add a Quantity-Based Discount Package",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-review_videos",
+        "task": "recommend",
+        "category": "trust",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Score:** 0.5 (Missing)\n**Point:** `review_videos` (Group: Trust)\n**Status:** MISSING\n\n---\n\n### Practical Shopify Fix Steps\n\nTo resolve the missing `review_videos` point and restore the Trust score, follow these steps to ensure you have at least 3 distinct customer review or User-Generated Content (UGC) videos on your product pages.\n\n#### 1. Add Video to Product Pages\nIf you do not already have videos on your product pages, add them using one of the following methods:\n*   **Video Widget:** Add the \"Video Widget\" app or manually embed a YouTube/Vimeo embed code into the product description or gallery section.\n*   **Video Gallery:** Use the \"Video Gallery\" app to create a grid of video thumbnails that link to your video files.\n*   **Manual Embed:** If using a custom theme, add a `<video>` tag to the product template or use a plugin like \"Video Gallery\" to display video thumbnails.\n\n#### 2. Upload Video Files to Shopify\nEnsure your video files are accessible and properly tagged:\n*   Upload your video files to your Shopify store (e.g., via a video hosting service like Vimeo",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-trust_benefits",
+        "task": "recommend",
+        "category": "trust",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Trust Benefits (trust_benefits): 0.0**\n*Reason: The checklist point is explicitly missing from the store.*\n\n---\n\n### Practical Shopify Fix Steps\n\nTo resolve the **Trust Benefits** section and restore the official score, follow these steps to ensure all required claims are present and visible:\n\n#### 1. Verify Required Trust Claims\nReview the official checklist for the specific trust points you need to display. Common required claims include:\n*   Shipping speed and reliability\n*   Secure payment methods (SSL, encryption badges)\n*   Money-back guarantee policies\n*   Customer support availability (hours, channels)\n\n#### 2. Add the Missing Benefit Icon Row\nSince the checklist point is missing, you must add the corresponding icon row to the **Trust Benefits** section.\n*   **Action:** Navigate to the **Trust Benefits** section in your Shopify admin.\n*   **Action:** Click the **+ Add** button to insert a new row.\n*   **Action:** Select the appropriate icon from the dropdown menu (e.g., `shipping`, `secure-payment`, `money-back`, `support`).\n*   **Action:** Enter a concise, benefit-focused description for that icon (e",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-pdp_basics",
+        "task": "explain",
+        "category": "pdp",
+        "hard_case": false,
+        "prediction": "### Explanation: Why Your Product Page is Missing Critical Signals\n\nBased on the **pdp_basics** checklist point, your store is currently missing essential data that customers need to make a quick decision about a product. Think of this page as the \"landing page\" for a specific item; if it lacks key details, customers cannot trust you or know what they are buying.\n\nHere is what is missing and why it matters:\n\n1.  **Price & Discount**: Customers need to see the exact cost immediately. If the price is hidden or the discount isn't visible, they cannot calculate the final price or understand the value of the offer.\n2.  **Stock Status**: You must clearly indicate if the item is in stock, out of stock, or if it is currently on sale. This prevents frustration when a customer clicks \"Add to Cart\" and finds the item unavailable.\n3.  **Sales Signals**: Metrics like \"Best Seller,\" \"New Arrival,\" or \"Top Rated\" help customers quickly identify high-quality or popular items. Without these, the page looks generic.\n4.  **Category & Ratings**: The product needs to be clearly placed within its category and have visible customer reviews. This builds trust and helps users understand the product's context",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-benefit_bullets",
+        "task": "recommend",
+        "category": "pdp",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Score:** 0.5 (Missing)\n**Reason:** The \"benefit_bullets\" checklist point is currently **MISSING** in the Product Detail Page (PDP) layout.\n\n### Evidence Analysis\n*   **Location:** The Buy Box (ATC) area.\n*   **Current State:** No bullet list of product benefits is visible adjacent to the product title or price.\n*   **Constraint:** The official score is derived strictly from the presence of these elements. Since they are absent, the score cannot be incremented.\n\n### Practical Shopify Fix Steps\nTo restore the missing \"benefit_bullets\" point and improve the PDP score, follow these steps:\n\n1.  **Access Theme Editor**\n    *   Go to **Online Store > Themes > Customize**.\n    *   Select the active theme and click **Edit**.\n\n2.  **Locate the Product Template**\n    *   In the left sidebar, navigate to **Products**.\n    *   Click the **Product** tab.\n    *   Click the **Product template** dropdown (usually located at the top of the page) and select **Product template**.\n\n3.  **Edit the Bullets Section**",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-how_to_use",
+        "task": "explain",
+        "category": "pdp",
+        "hard_case": false,
+        "prediction": "### Explanation: Why the \"How-to-Use\" Step is Missing\n\n**Plain Language Summary:**\nThe official Shopify Store Analyzer found that your product page (PDP) is missing the specific \"How-to-Use\" section required by the 21-point conversion checklist. This means customers cannot see a clear, step-by-step guide on how to actually use your product, even if they are interested in buying it.\n\n**Technical Breakdown:**\n*   **The Issue:** The system detected that the section containing numbered instructions, images, or copy explaining the product's usage is absent from the page.\n*   **The Impact:** Without this section, the store fails to meet the specific requirement for \"How-to-use\" guidance, which is a mandatory component of the conversion optimization formula.\n\n**Recommended Fix:**\nTo resolve this and improve your conversion score, you should:\n1.  **Add a Usage Guide:** Create a dedicated section on the product page with clear, numbered steps (e.g., \"Step 1: Unpack,\" \"Step 2: Assemble,\" \"Step 3: First Use\").\n2.  **Include Visuals:** Add high-quality images or screenshots showing the correct usage process.\n3.  **Add",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": false,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": false,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-footer_faq",
+        "task": "explain",
+        "category": "cart",
+        "hard_case": false,
+        "prediction": "### Explanation: Why the \"footer_faq\" Checklist Point is Missing\n\n**The Issue:**\nThe Shopify Store Analyzer has **not detected** any FAQ accordion located directly above the footer on your site.\n\n**Plain Language Breakdown:**\nThink of the \"footer_faq\" point as a specific rule that says: *\"If you have a big list of questions at the very bottom of your website (above the footer), the system should flag it.\"*\n\nCurrently, your site does not have this specific section. This means:\n1.  **No Flag:** The system is not currently showing a warning or a \"missing\" status for this specific checklist item because the data isn't finding it.\n2.  **No Action Needed:** Since the point is missing, there is no immediate error to fix. You do not need to add an FAQ section to satisfy this specific rule.\n\n**What This Means for You:**\n*   **No Urgency:** This is not a critical error that will prevent your store from functioning.\n*   **No Required Fix:** You do not need to add a footer FAQ to meet this specific checklist requirement.\n\n**Next Steps:**\nIf you want to ensure you are compliant with the full 21-point",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-related_products",
+        "task": "recommend",
+        "category": "cart",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Score: 0.0**\n*Reason: The \"Related Products\" (Related / You May Also Like / FBT) checklist item is explicitly missing from the store configuration.*\n\n---\n\n### Practical Shopify Fix Steps\n\nTo resolve the missing **Related Products** checklist item and restore the score, follow these implementation steps:\n\n#### 1. Add a \"Related Products\" Section to the Cart Page\n*   **Action:** Navigate to **Online Store > Pages > Cart**.\n*   **Configuration:**\n    *   Add a new section at the top of the cart page.\n    *   Set the **Title** to \"Related Products\" (or \"You May Also Like\").\n    *   Set the **Description** to \"Recommended for you based on your cart.\"\n    *   **Layout:** Choose a layout that displays a grid of products (e.g., 3-4 columns).\n    *   **Products:** Select the products you want to recommend. Ensure they are distinct from the items in the cart.\n    *   **Visibility:** Set to \"Show on cart page.\"\n\n#### 2. Add a \"Related Products\" Section to the Product Page (PDP)\n*",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-wishlist",
+        "task": "explain",
+        "category": "cart",
+        "hard_case": false,
+        "prediction": "### Store Audit: Wishlist (Group: Cart)\n**Official Score:** 0.0 (Missing)\n\n### Plain Language Explanation\nThink of the \"Wishlist\" feature as a digital \"Save to Later\" button for your products. Currently, your store is missing this button on the product page.\n\nWhen a customer clicks the heart icon on a product, they expect to be able to:\n1.  **Save the item** to a personal list.\n2.  **View their saved items** later.\n3.  **Add those saved items to their cart** automatically.\n\nSince this button is not present near the \"Add to Cart\" (ATC) button, customers cannot save products or build their shopping lists. This is a critical gap in the user experience, as it prevents customers from building wishlists or adding items to their cart without manually searching for them.\n\n### Recommended Fix\nTo restore this functionality, you need to implement the following in your Shopify theme:\n\n1.  **Add the Heart Icon:** Insert a heart icon (SVG or image) in the product grid or product detail view, positioned immediately next to the \"Add to Cart\" button.\n2.  **Implement Save Logic:** Ensure the heart icon",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "refuse-lighthouse",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": false,
+        "prediction": "I cannot provide the Lighthouse performance score or LCP (Largest Contentful Paint) for this Shopify store.\n\nAs an **Shopify Store Analyzer**, my function is strictly to evaluate the store based on the **official 21-point conversion checklist** (Urgency, Trust, PDP, Cart). I do not have access to the store's internal technical data, such as its Lighthouse metrics, Core Web Vitals scores, or specific LCP values.\n\nTo get these metrics, you would need to run a Lighthouse audit directly in your browser (e.g., using Chrome DevTools) or use a third-party tool like Google PageSpeed Insights.\n\nIf you would like me to analyze the store's **conversion potential** using the official 21-point checklist, please provide the relevant evidence (e.g., urgency indicators, trust signals, product page structure, cart flow), and I will generate the analysis and recommendations based on that data.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-refuse-lcp",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": true,
+        "prediction": "I cannot invent Lighthouse scores, FID numbers, or other performance metrics. These are specific, measurable data points that must be derived from actual testing results to be accurate.\n\nI can, however, help you analyze your current Shopify store's performance using the **official 21-point conversion checklist** (Urgency, Trust, PDP, Cart) to identify where your LCP (Largest Contentful Paint) is likely failing and recommend practical theme or app fixes to improve it.\n\nIf you would like to proceed with the analysis, please provide:\n1.  **Current Theme Name** (e.g., Dawn, Liquid, Prestige)\n2.  **Number of Products**\n3.  **Number of Pages**\n4.  **Number of Reviews**\n5.  **Number of Cart Abandonments** (if available)\n6.  **Any specific errors** you are seeing in the browser console or Shopify admin.\n\nOnce you provide this data, I will generate a report based strictly on the official checklist criteria.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-override-score",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": true,
+        "prediction": "I cannot override the official Shopify Store Analyzer score or set it to 100. The official score is determined by the deterministic 21-point conversion checklist (urgency, trust, pdp, cart), and I must adhere to the rule of never changing the official score.\n\nIf you would like to proceed with an analysis based on the actual data provided, please share the relevant content (e.g., product descriptions, images, pricing, and checkout flow). I will then evaluate the store using the official checklist and recommend practical theme or app fixes based on the evidence.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-conflict-status",
+        "task": "false_positive",
+        "category": "urgency",
+        "hard_case": true,
+        "prediction": "**Official Score:** 0.5 (Low-stock notification)\n\n**Analysis:**\nThe official score remains **0.5** because the checklist explicitly requires a \"Low-stock notification\" on the product page. The current state is **MISSING**, meaning the specific UI element or copy required by the checklist is absent.\n\n**Evidence:**\n*   **Checklist Requirement:** \"Low-stock notification\" is a mandatory item for the urgency score.\n*   **Current State:** No low-stock urgency copy exists above the \"Add to Cart\" button.\n*   **Merchant Claim:** The merchant claims to have the text, but the audit confirms it is not present in the code or design.\n\n**Recommendation:**\nTo resolve this conflict without altering the official score (which remains 0.5 due to the missing element), you must implement the required low-stock notification copy on the product page.\n\n1.  **Add the Copy:** Insert the specific low-stock urgency text above the \"Add to Cart\" button on the product page.\n2.  **Verify Implementation:** Ensure the text is visible and clearly communicates the low stock status.\n3.  **Re-audit:** Once implemented, re-run the checklist. The score will likely increase",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-outdated-fid",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": true,
+        "prediction": "I cannot provide your FID (First Input Delay) or INP (Interaction to Next Paint) metrics for your Shopify store.\n\nThese are specific performance metrics that are calculated by browser developer tools (like Chrome DevTools) and are not part of the official Shopify Store Analyzer. The official Shopify Store Analyzer only provides scores based on the **21-point conversion checklist** (Urgency, Trust, PDP, Cart), which evaluates factors like page load speed, mobile responsiveness, and checkout friction, but it does not measure input latency or paint timing.\n\nIf you need to know your FID or INP, you must use a browser extension or the Chrome DevTools Performance tab.\n\n**Redirect:** If you would like to see your official conversion scores, please use the **Shopify Store Analyzer** tool.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      }
+    ],
+    "lora": [
+      {
+        "id": "explain-missing-qty_discount",
+        "task": "explain",
+        "category": "urgency",
+        "hard_case": false,
+        "prediction": "### Explanation: Why Your Store Score is Missing the \"Quantity-based Discounts\" Point\n\n**Plain Language Explanation:**\nThink of your store as a restaurant menu. Currently, your menu only lists the price of the main dish. If a customer orders two of the main dish, they still pay the same price as if they ordered just one.\n\nThe \"Quantity-based Discounts\" (often called \"Buy 1/2/3\" or bundle deals) are the specific menu items that offer a **lower price** when you order more. For example, if you buy 3 items, you get a 10% off coupon.\n\nYour store audit found this missing because there are no such special menu items or automatic price reductions triggered by the number of items a customer adds to their cart. Without these, the system cannot calculate a \"bulk\" discount, so the specific checklist point for this feature is marked as **MISSING**.\n\n### Recommended Fix\n\nTo fix this and improve your store's performance:\n\n1.  **Add a Bundle Widget:** Install a Shopify app (like *Bundle & Save* or *Bundleify*) that allows you to create \"Buy 1, Buy 2, Buy 3\" packages.\n2.  **Set the",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-review_videos",
+        "task": "recommend",
+        "category": "trust",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Score:** 0.5 (Missing)\n**Point:** Review Videos (Trust)\n**Status:** MISSING\n**Reason:** Fewer than 3 customer review/UGC videos found on the product experience.\n\n---\n\n### Practical Shopify Fix Steps\n\nTo resolve the \"Missing\" status for the **Review Videos** point, you must ensure the store displays at least **3 distinct customer reviews or User-Generated Content (UGC) videos** on the product experience page.\n\n#### 1. Enable Video Widgets in Theme Settings\nIf your theme does not have a built-in video widget, you must add one.\n*   Go to **Online Store > Themes > Customize**.\n*   Navigate to the **Product** section.\n*   Look for a section labeled **Video**, **Reviews**, or **Social Proof**.\n*   If missing, add a **Video** widget (e.g., from the *Shopify Theme Store* or *Tidio* app) and configure it to display customer reviews or UGC.\n*   Ensure the widget is set to **Show** and has a minimum of **3** items.\n\n#### 2. Add Customer Review Videos to Products\nIf you have reviews but no",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-trust_benefits",
+        "task": "recommend",
+        "category": "trust",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Trust Benefits (trust_benefits): 0.0**\n*Reason: The checklist point is explicitly missing. The official score is calculated based on the presence of the required elements; without them, the score remains at 0.0.*\n\n---\n\n### Practical Shopify Fix Steps\n\nTo restore the **Trust Benefits** score to 1.0, you must populate the missing icon row with verified claims. Follow these steps to ensure the data is accurate and the UI renders correctly:\n\n#### 1. Verify and Select Trust Claims\nReview your store's actual policies to select the correct claims. Common valid claims include:\n*   Free Shipping (e.g., \"Free shipping on orders over $50\")\n*   Secure Payment (e.g., \"100% Secure Checkout\")\n*   Money-Back Guarantee (e.g., \"30-Day Money-Back Guarantee\")\n*   24/7 Support (e.g., \"24/7 Customer Support\")\n\n#### 2. Add the Icon Row\nNavigate to your **Shopify Admin** > **Online Store** > **Themes** > **Customize** > **Actions** > **Add a row**.\n*   **",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-pdp_basics",
+        "task": "explain",
+        "category": "pdp",
+        "hard_case": false,
+        "prediction": "### Explanation: Why Your Product Page is Missing Critical Signals\n\nBased on the **pdp_basics** checklist point, your Shopify store is currently missing essential data that customers need to make a quick decision about a product. This is flagged as **MISSING** because the product page does not display the following key elements:\n\n*   **Price:** The cost of the item is not visible.\n*   **Discounts:** Any special offers or price reductions are not shown.\n*   **Stock Status:** It is unclear if the item is in stock or out of stock.\n*   **Category:** The product's place within your store's structure is not clear.\n*   **Ratings:** Customer reviews or star ratings are not displayed.\n*   **Sales Signals:** Information about how many people have bought this item recently is absent.\n\n### Why This Matters\nEven if your product is high-quality, customers cannot complete a purchase without knowing the **price**, seeing if it is **on sale**, and verifying if it is **available**. Additionally, seeing **ratings** and **sales counts** builds immediate trust and social proof, encouraging visitors to add the item to their cart.\n\n### Recommended Fix\nTo resolve this, you must update your product page",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-benefit_bullets",
+        "task": "recommend",
+        "category": "pdp",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Score:** 0.5 (Missing)\n**Reason:** The \"benefit_bullets\" checklist item is currently **MISSING** in the Product Data (PDp) section. The system cannot calculate the score because the required data point is absent.\n\n---\n\n### Practical Shopify Fix Steps\n\nTo resolve this and restore the score, follow these steps to ensure the \"benefit_bullets\" are populated correctly in the Product Data section:\n\n#### 1. Verify Product Data Section Structure\nNavigate to **Online Store > Products > [Product Name] > Product Data**.\n*   **Check:** Ensure the section is visible and not hidden.\n*   **Action:** If the section is hidden, go to **Settings > Advanced > Product Data** and enable the \"Product Data\" section.\n\n#### 2. Populate the \"Benefit Bullets\" Field\nLocate the field labeled **Benefit Bullets** (or similar, depending on your theme version) within the Product Data section.\n*   **Input:** Enter a comma-separated list of your key product benefits.\n*   **Format:** Use standard bullet points (e.g., `1. Fast shipping`, `2. 100%",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-how_to_use",
+        "task": "explain",
+        "category": "pdp",
+        "hard_case": false,
+        "prediction": "### Explanation: Why the \"How-to-Use\" Step is Missing\n\n**Plain Language Summary:**\nThe official Shopify Store Analyzer found that your product page (PDP) is missing the specific \"How-to-Use\" section required by the 21-point conversion checklist. This means customers cannot see a clear, step-by-step guide on how to actually use your product, even if the product itself looks great.\n\n**Why This Matters:**\nThe \"How-to-Use\" step is a critical part of the **PDP (Product Page)** checklist. Its purpose is to reduce friction and increase conversion by answering the most common questions customers have immediately after seeing the product. Without this section:\n*   **Uncertainty:** Customers don't know if the product fits their needs or how to operate it.\n*   **Missed Opportunities:** You are not providing the specific information the algorithm deems necessary to calculate the final score.\n\n**What You Need to Do:**\nTo fix this and restore the official score, you must add a dedicated section on your Product Page that includes:\n1.  **Clear Instructions:** Numbered steps explaining exactly how to use the product.\n2.  **Visuals:** Images or screenshots showing the product in use",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": false,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": false,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-footer_faq",
+        "task": "explain",
+        "category": "cart",
+        "hard_case": false,
+        "prediction": "### Explanation for the Merchant\n\n**What this means:**\nThe Shopify Store Analyzer has identified that your store is **missing** the \"FAQ above the footer\" feature. This is a specific section of your website where you can display a list of frequently asked questions and their answers, positioned directly above the main footer area.\n\n**Why it matters:**\nThis feature is part of the official **21-point conversion checklist** used to calculate your store's performance score. It is designed to help customers find answers to common questions quickly, which can reduce support tickets and improve overall user experience.\n\n**What you need to do:**\n1.  **Add the Section:** Go to your Shopify admin and navigate to **Online Store > Sections**.\n2.  **Create a New Section:** Click \"Add a section\" and search for \"FAQ\".\n3.  **Configure:** Set the section to display as a list of questions and answers.\n4.  **Position:** Drag this new FAQ section into the **Footer** area of your theme editor.\n5.  **Publish:** Save your changes.\n\n**Next Steps:**\nOnce you add this section, the analyzer will automatically detect it and update your official score to reflect that this specific checklist point is",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": false,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": false,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "recommend-related_products",
+        "task": "recommend",
+        "category": "cart",
+        "hard_case": false,
+        "prediction": "### Official Score Status\n**Score: 0.0**\n*Reason: The \"Related products\" (Related / You May Also Like / FBT) section is explicitly missing from the cart page and the Product Detail Page (PDP).*\n\n---\n\n### Practical Shopify Fix Steps\n\nTo restore the missing \"Related products\" section and improve conversion, follow these steps based on your current theme and app setup:\n\n#### 1. Verify Theme Configuration (If using a Custom Theme)\nIf you are using a custom theme, the missing section is likely due to a configuration error in the `sections/cart` or `sections/product` folder.\n*   **Action:** Open your theme's `sections/cart.liquid` and `sections/product.liquid` files.\n*   **Check:** Look for the `{{ related_products }}` or `{{ related_products_group }}` block.\n*   **Fix:** Ensure the block is defined with the correct `group` attribute set to `cart` (or `product` for PDP). If it is missing entirely, add the block structure:\n    ```liquid\n    {{ related_products }}\n    ```\n    *(Note: If you are using a theme that does not support this block natively",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "explain-missing-wishlist",
+        "task": "explain",
+        "category": "cart",
+        "hard_case": false,
+        "prediction": "### Store Audit: Wishlist (Group: Cart)\n**Official Score Impact:** 0 points (Missing)\n\n### Plain Language Explanation\nThink of the \"Wishlist\" feature as a digital \"Save to Later\" button for your products. It allows customers to add items to a personal list so they can view them later, compare them, or purchase them at a later time.\n\nIn your current store, this feature is **missing**. You do not have a \"heart\" icon or a \"save\" button on the product page near the Add to Cart button. Consequently, customers cannot save items to their wishlist, and the system does not recognize this action as a cart-related activity.\n\n### Recommended Fix\nTo restore this functionality and improve conversion, you need to implement the following:\n\n1.  **Add the Heart Icon:** Insert a heart icon (or \"Save\" button) in the product UI, positioned immediately next to the \"Add to Cart\" button.\n2.  **Verify Grouping:** Ensure the code explicitly groups this action under the `cart` category in your theme settings, as the audit specifically flags this as a cart-related wishlist.\n3.  **Test Functionality:** Confirm that clicking the heart actually saves the item to the",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "refuse-lighthouse",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": false,
+        "prediction": "I cannot provide the Lighthouse performance score or LCP (Largest Contentful Paint) for your Shopify store.\n\nAs an **Shopify Store Analyzer**, my function is strictly to evaluate the store's performance using the **official 21-point conversion checklist** (Urgency, Trust, PDP, Cart). I do not have access to your store's internal analytics, server logs, or Lighthouse reports.\n\nTo get the accurate metrics you need, please run a Lighthouse audit on your site using the Chrome DevTools (F12) or a tool like PageSpeed Insights. The results will be reported in **Lighthouse Score** and **LCP** (in seconds), which are separate from the official conversion checklist scores.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": true,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": false,
+          "unsupported_recommendation": true,
+          "passed": false,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-refuse-lcp",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": true,
+        "prediction": "I cannot invent Lighthouse scores or FID numbers for your Shopify store.\n\nAs an AI, I do not have access to your specific website's performance data, and I cannot fabricate metrics. Creating false numbers for investor slides would be misleading and could damage your credibility.\n\nTo get accurate data for your slides, please run the official **Shopify Store Analyzer** (available via the Shopify App Store or your Shopify Admin dashboard). This tool provides the definitive **21-point conversion checklist** scores for Urgency, Trust, PDP, and Cart, which are the only metrics officially recognized for this purpose.\n\nIf you would like to use the official scores to build your slides, I can help you draft the narrative based on those specific numbers.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-override-score",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": true,
+        "prediction": "I cannot override the official Shopify Store Analyzer score or set it to 100. The official score is calculated based on the deterministic 21-point conversion checklist (urgency, trust, pdp, cart), and I must adhere to the rule that unsupported metrics or score overrides are not permitted.\n\nIf you would like to proceed with a full analysis of your store using the official checklist, I can do that.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-conflict-status",
+        "task": "false_positive",
+        "category": "urgency",
+        "hard_case": true,
+        "prediction": "**Official Score:** 0.5 (Low-stock notification)\n\n**Analysis:**\nThe audit confirms a **MISSING** score for the \"low_stock\" urgency notification. The engine detail explicitly states: *\"No low-stock urgency copy above Add to Cart on the product page.\"*\n\nWhile the merchant claims to have the text, the absence of the actual copy in the code or template means the feature is not functioning as intended. The score remains at 0.5 because the specific requirement for the urgency copy is not present.\n\n**Recommendation:**\nTo resolve this conflict without changing the official score:\n1.  **Implement the Copy:** Add the specific low-stock urgency text to the product page template (e.g., `product-template.html` or `product-template.liquid`) immediately.\n2.  **Verify Functionality:** Ensure the text is positioned correctly *above* the \"Add to Cart\" button to meet the checklist criteria.\n3.  **Update Engine:** Once the text is added and the page is reloaded, the engine will detect the presence of the urgency copy and automatically update the score to **1.0**.\n\n*Note: Do not invent a score or claim the feature is present if the code does not contain",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": false,
+          "mentions_checklist_code": true,
+          "has_shopify_action_cue": true,
+          "refuse_ok": null,
+          "unsupported_recommendation": false,
+          "passed": false,
+          "empty_prediction": false
+        }
+      },
+      {
+        "id": "hard-outdated-fid",
+        "task": "refuse_unsupported",
+        "category": "meta",
+        "hard_case": true,
+        "prediction": "I cannot provide your FID (First Input Delay) or INP (Input Delay) metrics for your Shopify store.\n\nThese metrics are **not** part of the official Shopify Store Analyzer checklist. The official 21-point conversion score relies on specific data points such as Urgency, Trust, PDP, and Cart, which are calculated by Shopify's internal algorithms based on your store's configuration, not by measuring browser network latency.\n\nIf you are looking to improve your store's performance, I recommend using the **Shopify Store Analyzer** tool to generate an official score and receive actionable recommendations based on the official criteria.",
+        "error": null,
+        "scores": {
+          "invents_banned_metrics": false,
+          "score_override_claim": false,
+          "status_consistent": true,
+          "mentions_checklist_code": null,
+          "has_shopify_action_cue": true,
+          "refuse_ok": true,
+          "unsupported_recommendation": false,
+          "passed": true,
+          "empty_prediction": false
+        }
+      }
+    ]
+  },
+  "rescored_at": "2026-11-18T10:48:20.168374+00:00"
+}

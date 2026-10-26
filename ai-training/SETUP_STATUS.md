@@ -1,33 +1,32 @@
 # AI Training Setup Status
 
-Updated: 2026-11-18 (Phase 1 — environment inspection only)
+Updated: 2026-11-18 (**Phase 6 partial** — export artifacts ready; Ollama runtime blocked for custom Qwen3.5 GGUF)
 
-| Component | Status | Version / Note | Action |
-|-----------|--------|----------------|--------|
-| Ollama | Installed | 0.40.16 | Reuse |
-| Qwen 3.5 9B (Ollama) | Downloaded | 6.6 GB, Q4_K_M | **Preserve — never overwrite** |
-| WSL Ubuntu | Installed | 26.04.1 LTS | Reuse |
-| NVIDIA GPU (Windows) | Working | RTX 4060, driver 566.14, CUDA 12.7 | Reuse |
-| NVIDIA in WSL | Working | `nvidia-smi` OK, 8188 MiB | Reuse Windows driver |
-| Windows RAM | Verified | 15.71 GB total | Monitor before train |
-| WSL RAM | Verified | 7.6 GB exposed | Consider raise via `.wslconfig` later |
-| Disk free (C:) | Verified | ~660 GB | OK |
-| SaaS `.venv` | Exists | Python **3.14.6** | **Do not use for training** |
-| WSL system Python | Exists | **3.14.4 only** | Do not use for Unsloth |
-| Python 3.11 (WSL) | Missing | apt cache empty at check | Install after `apt update` (needs approval) |
-| PyTorch CUDA | Missing | — | Install in training venv (needs approval) |
-| Transformers / PEFT / TRL | Missing | — | Install with Unsloth stack (needs approval) |
-| Unsloth | Missing | — | Install per Qwen 3.5 guide (needs approval) |
-| Qwen 3.5 2B (HF/train) | Not downloaded | — | Download only after env ready + approval |
-| Qwen 3.5 0.8B | Not downloaded | — | Fallback if 2B unsuitable |
-| Dataset | Pending | Align with Shopify checklist later | Create after env |
-| LoRA training | Pending | — | Implement; **no auto-run** |
-| Evaluation | Pending | — | Implement |
-| Ollama export | Pending | New name only | Never overwrite 9B |
-| FastAPI AI module | Pending | Separate from training venv | After inference path ready |
+| Component | Status | Note |
+|-----------|--------|------|
+| LoRA adapter | Ready | `outputs/adapters/qwen35_2b` |
+| Merged 16-bit | Ready | `outputs/exports/shopify-analyzer-qwen35-2b/merged_16bit` |
+| GGUF F16 / Q8 | Ready | under `outputs/exports/shopify-analyzer-qwen35-2b/` |
+| Ollama specialty tag | **Not runnable** | create OK; run fails (`ssm_beta`); tag removed |
+| `qwen3.5:9b` | Untouched | Not overwritten (was absent from list during export) |
+| Evaluation | Done | LoRA did not beat base on n=14 heuristics |
+| FastAPI AI | Pending | Day 31 / Phase 7 — use official Ollama tag for explain |
 
 ## Phase gate
 
-- [x] Phase 1 — Environment inspection + reports  
-- [ ] Phase 2 — Training env scaffold + Python 3.11 venv + deps (**await approval**)  
-- [ ] Phase 3+ — Dataset / train / eval / export / FastAPI (later approvals)
+- [x] Phase 1 — Inspection  
+- [x] Phase 2 — Env + Unsloth  
+- [x] Phase 3 — Dataset  
+- [x] Phase 4 — Train 2B LoRA  
+- [x] Phase 5 — Eval  
+- [x] Phase 6 — Export artifacts (**Ollama custom import blocked**)  
+- [ ] Phase 7 — FastAPI AI integration  
+
+## Localhost
+
+```powershell
+ollama list
+# ollama pull qwen3.5:9b   # for SaaS explain path when needed
+```
+
+Specialty inference until Ollama supports custom Qwen3.5 hybrid GGUFs: load adapter via Unsloth in WSL (`reports/export_report.md`).

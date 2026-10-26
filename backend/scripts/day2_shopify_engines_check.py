@@ -40,7 +40,7 @@ def main() -> None:
     assert "seo" not in cats
     assert "performance" not in cats
 
-    assert len(DETECTORS) == CHECKLIST_TOTAL_POINTS == 21
+    assert len(DETECTORS) == CHECKLIST_TOTAL_POINTS == 23
     assert set(DETECTORS) == {p.code for p in CHECKLIST_POINTS}
 
     audit = SimpleNamespace(id=uuid.uuid4())
@@ -76,10 +76,10 @@ def main() -> None:
             assert finding.code == missing_finding_code(code)
             assert finding.evidence.get("present") is False
 
-    assert len(all_findings) == 21, len(all_findings)
+    assert len(all_findings) == CHECKLIST_TOTAL_POINTS, len(all_findings)
     overall = compute_overall_score(scores)
     assert overall is not None and float(overall) == 0.0, overall
-    assert FORMULA_VERSION.startswith("0.5.0-shopify-checklist")
+    assert FORMULA_VERSION.startswith("0.5."), FORMULA_VERSION
 
     # Wiring check: flip one stub → group score moves off zero
     from modules.engines import shopify_conversion as sc

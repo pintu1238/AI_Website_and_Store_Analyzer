@@ -88,6 +88,11 @@ class Audit(Base):
         back_populates="audit",
         cascade="all, delete-orphan",
     )
+    recommendation: Mapped["AuditRecommendation | None"] = relationship(
+        back_populates="audit",
+        cascade="all, delete-orphan",
+        uselist=False,
+    )
 
 
 class AuditJob(Base):
@@ -217,3 +222,40 @@ class AuditFinding(Base):
 
     audit: Mapped[Audit] = relationship(back_populates="findings")
     page: Mapped[AuditPage | None] = relationship(back_populates="findings")
+
+
+class AuditRecommendation(Base):
+    """AI / template tips for an audit (never mutates official scores)."""
+
+    __tablename__ = "audit_recommendations"
+
+    id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        primary_key=True,
+        default=uuid4,
+    )
+    audit_id: Mapped[UUID] = mapped_column(
+        PGUUID(as_uuid=True),
+        ForeignKey("audits.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+        index=True,
+    )
+    source: Mapped[str] = mapped_column(String(32), nullable=False, default="unavailable")
+    model: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    items: Mapped[list[Any] | None] = mapped_column(JSONB, nullable=True)
+    raw_response: Mapped[str | None] = mapped_column(Text, nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
+    )
+
+    audit: Mapped[Audit] = relationship(back_populates="recommendation")

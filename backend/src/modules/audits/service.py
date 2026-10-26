@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from pathlib import Path
 from uuid import UUID
 
 from fastapi import HTTPException, status
@@ -13,8 +14,10 @@ from constants.audit import (
     AUDIT_STATUS_QUEUED,
     AUDIT_STATUS_RUNNING,
 )
-from constants.crawl import PAGE_STATUS_FETCHED
+from constants.crawl import PAGE_STATUS_FETCHED, PAGE_TYPE_HOME
 from modules.audits.models import Audit, AuditFinding, AuditJob, AuditPage
+from modules.crawl.page_types import classify_page_type
+from modules.crawl.storage import storage_root
 from modules.websites.models import Website
 from utils.audit_rate_limit import is_audit_rate_limited, record_audit_start
 from utils.url_validation import assert_public_website_url
@@ -293,3 +296,42 @@ def get_audit_page(
     if page is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Page not found")
     return page
+
+
+def get_home_screenshot_path(
+    db: Session,
+    user_id: UUID,
+    audit_id: UUID,
+) -> Path:
+    """Return filesystem path for the homepage screenshot, or 404."""
+    _load_audit(db, user_id, audit_id)
+    pages = list(
+        db.scalars(
+            select(AuditPage).where(
+                AuditPage.audit_id == audit_id,
+                AuditPage.screenshot_path.is_not(None),
+            )
+        ).all()
+    )
+    home = None
+    for page in pages:
+        kind = page.page_type or classify_page_type(
+            page.normalized_url or page.url or ""
+        )
+        if kind == PAGE_TYPE_HOME or page.depth == 0:
+            home = page
+            break
+    if home is None and pages:
+        home = pages[0]
+    if home is None or not home.screenshot_path:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Homepage screenshot not available",
+        )
+    path = storage_root() / home.screenshot_path
+    if not path.is_file() or path.stat().st_size <= 0:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Homepage screenshot file missing",
+        )
+    return path
