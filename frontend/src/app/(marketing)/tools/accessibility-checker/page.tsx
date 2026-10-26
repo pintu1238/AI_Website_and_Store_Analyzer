@@ -1,17 +1,13 @@
-import { ToolPage } from "@/components/marketing/ToolPage";
+import type { Metadata } from "next";
+
+import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
+import { ACCESSIBILITY_CHECKER_LANDING } from "@/data/toolLandings";
+
+export const metadata: Metadata = {
+  title: "Web accessibility checker | Analyzer",
+  description: "Find contrast, alt text, label, and landmark issues on public pages.",
+};
 
 export default function AccessibilityCheckerPage() {
-  return (
-    <ToolPage
-      kicker="Accessibility checker"
-      title="Web accessibility (WCAG 2.1) checker"
-      description="Run automated accessibility checks for contrast, missing labels, landmarks, and ARIA issues before they become user blockers."
-      points={[
-        "Contrast and text readability",
-        "Image alternative text",
-        "Form labels and button names",
-        "Landmark and heading structure",
-      ]}
-    />
-  );
+  return <ToolLandingPage content={ACCESSIBILITY_CHECKER_LANDING} />;
 }

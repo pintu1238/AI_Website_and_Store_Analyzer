@@ -54,8 +54,34 @@ function isBlockedHost(host: string): boolean {
   return false;
 }
 
+/** Fix pasted URLs like `https://https://example.com`. */
+export function stripRedundantUrlSchemes(raw: string): string {
+  let value = raw.trim();
+  for (;;) {
+    const lower = value.toLowerCase();
+    if (lower.startsWith("https://https://")) {
+      value = value.slice("https://".length);
+      continue;
+    }
+    if (lower.startsWith("http://https://")) {
+      value = value.slice("http://".length);
+      continue;
+    }
+    if (lower.startsWith("https://http://")) {
+      value = value.slice("https://".length);
+      continue;
+    }
+    if (lower.startsWith("http://http://")) {
+      value = value.slice("http://".length);
+      continue;
+    }
+    break;
+  }
+  return value;
+}
+
 export function validateWebsiteUrlInput(raw: string): UrlValidationResult {
-  const trimmed = raw.trim();
+  const trimmed = stripRedundantUrlSchemes(raw);
   if (!trimmed) {
     return { valid: false, message: "Website URL is required" };
   }

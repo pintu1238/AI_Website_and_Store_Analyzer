@@ -1,17 +1,13 @@
-import { ToolPage } from "@/components/marketing/ToolPage";
+import type { Metadata } from "next";
+
+import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
+import { PRE_DEPLOY_SEO_LANDING } from "@/data/toolLandings";
+
+export const metadata: Metadata = {
+  title: "Pre-deployment SEO check | Analyzer",
+  description: "Catch robots, canonical, and metadata regressions before launch.",
+};
 
 export default function PreDeploymentSeoPage() {
-  return (
-    <ToolPage
-      kicker="Release gate"
-      title="Pre-deployment SEO check tool"
-      description="Catch staging leaks, metadata regressions, and indexability issues before a release goes live."
-      points={[
-        "Robots and noindex leaks",
-        "Canonical and sitemap signals",
-        "Title and description regressions",
-        "Public URL readiness before DNS cutover",
-      ]}
-    />
-  );
+  return <ToolLandingPage content={PRE_DEPLOY_SEO_LANDING} />;
 }

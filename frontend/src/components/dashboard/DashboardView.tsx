@@ -16,6 +16,8 @@ import {
 } from "@/components/icons/NavIcons";
 import { AppShell } from "@/components/layout/AppShell";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
+import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
+import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { firstName, greetingForHour, relativeTime } from "@/lib/time";
@@ -40,23 +42,15 @@ function barTone(value: number) {
   return "bg-[#dc2626]";
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  seo: "SEO",
-  performance: "Performance",
-  accessibility: "Accessibility",
-  ux: "UI / UX",
-  "ui/ux": "UI / UX",
-  "best_practices": "Best practices",
-  bestPractices: "Best practices",
-  security: "Security",
-  mobile: "Mobile",
-};
+const CATEGORY_LABELS: Record<string, string> = Object.fromEntries(
+  AUDIT_CATEGORY_PREVIEWS.map((item) => [item.key, item.label]),
+);
 
 const QUICK_ACTIONS = [
   {
     href: ROUTES.scanner,
     title: "New analysis",
-    description: "Run a 5-pillar audit on any public URL.",
+    description: "Run the Shopify conversion checklist on a storefront URL.",
     icon: <IconScanner className="h-5 w-5" />,
   },
   {
@@ -148,7 +142,7 @@ export function DashboardView() {
         </p>
       )}
 
-      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#1b211814] bg-white px-6 py-7 shadow-[0_18px_50px_rgba(27,33,24,0.05)] sm:px-8">
+      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#1b211814] bg-white px-6 py-7 sm:px-8">
         <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#505b3b] blur-3xl dash-glow" />
         <div className="pointer-events-none absolute -bottom-20 left-10 h-40 w-40 rounded-full bg-[#505b3b]/10 blur-3xl" />
         <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
@@ -160,8 +154,9 @@ export function DashboardView() {
               Welcome back, {name}
             </h2>
             <p className="mt-2 max-w-lg text-sm leading-6 text-[#687064]">
-              Paste a public URL to run a 5-pillar audit. Scores, issues, and next steps land here
-              as soon as the scan finishes.
+              Paste a public Shopify or D2C storefront to run the {CHECKLIST_TOTAL_POINTS}-point
+              conversion checklist. Scores, missing features, and next steps land here as soon as
+              the scan finishes.
             </p>
             <div className="mt-6 max-w-xl">
               <HeroScanForm compact />
@@ -214,7 +209,7 @@ export function DashboardView() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-semibold text-[#1b2118]">Site health</h3>
-              <p className="text-xs text-[#687064]">Latest audit across all pillars</p>
+              <p className="text-xs text-[#687064]">Latest checklist across four store groups</p>
             </div>
             {latestScore != null && (
               <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", scoreTone(latestScore))}>
@@ -230,12 +225,11 @@ export function DashboardView() {
           <ul className="mt-6 space-y-3">
             {(categories.length > 0
               ? categories
-              : [
-                  { key: "seo", label: "SEO", value: 0 },
-                  { key: "performance", label: "Performance", value: 0 },
-                  { key: "accessibility", label: "Accessibility", value: 0 },
-                  { key: "ux", label: "UI / UX", value: 0 },
-                ]
+              : AUDIT_CATEGORY_PREVIEWS.map((item) => ({
+                  key: item.key,
+                  label: item.label,
+                  value: 0,
+                }))
             ).map((item, index) => (
               <li key={item.key}>
                 <div className="mb-1 flex items-center justify-between text-xs">

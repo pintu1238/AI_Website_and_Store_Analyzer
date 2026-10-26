@@ -34,7 +34,9 @@ export function AppShell({ children, title, description }: AppShellProps) {
   const showPageHeading =
     pathname !== ROUTES.dashboard &&
     pathname !== ROUTES.websites &&
-    pathname !== ROUTES.scanner;
+    pathname !== ROUTES.scanner &&
+    pathname !== ROUTES.history &&
+    pathname !== ROUTES.profile;
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -58,116 +60,116 @@ export function AppShell({ children, title, description }: AppShellProps) {
     setMenuOpen(false);
   }, [pathname]);
 
-  const navLinks = (
-    <>
-      {APP_NAV_ITEMS.map((item) => {
-        const active = isNavActive(pathname, item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "inline-flex h-10 shrink-0 items-center rounded-full px-4 text-sm font-medium transition",
-              active
-                ? "bg-[#1b2118] text-white shadow-sm"
-                : "text-[#5c6558] hover:bg-white/70 hover:text-[#1b2118]",
-            )}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </>
-  );
+  const navLinks = APP_NAV_ITEMS.map((item) => {
+    const active = isNavActive(pathname, item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "inline-flex h-9 shrink-0 items-center rounded-full px-3 text-[13px] font-medium transition sm:h-10 sm:px-4 sm:text-sm",
+          active
+            ? "bg-[#1b2118] text-white"
+            : "text-[#5c6558] hover:bg-[#f3f6ea] hover:text-[#1b2118]",
+        )}
+      >
+        {item.label}
+      </Link>
+    );
+  });
 
   return (
-    <div className="flex min-h-full flex-1 bg-[#d8e0cc] p-2.5 sm:p-4 lg:p-5">
-      <div className="mx-auto flex w-full max-w-[92rem] flex-1 flex-col rounded-[1.6rem] bg-[#f4f7ee] shadow-[0_24px_70px_rgba(27,33,24,0.12)] sm:rounded-[1.85rem] lg:rounded-[2.15rem]">
-        <header className="sticky top-0 z-40 bg-[#f4f7ee]/90 px-3 py-3.5 backdrop-blur-md sm:px-5 lg:px-7">
-          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 lg:gap-x-8">
-            <div className="col-start-1 row-start-1 inline-flex items-center rounded-full border border-[#1b211814] bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
-              <BrandLogo href={ROUTES.dashboard} tagline={false} />
-            </div>
-
-            <nav
-              className="col-span-3 row-start-2 flex items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-center [&::-webkit-scrollbar]:hidden"
-              aria-label="Workspace"
-            >
-              {navLinks}
-            </nav>
-
-            <div className="relative col-start-3 row-start-1 ml-auto" ref={menuRef}>
-                <button
-                  type="button"
-                  aria-label="Account menu"
-                  aria-expanded={menuOpen}
-                  aria-controls={menuId}
-                  onClick={() => setMenuOpen((value) => !value)}
-                  className={cn(
-                    "inline-flex h-10 w-10 items-center justify-center rounded-full text-[11px] font-semibold transition",
-                    menuOpen
-                      ? "bg-[#505b3b] text-[#f7f9f4]"
-                      : "bg-[#1b2118] text-white hover:bg-[#111111]",
-                  )}
-                >
-                  {initialsFor(user?.full_name)}
-                </button>
-                {menuOpen && (
-                  <div
-                    id={menuId}
-                    className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-[#1b211814] bg-white py-2 shadow-xl shadow-[#1b2118]/10"
-                  >
-                    <div className="px-4 py-2">
-                      <p className="truncate text-sm font-semibold text-[#1b2118]">{user?.full_name}</p>
-                      <p className="truncate text-xs text-[#687064]">{user?.email}</p>
-                    </div>
-                    <Link
-                      href={ROUTES.profile}
-                      className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
-                    >
-                      View profile
-                    </Link>
-                    <Link
-                      href={ROUTES.settings}
-                      className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
-                    >
-                      Settings
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => void logout()}
-                      className="mx-2 mt-1 block w-[calc(100%-1rem)] rounded-xl px-3 py-2 text-left text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
-                    >
-                      Sign out
-                    </button>
-                  </div>
-                )}
-            </div>
+    <div className="flex min-h-full min-h-[100dvh] w-full flex-1 flex-col bg-[#f4f7ee]">
+      <header
+        className="sticky top-0 z-40 w-full border-b border-[#1b211814]/70 bg-white/95 backdrop-blur-md"
+        role="banner"
+      >
+        <div className="mx-auto flex w-full max-w-[92rem] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
+          <div className="flex shrink-0 items-center sm:pr-2">
+            <BrandLogo href={ROUTES.dashboard} tagline={false} />
           </div>
-        </header>
 
-        <main
-          className={cn(
-            "flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6",
-            (pathname === ROUTES.dashboard ||
-              pathname === ROUTES.websites ||
-              pathname === ROUTES.scanner) &&
-              "dashboard-canvas",
-          )}
-        >
-          {showPageHeading && (
-            <div className="mb-6">
-              <h1 className="text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.1rem]">
-                {title}
-              </h1>
-              {description && (
-                <p className="mt-1 text-sm text-[#687064]">{description}</p>
+          <nav
+            className="flex min-w-0 flex-1 items-center justify-start gap-0.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden"
+            aria-label="Workspace"
+          >
+            {navLinks}
+          </nav>
+
+          <div className="relative shrink-0 pl-1 sm:pl-2" ref={menuRef}>
+              <button
+                type="button"
+                aria-label="Account menu"
+                aria-expanded={menuOpen}
+                aria-controls={menuId}
+                onClick={() => setMenuOpen((value) => !value)}
+                className={cn(
+                  "inline-flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-semibold transition sm:h-10 sm:w-10",
+                  menuOpen
+                    ? "bg-[#505b3b] text-[#f7f9f4] ring-2 ring-[#505b3b]/30"
+                    : "bg-[#1b2118] text-white hover:bg-[#111111]",
+                )}
+              >
+                {initialsFor(user?.full_name)}
+              </button>
+              {menuOpen && (
+                <div
+                  id={menuId}
+                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 rounded-2xl border border-[#1b211814] bg-white py-2"
+                >
+                  <div className="border-b border-[#1b211814]/60 px-4 py-2.5">
+                    <p className="truncate text-sm font-semibold text-[#1b2118]">{user?.full_name}</p>
+                    <p className="truncate text-xs text-[#687064]">{user?.email}</p>
+                  </div>
+                  <Link
+                    href={ROUTES.profile}
+                    className="mx-2 mt-1 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                  >
+                    View profile
+                  </Link>
+                  <Link
+                    href={ROUTES.settings}
+                    className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                  >
+                    Settings
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => void logout()}
+                    className="mx-2 mb-1 mt-1 block w-[calc(100%-1rem)] rounded-xl px-3 py-2 text-left text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                  >
+                    Sign out
+                  </button>
+                </div>
               )}
-            </div>
-          )}
-          {children}
-        </main>
-      </div>
+          </div>
+        </div>
+      </header>
+
+      <main
+        className={cn(
+          "mx-auto w-full max-w-[92rem] flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6",
+          (pathname === ROUTES.dashboard ||
+            pathname === ROUTES.websites ||
+            pathname === ROUTES.scanner ||
+            pathname === ROUTES.history ||
+            pathname === ROUTES.profile) &&
+            "dashboard-canvas",
+        )}
+      >
+        {showPageHeading && (
+          <div className="mb-6">
+            <h1 className="text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.1rem]">
+              {title}
+            </h1>
+            {description && (
+              <p className="mt-1 text-sm text-[#687064]">{description}</p>
+            )}
+          </div>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

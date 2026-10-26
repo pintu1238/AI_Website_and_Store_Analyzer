@@ -51,8 +51,8 @@ export function ScannerPanel() {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-sm">
-      <div className="border-b border-[var(--border)] bg-gradient-to-r from-[var(--primary-soft)] to-transparent px-6 py-5">
+    <div className="dash-in dash-d1 overflow-hidden border border-[#1b211814] bg-white">
+      <div className="border-b border-[#1b211814] bg-gradient-to-r from-[#e8f3c8]/80 to-transparent px-6 py-5">
         <h2 className="text-lg font-semibold text-[var(--foreground)]">
           Shopify store scanner
         </h2>

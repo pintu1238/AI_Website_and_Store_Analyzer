@@ -19,7 +19,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <Link href={href} className="flex items-center gap-2.5">
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#505b3b] text-[#f7f9f4] shadow-sm">
+      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#505b3b] text-[#f7f9f4]">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
           <rect x="4" y="4" width="7" height="7" rx="1.6" />
           <rect x="13" y="4" width="7" height="7" rx="1.6" opacity="0.7" />

@@ -25,7 +25,7 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
   {
     label: "Analyze",
     href: ROUTES.scanner,
-    description: "Run a 5-pillar website audit",
+    description: "Run the 21-point Shopify conversion checklist",
     icon: "scanner",
   },
   {

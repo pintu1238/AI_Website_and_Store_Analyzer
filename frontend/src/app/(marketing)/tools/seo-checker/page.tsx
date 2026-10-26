@@ -1,17 +1,14 @@
-import { ToolPage } from "@/components/marketing/ToolPage";
+import type { Metadata } from "next";
+
+import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
+import { SEO_CHECKER_LANDING } from "@/data/toolLandings";
+
+export const metadata: Metadata = {
+  title: "Free on-page SEO checker | Analyzer",
+  description:
+    "Audit titles, meta descriptions, canonicals, headings, and crawlability on any public URL.",
+};
 
 export default function SeoCheckerPage() {
-  return (
-    <ToolPage
-      kicker="SEO checker"
-      title="Free on-page SEO checker"
-      description="Audit metadata, heading structure, canonical integrity, robots directives, and structured data — then get a ranked list of SEO fixes."
-      points={[
-        "Title and meta description length",
-        "Canonical and robots signals",
-        "Heading outline and keyword placement",
-        "Schema / structured data presence",
-      ]}
-    />
-  );
+  return <ToolLandingPage content={SEO_CHECKER_LANDING} />;
 }

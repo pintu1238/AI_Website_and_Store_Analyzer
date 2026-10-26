@@ -230,13 +230,12 @@ body {
 .dash-card {
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
+    border-color 0.35s ease,
+    background-color 0.25s ease;
 }
 
 .dash-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 40px rgba(27, 33, 24, 0.08);
+  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--olive) 28%, transparent);
 }
 

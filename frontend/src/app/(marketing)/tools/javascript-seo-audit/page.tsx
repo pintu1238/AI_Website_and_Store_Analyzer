@@ -1,17 +1,13 @@
-import { ToolPage } from "@/components/marketing/ToolPage";
+import type { Metadata } from "next";
+
+import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
+import { JS_SEO_LANDING } from "@/data/toolLandings";
+
+export const metadata: Metadata = {
+  title: "JavaScript SEO audit tool | Analyzer",
+  description: "Audit SSR content, hydration risk, and crawlable links on JS-heavy sites.",
+};
 
 export default function JavascriptSeoAuditPage() {
-  return (
-    <ToolPage
-      kicker="JavaScript SEO"
-      title="JavaScript SEO audit tool"
-      description="Check modern JavaScript sites for crawlable content, metadata, and hydration gaps that search engines may miss."
-      points={[
-        "Indexable text in the rendered document",
-        "Metadata available without extra client work",
-        "Heading and link structure after render",
-        "Framework-friendly crawlability checks",
-      ]}
-    />
-  );
+  return <ToolLandingPage content={JS_SEO_LANDING} />;
 }

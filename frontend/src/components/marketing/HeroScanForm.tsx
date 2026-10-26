@@ -65,7 +65,10 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
     <div className={cn(!compact && "mx-auto mt-10 max-w-2xl")}>
       <form
         onSubmit={onSubmit}
-        className="flex flex-col gap-2 rounded-full border border-[#1b211814] bg-white p-1.5 shadow-[0_18px_50px_rgba(27,33,24,0.08)] sm:flex-row sm:items-center"
+        className={cn(
+          "flex flex-col gap-2 rounded-full border border-[#1b211814] bg-white p-1.5 sm:flex-row sm:items-center",
+          !compact && "shadow-[0_18px_50px_rgba(27,33,24,0.08)]",
+        )}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 px-3">
           <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#687064]" fill="none" stroke="currentColor" strokeWidth="1.8">
