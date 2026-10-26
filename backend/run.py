@@ -20,10 +20,13 @@ from config.settings import get_settings  # noqa: E402
 
 if __name__ == "__main__":
     settings = get_settings()
+    port = settings.port or settings.api_port
+    # reload only in local development — production uses Dockerfile CMD / Railway startCommand
+    use_reload = settings.app_env.lower() in {"development", "dev", "local"}
     uvicorn.run(
         "main:app",
         host=settings.api_host,
-        port=settings.api_port,
-        reload=True,
-        reload_dirs=[str(SRC)],
+        port=port,
+        reload=use_reload,
+        reload_dirs=[str(SRC)] if use_reload else None,
     )

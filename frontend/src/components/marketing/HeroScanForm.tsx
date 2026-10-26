@@ -40,19 +40,19 @@ export function HeroScanForm() {
           inputMode="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://your-website.com"
+          placeholder="https://your-store.myshopify.com"
           className={cn(
             "h-12 flex-1 rounded-xl border border-transparent bg-[var(--background)] px-4 text-sm text-[var(--foreground)] outline-none",
             "placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:ring-4 focus:ring-[var(--primary-soft)]",
           )}
-          aria-label="Website URL"
+          aria-label="Shopify store URL"
         />
         <Button type="submit" size="lg" className="sm:min-w-[10.5rem]" disabled={isLoading}>
-          Analyze website
+          Analyze store
         </Button>
       </div>
       <p className="px-2 pb-1 pt-2 text-left text-xs text-[var(--muted)]">
-        Grader-style URL entry. Live crawling starts after scanner backend is connected.
+        Public Shopify store URL. Crawl prioritizes homepage, product, and cart.
       </p>
     </form>
   );

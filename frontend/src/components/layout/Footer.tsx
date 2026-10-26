@@ -13,8 +13,8 @@ export function Footer() {
           <div>
             <p className="text-lg font-semibold text-[var(--foreground)]">{APP_NAME}</p>
             <p className="mt-3 max-w-md text-sm text-[var(--muted)]">
-              Professional website analysis UI inspired by grader, performance, and site-audit
-              products — customized for your SaaS roadmap.
+              Score Shopify stores on a 21-point conversion checklist — urgency,
+              trust, product page, and cart signals in one audit report.
             </p>
             <div className="mt-4">
               <ConnectionStatusBadge />

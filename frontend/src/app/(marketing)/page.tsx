@@ -6,20 +6,21 @@ import { HeroScanForm } from "@/components/marketing/HeroScanForm";
 import { ReportPreview } from "@/components/marketing/ReportPreview";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import { APP_NAME, APP_TAGLINE } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
 
 const steps = [
   {
-    title: "Enter website URL",
-    body: "Grader-style URL box for any public website.",
+    title: "Enter Shopify store URL",
+    body: "Paste any public Shopify store homepage URL to start a scan.",
   },
   {
-    title: "Background audit pipeline",
-    body: "Crawl, module checks, and score calculation.",
+    title: "Crawl home, product, and cart",
+    body: "We prioritize conversion pages, then run the 21-point checklist engines.",
   },
   {
-    title: "Review report & fix issues",
-    body: "Priority issues, explanations, and improvement plans.",
+    title: "Review checklist score & fixes",
+    body: "See ✅/❌ by group — urgency, trust, product page, and site & cart.",
   },
 ];
 
@@ -29,14 +30,14 @@ export default function HomePage() {
       <section className="hero-mesh border-b border-[var(--border)] py-16 sm:py-24">
         <Container className="text-center">
           <p className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
-            Inspired by website grader + site audit SaaS patterns
+            {APP_NAME} · 21 conversion checklist points
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-6xl">
-            Analyze websites like a premium audit platform
+            {APP_NAME}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-[var(--muted)] sm:text-lg">
-            Performance, SEO, security, accessibility, and AI recommendations in one modern
-            dashboard — built for your own analyzer SaaS.
+            {APP_TAGLINE}. Score urgency, trust, product-page, and cart signals
+            in one store audit dashboard.
           </p>
 
           <HeroScanForm />
@@ -86,11 +87,11 @@ export default function HomePage() {
         <Container>
           <div className="rounded-3xl bg-gradient-to-br from-blue-600 to-cyan-500 p-8 text-center text-white sm:p-12">
             <h2 className="text-2xl font-semibold sm:text-3xl">
-              Build your audit workflow on a polished SaaS UI
+              Audit your Shopify store conversion readiness
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-blue-100 sm:text-base">
-              Create an account and explore the scanner, websites, history, and profile areas while
-              backend modules are connected.
+              Create an account, scan a store URL, and open the checklist report
+              for urgency, trust, PDP, and cart gaps.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link

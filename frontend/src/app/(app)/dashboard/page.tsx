@@ -23,14 +23,17 @@ export default function DashboardPage() {
   if (!user) return null;
 
   const statCards = [
-    { label: "Websites tracked", value: String(websiteCount ?? "…") },
+    { label: "Stores tracked", value: String(websiteCount ?? "…") },
     { label: "Audits completed", value: "0" },
-    { label: "Issues found", value: "—" },
-    { label: "Avg. score", value: "—" },
+    { label: "Missing checklist points", value: "—" },
+    { label: "Avg. store score", value: "—" },
   ];
 
   return (
-    <AppShell title="Dashboard" description="Overview of your analyzer workspace">
+    <AppShell
+      title="Dashboard"
+      description="Overview of your Shopify store audit workspace"
+    >
       <section className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">
           <p className="text-sm text-[var(--muted)]">Welcome back</p>

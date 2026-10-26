@@ -9,6 +9,7 @@ export const ROUTES = {
   websites: "/websites",
   history: "/history",
   settings: "/settings",
+  audits: "/audits",
 } as const;
 
 export const PROTECTED_ROUTE_PREFIXES = [
@@ -18,4 +19,5 @@ export const PROTECTED_ROUTE_PREFIXES = [
   "/websites",
   "/history",
   "/settings",
+  "/audits",
 ] as const;

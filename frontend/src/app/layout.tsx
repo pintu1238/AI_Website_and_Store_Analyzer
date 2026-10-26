@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Website Analyzer",
-  description: "AI-powered website analyzer and rating SaaS platform",
+  title: "Shopify Store Analyzer",
+  description:
+    "Rate Shopify stores on a 21-point conversion checklist — urgency, trust, product page, and cart signals",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

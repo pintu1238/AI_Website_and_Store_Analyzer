@@ -14,16 +14,53 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "AI Website Analyzer API"
+    app_name: str = "Shopify Store Analyzer API"
     app_env: str = "development"
     api_host: str = "0.0.0.0"
     api_port: int = 8000
+    # Railway/Render inject PORT; prefer it in production start scripts.
+    port: int | None = None
     frontend_origin: str = "http://localhost:3000"
     database_url: str
     jwt_secret: str = "change-me-in-production"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     refresh_token_expire_days: int = 14
+    # Default 6380: local tporadowski Redis 5 (winget Redis 3 service often owns 6379).
+    redis_url: str = "redis://localhost:6380/0"
+    celery_broker_url: str | None = None
+    celery_result_backend: str | None = None
+    # Day 9 SSRF / fetch safety (also used by future crawl).
+    url_dns_timeout_seconds: float = 3.0
+    url_request_timeout_seconds: float = 10.0
+    url_max_redirects: int = 5
+    # Day 11 crawl limits (real fetch arrives Day 12+).
+    crawl_max_pages: int = 20
+    crawl_max_depth: int = 2
+    crawl_concurrency: int = 2
+    # Day 11 stub; Day 12+ should keep false for real HTTP crawl.
+    crawl_stub_mode: bool = False
+    # Day 14 local HTML storage (relative to backend/ unless absolute).
+    crawl_storage_dir: str = "storage"
+    crawl_html_max_bytes: int = 1_500_000
+    crawl_excerpt_max_chars: int = 50_000
+    # Day 15 sitemap candidate cap (crawl still limited by crawl_max_pages).
+    crawl_sitemap_max_urls: int = 50
+    # Day 16 Playwright screenshots
+    crawl_screenshots_enabled: bool = True
+    crawl_screenshot_width: int = 1440
+    crawl_screenshot_height: int = 900
+    # Day 20: per-user audit start rate limit
+    audit_rate_limit_max: int = 10
+    audit_rate_limit_window_seconds: int = 60
+
+    @property
+    def broker_url(self) -> str:
+        return self.celery_broker_url or self.redis_url
+
+    @property
+    def result_backend_url(self) -> str:
+        return self.celery_result_backend or self.redis_url
 
 
 @lru_cache

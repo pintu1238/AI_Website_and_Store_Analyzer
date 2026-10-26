@@ -1,0 +1,136 @@
+"""Day 7 — Site & cart checklist detectors."""
+
+from __future__ import annotations
+
+import re
+
+from modules.audits.models import Audit, AuditPage
+from modules.engines.detectors.common import (
+    cart_pages,
+    html_attrs_blob,
+    home_pages,
+    join_html,
+    product_pages,
+    search_any,
+    soup_and_text,
+)
+
+_CART_QTY = re.compile(
+    r"quantity|qty|cart[-_ ]?quantity|update\s+cart|\bminus\b|\bplus\b",
+    re.I,
+)
+_CART_SUBTOTAL = re.compile(
+    r"subtotal|cart\s+total|estimated\s+total|order\s+summary",
+    re.I,
+)
+_CART_CHECKOUT = re.compile(
+    r"check\s*out|checkout|proceed\s+to\s+checkout|buy\s+it\s+now",
+    re.I,
+)
+_FOOTER_FAQ = re.compile(
+    r"faq|frequently\s+asked\s+questions?",
+    re.I,
+)
+_RELATED = re.compile(
+    r"you\s+may\s+also\s+like|frequently\s+bought\s+together|"
+    r"complete\s+your\s+look|related\s+products|recommended\s+products|"
+    r"customers\s+also\s+(?:bought|viewed)|pair\s+it\s+with",
+    re.I,
+)
+_WISHLIST = re.compile(
+    r"wishlist|wish\s*list|save\s+for\s+later|add\s+to\s+wishlist|"
+    r"favorite|favourite|swym|growave",
+    re.I,
+)
+
+
+def detect_cart_layout(audit: Audit, pages: list[AuditPage]) -> bool:
+    targets = cart_pages(pages)
+    html = join_html(targets) if targets else ""
+    # Fallback: cart drawer markup embedded on home/product
+    if not html.strip():
+        html = join_html(pages)
+    soup, text = soup_and_text(html)
+    if not soup:
+        return False
+    attrs = html_attrs_blob(soup)
+    has_qty = search_any(_CART_QTY, text, attrs)
+    has_subtotal = search_any(_CART_SUBTOTAL, text, attrs)
+    has_checkout = search_any(_CART_CHECKOUT, text, attrs)
+    has_line_item = bool(
+        re.search(r"/products/|cart[-_ ]?item|line[-_ ]?item|cart__product", html, re.I)
+    ) or bool(soup.select_one("[class*='cart-item'],[class*='line-item']"))
+    return bool(has_qty and has_subtotal and has_checkout and has_line_item)
+
+
+def detect_footer_faq(audit: Audit, pages: list[AuditPage]) -> bool:
+    # Site-wide FAQ — prefer home; accept any page with footer + FAQ pairing.
+    targets = home_pages(pages) or pages
+    html = join_html(targets)
+    soup, text = soup_and_text(html)
+    if not soup:
+        return False
+    attrs = html_attrs_blob(soup)
+    if not search_any(_FOOTER_FAQ, text, attrs):
+        return False
+    footer = soup.find("footer") or soup.select_one(
+        "[class*='footer'],[id*='footer'],[role='contentinfo']"
+    )
+    faq_nodes = soup.select("[class*='faq'],[id*='faq']")
+    if footer and faq_nodes:
+        return True
+    # FAQ copy near footer keywords
+    if footer and _FOOTER_FAQ.search(footer.get_text(" ", strip=True)):
+        return True
+    return bool(faq_nodes) and bool(
+        re.search(r"shipping|returns?|orders?|delivery", text, re.I)
+    )
+
+
+def detect_related_products(audit: Audit, pages: list[AuditPage]) -> bool:
+    targets = product_pages(pages) or home_pages(pages) or pages
+    html = join_html(targets)
+    soup, text = soup_and_text(html)
+    if not soup:
+        return False
+    attrs = html_attrs_blob(soup)
+    if not search_any(_RELATED, text, attrs):
+        return False
+    product_links = soup.select("[href*='/products/']")
+    related_nodes = soup.select(
+        "[class*='related'],[class*='recommend'],[class*='also-like'],"
+        "[class*='bought-together'],[id*='related']"
+    )
+    return len(product_links) >= 2 or len(related_nodes) >= 1
+
+
+def detect_wishlist(audit: Audit, pages: list[AuditPage]) -> bool:
+    targets = product_pages(pages) or home_pages(pages) or pages
+    html = join_html(targets)
+    soup, text = soup_and_text(html)
+    if not soup:
+        return False
+    attrs = html_attrs_blob(soup)
+    if search_any(_WISHLIST, text, attrs, html):
+        return True
+    for tag in soup.find_all(["button", "a", "span", "svg"]):
+        blob = " ".join(
+            [
+                " ".join(tag.get("class") or []),
+                str(tag.get("id") or ""),
+                str(tag.get("aria-label") or ""),
+                str(tag.get("name") or ""),
+                tag.get_text(" ", strip=True),
+            ]
+        ).lower()
+        if _WISHLIST.search(blob):
+            return True
+    return False
+
+
+SITE_CART_DETECTORS = {
+    "cart_layout": detect_cart_layout,
+    "footer_faq": detect_footer_faq,
+    "related_products": detect_related_products,
+    "wishlist": detect_wishlist,
+}

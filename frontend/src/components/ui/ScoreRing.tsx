@@ -21,14 +21,14 @@ export function ScoreRing({
   const stroke = size === "lg" ? 10 : 8;
   const radius = (ringSize - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
-  const progress = hasValue ? Math.min(value / 10, 1) : 0;
+  const progress = hasValue ? Math.min(value / 100, 1) : 0;
   const dash = circumference * progress;
 
   const tone = !hasValue
     ? "text-[var(--muted)]"
-    : value >= 8
+    : value >= 80
       ? "text-[var(--success)]"
-      : value >= 5
+      : value >= 50
         ? "text-[var(--warning)]"
         : "text-[var(--danger)]";
 
@@ -61,7 +61,7 @@ export function ScoreRing({
             {displayValue}
           </span>
           {size === "lg" && (
-            <span className="text-xs text-[var(--muted)]">out of 10</span>
+            <span className="text-xs text-[var(--muted)]">out of 100</span>
           )}
         </div>
       </div>

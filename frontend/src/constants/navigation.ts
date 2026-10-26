@@ -24,19 +24,19 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
   {
     label: "Scanner",
     href: ROUTES.scanner,
-    description: "Analyze a website URL",
+    description: "Analyze a Shopify store URL",
     icon: "scanner",
   },
   {
     label: "Websites",
     href: ROUTES.websites,
-    description: "Manage tracked websites",
+    description: "Manage tracked Shopify stores",
     icon: "websites",
   },
   {
     label: "History",
     href: ROUTES.history,
-    description: "Past audit runs",
+    description: "Past store audit runs",
     icon: "history",
   },
   {

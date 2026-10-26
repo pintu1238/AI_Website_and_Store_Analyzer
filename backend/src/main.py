@@ -5,6 +5,7 @@ from modules.audits import models as audit_models  # noqa: F401
 from modules.websites import models as website_models  # noqa: F401
 from middlewares.cors import add_cors_middleware
 from middlewares.login_rate_limit import LoginRateLimitMiddleware
+from modules.audits.router import router as audits_router
 from modules.auth.router import router as auth_router
 from modules.health.router import router as health_router
 from modules.websites.router import router as websites_router
@@ -25,6 +26,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(auth_router)
     app.include_router(websites_router)
+    app.include_router(audits_router)
 
     @app.get("/")
     def root() -> dict:
@@ -43,6 +45,31 @@ def create_app() -> FastAPI:
                 "create": "POST /websites",
                 "list": "GET /websites",
                 "detail": "GET /websites/{website_id}",
+                "update": "PATCH /websites/{website_id}",
+                "archive": "DELETE /websites/{website_id}",
+                "start_audit": "POST /websites/{website_id}/audits",
+            },
+            "audits": {
+                "list": "GET /audits",
+                "detail": "GET /audits/{audit_id}",
+                "pages": "GET /audits/{audit_id}/pages",
+                "page_detail": "GET /audits/{audit_id}/pages/{page_id}",
+                "findings": "GET /audits/{audit_id}/findings?category=",
+                "category": "GET /audits/{audit_id}/categories/{category}",
+                "retry": "POST /audits/{audit_id}/retry",
+                "cancel": "POST /audits/{audit_id}/cancel",
+                "worker": "python run_worker.py (Redis + Celery)",
+            },
+            "security": {
+                "url_ssrf": "normalize_public_url + DNS private-IP block on create/audit start",
+                "url_dns_timeout_seconds": settings.url_dns_timeout_seconds,
+                "url_max_redirects": settings.url_max_redirects,
+            },
+            "crawl": {
+                "max_pages": settings.crawl_max_pages,
+                "max_depth": settings.crawl_max_depth,
+                "stub_mode": settings.crawl_stub_mode,
+                "table": "audit_pages",
             },
         }
 

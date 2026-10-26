@@ -7,11 +7,11 @@ export function CapabilitiesSection() {
       <Container>
         <div className="max-w-2xl">
           <h2 className="text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">
-            One platform, multiple audit modules
+            Built for Shopify conversion audits
           </h2>
           <p className="mt-2 text-sm text-[var(--muted)] sm:text-base">
-            Combined workflow patterns from website graders, site audit tools, and performance
-            dashboards — with our own scoring and AI layer.
+            Equal-weight checklist scoring across urgency, trust, product page,
+            and cart — with missing-feature findings you can act on.
           </p>
         </div>
 

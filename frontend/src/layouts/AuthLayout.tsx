@@ -18,17 +18,17 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             {APP_NAME}
           </p>
           <h2 className="mt-6 text-3xl font-semibold leading-tight">
-            Website audits with scores, issues, and AI recommendations
+            Shopify store audits with a 21-point conversion checklist
           </h2>
           <p className="mt-4 max-w-md text-sm text-blue-100">
-            Inspired by modern grader and site-audit UIs — built as your own scalable analyzer
-            SaaS.
+            Score urgency, trust, product-page, and cart signals — then fix what
+            is missing.
           </p>
         </div>
         <ul className="space-y-3 text-sm text-blue-50">
-          <li>• Category scores out of 10</li>
-          <li>• Competitor comparison ready</li>
-          <li>• PDF report workflow planned</li>
+          <li>• Store checklist score out of 100</li>
+          <li>• ✅/❌ group reports for 21 Notes points</li>
+          <li>• Home + product + cart crawl focus</li>
         </ul>
       </aside>
 

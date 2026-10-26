@@ -15,7 +15,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
       <Container className="flex h-16 items-center justify-between">
         <Link href={ROUTES.home} className="flex items-center gap-3">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] text-sm font-bold text-white shadow-sm">
-            AW
+            SS
           </span>
           <span className="text-sm font-semibold text-[var(--foreground)] sm:text-base">
             {APP_NAME}

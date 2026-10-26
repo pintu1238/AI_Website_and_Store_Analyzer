@@ -11,16 +11,20 @@ export function ReportPreview() {
             Report preview
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">
-            Audit dashboard layout inspired by leading website analyzers
+            Shopify store audit dashboard — 4 groups, 21 checklist points
           </h2>
           <p className="mt-2 text-sm text-[var(--muted)] sm:text-base">
-            Placeholder scores and bars for UI only — real measurements appear after audits run.
+            Placeholder scores and bars for UI only — real checklist scores appear after audits run.
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
           <aside className="glass-card rounded-2xl p-6">
-            <ScoreRing label="Overall Score" preview caption="Weighted category score" />
+            <ScoreRing
+              label="Overall Score"
+              preview
+              caption="Equal-weight checklist (present / 21 × 100)"
+            />
           </aside>
 
           <div className="glass-card rounded-2xl p-6">

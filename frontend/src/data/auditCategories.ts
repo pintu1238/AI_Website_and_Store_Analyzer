@@ -7,50 +7,41 @@ export type AuditCategoryPreview = {
 
 export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = [
   {
-    key: "performance",
-    label: "Performance",
-    weight: "15%",
-    description: "Core Web Vitals, page weight, and blocking resources",
+    key: "urgency",
+    label: "Urgency",
+    weight: "24%",
+    description: "Countdown, limited offers, low stock, quantity deals, sticky ATC",
   },
   {
-    key: "seo",
-    label: "SEO",
-    weight: "15%",
-    description: "Metadata, headings, indexability, and link health",
+    key: "trust",
+    label: "Trust",
+    weight: "29%",
+    description: "Reviews, payment logos, ratings, brand proof, trust benefits",
   },
   {
-    key: "ux",
-    label: "UX",
-    weight: "12%",
-    description: "Navigation, CTAs, content structure, and usability",
+    key: "pdp",
+    label: "Product page",
+    weight: "29%",
+    description: "PDP basics, FAQ, benefits, variants, comparison, how-to-use",
   },
   {
-    key: "mobile",
-    label: "Mobile",
-    weight: "10%",
-    description: "Viewport, readability, and responsive layout checks",
-  },
-  {
-    key: "security",
-    label: "Security",
-    weight: "10%",
-    description: "HTTPS, headers, and trust page availability",
-  },
-  {
-    key: "accessibility",
-    label: "Accessibility",
-    weight: "10%",
-    description: "Automated WCAG-oriented checks and contrast signals",
+    key: "cart",
+    label: "Site & cart",
+    weight: "19%",
+    description: "Cart layout, footer FAQ, related products, wishlist",
   },
 ];
 
 export const MARKETING_AUDIT_MODULES = [
-  "Performance & PageSpeed-style metrics",
-  "SEO & on-page structure",
-  "Mobile responsiveness",
-  "Security & trust signals",
-  "Accessibility automation",
-  "Technical crawl health",
-  "AI recommendations & action plans",
-  "Competitor comparison reports",
+  "Shopify conversion checklist (21 points)",
+  "Urgency & scarcity signals",
+  "Trust & social proof",
+  "Product page conversion blocks",
+  "Cart & site-wide trust features",
+  "Equal-weight store score out of 100",
+  "Missing-feature findings & fix hints",
+  "Homepage + product + cart scan focus",
 ];
+
+export { CHECKLIST_TOTAL_POINTS as SHOPIFY_CHECKLIST_TOTAL } from "@/constants/shopifyChecklist";
+

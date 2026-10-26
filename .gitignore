@@ -23,3 +23,10 @@ npm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# Local Redis binaries (see tools/redis/README.md)
+tools/redis/*
+!tools/redis/README.md
+
+# Crawl HTML storage (Day 14)
+backend/storage/

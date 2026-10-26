@@ -3,10 +3,12 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 
+import { auditProgressPath, startWebsiteAudit } from "@/api/audits";
 import { createWebsite } from "@/api/websites";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
+import { validateWebsiteUrlInput } from "@/utils/urlValidation";
 
 export function ScannerPanel() {
   const router = useRouter();
@@ -29,12 +31,20 @@ export function ScannerPanel() {
     setError(null);
     setMessage(null);
 
+    const validation = validateWebsiteUrlInput(url);
+    if (!validation.valid) {
+      setError(validation.message);
+      setLoading(false);
+      return;
+    }
+
     try {
-      const website = await createWebsite({ url: url.trim() });
-      setMessage(`Website saved: ${website.domain}. Audit queue arrives on Day 6.`);
-      router.replace(`${ROUTES.scanner}?url=${encodeURIComponent(website.url)}`);
+      const website = await createWebsite({ url: validation.normalized });
+      const audit = await startWebsiteAudit(website.id);
+      setMessage(`Scan queued for ${website.domain}`);
+      router.push(auditProgressPath(audit.id));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save website");
+      setError(err instanceof Error ? err.message : "Failed to start scan");
     } finally {
       setLoading(false);
     }
@@ -43,28 +53,31 @@ export function ScannerPanel() {
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-sm">
       <div className="border-b border-[var(--border)] bg-gradient-to-r from-[var(--primary-soft)] to-transparent px-6 py-5">
-        <h2 className="text-lg font-semibold text-[var(--foreground)]">Website URL Scanner</h2>
+        <h2 className="text-lg font-semibold text-[var(--foreground)]">
+          Shopify store scanner
+        </h2>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Save a website to your account. Full audit jobs start on Day 6.
+          Save the store and queue a conversion checklist audit. Watch progress
+          update live.
         </p>
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4 p-6">
         <Input
-          label="Website URL"
+          label="Shopify store URL"
           name="url"
           type="url"
           required
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://example.com"
+          placeholder="https://your-store.myshopify.com"
         />
         <div className="flex flex-wrap gap-3">
           <Button type="submit" size="md" disabled={loading}>
-            {loading ? "Saving..." : "Save & prepare audit"}
+            {loading ? "Starting..." : "Start store scan"}
           </Button>
           <Button href={ROUTES.websites} variant="secondary" size="md">
-            Manage websites
+            Manage stores
           </Button>
         </div>
       </form>

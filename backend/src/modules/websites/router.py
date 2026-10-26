@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from db.session import get_db
@@ -10,8 +10,15 @@ from modules.websites.schemas import (
     WebsiteCreateRequest,
     WebsiteListResponse,
     WebsiteResponse,
+    WebsiteUpdateRequest,
 )
-from modules.websites.service import create_website, get_website_for_user, list_websites
+from modules.websites.service import (
+    archive_website,
+    create_website,
+    get_website_for_user,
+    list_websites,
+    update_website,
+)
 
 router = APIRouter(prefix="/websites", tags=["websites"])
 
@@ -46,3 +53,24 @@ def get_website(
 ) -> WebsiteResponse:
     website = get_website_for_user(db, current_user.id, website_id)
     return WebsiteResponse.model_validate(website)
+
+
+@router.patch("/{website_id}", response_model=WebsiteResponse)
+def patch_website(
+    website_id: UUID,
+    payload: WebsiteUpdateRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> WebsiteResponse:
+    website = update_website(db, current_user.id, website_id, payload)
+    return WebsiteResponse.model_validate(website)
+
+
+@router.delete("/{website_id}", status_code=204)
+def delete_website(
+    website_id: UUID,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> Response:
+    archive_website(db, current_user.id, website_id)
+    return Response(status_code=204)
