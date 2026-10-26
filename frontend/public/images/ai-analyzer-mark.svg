@@ -1,0 +1,20 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI-Analyzer mark">
+  <defs>
+    <linearGradient id="bag" x1="12" y1="18" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3d4f14"/>
+      <stop offset="1" stop-color="#505b3b"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="8" y1="56" x2="58" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#637a1c"/>
+      <stop offset="1" stop-color="#c4f542"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 22h28c1.1 0 2 .9 2 2v30c0 1.1-.9 2-2 2H18c-1.1 0-2-.9-2-2V24c0-1.1.9-2 2-2Z" fill="url(#bag)"/>
+  <path d="M22 22c0-6 4-11 10-11s10 5 10 11" stroke="#c4f542" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M46 26.5l1.2 2.4 2.6 1.2-2.6 1.2-1.2 2.4-1.2-2.4-2.6-1.2 2.6-1.2Z" fill="#fff"/>
+  <text x="32" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="system-ui,sans-serif">AI</text>
+  <rect x="40" y="44" width="3.5" height="7" rx="0.8" fill="#7d8f42"/>
+  <rect x="44.5" y="41" width="3.5" height="10" rx="0.8" fill="#9ab832"/>
+  <rect x="49" y="37" width="3.5" height="14" rx="0.8" fill="#c4f542"/>
+  <path d="M10 50c8 10 22 12 38 2" stroke="url(#swoosh)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

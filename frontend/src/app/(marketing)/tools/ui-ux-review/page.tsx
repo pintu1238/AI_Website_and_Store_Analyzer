@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
-import { UI_UX_REVIEW_LANDING } from "@/data/toolLandings";
+import { UiUxToolPage } from "./UiUxToolPage";
 
 export const metadata: Metadata = {
   title: "AI-powered UI/UX website review | Analyzer",
@@ -9,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function UiUxReviewPage() {
-  return <ToolLandingPage content={UI_UX_REVIEW_LANDING} />;
+  return <UiUxToolPage />;
 }

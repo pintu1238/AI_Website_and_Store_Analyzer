@@ -46,17 +46,17 @@ function DropdownPanel({
       role="menu"
       aria-label={id === "home" ? "Home sections" : "Tools directory"}
     >
-      <div className="overflow-hidden rounded-2xl border border-[#1b211814] bg-white py-2 shadow-xl shadow-[#1b2118]/8">
+      <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white py-2 shadow-xl shadow-[#111111]/8">
         {items.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             role="menuitem"
-            className="block px-4 py-2.5 hover:bg-[#f7f9f4]"
+            className="block px-4 py-2.5 hover:bg-[#f4f5f3]"
           >
-            <span className="block text-sm font-medium text-[#1b2118]">{item.label}</span>
+            <span className="block text-sm font-medium text-[#111111]">{item.label}</span>
             {item.hint && (
-              <span className="mt-0.5 block text-xs text-[#687064]">{item.hint}</span>
+              <span className="mt-0.5 block text-xs text-[#6b7280]">{item.hint}</span>
             )}
           </Link>
         ))}
@@ -76,7 +76,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
   const startLabel = isAuthenticated ? "Open dashboard" : "Get started";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1b211814] bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md">
       <Container className="flex min-h-[4.25rem] items-center justify-between gap-4 py-2.5" size="wide">
         <BrandLogo size="header" />
 
@@ -97,10 +97,10 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   aria-haspopup="menu"
                   aria-controls="nav-menu-home"
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium",
+                    "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold",
                     desktopDropdown === "home" || pathname === ROUTES.home
-                      ? "text-[#1b2118]"
-                      : "text-[#687064] hover:text-[#1b2118]",
+                      ? "text-[#111111]"
+                      : "text-[#6b7280] hover:text-[#111111]",
                   )}
                 >
                   Home <Chevron open={desktopDropdown === "home"} />
@@ -118,10 +118,10 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   aria-haspopup="menu"
                   aria-controls="nav-menu-tools"
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium",
+                    "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold",
                     desktopDropdown === "tools" || pathname.startsWith("/tools")
-                      ? "text-[#1b2118]"
-                      : "text-[#687064] hover:text-[#1b2118]",
+                      ? "text-[#111111]"
+                      : "text-[#6b7280] hover:text-[#111111]",
                   )}
                 >
                   Tools <Chevron open={desktopDropdown === "tools"} />
@@ -133,10 +133,10 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                 href={ROUTES.compare}
                 onMouseEnter={() => setDesktopDropdown(null)}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-medium",
+                  "rounded-full px-3 py-2 text-sm font-bold",
                   pathname.startsWith("/compare")
-                    ? "text-[#1b2118]"
-                    : "text-[#687064] hover:text-[#1b2118]",
+                    ? "text-[#111111]"
+                    : "text-[#6b7280] hover:text-[#111111]",
                 )}
               >
                 Compare
@@ -144,7 +144,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               <Link
                 href="/#pricing"
                 onMouseEnter={() => setDesktopDropdown(null)}
-                className="rounded-full px-3 py-2 text-sm font-medium text-[#687064] hover:text-[#1b2118]"
+                className="rounded-full px-3 py-2 text-sm font-bold text-[#6b7280] hover:text-[#111111]"
               >
                 Pricing
               </Link>
@@ -152,10 +152,10 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                 href={ROUTES.blog}
                 onMouseEnter={() => setDesktopDropdown(null)}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-medium",
+                  "rounded-full px-3 py-2 text-sm font-bold",
                   pathname.startsWith("/blog")
-                    ? "text-[#1b2118]"
-                    : "text-[#687064] hover:text-[#1b2118]",
+                    ? "text-[#111111]"
+                    : "text-[#6b7280] hover:text-[#111111]",
                 )}
               >
                 Blog
@@ -181,7 +181,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1b211814] text-[#1b2118] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e7eb] text-[#111111] lg:hidden"
               aria-expanded={open}
               aria-label="Toggle navigation"
               onClick={() => setOpen((value) => !value)}
@@ -201,11 +201,11 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
       </Container>
 
       {variant === "marketing" && open && (
-        <div className="border-t border-[#1b211814] bg-white lg:hidden">
+        <div className="border-t border-[#e5e7eb] bg-white lg:hidden">
           <Container className="space-y-1 py-4">
             <button
               type="button"
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-medium text-[#1b2118]"
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-bold text-[#111111]"
               onClick={() => setMobileSection((value) => (value === "home" ? null : "home"))}
             >
               Home <Chevron open={mobileSection === "home"} />
@@ -216,7 +216,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-5 py-2 text-sm text-[#687064]"
+                  className="block rounded-xl px-5 py-2 text-sm font-bold text-[#6b7280]"
                 >
                   {item.label}
                 </Link>
@@ -224,7 +224,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
 
             <button
               type="button"
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-medium text-[#1b2118]"
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-bold text-[#111111]"
               onClick={() => setMobileSection((value) => (value === "tools" ? null : "tools"))}
             >
               Tools <Chevron open={mobileSection === "tools"} />
@@ -235,19 +235,19 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-5 py-2 text-sm text-[#687064]"
+                  className="block rounded-xl px-5 py-2 text-sm font-bold text-[#6b7280]"
                 >
                   {item.label}
                 </Link>
               ))}
 
-            <Link href={ROUTES.compare} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-medium text-[#1b2118]">
+            <Link href={ROUTES.compare} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-bold text-[#111111]">
               Compare
             </Link>
-            <Link href="/#pricing" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-medium text-[#1b2118]">
+            <Link href="/#pricing" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-bold text-[#111111]">
               Pricing
             </Link>
-            <Link href={ROUTES.blog} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-medium text-[#1b2118]">
+            <Link href={ROUTES.blog} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-bold text-[#111111]">
               Blog
             </Link>
 

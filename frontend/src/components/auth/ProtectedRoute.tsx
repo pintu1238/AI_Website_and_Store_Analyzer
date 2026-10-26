@@ -22,9 +22,9 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-[#f7f9f4] px-4 text-center text-sm text-[#687064]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-[#f4f5f3] px-4 text-center text-sm text-[#6b7280]">
         <p>Checking session…</p>
-        <p className="max-w-sm text-xs text-[#687064]/80">
+        <p className="max-w-sm text-xs text-[#6b7280]/80">
           If this lasts more than a few seconds, start the FastAPI backend and confirm{" "}
           <code className="rounded bg-white px-1">NEXT_PUBLIC_API_URL</code> in{" "}
           <code className="rounded bg-white px-1">.env.local</code>.

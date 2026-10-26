@@ -30,16 +30,22 @@ function score100(value: number | null | undefined): number | null {
 }
 
 function scoreTone(value: number | null) {
-  if (value == null) return "bg-[#f7f9f4] text-[#687064]";
-  if (value >= 80) return "bg-emerald-50 text-emerald-700";
-  if (value >= 50) return "bg-amber-50 text-amber-700";
-  return "bg-rose-50 text-rose-700";
+  if (value == null) return "bg-[#f4f5f3] text-[#6b7280]";
+  if (value >= 80) return "bg-[#c4f542] text-[#111111]";
+  if (value >= 50) return "bg-[#fff7ed] text-[#9a3412]";
+  return "bg-[#fef2f2] text-[#b91c1c]";
 }
 
-function barTone(value: number) {
-  if (value >= 80) return "bg-[#505b3b]";
-  if (value >= 50) return "bg-[#d97706]";
-  return "bg-[#dc2626]";
+/** Distinct bar color per Shopify checklist group (not score-based). */
+function categoryBarTone(key: string, value: number) {
+  if (!value) return "bg-[#e5e7eb]";
+  const byKey: Record<string, string> = {
+    urgency: "bg-[#ef4444]",
+    trust: "bg-[#111111]",
+    pdp: "bg-[#c4f542]",
+    cart: "bg-[#f59e0b]",
+  };
+  return byKey[key] ?? (value >= 80 ? "bg-[#c4f542]" : value >= 50 ? "bg-[#f59e0b]" : "bg-[#ef4444]");
 }
 
 const CATEGORY_LABELS: Record<string, string> = Object.fromEntries(
@@ -137,23 +143,23 @@ export function DashboardView() {
   return (
     <AppShell title="Dashboard" description="Workspace overview">
       {highlighted && (
-        <p className="dash-in mb-4 rounded-full border border-[#505b3b]/20 bg-[#505b3b] px-4 py-2 text-sm font-medium text-[#f7f9f4]">
+        <p className="dash-in mb-4 rounded-full border border-[#c4f542]/20 bg-[#c4f542] px-4 py-2 text-sm font-medium text-[#111111]">
           Latest audit is saved in your workspace.
         </p>
       )}
 
-      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#1b211814] bg-white px-6 py-7 sm:px-8">
-        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#505b3b] blur-3xl dash-glow" />
-        <div className="pointer-events-none absolute -bottom-20 left-10 h-40 w-40 rounded-full bg-[#505b3b]/10 blur-3xl" />
+      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-8">
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#c4f542] blur-3xl dash-glow" />
+        <div className="pointer-events-none absolute -bottom-20 left-10 h-40 w-40 rounded-full bg-[#c4f542]/10 blur-3xl" />
         <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#687064]">
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
               {greeting}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
               Welcome back, {name}
             </h2>
-            <p className="mt-2 max-w-lg text-sm leading-6 text-[#687064]">
+            <p className="mt-2 max-w-lg text-sm leading-6 text-[#6b7280]">
               Paste a public Shopify or D2C storefront to run the {CHECKLIST_TOTAL_POINTS}-point
               conversion checklist. Scores, missing features, and next steps land here as soon as
               the scan finishes.
@@ -163,9 +169,9 @@ export function DashboardView() {
             </div>
           </div>
           <div className="hidden justify-center lg:flex">
-            <div className="dash-scale relative rounded-[1.6rem] border border-[#1b211814] bg-[#f7f9f4] px-8 py-6">
+            <div className="dash-scale relative rounded-[1.6rem] border border-[#e5e7eb] bg-[#f4f5f3] px-8 py-6">
               <HealthRing value={ready ? latestScore : null} label={latest ? "Latest" : "Ready"} />
-              <p className="mt-2 text-center text-xs text-[#687064]">
+              <p className="mt-2 text-center text-xs text-[#6b7280]">
                 {latest?.website?.domain ?? "No audits yet — run your first scan"}
               </p>
             </div>
@@ -178,17 +184,17 @@ export function DashboardView() {
           <article
             key={stat.label}
             className={cn(
-              "dash-in dash-card rounded-[1.5rem] border border-[#1b211814] bg-white p-5",
+              "dash-in dash-card rounded-[1.5rem] border border-[#e5e7eb] bg-white p-5",
               `dash-d${index + 1}`,
             )}
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#687064]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
                 {stat.label}
               </p>
-              <span className="h-2 w-2 rounded-full bg-[#505b3b]" />
+              <span className="h-2 w-2 rounded-full bg-[#c4f542]" />
             </div>
-            <p className="mt-3 text-3xl font-semibold tracking-tight text-[#1b2118]">
+            <p className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
               {ready ? (
                 stat.label === "Avg. score" && avgScore == null ? (
                   "—"
@@ -196,20 +202,20 @@ export function DashboardView() {
                   <CountUp value={stat.value} />
                 )
               ) : (
-                <span className="inline-block h-8 w-16 rounded-lg bg-[#f7f9f4] dash-shimmer" />
+                <span className="inline-block h-8 w-16 rounded-lg bg-[#f4f5f3] dash-shimmer" />
               )}
             </p>
-            <p className="mt-1 text-xs text-[#687064]">{stat.hint}</p>
+            <p className="mt-1 text-xs text-[#6b7280]">{stat.hint}</p>
           </article>
         ))}
       </section>
 
       <section className="mt-6 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-        <article className="dash-in dash-d3 rounded-[1.7rem] border border-[#1b211814] bg-white p-6">
+        <article className="dash-in dash-d3 rounded-[1.7rem] border border-[#e5e7eb] bg-white p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-[#1b2118]">Site health</h3>
-              <p className="text-xs text-[#687064]">Latest checklist across four store groups</p>
+              <h3 className="font-semibold text-[#111111]">Site health</h3>
+              <p className="text-xs text-[#6b7280]">Latest checklist across four store groups</p>
             </div>
             {latestScore != null && (
               <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", scoreTone(latestScore))}>
@@ -232,15 +238,24 @@ export function DashboardView() {
                 }))
             ).map((item, index) => (
               <li key={item.key}>
-                <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="font-medium capitalize text-[#1b2118]">{item.label}</span>
-                  <span className="tabular-nums text-[#687064]">{item.value || "—"}</span>
+                <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                  <span className="flex items-center gap-2 font-medium capitalize text-[#111111]">
+                    <span
+                      className={cn(
+                        "h-2 w-2 shrink-0 rounded-full",
+                        categoryBarTone(item.key, item.value || 0),
+                      )}
+                      aria-hidden
+                    />
+                    {item.label}
+                  </span>
+                  <span className="tabular-nums text-[#6b7280]">{item.value || "—"}</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#f7f9f4]">
+                <div className="h-2 overflow-hidden rounded-full bg-[#f4f5f3]">
                   <div
                     className={cn(
                       "dash-bar h-full rounded-full",
-                      item.value ? barTone(item.value) : "bg-[#d5ddc8]",
+                      categoryBarTone(item.key, item.value ?? 0),
                     )}
                     style={{
                       width: `${item.value || 12}%`,
@@ -254,28 +269,28 @@ export function DashboardView() {
 
           <Link
             href={ROUTES.scanner}
-            className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#505b3b] text-sm font-medium text-[#f7f9f4] transition hover:bg-[#434d32]"
+            className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#c4f542] text-sm font-medium text-[#111111] transition hover:bg-[#b0e030]"
           >
             {latest ? "Analyze another site" : "Run first scan"}
           </Link>
         </article>
 
-        <article className="dash-in dash-d4 rounded-[1.7rem] border border-[#1b211814] bg-white p-6">
+        <article className="dash-in dash-d4 rounded-[1.7rem] border border-[#e5e7eb] bg-white p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-[#1b2118]">Recent reports</h3>
-              <p className="text-xs text-[#687064]">Your latest saved audits</p>
+              <h3 className="font-semibold text-[#111111]">Recent reports</h3>
+              <p className="text-xs text-[#6b7280]">Your latest saved audits</p>
             </div>
-            <Link href={ROUTES.history} className="text-sm font-medium text-[#1b2118] hover:underline">
+            <Link href={ROUTES.history} className="text-sm font-medium text-[#111111] hover:underline">
               View all
             </Link>
           </div>
 
           {audits.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-[#1b211814] px-4 py-10 text-center">
-              <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#505b3b] dash-glow" />
-              <p className="text-sm font-medium text-[#1b2118]">No reports yet</p>
-              <p className="mt-1 text-xs text-[#687064]">Completed scans will appear with scores and timestamps.</p>
+            <div className="mt-8 rounded-2xl border border-dashed border-[#e5e7eb] px-4 py-10 text-center">
+              <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#c4f542] dash-glow" />
+              <p className="text-sm font-medium text-[#111111]">No reports yet</p>
+              <p className="mt-1 text-xs text-[#6b7280]">Completed scans will appear with scores and timestamps.</p>
             </div>
           ) : (
             <ul className="mt-5 space-y-2">
@@ -285,17 +300,17 @@ export function DashboardView() {
                   <li key={audit.id}>
                     <Link
                       href={auditOpenPath(audit)}
-                      className="dash-card flex items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-3 hover:border-[#1b211814] hover:bg-[#f7f9f4]"
+                      className="dash-card flex items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-3 hover:border-[#e5e7eb] hover:bg-[#f4f5f3]"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#505b3b] text-xs font-semibold uppercase text-[#f7f9f4]">
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#c4f542] text-xs font-semibold uppercase text-[#111111]">
                           {(audit.website?.domain ?? "W").slice(0, 2)}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-[#1b2118]">
+                          <p className="truncate text-sm font-medium text-[#111111]">
                             {audit.website?.display_name ?? audit.website?.domain ?? "Website"}
                           </p>
-                          <p className="truncate text-xs text-[#687064]">
+                          <p className="truncate text-xs text-[#6b7280]">
                             {relativeTime(audit.finished_at ?? audit.created_at)} · {audit.status}
                           </p>
                         </div>
@@ -318,16 +333,16 @@ export function DashboardView() {
             key={item.href}
             href={item.href}
             className={cn(
-              "dash-in dash-card group rounded-[1.5rem] border border-[#1b211814] bg-white p-5",
+              "dash-in dash-card group rounded-[1.5rem] border border-[#e5e7eb] bg-white p-5",
               `dash-d${index + 3}`,
             )}
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] transition group-hover:bg-[#111111] group-hover:text-[#505b3b]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] transition group-hover:bg-[#111111] group-hover:text-[#c4f542]">
               {item.icon}
             </span>
-            <h3 className="mt-4 font-semibold text-[#1b2118]">{item.title}</h3>
-            <p className="mt-1 text-sm leading-6 text-[#687064]">{item.description}</p>
-            <span className="mt-4 inline-flex text-sm font-medium text-[#1b2118] transition group-hover:translate-x-0.5">
+            <h3 className="mt-4 font-semibold text-[#111111]">{item.title}</h3>
+            <p className="mt-1 text-sm leading-6 text-[#6b7280]">{item.description}</p>
+            <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5">
               Open →
             </span>
           </Link>

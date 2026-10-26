@@ -28,13 +28,13 @@ export default function ForgotPasswordPage() {
     >
       {submitted ? (
         <div className="space-y-4">
-          <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <p className="rounded-xl border border-[#c4f542]/40 bg-[#eef6c4] px-4 py-3 text-sm text-[#111111]">
             If an account exists for <strong>{email}</strong>, reset instructions
             will be sent once the backend email flow is live.
           </p>
           <Link
             href={ROUTES.login}
-            className="inline-flex text-sm font-medium text-zinc-900"
+            className="inline-flex text-sm font-medium text-[#111111]"
           >
             Back to login
           </Link>
@@ -42,27 +42,27 @@ export default function ForgotPasswordPage() {
       ) : (
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-zinc-700">Email</span>
+            <span className="text-sm font-medium text-[#111111]">Email</span>
             <input
               required
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500"
+              className="h-11 w-full rounded-xl border border-[#e5e7eb] bg-white px-3 text-sm outline-none focus:border-[#c4f542] focus:ring-4 focus:ring-[#c4f542]/25"
             />
           </label>
 
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#505b3b] text-sm font-medium text-[#f7f9f4] hover:bg-[#434d32] disabled:opacity-60"
+            className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#c4f542] text-sm font-medium text-[#111111] hover:bg-[#b0e030] disabled:opacity-60"
           >
             {loading ? "Sending..." : "Send reset link"}
           </button>
 
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-[#6b7280]">
             Remembered password?{" "}
-            <Link href={ROUTES.login} className="font-medium text-zinc-900">
+            <Link href={ROUTES.login} className="font-medium text-[#111111]">
               Login
             </Link>
           </p>

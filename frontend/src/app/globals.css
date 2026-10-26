@@ -2,31 +2,35 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1b2118;
-  --surface: #f7f9f4;
+  --foreground: #111111;
+  --surface: #f4f5f3;
   --surface-elevated: #ffffff;
-  --muted: #687064;
-  --border: #1b211814;
-  /* Dark green, cream, charcoal — product default */
-  --olive: #505b3b;
-  --olive-hover: #434d32;
-  --olive-deep: #3d4630;
-  --olive-muted: #d8e0cc;
-  --cream: #f7f9f4;
-  --charcoal: #1b2118;
-  --brand: var(--olive);
-  --brand-hover: var(--olive-hover);
-  --on-brand: #f7f9f4;
-  --primary: var(--olive);
-  --primary-hover: var(--olive-hover);
-  --primary-soft: #e6e9e0;
-  --accent: #d97706;
-  --accent-2: #505b3b;
-  --success: #505b3b;
-  --warning: #d97706;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  /* Neon lime, cool gray, black — product default */
+  --lime: #c4f542;
+  --lime-hover: #b0e030;
+  --lime-deep: #9ad428;
+  --lime-muted: #eef6c4;
+  --olive: var(--lime);
+  --olive-hover: var(--lime-hover);
+  --olive-deep: var(--lime-deep);
+  --olive-muted: var(--lime-muted);
+  --cream: #f4f5f3;
+  --charcoal: #111111;
+  --brand: var(--lime);
+  --brand-hover: var(--lime-hover);
+  --on-brand: #111111;
+  --primary: var(--lime);
+  --primary-hover: var(--lime-hover);
+  --primary-soft: #f0f1ef;
+  --accent: #f59e0b;
+  --accent-2: #c4f542;
+  --success: #84cc16;
+  --warning: #f59e0b;
   --danger: #dc2626;
-  --sidebar: #1b2118;
-  --hero-glow: rgba(80, 91, 59, 0.22);
+  --sidebar: #111111;
+  --hero-glow: rgba(196, 245, 66, 0.28);
   --radius: 0.875rem;
 }
 
@@ -43,7 +47,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Inter, system-ui, sans-serif;
 }
@@ -92,7 +96,7 @@ body {
   background-color: #ffffff;
   background-image:
     radial-gradient(ellipse 80% 50% at 50% -10%, var(--hero-glow), transparent),
-    radial-gradient(circle at 85% 20%, rgba(80, 91, 59, 0.14), transparent 42%);
+    radial-gradient(circle at 85% 20%, rgba(196, 245, 66, 0.18), transparent 42%);
 }
 
 .hero-mesh-animated {
@@ -111,7 +115,7 @@ body {
   top: 12%;
   width: min(22rem, 42vw);
   height: min(22rem, 42vw);
-  background: rgba(80, 91, 59, 0.2);
+  background: rgba(196, 245, 66, 0.22);
   animation: orbDriftA 22s ease-in-out infinite;
 }
 
@@ -120,7 +124,7 @@ body {
   top: 28%;
   width: min(18rem, 36vw);
   height: min(18rem, 36vw);
-  background: rgba(80, 91, 59, 0.12);
+  background: rgba(196, 245, 66, 0.14);
   animation: orbDriftB 26s ease-in-out infinite;
 }
 
@@ -214,7 +218,7 @@ body {
 
 .marketing-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 48px rgba(27, 33, 24, 0.08);
+  box-shadow: 0 20px 48px rgba(17, 17, 17, 0.06);
   border-color: color-mix(in srgb, var(--olive) 22%, transparent);
 }
 
@@ -339,7 +343,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 40%, rgba(80, 91, 59, 0.28) 0%, transparent 62%);
+  background: radial-gradient(circle at 50% 40%, rgba(196, 245, 66, 0.35) 0%, transparent 62%);
   opacity: 0.55;
   animation: ctaPulse 8s ease-in-out infinite;
   pointer-events: none;
@@ -435,8 +439,8 @@ body {
 
 .dashboard-canvas {
   background-image:
-    radial-gradient(ellipse 80% 50% at 0% -10%, rgba(80, 91, 59, 0.16), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(80, 91, 59, 0.12), transparent 50%);
+    radial-gradient(ellipse 80% 50% at 0% -10%, rgba(196, 245, 66, 0.2), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(196, 245, 66, 0.12), transparent 50%);
 }
 
 .dash-in {
@@ -483,7 +487,7 @@ body {
   background-image: linear-gradient(
     100deg,
     transparent 20%,
-    rgba(80, 91, 59, 0.4) 50%,
+    rgba(196, 245, 66, 0.45) 50%,
     transparent 80%
   );
   background-size: 200% 100%;
@@ -541,7 +545,15 @@ body {
 
   .dash-card:hover,
   .marketing-card:hover,
-  .motion-pill:hover {
+  .motion-pill:hover,
+  .capability-card:hover,
+  .group.interactive-card:hover,
+  article.group:hover {
     transform: none;
+    box-shadow: none;
+  }
+
+  .capability-card__icon {
+    transform: none !important;
   }
 }

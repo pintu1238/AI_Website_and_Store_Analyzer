@@ -79,32 +79,32 @@ export default function ProfilePageClient() {
 
   return (
     <AppShell title="Profile" description="Your Analyzer account, identity, and workspace.">
-      <section className="relative overflow-hidden rounded-[24px] border border-[#1b211814] bg-white px-6 py-7 sm:px-8">
-        <div className="pointer-events-none absolute -left-[70px] -top-[90px] h-[220px] w-[220px] rounded-[999px] bg-[#505b3b] blur-[70px]" />
+      <section className="relative overflow-hidden rounded-[24px] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-8">
+        <div className="pointer-events-none absolute -left-[70px] -top-[90px] h-[220px] w-[220px] rounded-[999px] bg-[#c4f542] blur-[70px]" />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <span className="inline-flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-[999px] bg-[#505b3b] text-[28px] font-semibold tracking-tight text-[#f7f9f4]">
+            <span className="inline-flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-[999px] bg-[#c4f542] text-[28px] font-semibold tracking-tight text-[#111111]">
               {initialsFor(user.full_name)}
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#687064]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
                 Your profile
               </p>
-              <h2 className="mt-1 text-[28px] font-semibold leading-tight tracking-tight text-[#1b2118] sm:text-[32px]">
+              <h2 className="mt-1 text-[28px] font-semibold leading-tight tracking-tight text-[#111111] sm:text-[32px]">
                 {user.full_name}
               </h2>
-              <p className="mt-1 break-words text-[15px] text-[#687064]">{user.email}</p>
+              <p className="mt-1 break-words text-[15px] text-[#6b7280]">{user.email}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span
                   className={
                     user.is_verified
-                      ? "inline-flex items-center rounded-[999px] bg-[#505b3b] px-[12px] py-[5px] text-[12px] font-semibold text-[#f7f9f4]"
-                      : "inline-flex items-center rounded-[999px] bg-[#f3f6ea] px-[12px] py-[5px] text-[12px] font-semibold text-[#687064]"
+                      ? "inline-flex items-center rounded-[999px] bg-[#c4f542] px-[12px] py-[5px] text-[12px] font-semibold text-[#111111]"
+                      : "inline-flex items-center rounded-[999px] bg-[#eef6c4] px-[12px] py-[5px] text-[12px] font-semibold text-[#6b7280]"
                   }
                 >
                   {user.is_verified ? "Verified account" : "Email not verified"}
                 </span>
-                <span className="inline-flex items-center rounded-[999px] bg-[#f3f6ea] px-[12px] py-[5px] text-[12px] font-medium text-[#1b2118]">
+                <span className="inline-flex items-center rounded-[999px] bg-[#eef6c4] px-[12px] py-[5px] text-[12px] font-medium text-[#111111]">
                   {user.is_active ? "Active" : "Inactive"}
                 </span>
               </div>
@@ -114,13 +114,13 @@ export default function ProfilePageClient() {
           <div className="flex shrink-0 flex-col gap-2 sm:items-end">
             <Link
               href={ROUTES.scanner}
-              className="inline-flex h-[44px] items-center justify-center rounded-[999px] bg-[#505b3b] px-[20px] text-[14px] font-medium text-[#f7f9f4] transition hover:bg-[#434d32]"
+              className="inline-flex h-[44px] items-center justify-center rounded-[999px] bg-[#c4f542] px-[20px] text-[14px] font-medium text-[#111111] transition hover:bg-[#b0e030]"
             >
               Analyze a website
             </Link>
             <Link
               href={ROUTES.settings}
-              className="inline-flex h-[44px] items-center justify-center rounded-[999px] border border-[#1b211828] bg-white px-[20px] text-[14px] font-medium text-[#1b2118] transition hover:bg-[#f7f9f4]"
+              className="inline-flex h-[44px] items-center justify-center rounded-[999px] border border-[#11111128] bg-white px-[20px] text-[14px] font-medium text-[#111111] transition hover:bg-[#f4f5f3]"
             >
               Open settings
             </Link>
@@ -129,25 +129,25 @@ export default function ProfilePageClient() {
       </section>
 
       <div className="mt-6 grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-[24px] border border-[#1b211814] bg-white p-6 sm:p-7">
-          <h3 className="text-[18px] font-semibold tracking-tight text-[#1b2118]">Account details</h3>
-          <p className="mt-1 text-[13px] text-[#687064]">
+        <section className="rounded-[24px] border border-[#e5e7eb] bg-white p-6 sm:p-7">
+          <h3 className="text-[18px] font-semibold tracking-tight text-[#111111]">Account details</h3>
+          <p className="mt-1 text-[13px] text-[#6b7280]">
             Information attached to this Analyzer profile.
           </p>
-          <dl className="mt-5 divide-y divide-[#1b211814]">
+          <dl className="mt-5 divide-y divide-[#e5e7eb]">
             {details.map((row) => (
               <div key={row.label} className="flex flex-col gap-1 py-[14px] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                <dt className="text-[13px] font-medium text-[#687064]">{row.label}</dt>
-                <dd className="text-[14px] font-medium text-[#1b2118] sm:text-right">{row.value}</dd>
+                <dt className="text-[13px] font-medium text-[#6b7280]">{row.label}</dt>
+                <dd className="text-[14px] font-medium text-[#111111] sm:text-right">{row.value}</dd>
               </div>
             ))}
           </dl>
         </section>
 
         <div className="grid gap-4">
-          <section className="rounded-[24px] border border-[#1b211814] bg-white p-6 sm:p-7">
-            <h3 className="text-[18px] font-semibold tracking-tight text-[#1b2118]">Workspace</h3>
-            <p className="mt-1 text-[13px] text-[#687064]">Saved under this profile.</p>
+          <section className="rounded-[24px] border border-[#e5e7eb] bg-white p-6 sm:p-7">
+            <h3 className="text-[18px] font-semibold tracking-tight text-[#111111]">Workspace</h3>
+            <p className="mt-1 text-[13px] text-[#6b7280]">Saved under this profile.</p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               {[
                 { label: "Websites", value: websiteCount },
@@ -155,12 +155,12 @@ export default function ProfilePageClient() {
               ].map((stat) => (
                 <article
                   key={stat.label}
-                  className="rounded-[16px] bg-[#f3f6ea] px-4 py-4"
+                  className="rounded-[16px] bg-[#eef6c4] px-4 py-4"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#687064]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
                     {stat.label}
                   </p>
-                  <p className="mt-2 text-[28px] font-semibold tracking-tight text-[#1b2118]">
+                  <p className="mt-2 text-[28px] font-semibold tracking-tight text-[#111111]">
                     {stat.value == null ? "—" : stat.value}
                   </p>
                 </article>
@@ -168,12 +168,12 @@ export default function ProfilePageClient() {
             </div>
           </section>
 
-          <section className="rounded-[24px] border border-[#1b211814] bg-white p-6 sm:p-7">
-            <h3 className="text-[18px] font-semibold tracking-tight text-[#1b2118]">Account actions</h3>
+          <section className="rounded-[24px] border border-[#e5e7eb] bg-white p-6 sm:p-7">
+            <h3 className="text-[18px] font-semibold tracking-tight text-[#111111]">Account actions</h3>
             <button
               type="button"
               onClick={() => void logout()}
-              className="mt-4 inline-flex h-[44px] w-full items-center justify-center rounded-[999px] border border-[#1b211814] bg-white text-[14px] font-medium text-[#1b2118] transition hover:bg-[#f7f9f4]"
+              className="mt-4 inline-flex h-[44px] w-full items-center justify-center rounded-[999px] border border-[#e5e7eb] bg-white text-[14px] font-medium text-[#111111] transition hover:bg-[#f4f5f3]"
             >
               Sign out
             </button>
@@ -186,11 +186,11 @@ export default function ProfilePageClient() {
           <Link
             key={item.href}
             href={item.href}
-            className="rounded-[24px] border border-[#1b211814] bg-white p-5 transition hover:border-[#505b3b]/40"
+            className="rounded-[24px] border border-[#e5e7eb] bg-white p-5 transition hover:border-[#c4f542]/40"
           >
-            <h3 className="text-[16px] font-semibold text-[#1b2118]">{item.title}</h3>
-            <p className="mt-2 text-[13px] leading-[1.55] text-[#687064]">{item.body}</p>
-            <span className="mt-4 inline-flex text-[13px] font-medium text-[#1b2118]">Open →</span>
+            <h3 className="text-[16px] font-semibold text-[#111111]">{item.title}</h3>
+            <p className="mt-2 text-[13px] leading-[1.55] text-[#6b7280]">{item.body}</p>
+            <span className="mt-4 inline-flex text-[13px] font-medium text-[#111111]">Open →</span>
           </Link>
         ))}
       </section>

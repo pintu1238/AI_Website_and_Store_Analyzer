@@ -152,7 +152,7 @@ export default function WebsiteDetailClient() {
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder={website.domain}
             />
-            {success && <p className="text-sm text-emerald-700">{success}</p>}
+            {success && <p className="text-sm font-medium text-[#111111]">{success}</p>}
             {error && <p className="text-sm text-red-600">{error}</p>}
             <Button type="submit" disabled={saving}>
               {saving ? "Saving..." : "Save changes"}

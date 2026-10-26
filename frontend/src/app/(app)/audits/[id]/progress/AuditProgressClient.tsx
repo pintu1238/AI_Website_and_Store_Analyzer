@@ -244,7 +244,7 @@ export default function AuditProgressClient() {
         )}
 
         {isDone && (
-          <p className="mt-6 text-sm text-emerald-700">Opening overview…</p>
+          <p className="mt-6 text-sm font-medium text-[#111111]">Opening overview…</p>
         )}
 
         {!isDone && !isFailed && (

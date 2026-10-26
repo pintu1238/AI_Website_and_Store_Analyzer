@@ -71,8 +71,8 @@ export function AppShell({ children, title, description }: AppShellProps) {
         className={cn(
           "inline-flex h-9 shrink-0 items-center rounded-full px-3 text-[13px] font-medium transition sm:h-10 sm:px-4 sm:text-sm",
           active
-            ? "bg-[#1b2118] text-white"
-            : "text-[#5c6558] hover:bg-[#f3f6ea] hover:text-[#1b2118]",
+            ? "bg-[#111111] text-white"
+            : "text-[#6b7280] hover:bg-[#eef6c4] hover:text-[#111111]",
         )}
       >
         {item.label}
@@ -83,12 +83,12 @@ export function AppShell({ children, title, description }: AppShellProps) {
   return (
     <div className="flex min-h-full min-h-[100dvh] w-full flex-1 flex-col bg-[#f4f7ee]">
       <header
-        className="sticky top-0 z-40 w-full border-b border-[#1b211814]/70 bg-white/95 backdrop-blur-md"
+        className="sticky top-0 z-40 w-full border-b border-[#e5e7eb]/70 bg-white/95 backdrop-blur-md"
         role="banner"
       >
         <div className="mx-auto flex w-full max-w-[92rem] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
           <div className="flex shrink-0 items-center sm:pr-2">
-            <BrandLogo href={ROUTES.dashboard} size="compact" />
+            <BrandLogo href={ROUTES.dashboard} size="header" />
           </div>
 
           <nav
@@ -108,8 +108,8 @@ export function AppShell({ children, title, description }: AppShellProps) {
                 className={cn(
                   "inline-flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-semibold transition sm:h-10 sm:w-10",
                   menuOpen
-                    ? "bg-[#505b3b] text-[#f7f9f4] ring-2 ring-[#505b3b]/30"
-                    : "bg-[#1b2118] text-white hover:bg-[#111111]",
+                    ? "bg-[#c4f542] text-[#111111] ring-2 ring-[#c4f542]/30"
+                    : "bg-[#111111] text-white hover:bg-[#111111]",
                 )}
               >
                 {initialsFor(user?.full_name)}
@@ -117,28 +117,28 @@ export function AppShell({ children, title, description }: AppShellProps) {
               {menuOpen && (
                 <div
                   id={menuId}
-                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 rounded-2xl border border-[#1b211814] bg-white py-2"
+                  className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 rounded-2xl border border-[#e5e7eb] bg-white py-2"
                 >
-                  <div className="border-b border-[#1b211814]/60 px-4 py-2.5">
-                    <p className="truncate text-sm font-semibold text-[#1b2118]">{user?.full_name}</p>
-                    <p className="truncate text-xs text-[#687064]">{user?.email}</p>
+                  <div className="border-b border-[#e5e7eb]/60 px-4 py-2.5">
+                    <p className="truncate text-sm font-semibold text-[#111111]">{user?.full_name}</p>
+                    <p className="truncate text-xs text-[#6b7280]">{user?.email}</p>
                   </div>
                   <Link
                     href={ROUTES.profile}
-                    className="mx-2 mt-1 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                    className="mx-2 mt-1 block rounded-xl px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
                   >
                     View profile
                   </Link>
                   <Link
                     href={ROUTES.settings}
-                    className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                    className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
                   >
                     Settings
                   </Link>
                   <button
                     type="button"
                     onClick={() => void logout()}
-                    className="mx-2 mb-1 mt-1 block w-[calc(100%-1rem)] rounded-xl px-3 py-2 text-left text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                    className="mx-2 mb-1 mt-1 block w-[calc(100%-1rem)] rounded-xl px-3 py-2 text-left text-sm text-[#111111] hover:bg-[#f4f5f3]"
                   >
                     Sign out
                   </button>
@@ -162,11 +162,11 @@ export function AppShell({ children, title, description }: AppShellProps) {
         <SiteMotion variant="app">
           {showPageHeading && (
             <div className="mb-6">
-              <h1 className="text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.1rem]">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.1rem]">
                 {title}
               </h1>
               {description && (
-                <p className="mt-1 text-sm text-[#687064]">{description}</p>
+                <p className="mt-1 text-sm text-[#6b7280]">{description}</p>
               )}
             </div>
           )}

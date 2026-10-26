@@ -49,7 +49,7 @@ export function ReportPreview() {
                   <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface)]">
                     <div
                       className={cn(
-                        "h-full w-[72%] rounded-full bg-[#505b3b] opacity-70",
+                        "h-full w-[72%] rounded-full bg-[#c4f542] opacity-70",
                       )}
                     />
                   </div>

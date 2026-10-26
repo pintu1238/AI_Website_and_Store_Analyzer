@@ -15,18 +15,18 @@ export function HealthRing({ value, size = 168, label = "Health" }: HealthRingPr
   const progress = value == null ? 0 : Math.min(Math.max(value, 0), 100) / 100;
   const offset = circ * (1 - progress);
   const tone =
-    value == null ? "#c5ccc0" : value >= 80 ? "#505b3b" : value >= 50 ? "#d97706" : "#dc2626";
+    value == null ? "#e5e7eb" : value >= 80 ? "#c4f542" : value >= 50 ? "#f59e0b" : "#dc2626";
 
   return (
     <div className="relative flex flex-col items-center">
-      <div className="absolute inset-6 rounded-full bg-[#505b3b]/70 blur-2xl dash-glow" />
+      <div className="absolute inset-6 rounded-full bg-[#c4f542]/70 blur-2xl dash-glow" />
       <svg width={size} height={size} className="relative -rotate-90" aria-hidden>
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#eef2e6"
+          stroke="#f0f1ef"
           strokeWidth={stroke}
         />
         <circle
@@ -52,12 +52,12 @@ export function HealthRing({ value, size = 168, label = "Health" }: HealthRingPr
         <span
           className={cn(
             "text-4xl font-semibold tabular-nums tracking-tight",
-            value == null ? "text-[#687064]" : "text-[#1b2118]",
+            value == null ? "text-[#6b7280]" : "text-[#111111]",
           )}
         >
           {value == null ? "—" : Math.round(value)}
         </span>
-        <span className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#687064]">
+        <span className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#6b7280]">
           {label}
         </span>
       </div>

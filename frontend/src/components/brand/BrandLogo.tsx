@@ -1,19 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
 
+import { AiAnalyzerLogo } from "@/components/brand/AiAnalyzerLogo";
 import { APP_NAME } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
-export const BRAND_LOGO_PATH = "/images/ai-analyzer-logo.png";
-
-/** Intrinsic size after trim (see `public/images/ai-analyzer-logo.png`). */
-const LOGO_WIDTH = 946;
-const LOGO_HEIGHT = 265;
+export const BRAND_LOGO_PATH = "/images/ai-analyzer-logo.svg";
+export const BRAND_MARK_PATH = "/images/ai-analyzer-mark.svg";
 
 type BrandLogoProps = {
   href?: string;
-  /** @deprecated Use `size` instead. */
   compact?: boolean;
   inverted?: boolean;
   tagline?: boolean;
@@ -27,28 +23,26 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const resolved = size ?? (compact ? "compact" : "header");
 
-  const heightClass = {
-    header: "h-[36px] w-auto sm:h-[42px]",
-    footer: "h-[46px] w-auto sm:h-[52px]",
-    compact: "h-[30px] w-auto sm:h-[34px]",
+  const sizeClass = {
+    header: "h-[38px] sm:h-[44px]",
+    footer: "h-[48px] sm:h-[54px]",
+    compact: "h-[32px] w-[32px] sm:h-[36px] sm:w-[36px]",
   }[resolved];
+
+  const variant = resolved === "compact" ? "mark" : "full";
 
   return (
     <Link
       href={href}
       className={cn(
-        "inline-flex shrink-0 items-center transition-opacity hover:opacity-90",
-        resolved === "footer" ? "max-w-[min(100%,22rem)]" : "max-w-[min(100%,18rem)]",
+        "inline-flex shrink-0 items-center transition-opacity hover:opacity-[0.92]",
+        variant === "full" && resolved === "footer" && "max-w-[min(100%,22rem)]",
+        variant === "full" && resolved === "header" && "max-w-[min(100%,19rem)]",
       )}
     >
-      <Image
-        src={BRAND_LOGO_PATH}
-        alt={APP_NAME}
-        width={LOGO_WIDTH}
-        height={LOGO_HEIGHT}
-        priority={resolved !== "footer"}
-        className={cn(heightClass, "object-contain object-left")}
-      />
+      <span className={cn("flex items-center", sizeClass)}>
+        <AiAnalyzerLogo variant={variant} className="h-full max-h-full w-auto" title={APP_NAME} />
+      </span>
       <span className="sr-only">{APP_NAME}</span>
     </Link>
   );

@@ -67,13 +67,13 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
       <form
         onSubmit={onSubmit}
         className={cn(
-          "flex flex-col gap-2 rounded-full border border-[#1b211814] bg-white p-1.5 sm:flex-row sm:items-center",
-          !compact && "shadow-[0_18px_50px_rgba(27,33,24,0.08)]",
+          "flex flex-col gap-2 rounded-full border border-[#e5e7eb] bg-white p-1.5 sm:flex-row sm:items-center",
+          !compact && "shadow-[0_18px_50px_rgba(17,17,17,0.08)]",
           compact && "shadow-[0_14px_44px_rgba(0,0,0,0.22)]",
         )}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2 px-3">
-          <IconGlobe className="text-[#687064]" />
+          <IconGlobe className="text-[#6b7280]" />
           <input
             required
             type="url"
@@ -81,7 +81,7 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://your-website.com"
-            className="h-11 w-full bg-transparent text-sm text-[#1b2118] outline-none placeholder:text-[#687064]"
+            className="h-11 w-full bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#6b7280]"
             aria-label="Website URL"
           />
         </div>
@@ -91,13 +91,13 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
       </form>
 
       {!compact && (
-        <p className="mt-3 text-center text-sm text-[#687064]">
+        <p className="mt-3 text-center text-sm text-[#6b7280]">
           Try an example:{" "}
           {EXAMPLES.map((item, index) => (
             <span key={item.url}>
               <button
                 type="button"
-                className="font-medium text-[#1b2118] hover:underline"
+                className="font-medium text-[#111111] hover:underline"
                 onClick={() => setUrl(item.url)}
               >
                 {item.label}

@@ -43,9 +43,9 @@ function PageTypeBadge({ type }: { type?: AuditPageType | string }) {
     <span
       className={cn(
         "inline-flex rounded-md px-2 py-1 text-xs font-medium capitalize",
-        resolved === "home" && "bg-sky-50 text-sky-800 ring-1 ring-sky-200",
-        resolved === "product" && "bg-violet-50 text-violet-800 ring-1 ring-violet-200",
-        resolved === "cart" && "bg-amber-50 text-amber-900 ring-1 ring-amber-200",
+        resolved === "home" && "bg-[#c4f542] text-[#111111] ring-1 ring-[#b0e030]",
+        resolved === "product" && "bg-[#f0f1ef] text-[#111111] ring-1 ring-[#e5e7eb]",
+        resolved === "cart" && "bg-[#fff7ed] text-[#9a3412] ring-1 ring-[#fed7aa]",
         resolved === "other" &&
           "bg-[var(--surface)] text-[var(--muted)] ring-1 ring-[var(--border)]",
       )}

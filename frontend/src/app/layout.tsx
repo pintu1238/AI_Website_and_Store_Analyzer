@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   title: "AI Website Analyzer — Search, Performance & Accessibility Audits",
   description:
     "AI-powered website analyzer that scores search visibility, performance, accessibility, and UI/UX, then tells you what to fix first.",
+  icons: {
+    icon: "/images/ai-analyzer-mark.svg",
+    apple: "/images/ai-analyzer-mark.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

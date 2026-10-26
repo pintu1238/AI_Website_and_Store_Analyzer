@@ -49,7 +49,7 @@ export function ChecklistPanel({
             className={cn(
               "rounded-xl border px-4 py-3",
               item.present
-                ? "border-emerald-200/80 bg-emerald-50/40"
+                ? "border-[#c4f542]/35 bg-[#eef6c4]/70"
                 : "border-[var(--border)] bg-[var(--surface)]",
             )}
           >
@@ -58,7 +58,7 @@ export function ChecklistPanel({
                 className={cn(
                   "mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
                   item.present
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-[#111111] text-[#c4f542]"
                     : "bg-[var(--background)] text-[var(--muted)] ring-1 ring-[var(--border)]",
                 )}
                 aria-label={item.present ? "Present" : "Missing"}

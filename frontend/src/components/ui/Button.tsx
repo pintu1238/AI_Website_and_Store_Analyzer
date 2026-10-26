@@ -9,8 +9,8 @@ const variantClass: Record<ButtonVariant, string> = {
   primary:
     "rounded-full bg-[var(--brand)] text-[var(--on-brand)] hover:bg-[var(--brand-hover)]",
   secondary:
-    "rounded-full border border-[#1b211814] bg-white text-[#1b2118] hover:bg-[#f7f9f4]",
-  ghost: "rounded-full text-[#1b2118] hover:bg-[#f7f9f4]",
+    "rounded-full border border-[#e5e7eb] bg-white text-[#111111] hover:bg-[#f4f5f3]",
+  ghost: "rounded-full text-[#111111] hover:bg-[#f4f5f3]",
 };
 
 const sizeClass: Record<ButtonSize, string> = {

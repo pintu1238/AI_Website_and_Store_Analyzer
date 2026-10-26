@@ -77,7 +77,7 @@ function SignupForm() {
 
       <p className="mt-4 text-sm text-[var(--muted)]">
         Already have an account?{" "}
-        <Link href={ROUTES.login} className="font-medium text-[#1b2118]">
+        <Link href={ROUTES.login} className="font-medium text-[#111111]">
           Sign in
         </Link>
       </p>

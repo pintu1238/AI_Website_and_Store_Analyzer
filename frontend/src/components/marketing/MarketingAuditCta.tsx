@@ -25,7 +25,7 @@ export function MarketingAuditCta({
   const card = (
     <div
       className={cn(
-        "cta-glow rounded-[2rem] bg-[#1b2118] px-8 py-12 text-center text-white sm:px-12",
+        "cta-glow rounded-[2rem] bg-[#111111] px-8 py-12 text-center text-white sm:px-12",
         className,
       )}
     >

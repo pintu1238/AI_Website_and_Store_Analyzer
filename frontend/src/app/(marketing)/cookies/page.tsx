@@ -3,6 +3,13 @@ import Link from "next/link";
 import { IconCheck, IconStorage } from "@/components/icons/UiIcons";
 import { Container } from "@/components/layout/Container";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
+import {
+  cardAccentLine,
+  interactiveCard,
+  interactiveCardSlide,
+  interactiveCardStat,
+  interactiveCardTilt,
+} from "@/components/marketing/marketingCardStyles";
 import { Button } from "@/components/ui/Button";
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
@@ -69,7 +76,7 @@ const clearSteps = [
 
 function CheckIcon() {
   return (
-    <span className="mt-[3px] inline-flex text-[#6b8f12]" aria-hidden>
+    <span className="mt-[3px] inline-flex text-[#111111]" aria-hidden>
       <IconCheck />
     </span>
   );
@@ -84,34 +91,37 @@ export default function CookiesPage() {
     <>
       <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
         <Container className="text-center">
-          <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
+          <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-medium text-[#6b7280]">
             Cookies &amp; browser storage
           </p>
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-[#1b2118] sm:text-5xl">
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl">
             Cookie policy
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#687064] sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280] sm:text-lg">
             Analyzer stores only what keeps you signed in and the product working. No ad cookies, no
             hidden trackers on our pages.
           </p>
-          <p className="mt-3 text-sm text-[#7a8476]">Last updated {updated}</p>
+          <p className="mt-3 text-sm text-[#6b7280]">Last updated {updated}</p>
         </Container>
       </section>
 
-      <section className="border-y border-[#1b211814] bg-[#f7f9f4] py-14">
+      <section className="border-y border-[#e5e7eb] bg-[#f4f5f3] py-14">
         <Container>
-          <p className="text-center text-sm font-medium uppercase tracking-[0.18em] text-[#1b2118]">
+          <p className="text-center text-sm font-medium uppercase tracking-[0.18em] text-[#111111]">
             At a glance
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((item) => (
               <article
                 key={item.label}
-                className="rounded-3xl border border-[#1b211814] bg-white p-6 text-center shadow-sm shadow-[#1b2118]/5"
+                className={interactiveCardStat}
               >
-                <p className="text-3xl font-semibold text-[#1b2118]">{item.value}</p>
-                <p className="mt-2 font-medium text-[#1b2118]">{item.label}</p>
-                <p className="mt-1 text-sm text-[#687064]">{item.hint}</p>
+                <p className="text-3xl font-semibold text-[#111111] transition-transform duration-500 group-hover:scale-110">
+                  {item.value}
+                </p>
+                <p className="mt-2 font-medium text-[#111111]">{item.label}</p>
+                <p className="mt-1 text-sm text-[#6b7280]">{item.hint}</p>
+                <div className={`${cardAccentLine} mx-auto mt-3 max-w-[3rem] group-hover:w-full`} aria-hidden />
               </article>
             ))}
           </div>
@@ -121,10 +131,10 @@ export default function CookiesPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
               What we store in your browser
             </h2>
-            <p className="mt-3 text-[#687064]">
+            <p className="mt-3 text-[#6b7280]">
               Two local storage keys after you sign in. They are required for auth — not for ads or
               profiling.
             </p>
@@ -133,45 +143,45 @@ export default function CookiesPage() {
             {stored.map((item) => (
               <article
                 key={item.code}
-                className="rounded-3xl border border-[#1b211814] bg-white p-6"
+                className={interactiveCardSlide}
               >
                 <div
-                  className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] shadow-sm shadow-[#1b2118]/5"
+                  className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] shadow-sm shadow-[#111111]/5"
                   aria-hidden
                 >
                   <StorageIcon />
                 </div>
-                <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
-                <code className="mt-4 block text-xs text-[#7a8476]">{item.code}</code>
+                <h3 className="text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
+                <code className="mt-4 block text-xs text-[#6b7280]">{item.code}</code>
               </article>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-[#687064]">
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-[#6b7280]">
             A URL you enter in the scanner may be remembered in this browser only until you clear site
             data. We use{" "}
-            <span className="font-medium text-[#1b2118]">local storage</span>, not third-party
-            cookies — clear <strong className="font-medium text-[#1b2118]">site data</strong> for the
+            <span className="font-medium text-[#111111]">local storage</span>, not third-party
+            cookies — clear <strong className="font-medium text-[#111111]">site data</strong> for the
             full reset.
           </p>
         </Container>
       </section>
 
-      <section className="bg-[#f7f9f4] py-16 sm:py-20">
+      <section className="bg-[#f4f5f3] py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
               What we do not use
             </h2>
-            <p className="mt-3 text-[#687064]">
+            <p className="mt-3 text-[#6b7280]">
               Marketing and app surfaces stay free of tracking you did not ask for.
             </p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {notUsed.map((item) => (
-              <article key={item.title} className="rounded-3xl bg-white p-6">
-                <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
+              <article key={item.title} className={interactiveCardTilt}>
+                <h3 className="text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
               </article>
             ))}
           </div>
@@ -181,21 +191,21 @@ export default function CookiesPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
               How to clear storage
             </h2>
-            <p className="mt-3 text-[#687064]">
+            <p className="mt-3 text-[#6b7280]">
               You can remove Analyzer data from your browser without contacting support.
             </p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-4">
             {clearSteps.map((step, index) => (
-              <article key={step.title} className="rounded-3xl border border-[#1b211814] bg-white p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#505b3b] text-sm font-semibold text-[#f7f9f4]">
+              <article key={step.title} className={interactiveCard}>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#c4f542] text-sm font-semibold text-[#111111]">
                   {index + 1}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-[#1b2118]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{step.body}</p>
+                <h3 className="mt-4 text-lg font-semibold text-[#111111]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#6b7280]">{step.body}</p>
               </article>
             ))}
           </div>
@@ -204,11 +214,11 @@ export default function CookiesPage() {
 
       <section className="py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl rounded-[1.75rem] border border-[#1b21180d] bg-[#f3f6ea] px-6 py-8 sm:px-10 sm:py-11">
-            <h3 className="text-[1.35rem] font-semibold tracking-tight text-[#1b2118]">
+          <div className="mx-auto max-w-3xl rounded-[1.75rem] border border-[#1111110d] bg-[#eef6c4] px-6 py-8 sm:px-10 sm:py-11">
+            <h3 className="text-[1.35rem] font-semibold tracking-tight text-[#111111]">
               Related policies
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[#687064]">
+            <p className="mt-2 text-sm leading-6 text-[#6b7280]">
               Account data and audits on our servers are described in Privacy. Rules for using the
               product are in Terms.
             </p>
@@ -217,7 +227,7 @@ export default function CookiesPage() {
                 "Privacy — what we store on our servers and your deletion choices.",
                 "Terms — acceptable use, scans, and service limits.",
               ].map((item) => (
-                <li key={item} className="flex gap-2.5 text-sm leading-6 text-[#1b2118]">
+                <li key={item} className="flex gap-2.5 text-sm leading-6 text-[#111111]">
                   <CheckIcon />
                   {item}
                 </li>

@@ -26,10 +26,10 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             </div>
           </RevealHero>
           <RevealHero delay={120}>
-            <h1 className="text-center text-2xl font-semibold tracking-tight text-[#1b2118]">
+            <h1 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
               {title}
             </h1>
-            <p className="mt-2 text-center text-sm text-[#687064]">{subtitle}</p>
+            <p className="mt-2 text-center text-sm text-[#6b7280]">{subtitle}</p>
           </RevealHero>
           <RevealHero delay={200}>
             <div className="mt-6">{children}</div>

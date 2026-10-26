@@ -1,12 +1,12 @@
 import { cn } from "@/lib/utils";
 
 const STATUS_STYLES: Record<string, string> = {
-  pending: "bg-slate-100 text-slate-700 border-slate-200",
-  queued: "bg-amber-50 text-amber-800 border-amber-200",
-  running: "bg-sky-50 text-sky-800 border-sky-200",
-  completed: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  failed: "bg-red-50 text-red-800 border-red-200",
-  cancelled: "bg-orange-50 text-orange-800 border-orange-200",
+  pending: "border-[#e5e7eb] bg-[#f0f1ef] text-[#6b7280]",
+  queued: "border-[#fed7aa] bg-[#fff7ed] text-[#9a3412]",
+  running: "border-[#c4f542]/40 bg-[#eef6c4] text-[#111111]",
+  completed: "border-[#c4f542]/50 bg-[#c4f542] text-[#111111]",
+  failed: "border-[#fecaca] bg-[#fef2f2] text-[#b91c1c]",
+  cancelled: "border-[#fed7aa] bg-[#fff7ed] text-[#9a3412]",
 };
 
 type StatusBadgeProps = {
@@ -19,7 +19,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium capitalize",
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize",
         style,
         className,
       )}

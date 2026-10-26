@@ -51,8 +51,8 @@ export function ScannerPanel() {
   }
 
   return (
-    <div className="dash-in dash-d1 overflow-hidden border border-[#1b211814] bg-white">
-      <div className="border-b border-[#1b211814] bg-gradient-to-r from-[#e8f3c8]/80 to-transparent px-6 py-5">
+    <div className="dash-in dash-d1 overflow-hidden border border-[#e5e7eb] bg-white">
+      <div className="border-b border-[#e5e7eb] bg-gradient-to-r from-[#eef6c4]/80 to-transparent px-6 py-5">
         <h2 className="text-lg font-semibold text-[var(--foreground)]">
           Shopify store scanner
         </h2>
@@ -83,7 +83,7 @@ export function ScannerPanel() {
       </form>
 
       {message && (
-        <div className="border-t border-[var(--border)] bg-emerald-50 px-6 py-4 text-sm text-emerald-800">
+        <div className="border-t border-[var(--border)] bg-[#eef6c4] px-6 py-4 text-sm text-[#111111]">
           {message}
         </div>
       )}

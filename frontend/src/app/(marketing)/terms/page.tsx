@@ -3,6 +3,11 @@ import Link from "next/link";
 
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { Container } from "@/components/layout/Container";
+import {
+  cardAccentLine,
+  cardGlowOrb,
+  interactiveCard,
+} from "@/components/marketing/marketingCardStyles";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 
@@ -150,7 +155,7 @@ const sections = [
 
 function SectionNumber({ n }: { n: number }) {
   return (
-    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1b2118] text-xs font-semibold tabular-nums text-[#505b3b]">
+    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#111111] text-xs font-semibold tabular-nums text-[#c4f542]">
       {String(n).padStart(2, "0")}
     </span>
   );
@@ -161,30 +166,30 @@ export default function TermsPage() {
     <>
       <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
         <Container className="text-center">
-          <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
+          <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-medium text-[#6b7280]">
             Legal · Terms of use
           </p>
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-[#1b2118] sm:text-5xl">
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl">
             Terms of use
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#687064] sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280] sm:text-lg">
             The rules for using Analyzer, running audits, and keeping the platform fair for everyone.
             Read this before you scan a site or create an account.
           </p>
-          <p className="mt-3 text-sm text-[#7a8476]">Effective {updated}</p>
+          <p className="mt-3 text-sm text-[#6b7280]">Effective {updated}</p>
         </Container>
       </section>
 
-      <section className="border-y border-[#1b211814] bg-[#f7f9f4] py-16 sm:py-20">
+      <section className="border-y border-[#e5e7eb] bg-[#f4f5f3] py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#687064]">
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
               At a glance
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#1b2118]">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
               Four rules in plain English
             </h2>
-            <p className="mt-3 text-[#687064]">
+            <p className="mt-3 text-[#6b7280]">
               The essentials before you read the full terms below.
             </p>
           </div>
@@ -192,19 +197,21 @@ export default function TermsPage() {
             {atAGlance.map((item) => (
               <article
                 key={item.title}
-                className="flex h-full flex-col rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm shadow-[#1b2118]/5"
+                className={interactiveCard}
               >
+                <div className={cardGlowOrb} aria-hidden />
                 <div
-                  className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] shadow-sm shadow-[#1b2118]/5"
+                  className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] transition-transform duration-500 group-hover:scale-110"
                   aria-hidden
                 >
                   <GlanceIconGlyph name={item.icon} />
                 </div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#687064]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
                   {item.kicker}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold text-[#1b2118]">{item.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-[#687064]">{item.body}</p>
+                <h3 className="mt-2 text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{item.body}</p>
+                <div className={cardAccentLine} aria-hidden />
               </article>
             ))}
           </div>
@@ -214,19 +221,19 @@ export default function TermsPage() {
       <section className="py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">Quick summary</h2>
-            <p className="mt-3 text-[#687064]">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">Quick summary</h2>
+            <p className="mt-3 text-[#6b7280]">
               By using Analyzer you agree to the full terms below. These are the headlines.
             </p>
           </div>
-          <div className="mx-auto mt-10 max-w-3xl rounded-[1.75rem] border border-[#1b21180d] bg-[#f3f6ea] px-6 py-8 sm:px-10 sm:py-9">
-            <p className="text-sm leading-7 text-[#1b2118] sm:text-[15px]">
+          <div className="mx-auto mt-10 max-w-3xl rounded-[1.75rem] border border-[#1111110d] bg-[#eef6c4] px-6 py-8 sm:px-10 sm:py-9">
+            <p className="text-sm leading-7 text-[#111111] sm:text-[15px]">
               Analyzer helps you improve <span className="font-medium">public websites</span>. Use it
               responsibly, do not treat scores as legal or compliance proof, and scan only URLs you
               are allowed to test. See{" "}
               <Link
                 href={ROUTES.privacy}
-                className="font-medium underline decoration-[#505b3b] underline-offset-4"
+                className="font-medium underline decoration-[#c4f542] underline-offset-4"
               >
                 Privacy
               </Link>{" "}
@@ -244,17 +251,17 @@ export default function TermsPage() {
                 <li
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-28 rounded-[1.25rem] border border-[#1b211814] bg-white p-6 sm:p-8"
+                  className="scroll-mt-28 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-6 sm:p-8"
                 >
                   <div className="flex items-start gap-4">
                     <SectionNumber n={index + 1} />
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-xl font-semibold tracking-tight text-[#1b2118]">
+                      <h2 className="text-xl font-semibold tracking-tight text-[#111111]">
                         {section.title}
                       </h2>
                       <div className="mt-4 space-y-4">
                         {section.body.map((paragraph) => (
-                          <p key={paragraph.slice(0, 40)} className="text-[15px] leading-7 text-[#687064]">
+                          <p key={paragraph.slice(0, 40)} className="text-[15px] leading-7 text-[#6b7280]">
                             {paragraph}
                           </p>
                         ))}
@@ -265,17 +272,17 @@ export default function TermsPage() {
               ))}
             </ol>
 
-            <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[#1b211814] pt-10 sm:flex-row sm:items-center">
+            <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[#e5e7eb] pt-10 sm:flex-row sm:items-center">
               <div className="flex flex-wrap gap-3 text-sm">
                 <Link
                   href={ROUTES.privacy}
-                  className="rounded-full border border-[#1b211814] px-4 py-2 font-medium text-[#1b2118] hover:bg-[#f7f9f4]"
+                  className="rounded-full border border-[#e5e7eb] px-4 py-2 font-medium text-[#111111] hover:bg-[#f4f5f3]"
                 >
                   Privacy policy
                 </Link>
                 <Link
                   href={ROUTES.cookies}
-                  className="rounded-full border border-[#1b211814] px-4 py-2 font-medium text-[#1b2118] hover:bg-[#f7f9f4]"
+                  className="rounded-full border border-[#e5e7eb] px-4 py-2 font-medium text-[#111111] hover:bg-[#f4f5f3]"
                 >
                   Cookie policy
                 </Link>

@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 import { useRevealOnScroll } from "@/components/motion/Reveal";
 
 const rows = [
-  { label: "Search score", value: 72, tone: "bg-[#505b3b]" },
-  { label: "Performance", value: 85, tone: "bg-[#505b3b]" },
-  { label: "Accessibility", value: 58, tone: "bg-[#d97706]" },
-  { label: "UI/UX", value: 91, tone: "bg-[#505b3b]" },
+  { label: "Search score", value: 72, tone: "bg-[#c4f542]" },
+  { label: "Performance", value: 85, tone: "bg-[#c4f542]" },
+  { label: "Accessibility", value: 58, tone: "bg-[#f59e0b]" },
+  { label: "UI/UX", value: 91, tone: "bg-[#c4f542]" },
 ];
 
 const issues = [
@@ -27,41 +27,41 @@ export function HeroAuditMock() {
 
   return (
     <div ref={ref} className="relative mx-auto mt-16 max-w-3xl [perspective:1200px]">
-      <div className="pointer-events-none absolute -left-10 top-8 h-40 w-40 rounded-full bg-[#505b3b] blur-3xl hero-orb-drift" />
+      <div className="pointer-events-none absolute -left-10 top-8 h-40 w-40 rounded-full bg-[#c4f542] blur-3xl hero-orb-drift" />
       <div
-        className="pointer-events-none absolute -right-8 bottom-4 h-44 w-44 rounded-full bg-[#505b3b]/15 blur-3xl hero-orb-drift-reverse"
+        className="pointer-events-none absolute -right-8 bottom-4 h-44 w-44 rounded-full bg-[#c4f542]/15 blur-3xl hero-orb-drift-reverse"
         aria-hidden
       />
 
       <div
         className={cn(
-          "report-mock-card relative overflow-hidden rounded-[1.6rem] border border-[#1b211814] bg-white p-5 shadow-[0_40px_80px_rgba(27,33,24,0.12)] sm:p-6",
+          "report-mock-card relative overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white p-5 sm:p-6",
           visible && "report-mock-card--in",
         )}
       >
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#687064]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
               Sample report
             </p>
-            <p className="mt-1 text-sm font-semibold text-[#1b2118]">example-store.com</p>
+            <p className="mt-1 text-sm font-semibold text-[#111111]">example-store.com</p>
           </div>
-          <span className="rounded-full bg-[#505b3b] px-3 py-1 text-xs font-semibold text-[#f7f9f4]">
+          <span className="rounded-full bg-[#c4f542] px-3 py-1 text-xs font-semibold text-[#111111]">
             Overall health 76/100
           </span>
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-[140px_1fr]">
-          <div className="flex flex-col items-center justify-center rounded-2xl bg-[#f7f9f4] p-4">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#c4f542]/30 bg-[#eef6c4] p-4">
             <div className="relative h-24 w-24">
               <svg viewBox="0 0 96 96" className="-rotate-90">
-                <circle cx="48" cy="48" r="38" fill="none" stroke="#eef2e6" strokeWidth="10" />
+                <circle cx="48" cy="48" r="38" fill="none" stroke="#f0f1ef" strokeWidth="10" />
                 <circle
                   cx="48"
                   cy="48"
                   r="38"
                   fill="none"
-                  stroke="#505b3b"
+                  stroke="#c4f542"
                   strokeWidth="10"
                   strokeLinecap="round"
                   className={cn(visible && "report-ring-progress")}
@@ -75,7 +75,7 @@ export function HeroAuditMock() {
               </svg>
               <div
                 className={cn(
-                  "absolute inset-0 flex items-center justify-center text-xl font-semibold text-[#1b2118]",
+                  "absolute inset-0 flex items-center justify-center text-xl font-semibold text-[#111111]",
                   visible && "report-score-pop",
                 )}
               >
@@ -92,10 +92,10 @@ export function HeroAuditMock() {
                 style={{ animationDelay: `${120 + index * 90}ms` }}
               >
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="text-[#687064]">{row.label}</span>
-                  <span className="font-medium tabular-nums text-[#1b2118]">{row.value}/100</span>
+                  <span className="text-[#6b7280]">{row.label}</span>
+                  <span className="font-medium tabular-nums text-[#111111]">{row.value}/100</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#f7f9f4]">
+                <div className="h-2 overflow-hidden rounded-full bg-[#f4f5f3]">
                   <div
                     className={cn("h-full rounded-full", row.tone, visible && "report-bar-fill")}
                     style={
@@ -111,8 +111,8 @@ export function HeroAuditMock() {
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl bg-[#f7f9f4] p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#687064]">Top issues found</p>
+        <div className="mt-5 rounded-2xl bg-[#f4f5f3] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Top issues found</p>
           <ul className="mt-3 space-y-2">
             {issues.map((issue, index) => (
               <li
@@ -123,8 +123,8 @@ export function HeroAuditMock() {
                 )}
                 style={{ animationDelay: `${400 + index * 70}ms` }}
               >
-                <span className="text-[#1b2118]">{issue.title}</span>
-                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#1b2118]">
+                <span className="text-[#111111]">{issue.title}</span>
+                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#111111]">
                   {issue.tag}
                 </span>
               </li>

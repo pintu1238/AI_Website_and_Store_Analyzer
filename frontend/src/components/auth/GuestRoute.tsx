@@ -24,7 +24,7 @@ export function GuestRoute({ children }: GuestRouteProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-full flex-1 items-center justify-center bg-[#f7f9f4] text-sm text-[#687064]">
+      <div className="flex min-h-full flex-1 items-center justify-center bg-[#f4f5f3] text-sm text-[#6b7280]">
         Loading...
       </div>
     );

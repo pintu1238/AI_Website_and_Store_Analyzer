@@ -55,7 +55,7 @@ export default function LoginPageClient() {
         <div className="text-right">
           <Link
             href={ROUTES.forgotPassword}
-            className="text-sm font-medium text-[#1b2118] hover:underline"
+            className="text-sm font-medium text-[#111111] hover:underline"
           >
             Forgot password?
           </Link>
@@ -70,7 +70,7 @@ export default function LoginPageClient() {
 
       <p className="mt-4 text-sm text-[var(--muted)]">
         New here?{" "}
-        <Link href={ROUTES.signup} className="font-medium text-[#1b2118]">
+        <Link href={ROUTES.signup} className="font-medium text-[#111111]">
           Create account
         </Link>
       </p>

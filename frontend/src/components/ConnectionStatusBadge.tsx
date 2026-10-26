@@ -17,17 +17,17 @@ export function ConnectionStatusBadge() {
 
   const tone =
     state === "connected" && health?.status === "ok"
-      ? "bg-emerald-100 text-emerald-800"
+      ? "bg-[#c4f542] text-[#111111]"
       : state === "connected"
-        ? "bg-amber-100 text-amber-800"
+        ? "bg-[#fff7ed] text-[#9a3412]"
         : state === "checking"
-          ? "bg-zinc-100 text-zinc-700"
-          : "bg-red-100 text-red-800";
+          ? "bg-[#f0f1ef] text-[#6b7280]"
+          : "bg-[#fef2f2] text-[#b91c1c]";
 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium",
+        "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold",
         tone,
       )}
     >

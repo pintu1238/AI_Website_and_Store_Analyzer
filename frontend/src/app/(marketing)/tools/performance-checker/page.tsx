@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
-import { PERFORMANCE_CHECKER_LANDING } from "@/data/toolLandings";
+import { PerformanceToolPage } from "./PerformanceToolPage";
 
 export const metadata: Metadata = {
   title: "Website speed & Core Web Vitals checker | Analyzer",
@@ -9,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function PerformanceCheckerPage() {
-  return <ToolLandingPage content={PERFORMANCE_CHECKER_LANDING} />;
+  return <PerformanceToolPage />;
 }

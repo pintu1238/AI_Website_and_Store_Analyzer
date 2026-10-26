@@ -7,6 +7,13 @@ import { BLOG_POSTS, blogPostHref } from "@/data/blogPosts";
 import { ROUTES } from "@/constants/routes";
 
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
+import {
+  cardAccentLine,
+  cardGlowOrb,
+  interactiveCardLink,
+  interactiveCardSlide,
+} from "@/components/marketing/marketingCardStyles";
+import { cn } from "@/lib/utils";
 
 import { FaqAccordion } from "./FaqAccordion";
 import { HeroScanForm } from "./HeroScanForm";
@@ -54,17 +61,17 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </div>
         <Container className="relative z-10 max-w-4xl">
           <ToolBreadcrumbs current={content.breadcrumb} />
-          <p className="mt-6 inline-flex items-center rounded-full border border-[#1b211814] bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#637a1c]">
+          <p className="mt-6 inline-flex items-center rounded-full border border-[#e5e7eb] bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
             {content.badge}
           </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.6rem] sm:leading-tight">
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[#111111] sm:text-[2.6rem] sm:leading-tight">
             {content.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[#687064]">{content.intro}</p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#6b7280]">{content.intro}</p>
 
-          <div className="mt-10 rounded-[1.75rem] border border-[#1b211814]/60 bg-white/90 p-6 shadow-[0_22px_60px_rgba(27,33,24,0.08)] backdrop-blur sm:p-8">
-            <h2 className="text-center text-xl font-semibold text-[#1b2118]">{content.scanTitle}</h2>
-            <p className="mt-2 text-center text-sm text-[#687064]">{content.scanSubtitle}</p>
+          <div className="mt-10 rounded-[1.75rem] border border-[#e5e7eb]/60 bg-white/90 p-6 shadow-[0_22px_60px_rgba(17,17,17,0.08)] backdrop-blur sm:p-8">
+            <h2 className="text-center text-xl font-semibold text-[#111111]">{content.scanTitle}</h2>
+            <p className="mt-2 text-center text-sm text-[#6b7280]">{content.scanSubtitle}</p>
             <div className="mt-6">
               <HeroScanForm />
             </div>
@@ -74,26 +81,25 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
 
       <section className="bg-white py-14 sm:py-16">
         <Container className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#1b2118]">{content.whyTitle}</h2>
-          <p className="mt-4 text-sm leading-7 text-[#687064]">{content.whyParagraphs[0]}</p>
-          <p className="mt-4 text-sm leading-7 text-[#687064]">{content.whyParagraphs[1]}</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">{content.whyTitle}</h2>
+          <p className="mt-4 text-sm leading-7 text-[#6b7280]">{content.whyParagraphs[0]}</p>
+          <p className="mt-4 text-sm leading-7 text-[#6b7280]">{content.whyParagraphs[1]}</p>
         </Container>
       </section>
 
-      <section className="bg-[#f7f9f4] py-14 sm:py-16">
+      <section className="bg-[#f4f5f3] py-14 sm:py-16">
         <Container>
-          <h2 className="text-center text-2xl font-semibold tracking-tight text-[#1b2118]">
+          <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
             {content.factorsTitle}
           </h2>
           <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
             {content.factors.map((factor, index) => (
-              <article
-                key={factor.key}
-                className="marketing-card rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm transition hover:shadow-[0_12px_36px_rgba(27,33,24,0.07)]"
-              >
+              <article key={factor.key} className={cn(interactiveCardSlide, index % 2 === 1 && "hover:-rotate-[0.35deg]")}>
+                <div className={cardGlowOrb} aria-hidden />
                 <ToolFactorIcon set={content.factorSet} factor={factor.key} styleIndex={index} />
-                <h3 className="mt-4 text-lg font-semibold text-[#1b2118]">{factor.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{factor.body}</p>
+                <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">{factor.title}</h3>
+                <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{factor.body}</p>
+                <div className={cardAccentLine} aria-hidden />
               </article>
             ))}
           </div>
@@ -102,9 +108,9 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
 
       <section className="bg-white py-14 sm:py-16">
         <Container className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#1b2118]">{content.interpretTitle}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">{content.interpretTitle}</h2>
           {content.interpretParagraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)} className="mt-4 text-sm leading-7 text-[#687064]">
+            <p key={paragraph.slice(0, 48)} className="mt-4 text-sm leading-7 text-[#6b7280]">
               {paragraph}
             </p>
           ))}
@@ -114,9 +120,9 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-[#f7f9f4] py-14 sm:py-16">
+      <section className="bg-[#f4f5f3] py-14 sm:py-16">
         <Container className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-tight text-[#1b2118]">{content.faqTitle}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">{content.faqTitle}</h2>
           <div className="mt-8">
             <FaqAccordion items={content.faqs} />
           </div>
@@ -125,7 +131,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
 
       <section className="bg-white py-14 sm:py-16">
         <Container>
-          <h2 className="text-center text-2xl font-semibold tracking-tight text-[#1b2118]">
+          <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
             {content.relatedTitle}
           </h2>
           <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
@@ -133,12 +139,14 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
               <Link
                 key={post.slug}
                 href={blogPostHref(post.slug)}
-                className="marketing-card rounded-3xl border border-[#1b211814] bg-[#f7f9f4] p-6 transition hover:border-[#505b3b]/40 hover:bg-white hover:shadow-md"
+                className={interactiveCardLink}
               >
-                <p className="text-xs font-medium uppercase tracking-wide text-[#637a1c]">{post.category}</p>
-                <h3 className="mt-2 text-lg font-semibold text-[#1b2118]">{post.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{post.excerpt}</p>
-                <span className="mt-4 inline-flex text-sm font-semibold text-[#1b2118]">Read guide →</span>
+                <div className={cardGlowOrb} aria-hidden />
+                <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280]">{post.category}</p>
+                <h3 className="mt-2 text-lg font-semibold text-[#111111]">{post.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
+                <span className="mt-4 inline-flex text-sm font-semibold text-[#111111]">Read guide →</span>
+                <div className={cardAccentLine} aria-hidden />
               </Link>
             ))}
           </div>
