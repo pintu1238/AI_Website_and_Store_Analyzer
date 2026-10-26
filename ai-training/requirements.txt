@@ -1,0 +1,18 @@
+# Installed via: uv pip install unsloth --torch-backend=auto
+# Then pin extras used by our scripts. Versions resolved at Phase 2 install time.
+# Do not pip-install this into the SaaS Windows .venv.
+unsloth
+datasets
+accelerate
+peft
+trl
+safetensors
+huggingface_hub
+pyyaml
+pydantic
+pandas
+scikit-learn
+sentencepiece
+protobuf
+pillow
+torchvision
