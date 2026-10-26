@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/Button";
+import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import {
   BLOG_POSTS,
   blogPostHref,
@@ -32,16 +32,20 @@ export default function BlogPage() {
 
   return (
     <>
-      <section className="hero-mesh overflow-hidden pb-14 pt-16 sm:pb-16 sm:pt-24">
-        <Container className="text-center">
+      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-14 pt-16 sm:pb-16 sm:pt-24">
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <div className="hero-orb hero-orb-1" />
+          <div className="hero-orb hero-orb-2" />
+        </div>
+        <Container className="relative z-10 text-center">
           <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
-            Engineering &amp; technical SEO blog
+            Engineering &amp; technical search blog
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[#1b2118] sm:text-5xl">
             Actionable guides for modern web developers
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#687064] sm:text-lg">
-            In-depth notes on technical SEO, Core Web Vitals, accessibility audits, and shipping fixes
+            In-depth notes on crawl readiness, Core Web Vitals, accessibility audits, and shipping fixes
             with Analyzer&apos;s 5-pillar reports.
           </p>
         </Container>
@@ -52,7 +56,7 @@ export default function BlogPage() {
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#687064]">Featured</p>
           <Link
             href={blogPostHref(featured.slug)}
-            className="group mt-6 block overflow-hidden rounded-[1.75rem] border border-[#1b211814] bg-[#f7f9f4] transition hover:border-[#505b3b]/50 hover:shadow-lg hover:shadow-[#1b2118]/5"
+            className="marketing-card group mt-6 block overflow-hidden rounded-[1.75rem] border border-[#1b211814] bg-[#f7f9f4] transition hover:border-[#505b3b]/50 hover:shadow-lg hover:shadow-[#1b2118]/5"
           >
             <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="border-b border-[#1b211814] p-8 sm:p-10 lg:border-b-0 lg:border-r">
@@ -96,7 +100,7 @@ export default function BlogPage() {
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">All published guides</h2>
             <p className="mt-3 text-[#687064]">
-              {BLOG_POSTS.length} articles on SEO, speed, and accessibility — written for teams who
+              {BLOG_POSTS.length} articles on search, speed, and accessibility — written for teams who
               ship.
             </p>
           </div>
@@ -105,7 +109,7 @@ export default function BlogPage() {
               <li key={post.slug}>
                 <Link
                   href={blogPostHref(post.slug)}
-                  className="group flex h-full flex-col rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm shadow-[#1b2118]/5 transition hover:border-[#505b3b]/45"
+                  className="marketing-card group flex h-full flex-col rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm shadow-[#1b2118]/5 transition hover:border-[#505b3b]/45"
                 >
                   <CategoryChip label={post.category} />
                   <h3 className="mt-3 text-lg font-semibold leading-snug text-[#1b2118] group-hover:text-[#505b3b]">
@@ -121,27 +125,10 @@ export default function BlogPage() {
         </Container>
       </section>
 
-      <section className="pb-20">
-        <Container>
-          <div className="rounded-[2rem] bg-[#1b2118] px-8 py-12 text-center text-white sm:px-12">
-            <h2 className="text-3xl font-semibold tracking-tight">
-              Ready to test your site&apos;s technical health?
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-white/70 sm:text-base">
-              Run Analyzer&apos;s free 5-pillar scan — SEO, performance, accessibility, UI/UX, and
-              security signals with no credit card.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button href="/#analyze" size="lg">
-                Run free audit →
-              </Button>
-              <Button href={ROUTES.signup} variant="secondary" size="lg" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
-                Create account
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <MarketingAuditCta
+        title="Ready to test your site's technical health?"
+        description="Run Analyzer's free 5-pillar scan — search visibility, performance, accessibility, UI/UX, and security signals with no credit card."
+      />
     </>
   );
 }

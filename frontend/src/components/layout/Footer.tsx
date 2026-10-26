@@ -30,10 +30,10 @@ export function Footer() {
       <Container size="wide" className="py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="max-w-sm">
-            <BrandLogo />
+            <BrandLogo size="footer" />
             <p className="mt-4 text-sm leading-6 text-[#687064]">
-              AI-powered website audit tool that analyzes SEO, performance, accessibility, and
-              UI/UX — then tells you exactly what to fix first.
+              AI-powered Shopify store analysis on a 21-point conversion checklist — scores,
+              missing features, and fixes ranked so your team knows what to ship first.
             </p>
           </div>
 

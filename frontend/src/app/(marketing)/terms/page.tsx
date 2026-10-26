@@ -1,5 +1,7 @@
+import { BarChart3, Globe, Shield, Sparkles, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
+import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
@@ -35,47 +37,16 @@ const atAGlance = [
 
 type GlanceIcon = (typeof atAGlance)[number]["icon"];
 
+const glanceIconMap: Record<GlanceIcon, LucideIcon> = {
+  globe: Globe,
+  chart: BarChart3,
+  shield: Shield,
+  spark: Sparkles,
+};
+
 function GlanceIconGlyph({ name }: { name: GlanceIcon }) {
-  const className = "h-[22px] w-[22px]";
-  switch (name) {
-    case "globe":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
-          <path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      );
-    case "chart":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-          <path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-        </svg>
-      );
-    case "shield":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-          <path
-            d="M12 3 6 6v6c0 3.5 2.6 6.8 6 7.5 3.4-.7 6-4 6-7.5V6l-6-3Z"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case "spark":
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-          <path
-            d="M12 2.5 13.2 8.5h5.8L15 12l1.2 6-4.2-3.5L7.8 18l1.2-6-4-3.5h5.8L12 2.5Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    default:
-      return null;
-  }
+  const Icon = glanceIconMap[name];
+  return <Icon className="h-6 w-6 shrink-0" {...lucideDefaults} />;
 }
 
 const sections = [
@@ -91,7 +62,7 @@ const sections = [
     id: "service",
     title: "The service",
     body: [
-      "Analyzer inspects publicly reachable web pages and produces scores, issue lists, and recommendations across SEO, performance, accessibility, UI/UX, code quality, and security signals. Features may evolve as we add modules, change scoring, or improve the analysis pipeline.",
+      "Analyzer inspects publicly reachable web pages and produces scores, issue lists, and recommendations across search visibility, performance, accessibility, UI/UX, code quality, and security signals. Features may evolve as we add modules, change scoring, or improve the analysis pipeline.",
       "We strive for accurate diagnostics but audits reflect a point-in-time snapshot of what our systems can fetch without your site credentials. Results are not legal, security, or accessibility certification.",
     ],
   },
@@ -188,7 +159,7 @@ function SectionNumber({ n }: { n: number }) {
 export default function TermsPage() {
   return (
     <>
-      <section className="hero-mesh overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
+      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
         <Container className="text-center">
           <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
             Legal · Terms of use
@@ -224,7 +195,7 @@ export default function TermsPage() {
                 className="flex h-full flex-col rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm shadow-[#1b2118]/5"
               >
                 <div
-                  className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] shadow-sm shadow-[#1b2118]/5"
+                  className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] shadow-sm shadow-[#1b2118]/5"
                   aria-hidden
                 >
                   <GlanceIconGlyph name={item.icon} />

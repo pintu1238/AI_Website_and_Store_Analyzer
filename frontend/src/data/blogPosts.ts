@@ -12,10 +12,10 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "technical-seo-audit-checklist",
-    title: "The developer’s technical SEO audit checklist: 12 checks before launch",
+    title: "The developer’s technical search audit checklist: 12 checks before launch",
     excerpt:
       "A battle-tested pre-launch list for modern apps — metadata, crawler access, canonical integrity, rendered HTML, and structured data.",
-    category: "Technical SEO",
+    category: "Technical search",
     date: "Oct 15, 2026",
     readMinutes: 8,
     author: "Analyzer team",
@@ -46,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Title tags & meta descriptions: length limits that survive SERPs",
     excerpt:
       "Character and pixel bounds for titles and descriptions so snippets do not truncate and CTR stays predictable.",
-    category: "Technical SEO",
+    category: "Technical search",
     date: "Nov 10, 2026",
     readMinutes: 7,
     author: "Analyzer team",
@@ -56,7 +56,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Canonical URLs: how to prevent duplicate content in production",
     excerpt:
       "When to set rel=canonical, how query parameters interact, and what to verify after every deploy.",
-    category: "Technical SEO",
+    category: "Technical search",
     date: "Nov 12, 2026",
     readMinutes: 6,
     author: "Analyzer team",

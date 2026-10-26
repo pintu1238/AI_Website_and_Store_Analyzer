@@ -1,7 +1,9 @@
+import { ChevronDown } from "lucide-react";
+
 const FAQS = [
   {
     q: "What does the website audit check?",
-    a: "Analyzer inspects publicly available pages across SEO, performance, accessibility, UI/UX, code quality, and security signals — then ranks issues by impact so you know what to fix first.",
+    a: "Analyzer inspects publicly available pages across search visibility, performance, accessibility, UI/UX, code quality, and security signals — then ranks issues by impact so you know what to fix first.",
   },
   {
     q: "Is the analyzer free to use?",
@@ -13,7 +15,7 @@ const FAQS = [
   },
   {
     q: "How is this different from Lighthouse?",
-    a: "Lighthouse is a lab snapshot in DevTools. Analyzer combines SEO, performance, accessibility, and UI/UX in one scan, then turns findings into a prioritized action list.",
+    a: "Lighthouse is a lab snapshot in DevTools. Analyzer combines search visibility, performance, accessibility, and UI/UX in one scan, then turns findings into a prioritized action list.",
   },
   {
     q: "Do I need technical knowledge?",
@@ -21,7 +23,7 @@ const FAQS = [
   },
   {
     q: "Can I audit competitor websites?",
-    a: "Yes. Any publicly reachable URL can be analyzed, which is useful for benchmarking SEO, speed, and accessibility against sites in your space.",
+    a: "Yes. Any publicly reachable URL can be analyzed, which is useful for benchmarking search visibility, speed, and accessibility against sites in your space.",
   },
   {
     q: "What are Core Web Vitals?",
@@ -37,12 +39,12 @@ export function FaqList() {
   return (
     <div className="divide-y divide-[#1b211814] overflow-hidden rounded-3xl border border-[#1b211814] bg-white">
       {FAQS.map((item) => (
-        <details key={item.q} className="group px-5 py-4">
+        <details key={item.q} className="faq-details group px-5 py-4">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-[#1b2118]">
             {item.q}
-            <span className="text-[#1b2118] transition group-open:rotate-45">+</span>
+            <ChevronDown className="faq-chevron h-4 w-4 shrink-0 text-[#687064]" strokeWidth={2} aria-hidden />
           </summary>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#687064]">{item.a}</p>
+          <p className="faq-answer mt-3 max-w-3xl text-sm leading-6 text-[#687064]">{item.a}</p>
         </details>
       ))}
     </div>

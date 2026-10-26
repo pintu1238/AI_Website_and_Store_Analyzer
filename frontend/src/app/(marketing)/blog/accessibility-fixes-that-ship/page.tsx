@@ -22,7 +22,7 @@ export default function AccessibilityPost() {
         without a mouse.
       </p>
       <p>
-        Run Analyzer after each batch so accessibility scores move with SEO and performance in the
+        Run Analyzer after each batch so accessibility scores move with search visibility and performance in the
         same dashboard history.
       </p>
     </BlogArticle>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { IconCheck } from "@/components/icons/UiIcons";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
@@ -57,10 +58,8 @@ const dataWeKeep = [
 
 function CheckIcon() {
   return (
-    <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 text-[#6b8f12]" aria-hidden>
-      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M3 8.5 6.2 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <span className="mt-0.5 inline-flex text-[#6b8f12]" aria-hidden>
+      <IconCheck />
     </span>
   );
 }
@@ -68,7 +67,7 @@ function CheckIcon() {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="hero-mesh overflow-hidden pb-14 pt-16 sm:pb-16 sm:pt-20">
+      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-14 pt-16 sm:pb-16 sm:pt-20">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center rounded-full bg-[#e6e9e0] px-3.5 py-1.5 text-xs font-semibold text-[#505b3b]">
@@ -126,7 +125,7 @@ export default function PrivacyPage() {
               <section id="overview" className="scroll-mt-28">
                 <h2 className="text-2xl font-semibold tracking-tight text-[#1b2118]">Overview</h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#687064]">
-                  AI Website Analyzer (“Analyzer”) scores publicly reachable pages for SEO,
+                  AI Website Analyzer (“Analyzer”) scores publicly reachable pages for search visibility,
                   performance, accessibility, UI/UX, code quality, and security. When you paste a
                   URL, our pipeline reads what any visitor can already see: the live document,
                   response headers, and public assets needed to produce a report.

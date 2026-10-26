@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Website Analyzer — SEO, Performance & Accessibility Audits",
+  title: "AI Website Analyzer — Search, Performance & Accessibility Audits",
   description:
-    "AI-powered website analyzer that scores SEO, performance, accessibility, and UI/UX, then tells you what to fix first.",
+    "AI-powered website analyzer that scores search visibility, performance, accessibility, and UI/UX, then tells you what to fix first.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

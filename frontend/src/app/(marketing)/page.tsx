@@ -1,3 +1,4 @@
+import { Check, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 import {
@@ -6,13 +7,15 @@ import {
 } from "@/components/icons/AuditModuleIcons";
 import { HeroAuditMock } from "@/components/marketing/HeroAuditMock";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
+import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { FaqList } from "@/components/marketing/FaqList";
 import { Container } from "@/components/layout/Container";
+import { Reveal, RevealHero } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 
 const pillars = [
-  { kicker: "5 pillars", title: "Full-stack analysis", body: "SEO, performance, accessibility, UI/UX, and security in one pass." },
+  { kicker: "5 pillars", title: "Full-stack analysis", body: "Search visibility, performance, accessibility, UI/UX, and security in one pass." },
   { kicker: "Standards-based", title: "OWASP & WCAG 2.1", body: "Checks mapped to the same quality bars teams already use." },
   { kicker: "Automated", title: "Fast analysis pipeline", body: "Paste a URL and get scores, issues, and next steps." },
   { kicker: "Free to start", title: "No credit card", body: "Create an account and run audits without a paid plan." },
@@ -44,7 +47,7 @@ const steps = [
   },
   {
     title: "AI scans your page",
-    body: "The engine inspects SEO, performance, accessibility, UI/UX, and security signals on the public homepage.",
+    body: "The engine inspects search visibility, performance, accessibility, UI/UX, and security signals on the public homepage.",
   },
   {
     title: "Get a prioritized action plan",
@@ -59,8 +62,8 @@ const steps = [
 const modules: Array<{ title: string; body: string; icon: AuditModuleIconKey }> = [
   {
     icon: "seo",
-    title: "SEO analysis",
-    body: "On-page SEO covering meta tags, headings, canonicals, schema, and crawlability.",
+    title: "Search visibility",
+    body: "On-page metadata, headings, canonicals, schema, and crawlability checks.",
   },
   {
     icon: "performance",
@@ -90,7 +93,7 @@ const modules: Array<{ title: string; body: string; icon: AuditModuleIconKey }> 
 ];
 
 const comparison = [
-  ["SEO, performance, accessibility & UI/UX in one scan", "Yes", "No", "Partial"],
+  ["Search, performance, accessibility & UI/UX in one scan", "Yes", "No", "Partial"],
   ["AI-powered prioritized recommendations", "Yes", "No", "No"],
   ["Automated multi-pillar analysis", "Yes", "No", "Partial"],
   ["Core Web Vitals analysis", "Yes", "Partial", "Partial"],
@@ -133,43 +136,62 @@ const includeRight = [
 
 export default function HomePage() {
   return (
+  <div data-motion-manual>
     <>
-      <section id="analyze" className="hero-mesh overflow-hidden pb-20 pt-16 sm:pt-24">
-        <Container className="text-center">
-          <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
-            AI-powered website analysis & SEO audit tool
-          </p>
-          <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[#1b2118] sm:text-6xl">
-            AI-powered website analysis & SEO audit tool
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#687064] sm:text-lg">
-            Run an automated website audit and get a breakdown of SEO, performance, accessibility,
-            and UI/UX. Actionable recommendations, ranked by impact.
-          </p>
-          <HeroScanForm />
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#687064]">
-            {["SEO analysis", "Performance", "Accessibility", "UI/UX", "Best practices"].map((item) => (
-              <span key={item} className="rounded-full bg-[#505b3b] px-3 py-1 text-[#f7f9f4]">
-                {item}
-              </span>
-            ))}
-          </div>
+      <section id="analyze" className="hero-mesh hero-mesh-animated relative overflow-hidden pb-20 pt-16 sm:pt-24">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[min(520px,70vh)] overflow-hidden" aria-hidden>
+          <div className="hero-orb hero-orb-1" />
+          <div className="hero-orb hero-orb-2" />
+        </div>
+        <Container className="relative z-10 text-center">
+          <RevealHero delay={0}>
+            <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
+              AI-powered website analysis & search visibility audits
+            </p>
+          </RevealHero>
+          <RevealHero delay={90}>
+            <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[#1b2118] sm:text-6xl">
+              AI-powered website analysis & search visibility audits
+            </h1>
+          </RevealHero>
+          <RevealHero delay={160}>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#687064] sm:text-lg">
+              Run an automated website audit and get a breakdown of search visibility, performance, accessibility,
+              and UI/UX. Actionable recommendations, ranked by impact.
+            </p>
+          </RevealHero>
+          <RevealHero delay={240}>
+            <HeroScanForm />
+          </RevealHero>
+          <RevealHero delay={300}>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#687064]">
+              {["Search visibility", "Performance", "Accessibility", "UI/UX", "Best practices"].map((item) => (
+                <span key={item} className="motion-pill rounded-full bg-[#505b3b] px-3 py-1 text-[#f7f9f4]">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </RevealHero>
           <HeroAuditMock />
         </Container>
       </section>
 
       <section className="border-y border-[#1b211814] bg-[#f7f9f4] py-14">
         <Container>
-          <p className="text-center text-sm font-medium uppercase tracking-[0.18em] text-[#1b2118]">
-            Analyzer capabilities and standards
-          </p>
+          <Reveal>
+            <p className="text-center text-sm font-medium uppercase tracking-[0.18em] text-[#1b2118]">
+              Analyzer capabilities and standards
+            </p>
+          </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((item) => (
-              <article key={item.title} className="rounded-2xl bg-white p-5 shadow-sm shadow-[#1b2118]/5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#687064]">{item.kicker}</p>
-                <h2 className="mt-2 text-lg font-semibold text-[#1b2118]">{item.title}</h2>
-                <p className="mt-2 text-sm text-[#687064]">{item.body}</p>
-              </article>
+            {pillars.map((item, index) => (
+              <Reveal key={item.title} delay={index * 80} className="h-full">
+                <article className="marketing-card h-full rounded-2xl bg-white p-5 shadow-sm shadow-[#1b2118]/5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#687064]">{item.kicker}</p>
+                  <h2 className="mt-2 text-lg font-semibold text-[#1b2118]">{item.title}</h2>
+                  <p className="mt-2 text-sm text-[#687064]">{item.body}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -177,7 +199,7 @@ export default function HomePage() {
 
       <section className="py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
               Why is your website not performing?
             </h2>
@@ -185,13 +207,15 @@ export default function HomePage() {
               Hidden issues silently hurt traffic, conversions, and rankings. These are the problems
               holding most sites back.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {problems.map((item) => (
-              <article key={item.title} className="rounded-3xl border border-[#1b211814] bg-white p-6">
-                <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
-              </article>
+            {problems.map((item, index) => (
+              <Reveal key={item.title} delay={index * 90} className="h-full">
+                <article className="marketing-card h-full rounded-3xl border border-[#1b211814] bg-white p-6">
+                  <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -199,21 +223,23 @@ export default function HomePage() {
 
       <section id="how-it-works-heading" className="bg-[#f7f9f4] py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">How Analyzer works</h2>
             <p className="mt-3 text-[#687064]">
               From URL to actionable insights in four steps. No extra setup required.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-10 grid gap-4 lg:grid-cols-4">
             {steps.map((step, index) => (
-              <article key={step.title} className="rounded-3xl bg-white p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#505b3b] text-sm font-semibold text-[#f7f9f4]">
-                  {index + 1}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-[#1b2118]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{step.body}</p>
-              </article>
+              <Reveal key={step.title} delay={index * 100} className="h-full">
+                <article className="marketing-card h-full rounded-3xl bg-white p-6">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#505b3b] text-sm font-semibold text-[#f7f9f4]">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-4 text-lg font-semibold text-[#1b2118]">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#687064]">{step.body}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -221,7 +247,7 @@ export default function HomePage() {
 
       <section id="features" className="py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
               Everything you need for a complete website audit
             </h2>
@@ -229,19 +255,21 @@ export default function HomePage() {
               Six analysis modules work together for a 360° view of site health, performance, and
               search readiness.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {modules.map((item) => (
-              <article key={item.title} className="rounded-3xl border border-[#1b211814] bg-white p-6">
-                <div
-                  className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] shadow-sm shadow-[#1b2118]/5"
-                  aria-hidden
-                >
-                  <AuditModuleIcon name={item.icon} className="h-[22px] w-[22px]" />
-                </div>
-                <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
-              </article>
+            {modules.map((item, index) => (
+              <Reveal key={item.title} delay={index * 70} className="h-full">
+                <article className="marketing-card h-full rounded-3xl border border-[#1b211814] bg-white p-6">
+                  <div
+                    className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4] shadow-sm shadow-[#1b2118]/5"
+                    aria-hidden
+                  >
+                    <AuditModuleIcon name={item.icon} className="h-7 w-7" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -249,26 +277,27 @@ export default function HomePage() {
 
       <section className="bg-[#f7f9f4] py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">See your audit in action</h2>
             <p className="mt-3 text-[#687064]">
               Clear scores, prioritized issues, and a report layout your team can scan in seconds.
             </p>
-          </div>
+          </Reveal>
           <HeroAuditMock />
         </Container>
       </section>
 
       <section id="comparison-heading" className="py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
               Analyzer vs. the alternatives
             </h2>
             <p className="mt-3 text-[#687064]">
               See how an AI-powered audit stacks up against manual reviews and basic free tools.
             </p>
-          </div>
+          </Reveal>
+          <Reveal delay={120} variant="scale">
           <div className="mt-10 overflow-x-auto rounded-3xl border border-[#1b211814]">
             <table className="min-w-full text-left text-sm">
               <thead className="bg-[#f7f9f4] text-[#1b2118]">
@@ -295,37 +324,44 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
+          </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <Link href={ROUTES.compare} className="rounded-3xl border border-[#1b211814] p-6 hover:bg-[#f7f9f4]">
-              <h3 className="font-semibold text-[#1b2118]">Analyzer vs Google Lighthouse</h3>
-              <p className="mt-2 text-sm text-[#687064]">
-                Compare DevTools lab audits with a unified 5-pillar analysis and ranked fixes.
-              </p>
-            </Link>
-            <Link href={ROUTES.compare} className="rounded-3xl border border-[#1b211814] p-6 hover:bg-[#f7f9f4]">
-              <h3 className="font-semibold text-[#1b2118]">Analyzer vs WebAIM WAVE</h3>
-              <p className="mt-2 text-sm text-[#687064]">
-                Compare visual overlays with automated accessibility checks plus SEO and speed.
-              </p>
-            </Link>
+            <Reveal delay={80}>
+              <Link href={ROUTES.compare} className="marketing-card block rounded-3xl border border-[#1b211814] p-6 hover:bg-[#f7f9f4]">
+                <h3 className="font-semibold text-[#1b2118]">Analyzer vs Google Lighthouse</h3>
+                <p className="mt-2 text-sm text-[#687064]">
+                  Compare DevTools lab audits with a unified 5-pillar analysis and ranked fixes.
+                </p>
+              </Link>
+            </Reveal>
+            <Reveal delay={160}>
+              <Link href={ROUTES.compare} className="marketing-card block rounded-3xl border border-[#1b211814] p-6 hover:bg-[#f7f9f4]">
+                <h3 className="font-semibold text-[#1b2118]">Analyzer vs WebAIM WAVE</h3>
+                <p className="mt-2 text-sm text-[#687064]">
+                  Compare visual overlays with automated accessibility checks plus search visibility and speed.
+                </p>
+              </Link>
+            </Reveal>
           </div>
         </Container>
       </section>
 
       <section id="workflows-heading" className="bg-[#f7f9f4] py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">What powers every audit</h2>
             <p className="mt-3 text-[#687064]">
               Industry-standard diagnostics plus an AI layer that turns findings into a plan.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {engines.map((item) => (
-              <article key={item.title} className="rounded-3xl bg-white p-6">
-                <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
-              </article>
+            {engines.map((item, index) => (
+              <Reveal key={item.title} delay={index * 90} className="h-full">
+                <article className="marketing-card h-full rounded-3xl bg-white p-6">
+                  <h3 className="text-lg font-semibold text-[#1b2118]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#687064]">{item.body}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -335,16 +371,18 @@ export default function HomePage() {
         <Container>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { value: "5", label: "Scored categories", hint: "SEO, performance, accessibility, UI/UX, security" },
+              { value: "5", label: "Scored categories", hint: "Search, performance, accessibility, UI/UX, security" },
               { value: "6", label: "Diagnostic modules", hint: "Includes code quality and technical checks" },
               { value: "100%", label: "Free to start", hint: "Complete reports without a credit card" },
               { value: "Auto", label: "Audit pipeline", hint: "From URL to saved report in your account" },
-            ].map((item) => (
-              <article key={item.label} className="rounded-3xl border border-[#1b211814] p-6 text-center">
-                <p className="text-3xl font-semibold text-[#1b2118]">{item.value}</p>
-                <p className="mt-2 font-medium text-[#1b2118]">{item.label}</p>
-                <p className="mt-1 text-sm text-[#687064]">{item.hint}</p>
-              </article>
+            ].map((item, index) => (
+              <Reveal key={item.label} delay={index * 80} variant="scale" className="h-full">
+                <article className="marketing-card h-full rounded-3xl border border-[#1b211814] p-6 text-center">
+                  <p className="text-3xl font-semibold text-[#1b2118]">{item.value}</p>
+                  <p className="mt-2 font-medium text-[#1b2118]">{item.label}</p>
+                  <p className="mt-1 text-sm text-[#687064]">{item.hint}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </Container>
@@ -352,11 +390,9 @@ export default function HomePage() {
 
       <section id="pricing" className="bg-white py-20 sm:py-28">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <Reveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-[#e6e9e0] px-3.5 py-1.5 text-xs font-semibold text-[#505b3b]">
-              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-                <path d="M8 1.2 9.1 5h4.1L10 7.5 11.2 11.4 8 9.1 4.8 11.4 6 7.5 2.8 5h4.1L8 1.2Z" />
-              </svg>
+              <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden />
               100% Free During V1 Launch
             </p>
             <h2 className="mt-6 text-[2.35rem] font-semibold leading-[1.12] tracking-tight text-[#1b2118] sm:text-5xl">
@@ -366,8 +402,9 @@ export default function HomePage() {
               Analyzer V1 is built free-first. Enjoy complete access to our audit engine, Core Web
               Vitals analyzer, and AI issue remediation without commercial restrictions.
             </p>
-          </div>
+          </Reveal>
 
+          <Reveal delay={120} variant="scale">
           <div className="mx-auto mt-12 max-w-[52rem] rounded-[1.75rem] border border-[#1b21180d] bg-[#f3f6ea] px-6 py-8 shadow-[0_1px_0_rgba(27,33,24,0.03)] sm:px-10 sm:py-11">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-md">
@@ -393,13 +430,8 @@ export default function HomePage() {
                   <ul key={column[0]} className="space-y-3.5">
                     {column.map((item) => (
                       <li key={item} className="flex gap-2.5 text-[14px] leading-6 text-[#1b2118]">
-                        <span
-                          className="mt-[3px] inline-flex h-4 w-4 shrink-0 items-center justify-center text-[#6b8f12]"
-                          aria-hidden
-                        >
-                          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-                            <path d="M3 8.5 6.2 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
+                        <span className="mt-[3px] inline-flex text-[#6b8f12]" aria-hidden>
+                          <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
                         </span>
                         {item}
                       </li>
@@ -411,9 +443,7 @@ export default function HomePage() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href="#analyze" size="lg" className="gap-2 px-6 sm:min-w-[16rem]">
-                <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-                  <path d="M8 1.2 9.1 5h4.1L10 7.5 11.2 11.4 8 9.1 4.8 11.4 6 7.5 2.8 5h4.1L8 1.2Z" />
-                </svg>
+                <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden />
                 Analyze Website Free →
               </Button>
               <Button href={ROUTES.signup} variant="secondary" size="lg" className="bg-white px-6 sm:min-w-[12rem]">
@@ -421,35 +451,28 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
+          </Reveal>
         </Container>
       </section>
 
       <section id="faq-heading" className="py-16 sm:py-20">
         <Container>
-          <div className="mx-auto mb-10 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#1b2118]">
               Frequently asked questions
             </h2>
             <p className="mt-3 text-[#687064]">Everything you need to know about the website audit tool.</p>
-          </div>
-          <FaqList />
+          </Reveal>
+          <Reveal delay={100}>
+            <FaqList />
+          </Reveal>
         </Container>
       </section>
 
-      <section className="pb-20">
-        <Container>
-          <div className="rounded-[2rem] bg-[#1b2118] px-8 py-12 text-center text-white sm:px-12">
-            <h2 className="text-3xl font-semibold tracking-tight">Ready to audit your website?</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-white/70 sm:text-base">
-              Diagnose hidden issues, improve speed and search visibility, and get a clear list of
-              what to fix first.
-            </p>
-            <div className="mt-8">
-              <HeroScanForm compact />
-            </div>
-          </div>
-        </Container>
-      </section>
+      <Reveal variant="scale">
+        <MarketingAuditCta />
+      </Reveal>
     </>
+  </div>
   );
 }

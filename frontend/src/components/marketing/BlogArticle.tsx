@@ -24,8 +24,11 @@ export function BlogArticle({
 }: BlogArticleProps) {
   return (
     <article>
-      <section className="hero-mesh border-b border-[#1b211814] pb-12 pt-16 sm:pb-16 sm:pt-20">
-        <Container className="max-w-3xl">
+      <section className="hero-mesh hero-mesh-animated relative overflow-hidden border-b border-[#1b211814] pb-12 pt-16 sm:pb-16 sm:pt-20">
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <div className="hero-orb hero-orb-1" />
+        </div>
+        <Container className="relative z-10 max-w-3xl">
           <Link
             href={ROUTES.blog}
             className="text-sm font-medium text-[#687064] hover:text-[#1b2118]"
@@ -46,10 +49,10 @@ export function BlogArticle({
       <section className="py-12 sm:py-16">
         <Container className="max-w-3xl">
           <div className="space-y-5 text-[15px] leading-7 text-[#687064]">{children}</div>
-          <div className="mt-12 rounded-[1.75rem] border border-[#1b211814] bg-[#f7f9f4] px-6 py-8 text-center sm:px-10">
+          <div className="marketing-card mt-12 rounded-[1.75rem] border border-[#1b211814] bg-[#f7f9f4] px-6 py-8 text-center sm:px-10">
             <h2 className="text-lg font-semibold text-[#1b2118]">Run the same checks on your URL</h2>
             <p className="mt-2 text-sm text-[#687064]">
-              Paste a public homepage into Analyzer for SEO, performance, and accessibility in one
+              Paste a public homepage into Analyzer for search visibility, performance, and accessibility in one
               report.
             </p>
             <Button href="/#analyze" size="md" className="mt-5">

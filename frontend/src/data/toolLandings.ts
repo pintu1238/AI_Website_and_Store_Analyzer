@@ -1,14 +1,14 @@
 import type { ToolLandingContent } from "@/components/marketing/ToolLandingPage";
 
 export const SEO_CHECKER_LANDING: ToolLandingContent = {
-  breadcrumb: "SEO checker",
-  badge: "On-page SEO",
-  title: "Free on-page SEO checker",
+  breadcrumb: "Search visibility checker",
+  badge: "On-page search signals",
+  title: "Free on-page search visibility checker",
   intro:
-    "Audit title tags, meta descriptions, canonicals, robots directives, and heading structure on any public URL. Analyzer surfaces prioritized fixes you can ship in the next sprint — no generic SEO spam scores.",
-  scanTitle: "Audit your on-page SEO now",
+    "Audit title tags, meta descriptions, canonicals, robots directives, and heading structure on any public URL. Analyzer surfaces prioritized fixes you can ship in the next sprint — no generic spam scores.",
+  scanTitle: "Audit your on-page search signals now",
   scanSubtitle: "Paste a homepage or key landing URL. Results include scores, issues, and recommended next steps.",
-  whyTitle: "Why on-page SEO still wins traffic",
+  whyTitle: "Why on-page search signals still win traffic",
   whyParagraphs: [
     "Search engines still lean on crawlable HTML: titles, descriptions, canonical tags, and a logical heading outline tell them what each page is about. Small mistakes — duplicate titles, missing descriptions, or blocked pages — compound across an entire site.",
     "Analyzer fetches the public HTML your visitors see, checks the signals that matter for discovery, and ranks issues so your team fixes high-impact metadata and structure before chasing long-tail tweaks.",
@@ -37,12 +37,12 @@ export const SEO_CHECKER_LANDING: ToolLandingContent = {
       body: "H1–H3 hierarchy and keyword placement without stuffing or skipped levels.",
     },
   ],
-  interpretTitle: "How to read your SEO results",
+  interpretTitle: "How to read your search visibility results",
   interpretParagraphs: [
     "Each scan produces category scores plus a short list of findings with severity. Start with blockers (noindex on production, missing titles) before polish items like description length.",
     "Save the site in your dashboard to compare scores after deploys. For Shopify storefronts, pair this with the conversion checklist scan to cover merchandising and trust blocks too.",
   ],
-  faqTitle: "SEO checker FAQ",
+  faqTitle: "Search visibility checker FAQ",
   faqs: [
     {
       question: "Do I need to install anything on my site?",
@@ -67,17 +67,17 @@ export const SEO_CHECKER_LANDING: ToolLandingContent = {
     {
       question: "Is JavaScript rendering supported?",
       answer:
-        "V1 analyzes the HTML returned on the first fetch. For heavy client-rendered apps, use the JavaScript SEO audit tool and verify critical metadata in server-rendered HTML.",
+        "V1 analyzes the HTML returned on the first fetch. For heavy client-rendered apps, use the JavaScript crawl audit tool and verify critical metadata in server-rendered HTML.",
     },
   ],
-  relatedTitle: "Related SEO guides",
+  relatedTitle: "Related search readiness guides",
   relatedSlugs: [
     "technical-seo-audit-checklist",
     "title-meta-length-2026",
     "canonical-urls-duplicate-content",
     "accessibility-fixes-that-ship",
   ],
-  ctaTitle: "Run a free on-page SEO audit",
+  ctaTitle: "Run a free on-page search visibility audit",
   ctaBody: "Paste your URL — signup is free and keeps history so you can prove fixes moved the score.",
 };
 
@@ -315,17 +315,17 @@ export const UI_UX_REVIEW_LANDING: ToolLandingContent = {
 };
 
 export const PRE_DEPLOY_SEO_LANDING: ToolLandingContent = {
-  breadcrumb: "Pre-deployment SEO",
+  breadcrumb: "Pre-deployment search check",
   badge: "Release gate",
-  title: "Pre-deployment SEO check",
+  title: "Pre-deployment search visibility check",
   intro:
     "Catch robots.txt leaks, staging noindex mistakes, broken canonicals, and sitemap gaps before traffic hits production. Treat every release like a checklist, not a panic search console review.",
   scanTitle: "Gate your next release",
   scanSubtitle: "Point at staging or pre-prod only when it is intentionally public for QA.",
-  whyTitle: "Launch week SEO failures are expensive",
+  whyTitle: "Launch week indexation failures are expensive",
   whyParagraphs: [
     "A single noindex on production, an accidental disallow, or a missing canonical on a new template can suppress entire sections from search for weeks.",
-    "Run this check after build, before DNS cutover. Analyzer highlights release-risk metadata so engineering and SEO share the same pass/fail list.",
+    "Run this check after build, before DNS cutover. Analyzer highlights release-risk metadata so engineering and growth share the same pass/fail list.",
   ],
   factorsTitle: "Pre-launch checks",
   factorSet: "predeploy",
@@ -387,24 +387,24 @@ export const PRE_DEPLOY_SEO_LANDING: ToolLandingContent = {
     "title-meta-length-2026",
     "core-web-vitals-for-product-teams",
   ],
-  ctaTitle: "Run a pre-launch SEO gate",
+  ctaTitle: "Run a pre-launch search gate",
   ctaBody: "One URL, one checklist — ship without surprise deindexing.",
 };
 
 export const JS_SEO_LANDING: ToolLandingContent = {
-  breadcrumb: "JavaScript SEO audit",
+  breadcrumb: "JavaScript crawl audit",
   badge: "Modern stacks",
-  title: "JavaScript SEO audit tool",
+  title: "JavaScript crawl audit tool",
   intro:
     "Single-page apps and hybrid frameworks can hide titles, links, and body copy from crawlers. Compare what Analyzer receives in the initial HTML against what users need indexed.",
   scanTitle: "Audit JS rendering risk",
   scanSubtitle: "Ideal for React, Next.js, Vue, and Shopify headless storefronts.",
   whyTitle: "Crawlers still start with HTML",
   whyParagraphs: [
-    "If critical content loads only after hydration, search engines may see an empty shell. That hurts category pages, blogs, and programmatic SEO routes.",
-    "This audit flags thin initial HTML, missing internal links, and metadata that only appears client-side — so you can move SEO-critical fields into server render.",
+    "If critical content loads only after hydration, search engines may see an empty shell. That hurts category pages, blogs, and programmatic landing routes.",
+    "This audit flags thin initial HTML, missing internal links, and metadata that only appears client-side — so you can move search-critical fields into server render.",
   ],
-  factorsTitle: "JavaScript SEO factors",
+  factorsTitle: "JavaScript crawl factors",
   factorSet: "jsseo",
   factors: [
     {
@@ -428,12 +428,12 @@ export const JS_SEO_LANDING: ToolLandingContent = {
       body: "Title, description, and canonical available without waiting on JS.",
     },
   ],
-  interpretTitle: "Fixing JS SEO issues",
+  interpretTitle: "Fixing JavaScript crawl issues",
   interpretParagraphs: [
     "Move titles, descriptions, and primary body copy into SSR or SSG. Defer non-essential widgets after paint, not before metadata renders.",
-    "Re-scan after deploy and compare HTML source view to Analyzer findings. Pair with the on-page SEO checker for metadata length validation.",
+    "Re-scan after deploy and compare HTML source view to Analyzer findings. Pair with the on-page search visibility checker for metadata length validation.",
   ],
-  faqTitle: "JavaScript SEO FAQ",
+  faqTitle: "JavaScript crawl FAQ",
   faqs: [
     {
       question: "Do you execute JavaScript like Google?",
@@ -450,20 +450,20 @@ export const JS_SEO_LANDING: ToolLandingContent = {
     },
     {
       question: "Can this fix hydration for me?",
-      answer: "No — it lists risks. Engineering moves SEO fields into server render and fixes link components.",
+      answer: "No — it lists risks. Engineering moves search metadata fields into server render and fixes link components.",
     },
     {
       question: "How often should SPAs rescan?",
       answer: "After routing changes, new lazy routes, or marketing pages built as client-only components.",
     },
   ],
-  relatedTitle: "Technical SEO for apps",
+  relatedTitle: "Technical search readiness for apps",
   relatedSlugs: [
     "technical-seo-audit-checklist",
     "canonical-urls-duplicate-content",
     "title-meta-length-2026",
     "lcp-optimization-guide",
   ],
-  ctaTitle: "Audit JavaScript SEO risk",
+  ctaTitle: "Audit JavaScript crawl risk",
   ctaBody: "Paste your app URL — see what crawlers get before hydration.",
 };

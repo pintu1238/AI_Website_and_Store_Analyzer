@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import { IconCheck, IconStorage } from "@/components/icons/UiIcons";
 import { Container } from "@/components/layout/Container";
+import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { Button } from "@/components/ui/Button";
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
@@ -67,27 +69,20 @@ const clearSteps = [
 
 function CheckIcon() {
   return (
-    <span className="mt-[3px] inline-flex h-4 w-4 shrink-0 items-center justify-center text-[#6b8f12]" aria-hidden>
-      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-        <path d="M3 8.5 6.2 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <span className="mt-[3px] inline-flex text-[#6b8f12]" aria-hidden>
+      <IconCheck />
     </span>
   );
 }
 
 function StorageIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" aria-hidden>
-      <rect x="4" y="5" width="16" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.75" />
-      <path d="M8 10h8M8 14h5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-    </svg>
-  );
+  return <IconStorage />;
 }
 
 export default function CookiesPage() {
   return (
     <>
-      <section className="hero-mesh overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
+      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
         <Container className="text-center">
           <p className="inline-flex items-center rounded-full border border-[#1b211814] bg-white px-3 py-1 text-xs font-medium text-[#687064]">
             Cookies &amp; browser storage
@@ -240,31 +235,10 @@ export default function CookiesPage() {
         </Container>
       </section>
 
-      <section className="pb-20">
-        <Container>
-          <div className="rounded-[2rem] bg-[#1b2118] px-8 py-12 text-center text-white sm:px-12">
-            <h2 className="text-3xl font-semibold tracking-tight">Ready to run an audit?</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-white/70 sm:text-base">
-              Paste a public URL, get scored categories, and save reports in your workspace.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button href="/#analyze" size="lg">
-                Analyze website →
-              </Button>
-              <Button href={ROUTES.login} variant="secondary" size="lg" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
-                Sign in
-              </Button>
-            </div>
-            <p className="mt-6 text-sm text-white/60">
-              More detail in our{" "}
-              <Link href={ROUTES.privacy} className="underline decoration-[#505b3b] underline-offset-4">
-                Privacy policy
-              </Link>
-              .
-            </p>
-          </div>
-        </Container>
-      </section>
+      <MarketingAuditCta
+        title="Ready to run an audit?"
+        description="Paste a public URL, get scored categories, and save reports in your workspace."
+      />
     </>
   );
 }

@@ -19,7 +19,7 @@ export default function VitalsPost() {
       </p>
       <p>
         The usual wins are image dimensions, fewer blocking scripts, and stable header and hero
-        slots. Analyzer surfaces those as performance issues next to SEO and accessibility so one
+        slots. Analyzer surfaces those as performance issues next to search visibility and accessibility so one
         sprint can cover more than speed alone.
       </p>
       <p>

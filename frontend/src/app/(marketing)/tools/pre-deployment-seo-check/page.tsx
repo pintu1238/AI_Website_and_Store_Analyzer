@@ -4,7 +4,7 @@ import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
 import { PRE_DEPLOY_SEO_LANDING } from "@/data/toolLandings";
 
 export const metadata: Metadata = {
-  title: "Pre-deployment SEO check | Analyzer",
+  title: "Pre-deployment search check | Analyzer",
   description: "Catch robots, canonical, and metadata regressions before launch.",
 };
 

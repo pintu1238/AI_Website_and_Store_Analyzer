@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { BLOG_POSTS, blogPostHref } from "@/data/blogPosts";
 import { ROUTES } from "@/constants/routes";
 
+import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
+
 import { FaqAccordion } from "./FaqAccordion";
 import { HeroScanForm } from "./HeroScanForm";
 import { ToolBreadcrumbs } from "./ToolBreadcrumbs";
@@ -45,8 +47,12 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
 
   return (
     <div>
-      <section className="hero-mesh pb-14 pt-12 sm:pb-16 sm:pt-16">
-        <Container className="max-w-4xl">
+      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-14 pt-12 sm:pb-16 sm:pt-16">
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <div className="hero-orb hero-orb-1" />
+          <div className="hero-orb hero-orb-2" />
+        </div>
+        <Container className="relative z-10 max-w-4xl">
           <ToolBreadcrumbs current={content.breadcrumb} />
           <p className="mt-6 inline-flex items-center rounded-full border border-[#1b211814] bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#637a1c]">
             {content.badge}
@@ -83,7 +89,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
             {content.factors.map((factor, index) => (
               <article
                 key={factor.key}
-                className="rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm transition hover:shadow-[0_12px_36px_rgba(27,33,24,0.07)]"
+                className="marketing-card rounded-3xl border border-[#1b211814] bg-white p-6 shadow-sm transition hover:shadow-[0_12px_36px_rgba(27,33,24,0.07)]"
               >
                 <ToolFactorIcon set={content.factorSet} factor={factor.key} styleIndex={index} />
                 <h3 className="mt-4 text-lg font-semibold text-[#1b2118]">{factor.title}</h3>
@@ -127,7 +133,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
               <Link
                 key={post.slug}
                 href={blogPostHref(post.slug)}
-                className="rounded-3xl border border-[#1b211814] bg-[#f7f9f4] p-6 transition hover:border-[#505b3b]/40 hover:bg-white hover:shadow-md"
+                className="marketing-card rounded-3xl border border-[#1b211814] bg-[#f7f9f4] p-6 transition hover:border-[#505b3b]/40 hover:bg-white hover:shadow-md"
               >
                 <p className="text-xs font-medium uppercase tracking-wide text-[#637a1c]">{post.category}</p>
                 <h3 className="mt-2 text-lg font-semibold text-[#1b2118]">{post.title}</h3>
@@ -139,15 +145,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-[#1b2118] py-14 text-[#f7f9f4] sm:py-16">
-        <Container className="max-w-3xl text-center">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{content.ctaTitle}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#c8f542]/90">{content.ctaBody}</p>
-          <div className="mx-auto mt-8 max-w-xl">
-            <HeroScanForm compact />
-          </div>
-        </Container>
-      </section>
+      <MarketingAuditCta title={content.ctaTitle} description={content.ctaBody} />
     </div>
   );
 }

@@ -1,54 +1,54 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { APP_NAME } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
+export const BRAND_LOGO_PATH = "/images/ai-analyzer-logo.png";
+
+/** Intrinsic size after trim (see `public/images/ai-analyzer-logo.png`). */
+const LOGO_WIDTH = 946;
+const LOGO_HEIGHT = 265;
+
 type BrandLogoProps = {
   href?: string;
+  /** @deprecated Use `size` instead. */
   compact?: boolean;
   inverted?: boolean;
   tagline?: boolean;
+  size?: "header" | "footer" | "compact";
 };
 
 export function BrandLogo({
   href = ROUTES.home,
   compact = false,
-  inverted = false,
-  tagline = true,
+  size,
 }: BrandLogoProps) {
+  const resolved = size ?? (compact ? "compact" : "header");
+
+  const heightClass = {
+    header: "h-[36px] w-auto sm:h-[42px]",
+    footer: "h-[46px] w-auto sm:h-[52px]",
+    compact: "h-[30px] w-auto sm:h-[34px]",
+  }[resolved];
+
   return (
-    <Link href={href} className="flex items-center gap-2.5">
-      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#505b3b] text-[#f7f9f4]">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-          <rect x="4" y="4" width="7" height="7" rx="1.6" />
-          <rect x="13" y="4" width="7" height="7" rx="1.6" opacity="0.7" />
-          <rect x="4" y="13" width="7" height="7" rx="1.6" opacity="0.7" />
-          <rect x="13" y="13" width="7" height="7" rx="1.6" />
-        </svg>
-      </span>
-      {!compact && (
-        <span className="leading-tight">
-          <span
-            className={cn(
-              "block text-sm font-semibold tracking-tight",
-              inverted ? "text-white" : "text-[#1b2118]",
-            )}
-          >
-            Analyzer
-          </span>
-          {tagline && (
-            <span
-              className={cn(
-                "block text-[9px] font-medium uppercase tracking-[0.16em]",
-                inverted ? "text-white/60" : "text-[#687064]",
-              )}
-            >
-              Website intelligence
-            </span>
-          )}
-        </span>
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex shrink-0 items-center transition-opacity hover:opacity-90",
+        resolved === "footer" ? "max-w-[min(100%,22rem)]" : "max-w-[min(100%,18rem)]",
       )}
+    >
+      <Image
+        src={BRAND_LOGO_PATH}
+        alt={APP_NAME}
+        width={LOGO_WIDTH}
+        height={LOGO_HEIGHT}
+        priority={resolved !== "footer"}
+        className={cn(heightClass, "object-contain object-left")}
+      />
       <span className="sr-only">{APP_NAME}</span>
     </Link>
   );

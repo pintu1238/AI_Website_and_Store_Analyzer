@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -17,14 +18,11 @@ type NavbarProps = {
 
 function Chevron({ open }: { open?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      className={cn("h-3.5 w-3.5 transition", open && "rotate-180")}
-      fill="currentColor"
+    <ChevronDown
+      className={cn("h-3.5 w-3.5 shrink-0 transition", open && "rotate-180")}
+      strokeWidth={2.5}
       aria-hidden
-    >
-      <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.58l3.3-3.28a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.42Z" />
-    </svg>
+    />
   );
 }
 
@@ -79,8 +77,8 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#1b211814] bg-white/90 backdrop-blur-md">
-      <Container className="flex h-[4.25rem] items-center justify-between gap-4" size="wide">
-        <BrandLogo />
+      <Container className="flex min-h-[4.25rem] items-center justify-between gap-4 py-2.5" size="wide">
+        <BrandLogo size="header" />
 
         {variant === "marketing" ? (
           <>
@@ -189,13 +187,9 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               onClick={() => setOpen((value) => !value)}
             >
               {open ? (
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
+                <X className="h-5 w-5" strokeWidth={2} aria-hidden />
               ) : (
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
+                <Menu className="h-5 w-5" strokeWidth={2} aria-hidden />
               )}
             </button>
           </>

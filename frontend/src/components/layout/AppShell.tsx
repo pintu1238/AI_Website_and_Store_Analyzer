@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { SiteMotion } from "@/components/motion/SiteMotion";
 import { APP_NAV_ITEMS } from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
@@ -87,7 +88,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
       >
         <div className="mx-auto flex w-full max-w-[92rem] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
           <div className="flex shrink-0 items-center sm:pr-2">
-            <BrandLogo href={ROUTES.dashboard} tagline={false} />
+            <BrandLogo href={ROUTES.dashboard} size="compact" />
           </div>
 
           <nav
@@ -158,17 +159,19 @@ export function AppShell({ children, title, description }: AppShellProps) {
             "dashboard-canvas",
         )}
       >
-        {showPageHeading && (
-          <div className="mb-6">
-            <h1 className="text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.1rem]">
-              {title}
-            </h1>
-            {description && (
-              <p className="mt-1 text-sm text-[#687064]">{description}</p>
-            )}
-          </div>
-        )}
-        {children}
+        <SiteMotion variant="app">
+          {showPageHeading && (
+            <div className="mb-6">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.1rem]">
+                {title}
+              </h1>
+              {description && (
+                <p className="mt-1 text-sm text-[#687064]">{description}</p>
+              )}
+            </div>
+          )}
+          {children}
+        </SiteMotion>
       </main>
     </div>
   );
