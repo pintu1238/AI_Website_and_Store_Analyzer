@@ -13,6 +13,8 @@ if str(SRC) not in sys.path:
 from config.settings import get_settings  # noqa: E402
 from db.base import Base  # noqa: E402
 from modules.auth import models as auth_models  # noqa: F401,E402
+from modules.audits import models as audit_models  # noqa: F401,E402
+from modules.websites import models as website_models  # noqa: F401,E402
 
 config = context.config
 if config.config_file_name is not None:

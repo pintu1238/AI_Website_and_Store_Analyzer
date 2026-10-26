@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
-import { loginUser } from "@/api/auth";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts/AuthLayout";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +24,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await loginUser({ email, password });
+      await login({ email, password });
       router.push(ROUTES.dashboard);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
@@ -33,42 +36,41 @@ export default function LoginPage() {
   return (
     <AuthLayout title="Welcome back" subtitle="Login to your analyzer account.">
       <form onSubmit={onSubmit} className="space-y-4">
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-zinc-700">Email</span>
-          <input
-            required
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500"
-          />
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-zinc-700">Password</span>
-          <input
-            required
-            type="password"
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500"
-          />
-        </label>
+        <Input
+          label="Email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Input
+          label="Password"
+          type="password"
+          minLength={8}
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <div className="text-right">
+          <Link
+            href={ROUTES.forgotPassword}
+            className="text-sm font-medium text-[var(--primary)] hover:underline"
+          >
+            Forgot password?
+          </Link>
+        </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-zinc-900 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
-        >
+        <Button type="submit" disabled={loading} className="w-full">
           {loading ? "Signing in..." : "Login"}
-        </button>
+        </Button>
       </form>
 
-      <p className="mt-4 text-sm text-zinc-600">
+      <p className="mt-4 text-sm text-[var(--muted)]">
         New here?{" "}
-        <Link href={ROUTES.signup} className="font-medium text-zinc-900">
+        <Link href={ROUTES.signup} className="font-medium text-[var(--foreground)]">
           Create account
         </Link>
       </p>

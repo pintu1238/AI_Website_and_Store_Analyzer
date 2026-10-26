@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FormEvent, useState, Suspense } from "react";
 
-import { registerUser } from "@/api/auth";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts/AuthLayout";
 
-export default function SignupPage() {
+function SignupForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { register } = useAuth();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,12 +26,13 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      await registerUser({
+      await register({
         full_name: fullName,
         email,
         password,
       });
-      router.push(ROUTES.dashboard);
+      const next = searchParams.get("next");
+      router.push(next ?? ROUTES.dashboard);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Signup failed");
     } finally {
@@ -36,59 +41,54 @@ export default function SignupPage() {
   }
 
   return (
-    <AuthLayout
-      title="Create account"
-      subtitle="Register to start analyzing websites."
-    >
+    <AuthLayout title="Create account" subtitle="Register to start analyzing websites.">
       <form onSubmit={onSubmit} className="space-y-4">
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-zinc-700">Full name</span>
-          <input
-            required
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            className="h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500"
-          />
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-zinc-700">Email</span>
-          <input
-            required
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500"
-          />
-        </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-zinc-700">Password</span>
-          <input
-            required
-            type="password"
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500"
-          />
-        </label>
+        <Input
+          label="Full name"
+          required
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+        />
+        <Input
+          label="Email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Input
+          label="Password"
+          type="password"
+          minLength={8}
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <p className="text-xs text-[var(--muted)]">
+          Password must include at least one letter and one number.
+        </p>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-zinc-900 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
-        >
+        <Button type="submit" disabled={loading} className="w-full">
           {loading ? "Creating account..." : "Sign up"}
-        </button>
+        </Button>
       </form>
 
-      <p className="mt-4 text-sm text-zinc-600">
+      <p className="mt-4 text-sm text-[var(--muted)]">
         Already have an account?{" "}
-        <Link href={ROUTES.login} className="font-medium text-zinc-900">
+        <Link href={ROUTES.login} className="font-medium text-[var(--foreground)]">
           Login
         </Link>
       </p>
     </AuthLayout>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-[var(--muted)]">Loading…</div>}>
+      <SignupForm />
+    </Suspense>
   );
 }

@@ -1,32 +1,125 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from db.session import get_db
+from middlewares.login_rate_limit import _client_key, record_login_attempt
 from modules.auth.dependencies import get_current_user
 from modules.auth.models import User
 from modules.auth.schemas import (
     AuthResponse,
     LoginRequest,
+    LogoutRequest,
+    RefreshRequest,
     RegisterRequest,
     UserResponse,
 )
-from modules.auth.service import authenticate_user, issue_auth_token, register_user
+from modules.auth.service import authenticate_user, get_user_by_id, register_user
+from modules.auth.session_service import (
+    create_user_session,
+    get_active_session_by_refresh_token,
+    revoke_refresh_session,
+    rotate_refresh_session,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+def _request_meta(request: Request) -> tuple[str | None, str | None]:
+    user_agent = request.headers.get("user-agent")
+    ip_address = _client_key(request)
+    return user_agent, ip_address
+
+
+def _auth_response(
+    db: Session,
+    user: User,
+    request: Request,
+) -> AuthResponse:
+    user_agent, ip_address = _request_meta(request)
+    access_token, refresh_token = create_user_session(
+        db,
+        user=user,
+        user_agent=user_agent,
+        ip_address=ip_address,
+    )
+    return AuthResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        user=UserResponse.model_validate(user),
+    )
+
+
 @router.post("/register", response_model=AuthResponse, status_code=201)
-def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> AuthResponse:
+def register(
+    payload: RegisterRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> AuthResponse:
     user = register_user(db, payload)
-    token = issue_auth_token(user)
-    return AuthResponse(access_token=token, user=UserResponse.model_validate(user))
+    return _auth_response(db, user, request)
 
 
 @router.post("/login", response_model=AuthResponse)
-def login(payload: LoginRequest, db: Session = Depends(get_db)) -> AuthResponse:
-    user = authenticate_user(db, payload)
-    token = issue_auth_token(user)
-    return AuthResponse(access_token=token, user=UserResponse.model_validate(user))
+def login(
+    payload: LoginRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> AuthResponse:
+    client_key = _client_key(request)
+    try:
+        user = authenticate_user(db, payload)
+    except HTTPException as exc:
+        if exc.status_code == status.HTTP_401_UNAUTHORIZED:
+            record_login_attempt(client_key, success=False)
+        raise
+
+    record_login_attempt(client_key, success=True)
+    return _auth_response(db, user, request)
+
+
+@router.post("/refresh", response_model=AuthResponse)
+def refresh(
+    payload: RefreshRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> AuthResponse:
+    session = get_active_session_by_refresh_token(db, payload.refresh_token)
+    if session is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired refresh token",
+        )
+
+    user = get_user_by_id(db, session.user_id)
+    if user is None or not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found or inactive",
+        )
+
+    user_agent, ip_address = _request_meta(request)
+    access_token, new_refresh_token = rotate_refresh_session(
+        db,
+        current_session=session,
+        user=user,
+        user_agent=user_agent,
+        ip_address=ip_address,
+    )
+    return AuthResponse(
+        access_token=access_token,
+        refresh_token=new_refresh_token,
+        user=UserResponse.model_validate(user),
+    )
+
+
+@router.post("/logout", status_code=204)
+def logout(payload: LogoutRequest, db: Session = Depends(get_db)) -> None:
+    revoked = revoke_refresh_session(db, payload.refresh_token)
+    if not revoked:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Refresh token not found or already revoked",
+        )
 
 
 @router.get("/me", response_model=UserResponse)

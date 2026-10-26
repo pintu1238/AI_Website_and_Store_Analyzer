@@ -9,6 +9,14 @@ from jose import JWTError, jwt
 from config.settings import get_settings
 from constants.auth import ACCESS_TOKEN_TYPE
 
+# Re-export for auth module convenience
+__all__ = [
+    "create_access_token",
+    "decode_access_token",
+    "hash_password",
+    "verify_password",
+]
+
 _password_hasher = PasswordHasher()
 
 

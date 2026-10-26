@@ -6,11 +6,7 @@ from sqlalchemy.orm import Session
 
 from modules.auth.models import User
 from modules.auth.schemas import LoginRequest, RegisterRequest
-from utils.security import (
-    create_access_token,
-    hash_password,
-    verify_password,
-)
+from utils.security import hash_password, verify_password
 
 
 def get_user_by_email(db: Session, email: str) -> User | None:
@@ -56,7 +52,3 @@ def authenticate_user(db: Session, payload: LoginRequest) -> User:
             detail="Account is inactive",
         )
     return user
-
-
-def issue_auth_token(user: User) -> str:
-    return create_access_token(user_id=user.id, email=user.email)

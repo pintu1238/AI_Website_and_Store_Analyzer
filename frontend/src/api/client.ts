@@ -1,4 +1,5 @@
-import { ACCESS_TOKEN_KEY } from "@/constants/app";
+import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "@/constants/app";
+import { parseApiErrorBody } from "@/utils/apiError";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -19,16 +20,58 @@ export function clearAccessToken(): void {
   window.localStorage.removeItem(ACCESS_TOKEN_KEY);
 }
 
-type ApiFetchOptions = RequestInit & {
+export function setRefreshToken(token: string): void {
+  window.localStorage.setItem(REFRESH_TOKEN_KEY, token);
+}
+
+export function getRefreshToken(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(REFRESH_TOKEN_KEY);
+}
+
+export function clearRefreshToken(): void {
+  window.localStorage.removeItem(REFRESH_TOKEN_KEY);
+}
+
+export function clearAuthTokens(): void {
+  clearAccessToken();
+  clearRefreshToken();
+}
+
+type TokenRefreshHandler = () => Promise<boolean>;
+
+let tokenRefreshHandler: TokenRefreshHandler | null = null;
+let refreshInFlight: Promise<boolean> | null = null;
+
+export function registerTokenRefresh(handler: TokenRefreshHandler): void {
+  tokenRefreshHandler = handler;
+}
+
+async function runTokenRefresh(): Promise<boolean> {
+  if (!tokenRefreshHandler) {
+    return false;
+  }
+  if (!refreshInFlight) {
+    refreshInFlight = tokenRefreshHandler().finally(() => {
+      refreshInFlight = null;
+    });
+  }
+  return refreshInFlight;
+}
+
+export type ApiFetchOptions = RequestInit & {
   auth?: boolean;
+  skipRefreshRetry?: boolean;
 };
 
-export async function apiFetch<T>(
+async function requestOnce<T>(
   path: string,
-  options: ApiFetchOptions = {},
-): Promise<T> {
+  options: ApiFetchOptions,
+): Promise<Response> {
   const headers = new Headers(options.headers);
-  headers.set("Content-Type", "application/json");
+  if (!headers.has("Content-Type") && options.body) {
+    headers.set("Content-Type", "application/json");
+  }
 
   if (options.auth) {
     const token = getAccessToken();
@@ -37,21 +80,46 @@ export async function apiFetch<T>(
     }
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
+  return fetch(`${API_URL}${path}`, {
     ...options,
     headers,
     cache: "no-store",
   });
+}
+
+export async function apiFetch<T>(
+  path: string,
+  options: ApiFetchOptions = {},
+): Promise<T> {
+  let response = await requestOnce(path, options);
+
+  if (
+    response.status === 401 &&
+    options.auth &&
+    !options.skipRefreshRetry &&
+    getRefreshToken()
+  ) {
+    const refreshed = await runTokenRefresh();
+    if (refreshed) {
+      response = await requestOnce(path, { ...options, skipRefreshRetry: true });
+    } else {
+      clearAuthTokens();
+    }
+  }
 
   if (!response.ok) {
     let detail = `Request failed with ${response.status}`;
     try {
-      const body = (await response.json()) as { detail?: string };
-      if (body.detail) detail = body.detail;
+      const body: unknown = await response.json();
+      detail = parseApiErrorBody(body, detail);
     } catch {
       // ignore JSON parse errors
     }
     throw new Error(detail);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
   }
 
   return response.json() as Promise<T>;
