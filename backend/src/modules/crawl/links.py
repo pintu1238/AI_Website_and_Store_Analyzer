@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import deque
 from urllib.parse import urldefrag, urljoin, urlparse
 
@@ -9,9 +10,70 @@ from bs4 import BeautifulSoup
 
 from utils.url_validation import UrlSecurityError, validate_public_url
 
+# Shopify themes often embed product handles in JSON without <a href>.
+_PRODUCT_HANDLE = re.compile(
+    r"\"handle\"\s*:\s*\"([a-z0-9][a-z0-9\-]{1,180})\"",
+    re.I,
+)
+_PRODUCT_PATH = re.compile(
+    r"(?:https?:)?//[^\"'\s]+/products/([a-z0-9][a-z0-9\-]*)|"
+    r"[\"']/products/([a-z0-9][a-z0-9\-]*)",
+    re.I,
+)
+_SKIP_HANDLES = {
+    "all",
+    "frontpage",
+    "package-protection",
+    "gift-card",
+    "gift-cards",
+}
+
 
 def _same_host(a: str, b: str) -> bool:
     return a.lower().rstrip(".") == b.lower().rstrip(".")
+
+
+def _normalize_same_host(absolute: str, *, seed_host: str) -> str | None:
+    absolute, _frag = urldefrag(absolute)
+    parsed = urlparse(absolute)
+    if parsed.scheme not in {"http", "https"}:
+        return None
+    if not parsed.hostname or not _same_host(parsed.hostname, seed_host):
+        return None
+    try:
+        normalized, _ = validate_public_url(absolute, resolve_dns=False)
+    except UrlSecurityError:
+        return None
+    return normalized
+
+
+def extract_shopify_product_urls(html: str, base_url: str, *, seed_host: str) -> list[str]:
+    """Build /products/<handle> URLs from embedded Shopify JSON / path strings."""
+    if not html:
+        return []
+    parsed_base = urlparse(base_url)
+    origin = f"{parsed_base.scheme}://{parsed_base.netloc}"
+    found: list[str] = []
+    seen: set[str] = set()
+
+    handles: list[str] = []
+    for match in _PRODUCT_HANDLE.finditer(html):
+        handle = match.group(1).strip().lower()
+        if handle and handle not in _SKIP_HANDLES:
+            handles.append(handle)
+    for match in _PRODUCT_PATH.finditer(html):
+        handle = (match.group(1) or match.group(2) or "").strip().lower()
+        if handle and handle not in _SKIP_HANDLES:
+            handles.append(handle)
+
+    for handle in handles:
+        absolute = f"{origin}/products/{handle}"
+        normalized = _normalize_same_host(absolute, seed_host=seed_host)
+        if not normalized or normalized in seen:
+            continue
+        seen.add(normalized)
+        found.append(normalized)
+    return found
 
 
 def extract_same_host_links(html: str, base_url: str, *, seed_host: str) -> list[str]:
@@ -28,22 +90,18 @@ def extract_same_host_links(html: str, base_url: str, *, seed_host: str) -> list
             continue
 
         absolute = urljoin(base_url, href)
-        absolute, _frag = urldefrag(absolute)
-        parsed = urlparse(absolute)
-        if parsed.scheme not in {"http", "https"}:
-            continue
-        if not parsed.hostname or not _same_host(parsed.hostname, seed_host):
-            continue
-
-        try:
-            normalized, _ = validate_public_url(absolute, resolve_dns=False)
-        except UrlSecurityError:
-            continue
-
-        if normalized in seen:
+        normalized = _normalize_same_host(absolute, seed_host=seed_host)
+        if not normalized or normalized in seen:
             continue
         seen.add(normalized)
         found.append(normalized)
+
+    # Themes that omit product <a href> still embed handles in page JSON.
+    for product_url in extract_shopify_product_urls(html, base_url, seed_host=seed_host):
+        if product_url in seen:
+            continue
+        seen.add(product_url)
+        found.append(product_url)
 
     return found
 

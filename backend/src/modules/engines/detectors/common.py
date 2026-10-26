@@ -52,15 +52,8 @@ def home_pages(pages: list[AuditPage]) -> list[AuditPage]:
 
 
 def product_pages(pages: list[AuditPage]) -> list[AuditPage]:
-    products = pages_by_type(pages, PAGE_TYPE_PRODUCT)
-    if products:
-        return products
-    # Fallback: any fetched non-cart page with product-like signals later.
-    return [
-        p
-        for p in fetched_pages(pages)
-        if getattr(p, "page_type", PAGE_TYPE_OTHER) != PAGE_TYPE_CART
-    ]
+    """Return only crawled product pages (no home fallback — avoids false PDPs)."""
+    return pages_by_type(pages, PAGE_TYPE_PRODUCT)
 
 
 def cart_pages(pages: list[AuditPage]) -> list[AuditPage]:

@@ -39,16 +39,27 @@ def page_type_priority(url: str) -> int:
 
 
 def prioritize_urls(urls: list[str]) -> list[str]:
-    """Stable sort: cart → product → home → other."""
+    """Stable sort: product → cart → home → other."""
     indexed = list(enumerate(urls))
     indexed.sort(key=lambda item: (page_type_priority(item[1]), item[0]))
     return [url for _i, url in indexed]
 
 
-def shopify_seed_targets(seed_url: str) -> list[str]:
-    """Always-try targets after homepage (cart). Products come from link discovery."""
+def shopify_seed_targets(
+    seed_url: str,
+    *,
+    preferred_product_url: str | None = None,
+) -> list[str]:
+    """Always-try targets after homepage: preferred PDP (if any) + cart."""
     parsed = urlparse(seed_url)
     if not parsed.scheme or not parsed.netloc:
         return []
     origin = f"{parsed.scheme}://{parsed.netloc}"
-    return [f"{origin}/cart"]
+    targets: list[str] = []
+    product = preferred_product_url
+    if product is None and classify_page_type(seed_url) == PAGE_TYPE_PRODUCT:
+        product = seed_url
+    if product and classify_page_type(product) == PAGE_TYPE_PRODUCT:
+        targets.append(product)
+    targets.append(f"{origin}/cart")
+    return targets

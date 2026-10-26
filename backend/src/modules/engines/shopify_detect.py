@@ -13,7 +13,8 @@ from modules.engines.html_utils import page_html
 _SHOPIFY_HTML = re.compile(
     r"cdn\.shopify\.com|shopifycloud\.com|Shopify\.theme|window\.Shopify|"
     r"shopify-section|shopify-payment|myshopify\.com|/cdn/shop/|"
-    r"Shopify\.analytics|shopify\.routes",
+    r"Shopify\.analytics|shopify\.routes|shopify\.exit_interstitial|"
+    r"data-shopify|ShopifyAnalytics|shopify-features",
     re.I,
 )
 _SHOPIFY_HOST = re.compile(r"myshopify\.com|shopify\.com", re.I)

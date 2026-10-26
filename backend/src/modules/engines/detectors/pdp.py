@@ -50,9 +50,12 @@ _COLOR = re.compile(
 )
 _SIZE = re.compile(
     r"size\s*(?:chart|guide|selector|option)|variant[-_ ]?size|"
-    r"select\s+(?:a\s+)?size|\bxs\b|\bs\b|\bm\b|\bl\b|\bxl\b",
+    r"select\s+(?:a\s+)?size|data-option=[\"']Size[\"']|"
+    r"\b(?:xs|s|m|l|xl|xxl)\b(?=[^a-z]|$)",
     re.I,
 )
+# Bare single-letter size tokens are too noisy alone; require size context.
+_SIZE_CONTEXT = re.compile(r"size|variant|option", re.I)
 _COMPARISON = re.compile(
     r"compar(?:e|ison)|vs\.?\s+others|versus|why\s+(?:us|we'|choose\s+us)|"
     r"before\s*(?:&|and|vs)\s*after|ours?\s+vs",
@@ -66,7 +69,9 @@ _HOW_TO = re.compile(
 
 
 def detect_pdp_basics(audit: Audit, pages: list[AuditPage]) -> bool:
-    targets = product_pages(pages) or pages
+    targets = product_pages(pages)
+    if not targets:
+        return False
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
@@ -85,7 +90,9 @@ def detect_pdp_basics(audit: Audit, pages: list[AuditPage]) -> bool:
 
 
 def detect_product_faq(audit: Audit, pages: list[AuditPage]) -> bool:
-    targets = product_pages(pages) or pages
+    targets = product_pages(pages)
+    if not targets:
+        return False
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
@@ -102,7 +109,9 @@ def detect_product_faq(audit: Audit, pages: list[AuditPage]) -> bool:
 
 
 def detect_benefit_bullets(audit: Audit, pages: list[AuditPage]) -> bool:
-    targets = product_pages(pages) or pages
+    targets = product_pages(pages)
+    if not targets:
+        return False
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
@@ -119,7 +128,9 @@ def detect_benefit_bullets(audit: Audit, pages: list[AuditPage]) -> bool:
 
 
 def detect_color_size(audit: Audit, pages: list[AuditPage]) -> bool:
-    targets = product_pages(pages) or pages
+    targets = product_pages(pages)
+    if not targets:
+        return False
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
@@ -131,17 +142,26 @@ def detect_color_size(audit: Audit, pages: list[AuditPage]) -> bool:
             "[name*='Color'],[name*='Colour']"
         )
     )
-    has_size = search_any(_SIZE, text, attrs, html) or bool(
+    has_size_ui = bool(
         soup.select_one(
             "[class*='size-'],[data-option='Size'],[name*='Size'],"
             "[class*='size-selector']"
         )
     )
+    # Avoid bare "S/M/L" hits in random copy — require size context nearby.
+    has_size_text = bool(_SIZE.search(text) or _SIZE.search(attrs)) and bool(
+        _SIZE_CONTEXT.search(text) or _SIZE_CONTEXT.search(attrs) or has_size_ui
+    )
+    has_size = has_size_ui or has_size_text or bool(
+        re.search(r"data-option=[\"']Size[\"']|name=[\"'][^\"']*Size", html, re.I)
+    )
     return bool(has_color and has_size)
 
 
 def detect_comparison(audit: Audit, pages: list[AuditPage]) -> bool:
-    targets = product_pages(pages) or pages
+    targets = product_pages(pages)
+    if not targets:
+        return False
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
@@ -157,7 +177,9 @@ def detect_comparison(audit: Audit, pages: list[AuditPage]) -> bool:
 
 
 def detect_how_to_use(audit: Audit, pages: list[AuditPage]) -> bool:
-    targets = product_pages(pages) or pages
+    targets = product_pages(pages)
+    if not targets:
+        return False
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:

@@ -7,7 +7,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
+        loaders: [
+          {
+            loader: "@tailwindcss/turbopack",
+            options: {
+              // Ensure class scanning stays on the frontend package root (Windows path safety).
+              base: process.cwd(),
+            },
+          },
+        ],
         as: "*.css",
       },
     },

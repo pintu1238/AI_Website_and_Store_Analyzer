@@ -88,13 +88,19 @@ def detect_limited_time_offer(audit: Audit, pages: list[AuditPage]) -> bool:
 
 
 def detect_low_stock(audit: Audit, pages: list[AuditPage]) -> bool:
-    html = join_html(product_pages(pages) or pages)
+    targets = product_pages(pages)
+    if not targets:
+        return False
+    html = join_html(targets)
     _soup, text = soup_and_text(html)
     return bool(_LOW_STOCK.search(text))
 
 
 def detect_qty_discount(audit: Audit, pages: list[AuditPage]) -> bool:
-    html = join_html(product_pages(pages) or pages)
+    targets = product_pages(pages)
+    if not targets:
+        return False
+    html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
         return False
@@ -107,14 +113,17 @@ def detect_qty_discount(audit: Audit, pages: list[AuditPage]) -> bool:
 
 
 def detect_sticky_atc(audit: Audit, pages: list[AuditPage]) -> bool:
-    html = join_html(product_pages(pages) or pages)
+    targets = product_pages(pages)
+    if not targets:
+        return False
+    html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
         return False
     attrs = html_attrs_blob(soup)
     if search_any(_STICKY_ATC, attrs, html):
         return True
-    # Inline style sticky/fixed near an ATC control
+    # Inline style sticky/fixed near an ATC control (not site chrome alone).
     for tag in soup.find_all(True):
         style = str(tag.get("style") or "").lower()
         class_id = " ".join(
@@ -128,9 +137,8 @@ def detect_sticky_atc(audit: Audit, pages: list[AuditPage]) -> bool:
             "position:sticky" in style.replace(" ", "")
             or "position:fixed" in style.replace(" ", "")
             or "sticky" in class_id
-            or "fixed" in class_id
         )
-        if stickyish and (_ATC_LABEL.search(label) or "cart" in class_id):
+        if stickyish and (_ATC_LABEL.search(label) or "add-to-cart" in class_id):
             return True
     return False
 

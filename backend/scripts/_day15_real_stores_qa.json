@@ -1,0 +1,476 @@
+[
+  {
+    "seed": "https://icyfreaks.com/",
+    "origin": "https://icyfreaks.com",
+    "pages": {
+      "home": {
+        "url": "https://icyfreaks.com/",
+        "status": 200,
+        "bytes": 427674,
+        "error": null
+      },
+      "product": {
+        "url": "https://icyfreaks.com/products/ice-freaks-ski-mask",
+        "status": 200,
+        "bytes": 507737,
+        "error": null
+      },
+      "cart": {
+        "url": "https://icyfreaks.com/cart",
+        "status": 200,
+        "bytes": 418872,
+        "error": null
+      }
+    },
+    "pages_used": 3,
+    "shopify_confidence": "medium",
+    "looks_like_shopify": true,
+    "warning_code": null,
+    "overall": 47.62,
+    "present_count": 10,
+    "total": 21,
+    "present": [
+      "announcement_countdown",
+      "benefit_bullets",
+      "cart_layout",
+      "color_size",
+      "comparison",
+      "footer_faq",
+      "payment_logos",
+      "pdp_basics",
+      "product_faq",
+      "sticky_atc"
+    ],
+    "missing": [
+      "limited_time_offer",
+      "low_stock",
+      "qty_discount",
+      "review_videos",
+      "reviews_section",
+      "rating_above_title",
+      "brand_marquee",
+      "trust_benefits",
+      "how_to_use",
+      "related_products",
+      "wishlist"
+    ],
+    "by_code": {
+      "announcement_countdown": true,
+      "limited_time_offer": false,
+      "low_stock": false,
+      "qty_discount": false,
+      "sticky_atc": true,
+      "review_videos": false,
+      "payment_logos": true,
+      "reviews_section": false,
+      "rating_above_title": false,
+      "brand_marquee": false,
+      "trust_benefits": false,
+      "pdp_basics": true,
+      "product_faq": true,
+      "benefit_bullets": true,
+      "color_size": true,
+      "comparison": true,
+      "how_to_use": false,
+      "cart_layout": true,
+      "footer_faq": true,
+      "related_products": false,
+      "wishlist": false
+    }
+  },
+  {
+    "seed": "https://schichtschnee.com/products/jacket",
+    "origin": "https://schichtschnee.com",
+    "pages": {
+      "home": {
+        "url": "https://schichtschnee.com/",
+        "status": 200,
+        "bytes": 380770,
+        "error": null
+      },
+      "product": {
+        "url": "https://schichtschnee.com/products/jacket",
+        "status": 200,
+        "bytes": 588251,
+        "error": null
+      },
+      "cart": {
+        "url": "https://schichtschnee.com/cart",
+        "status": 200,
+        "bytes": 231600,
+        "error": null
+      }
+    },
+    "pages_used": 3,
+    "shopify_confidence": "medium",
+    "looks_like_shopify": true,
+    "warning_code": null,
+    "overall": 47.62,
+    "present_count": 10,
+    "total": 21,
+    "present": [
+      "announcement_countdown",
+      "benefit_bullets",
+      "cart_layout",
+      "color_size",
+      "comparison",
+      "payment_logos",
+      "pdp_basics",
+      "product_faq",
+      "rating_above_title",
+      "sticky_atc"
+    ],
+    "missing": [
+      "limited_time_offer",
+      "low_stock",
+      "qty_discount",
+      "review_videos",
+      "reviews_section",
+      "brand_marquee",
+      "trust_benefits",
+      "how_to_use",
+      "footer_faq",
+      "related_products",
+      "wishlist"
+    ],
+    "by_code": {
+      "announcement_countdown": true,
+      "limited_time_offer": false,
+      "low_stock": false,
+      "qty_discount": false,
+      "sticky_atc": true,
+      "review_videos": false,
+      "payment_logos": true,
+      "reviews_section": false,
+      "rating_above_title": true,
+      "brand_marquee": false,
+      "trust_benefits": false,
+      "pdp_basics": true,
+      "product_faq": true,
+      "benefit_bullets": true,
+      "color_size": true,
+      "comparison": true,
+      "how_to_use": false,
+      "cart_layout": true,
+      "footer_faq": false,
+      "related_products": false,
+      "wishlist": false
+    }
+  },
+  {
+    "seed": "https://monstiesco.com/products/monsties-onesie",
+    "origin": "https://monstiesco.com",
+    "pages": {
+      "home": {
+        "url": "https://monstiesco.com/",
+        "status": 200,
+        "bytes": 371700,
+        "error": null
+      },
+      "product": {
+        "url": "https://monstiesco.com/products/monsties",
+        "status": 200,
+        "bytes": 629359,
+        "error": null
+      },
+      "cart": {
+        "url": "https://monstiesco.com/cart",
+        "status": 200,
+        "bytes": 226080,
+        "error": null
+      }
+    },
+    "pages_used": 3,
+    "shopify_confidence": "medium",
+    "looks_like_shopify": true,
+    "warning_code": null,
+    "overall": 42.86,
+    "present_count": 9,
+    "total": 21,
+    "present": [
+      "announcement_countdown",
+      "benefit_bullets",
+      "cart_layout",
+      "color_size",
+      "comparison",
+      "payment_logos",
+      "pdp_basics",
+      "product_faq",
+      "sticky_atc"
+    ],
+    "missing": [
+      "limited_time_offer",
+      "low_stock",
+      "qty_discount",
+      "review_videos",
+      "reviews_section",
+      "rating_above_title",
+      "brand_marquee",
+      "trust_benefits",
+      "how_to_use",
+      "footer_faq",
+      "related_products",
+      "wishlist"
+    ],
+    "by_code": {
+      "announcement_countdown": true,
+      "limited_time_offer": false,
+      "low_stock": false,
+      "qty_discount": false,
+      "sticky_atc": true,
+      "review_videos": false,
+      "payment_logos": true,
+      "reviews_section": false,
+      "rating_above_title": false,
+      "brand_marquee": false,
+      "trust_benefits": false,
+      "pdp_basics": true,
+      "product_faq": true,
+      "benefit_bullets": true,
+      "color_size": true,
+      "comparison": true,
+      "how_to_use": false,
+      "cart_layout": true,
+      "footer_faq": false,
+      "related_products": false,
+      "wishlist": false
+    }
+  },
+  {
+    "seed": "https://thepookiewear.com/products/pookie-hoodie/",
+    "origin": "https://thepookiewear.com",
+    "pages": {
+      "home": {
+        "url": "https://thepookiewear.com/",
+        "status": 200,
+        "bytes": 397244,
+        "error": null
+      },
+      "product": {
+        "url": "https://thepookiewear.com/products/pookie-hoodie/",
+        "status": 200,
+        "bytes": 522375,
+        "error": null
+      },
+      "cart": {
+        "url": "https://thepookiewear.com/cart",
+        "status": 200,
+        "bytes": 240862,
+        "error": null
+      }
+    },
+    "pages_used": 3,
+    "shopify_confidence": "medium",
+    "looks_like_shopify": true,
+    "warning_code": null,
+    "overall": 47.62,
+    "present_count": 10,
+    "total": 21,
+    "present": [
+      "announcement_countdown",
+      "benefit_bullets",
+      "cart_layout",
+      "color_size",
+      "comparison",
+      "payment_logos",
+      "pdp_basics",
+      "product_faq",
+      "rating_above_title",
+      "sticky_atc"
+    ],
+    "missing": [
+      "limited_time_offer",
+      "low_stock",
+      "qty_discount",
+      "review_videos",
+      "reviews_section",
+      "brand_marquee",
+      "trust_benefits",
+      "how_to_use",
+      "footer_faq",
+      "related_products",
+      "wishlist"
+    ],
+    "by_code": {
+      "announcement_countdown": true,
+      "limited_time_offer": false,
+      "low_stock": false,
+      "qty_discount": false,
+      "sticky_atc": true,
+      "review_videos": false,
+      "payment_logos": true,
+      "reviews_section": false,
+      "rating_above_title": true,
+      "brand_marquee": false,
+      "trust_benefits": false,
+      "pdp_basics": true,
+      "product_faq": true,
+      "benefit_bullets": true,
+      "color_size": true,
+      "comparison": true,
+      "how_to_use": false,
+      "cart_layout": true,
+      "footer_faq": false,
+      "related_products": false,
+      "wishlist": false
+    }
+  },
+  {
+    "seed": "https://palsshred.com/products/handmade-emerald-boucle-pet-hoodie-carrier-soft-dog-cat-pullover-with-pocket-cozy-sling-alternative-for-chihuahua",
+    "origin": "https://palsshred.com",
+    "pages": {
+      "home": {
+        "url": "https://palsshred.com/",
+        "status": 200,
+        "bytes": 91430,
+        "error": null
+      },
+      "product": {
+        "url": "https://palsshred.com/products/handmade-emerald-boucle-pet-hoodie-carrier-soft-dog-cat-pullover-with-pocket-cozy-sling-alternative-for-chihuahua",
+        "status": 200,
+        "bytes": 91430,
+        "error": null
+      },
+      "cart": {
+        "url": "https://palsshred.com/cart",
+        "status": 200,
+        "bytes": 91430,
+        "error": null
+      }
+    },
+    "pages_used": 3,
+    "shopify_confidence": "medium",
+    "looks_like_shopify": true,
+    "warning_code": null,
+    "overall": 14.29,
+    "present_count": 3,
+    "total": 21,
+    "present": [
+      "payment_logos",
+      "review_videos",
+      "sticky_atc"
+    ],
+    "missing": [
+      "announcement_countdown",
+      "limited_time_offer",
+      "low_stock",
+      "qty_discount",
+      "reviews_section",
+      "rating_above_title",
+      "brand_marquee",
+      "trust_benefits",
+      "pdp_basics",
+      "product_faq",
+      "benefit_bullets",
+      "color_size",
+      "comparison",
+      "how_to_use",
+      "cart_layout",
+      "footer_faq",
+      "related_products",
+      "wishlist"
+    ],
+    "by_code": {
+      "announcement_countdown": false,
+      "limited_time_offer": false,
+      "low_stock": false,
+      "qty_discount": false,
+      "sticky_atc": true,
+      "review_videos": true,
+      "payment_logos": true,
+      "reviews_section": false,
+      "rating_above_title": false,
+      "brand_marquee": false,
+      "trust_benefits": false,
+      "pdp_basics": false,
+      "product_faq": false,
+      "benefit_bullets": false,
+      "color_size": false,
+      "comparison": false,
+      "how_to_use": false,
+      "cart_layout": false,
+      "footer_faq": false,
+      "related_products": false,
+      "wishlist": false
+    }
+  },
+  {
+    "seed": "https://undefinedhoodies.com/products/undefined",
+    "origin": "https://undefinedhoodies.com",
+    "pages": {
+      "home": {
+        "url": "https://undefinedhoodies.com/",
+        "status": 200,
+        "bytes": 189631,
+        "error": null
+      },
+      "product": {
+        "url": "https://undefinedhoodies.com/products/undefined",
+        "status": 200,
+        "bytes": 679412,
+        "error": null
+      },
+      "cart": {
+        "url": "https://undefinedhoodies.com/cart",
+        "status": 200,
+        "bytes": 204744,
+        "error": null
+      }
+    },
+    "pages_used": 3,
+    "shopify_confidence": "medium",
+    "looks_like_shopify": true,
+    "warning_code": null,
+    "overall": 61.9,
+    "present_count": 13,
+    "total": 21,
+    "present": [
+      "announcement_countdown",
+      "benefit_bullets",
+      "cart_layout",
+      "color_size",
+      "comparison",
+      "limited_time_offer",
+      "low_stock",
+      "payment_logos",
+      "pdp_basics",
+      "product_faq",
+      "rating_above_title",
+      "reviews_section",
+      "sticky_atc"
+    ],
+    "missing": [
+      "qty_discount",
+      "review_videos",
+      "brand_marquee",
+      "trust_benefits",
+      "how_to_use",
+      "footer_faq",
+      "related_products",
+      "wishlist"
+    ],
+    "by_code": {
+      "announcement_countdown": true,
+      "limited_time_offer": true,
+      "low_stock": true,
+      "qty_discount": false,
+      "sticky_atc": true,
+      "review_videos": false,
+      "payment_logos": true,
+      "reviews_section": true,
+      "rating_above_title": true,
+      "brand_marquee": false,
+      "trust_benefits": false,
+      "pdp_basics": true,
+      "product_faq": true,
+      "benefit_bullets": true,
+      "color_size": true,
+      "comparison": true,
+      "how_to_use": false,
+      "cart_layout": true,
+      "footer_faq": false,
+      "related_products": false,
+      "wishlist": false
+    }
+  }
+]

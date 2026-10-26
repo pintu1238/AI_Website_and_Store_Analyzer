@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
@@ -277,14 +276,17 @@ export default function AuditOverviewClient() {
                     {hasScore ? Number(score).toFixed(0) : "—"}
                   </p>
                   {hasScore ? (
-                    <Link
+                    <Button
                       href={auditCategoryPath(audit.id, category.key)}
-                      className="mt-3 inline-block text-xs font-medium text-[var(--primary)] hover:underline"
+                      variant="primary"
+                      size="sm"
+                      className="mt-4 w-full gap-2"
                     >
-                      Open {category.label} checklist
-                    </Link>
+                      Explore {category.label}
+                      <span aria-hidden="true">→</span>
+                    </Button>
                   ) : (
-                    <span className="mt-3 inline-block text-xs font-medium text-[var(--muted)]">
+                    <span className="mt-4 inline-flex h-9 w-full items-center justify-center rounded-full border border-dashed border-[var(--border)] text-xs font-medium text-[var(--muted)]">
                       Checklist pending
                     </span>
                   )}
@@ -380,17 +382,20 @@ export default function AuditOverviewClient() {
             {AUDIT_CATEGORIES.map((category) => {
               const scored = categoryScores[category.key] != null;
               return scored ? (
-                <Link
+                <Button
                   key={category.key}
                   href={auditCategoryPath(audit.id, category.key)}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs text-[var(--primary)] hover:underline"
+                  variant="secondary"
+                  size="sm"
+                  className="gap-1.5"
                 >
                   {category.label}
-                </Link>
+                  <span aria-hidden="true">→</span>
+                </Button>
               ) : (
                 <span
                   key={category.key}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs text-[var(--muted)]"
+                  className="inline-flex h-9 items-center rounded-full border border-dashed border-[var(--border)] px-4 text-sm text-[var(--muted)]"
                 >
                   {category.label}
                 </span>

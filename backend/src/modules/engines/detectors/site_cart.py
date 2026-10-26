@@ -16,7 +16,8 @@ from modules.engines.detectors.common import (
 )
 
 _CART_QTY = re.compile(
-    r"quantity|qty|cart[-_ ]?quantity|update\s+cart|\bminus\b|\bplus\b",
+    r"quantity|qty|cart[-_ ]?quantity|update\s+cart|\bminus\b|\bplus\b|"
+    r"name=[\"']updates|updates\[\]|cart-qty|js-qty",
     re.I,
 )
 _CART_SUBTOTAL = re.compile(
@@ -25,6 +26,11 @@ _CART_SUBTOTAL = re.compile(
 )
 _CART_CHECKOUT = re.compile(
     r"check\s*out|checkout|proceed\s+to\s+checkout|buy\s+it\s+now",
+    re.I,
+)
+_EMPTY_CART = re.compile(
+    r"cart\s+is\s+empty|empty[-_ ]?cart|your\s+bag\s+is\s+empty|"
+    r"no\s+items?\s+in\s+(?:your\s+)?cart",
     re.I,
 )
 _FOOTER_FAQ = re.compile(
@@ -54,13 +60,27 @@ def detect_cart_layout(audit: Audit, pages: list[AuditPage]) -> bool:
     if not soup:
         return False
     attrs = html_attrs_blob(soup)
-    has_qty = search_any(_CART_QTY, text, attrs)
-    has_subtotal = search_any(_CART_SUBTOTAL, text, attrs)
-    has_checkout = search_any(_CART_CHECKOUT, text, attrs)
+    has_qty = search_any(_CART_QTY, text, attrs, html) or bool(
+        soup.select_one(
+            "input[name^='updates'],input[name*='quantity'],"
+            "[class*='quantity'],[class*='cart-qty'],[data-quantity]"
+        )
+    )
+    has_subtotal = search_any(_CART_SUBTOTAL, text, attrs, html)
+    has_checkout = search_any(_CART_CHECKOUT, text, attrs, html) or bool(
+        soup.select_one("button[name='checkout'],input[name='checkout'],[href*='/checkout']")
+    )
     has_line_item = bool(
         re.search(r"/products/|cart[-_ ]?item|line[-_ ]?item|cart__product", html, re.I)
     ) or bool(soup.select_one("[class*='cart-item'],[class*='line-item']"))
-    return bool(has_qty and has_subtotal and has_checkout and has_line_item)
+    empty_state = bool(_EMPTY_CART.search(text) or _EMPTY_CART.search(attrs) or _EMPTY_CART.search(html))
+    # Full layout when cart has items.
+    if has_qty and has_subtotal and has_checkout and has_line_item:
+        return True
+    # Empty carts still expose checkout chrome + empty-state copy.
+    if empty_state and has_checkout and (has_subtotal or has_qty or has_line_item):
+        return True
+    return False
 
 
 def detect_footer_faq(audit: Audit, pages: list[AuditPage]) -> bool:

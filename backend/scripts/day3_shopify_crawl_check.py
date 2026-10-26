@@ -61,10 +61,10 @@ def main() -> None:
     ]
     ordered = prioritize_urls(mixed)
     types = [classify_page_type(u) for u in ordered]
-    # cart first, then products, then other
-    assert types[0] == PAGE_TYPE_CART, types
-    assert PAGE_TYPE_PRODUCT in types[1:3], types
-    assert types.index(PAGE_TYPE_CART) < types.index(PAGE_TYPE_PRODUCT)
+    # product first, then cart, then other
+    assert types[0] == PAGE_TYPE_PRODUCT, types
+    assert PAGE_TYPE_CART in types[:3], types
+    assert types.index(PAGE_TYPE_PRODUCT) < types.index(PAGE_TYPE_CART)
     assert max(i for i, t in enumerate(types) if t == PAGE_TYPE_PRODUCT) < types.index(
         PAGE_TYPE_OTHER
     )
@@ -94,13 +94,16 @@ def main() -> None:
         queue=queue,
         max_seen=50,
         disallows=[],
+        product_candidates=0,
+        max_product_candidates=6,
     )
     queued_urls = [u for u, _d in queue]
     queued_types = [classify_page_type(u) for u in queued_urls]
     assert PAGE_TYPE_CART in queued_types, queued_urls
     assert PAGE_TYPE_PRODUCT in queued_types, queued_urls
-    assert queued_types.index(PAGE_TYPE_CART) < queued_types.index(PAGE_TYPE_OTHER)
-    assert queued_types.index(PAGE_TYPE_PRODUCT) < queued_types.index(PAGE_TYPE_OTHER)
+    # Checklist crawl skips blogs/about — only cart + product priority links.
+    assert PAGE_TYPE_OTHER not in queued_types, queued_urls
+    assert queued_types.index(PAGE_TYPE_PRODUCT) < queued_types.index(PAGE_TYPE_CART)
 
     from modules.crawl.service import _ensure_shopify_targets  # noqa: E402
 
@@ -112,9 +115,11 @@ def main() -> None:
         queue=queue2,
         max_seen=50,
         disallows=[],
+        preferred_product_url="https://shop.example.com/products/demo-mug",
     )
-    assert added >= 1
-    assert classify_page_type(queue2[0][0]) == PAGE_TYPE_CART
+    assert added >= 2
+    assert classify_page_type(queue2[0][0]) == PAGE_TYPE_PRODUCT
+    assert any(classify_page_type(u) == PAGE_TYPE_CART for u, _ in queue2)
 
     print(
         "day3 shopify crawl OK",

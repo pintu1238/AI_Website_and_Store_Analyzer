@@ -5,7 +5,7 @@ from __future__ import annotations
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
-from modules.crawl.fetch import fetch_url
+from modules.crawl.fetch import CrawlSession, fetch_url
 from utils.url_validation import UrlSecurityError, validate_public_url
 
 
@@ -58,6 +58,7 @@ def discover_sitemap_urls(
     seed_host: str,
     max_urls: int,
     robots_text: str | None = None,
+    session: CrawlSession | None = None,
 ) -> list[str]:
     """
     Collect same-host URLs from robots Sitemap: entries and /sitemap.xml.
@@ -107,7 +108,7 @@ def discover_sitemap_urls(
     for doc_url in sitemap_docs:
         if len(found) >= max_urls:
             break
-        result = fetch_url(doc_url)
+        result = fetch_url(doc_url, session=session)
         body = result.html_body or result.html_excerpt
         if result.error_code or result.status_code != 200 or not body:
             continue
@@ -128,7 +129,7 @@ def discover_sitemap_urls(
     for doc_url in child_docs:
         if len(found) >= max_urls:
             break
-        result = fetch_url(doc_url)
+        result = fetch_url(doc_url, session=session)
         body = result.html_body or result.html_excerpt
         if result.error_code or result.status_code != 200 or not body:
             continue

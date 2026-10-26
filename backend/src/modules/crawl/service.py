@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import time
 from collections import deque
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from hashlib import sha256
 from urllib.parse import urlparse
@@ -29,11 +29,14 @@ from constants.crawl import (
     PAGE_STATUS_FETCHING,
     PAGE_STATUS_PENDING,
     PAGE_STATUS_SKIPPED,
+    PAGE_TYPE_CART,
+    PAGE_TYPE_HOME,
+    PAGE_TYPE_PRODUCT,
     PAGE_TYPES,
 )
 from constants.errors import HOMEPAGE_FATAL_CODES, format_error
 from modules.audits.models import Audit, AuditPage
-from modules.crawl.fetch import FetchResult, fetch_url
+from modules.crawl.fetch import CrawlSession, FetchResult, fetch_url
 from modules.crawl.links import extract_same_host_links, is_disallowed, parse_robots_disallows
 from modules.crawl.page_types import (
     classify_page_type,
@@ -41,7 +44,6 @@ from modules.crawl.page_types import (
     shopify_seed_targets,
 )
 from modules.crawl.screenshots import capture_desktop_screenshot
-from modules.crawl.sitemap import discover_sitemap_urls
 from modules.crawl.storage import cleanup_audit_storage, write_page_html
 from utils.url_validation import UrlSecurityError, validate_public_url
 
@@ -52,15 +54,17 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def get_crawl_limits() -> dict[str, int]:
+def get_crawl_limits() -> dict[str, int | float]:
     settings = get_settings()
     return {
         "max_pages": settings.crawl_max_pages,
         "max_depth": settings.crawl_max_depth,
         "concurrency": settings.crawl_concurrency,
         "sitemap_max_urls": settings.crawl_sitemap_max_urls,
+        "max_product_pages": settings.crawl_max_product_pages,
         "html_max_bytes": settings.crawl_html_max_bytes,
         "excerpt_max_chars": settings.crawl_excerpt_max_chars,
+        "max_seconds": settings.crawl_max_seconds,
     }
 
 
@@ -152,10 +156,14 @@ def count_fetched_pages(db: Session, audit_id: UUID) -> int:
     )
 
 
-def _load_robots(seed_url: str) -> tuple[list[str], str | None]:
+def _load_robots(
+    seed_url: str,
+    *,
+    session: CrawlSession | None = None,
+) -> tuple[list[str], str | None]:
     parsed = urlparse(seed_url)
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
-    result = fetch_url(robots_url)
+    result = fetch_url(robots_url, session=session)
     body = result.html_body or result.html_excerpt
     if result.error_code or result.status_code != 200 or not body:
         return [], None
@@ -255,10 +263,16 @@ def _ensure_shopify_targets(
     queue: deque[tuple[str, int]],
     max_seen: int,
     disallows: list[str],
+    preferred_product_url: str | None = None,
 ) -> int:
-    """Force-queue cart (and future fixed targets) right after homepage."""
+    """Force-queue preferred PDP + cart right after homepage."""
     added = 0
-    for raw in shopify_seed_targets(seed_url):
+    # appendleft in reverse so first target ends up at front.
+    targets = shopify_seed_targets(
+        seed_url,
+        preferred_product_url=preferred_product_url,
+    )
+    for raw in reversed(prioritize_urls(targets)):
         try:
             normalized, _host = validate_public_url(raw, resolve_dns=False)
         except UrlSecurityError:
@@ -276,6 +290,11 @@ def _ensure_shopify_targets(
     return added
 
 
+def _fetch_with_retry(url: str, *, session: CrawlSession) -> FetchResult:
+    """Single-session fetch — CrawlSession already does one short 429 retry."""
+    return fetch_url(url, session=session)
+
+
 def _enqueue_discovered_links(
     *,
     page: AuditPage,
@@ -286,11 +305,19 @@ def _enqueue_discovered_links(
     queue: deque[tuple[str, int]],
     max_seen: int,
     disallows: list[str],
-) -> None:
-    if page.status != PAGE_STATUS_FETCHED or not page.html_excerpt or depth >= max_depth:
-        return
+    product_candidates: int,
+    max_product_candidates: int,
+) -> int:
+    """Returns updated product_candidates count."""
+    if page.status != PAGE_STATUS_FETCHED or depth >= max_depth:
+        return product_candidates
+    from modules.engines.html_utils import page_html
+
+    html = page_html(page) or page.html_excerpt or ""
+    if not html:
+        return product_candidates
     links = extract_same_host_links(
-        page.html_excerpt,
+        html,
         page.url,
         seed_host=seed_host,
     )
@@ -304,10 +331,17 @@ def _enqueue_discovered_links(
         link_path = urlparse(link).path or "/"
         if is_disallowed(link_path, disallows):
             continue
-        if classify_page_type(link) in {"cart", "product"}:
+        kind = classify_page_type(link)
+        if kind == PAGE_TYPE_PRODUCT:
+            if product_candidates >= max_product_candidates:
+                continue
+            product_candidates += 1
+            priority_links.append(link)
+        elif kind == PAGE_TYPE_CART:
             priority_links.append(link)
         else:
-            other_links.append(link)
+            # Skip bulk collections/blogs for checklist crawls — saves budget.
+            continue
 
     # appendleft in reverse so prioritize_urls order (cart → product) is preserved.
     for link in reversed(priority_links):
@@ -316,6 +350,7 @@ def _enqueue_discovered_links(
     for link in other_links:
         seen.add(link)
         queue.append((link, depth + 1))
+    return product_candidates
 
 
 def _stub_crawl(db: Session, audit: Audit, website) -> dict:
@@ -373,202 +408,246 @@ def start_crawl(
     except UrlSecurityError as exc:
         raise ValueError(f"ssrf_blocked: {exc}") from exc
 
+    seed_kind = classify_page_type(seed_normalized)
+    origin_home = f"{urlparse(seed_normalized).scheme}://{seed_host}/"
+    preferred_product_url = (
+        seed_normalized if seed_kind == PAGE_TYPE_PRODUCT else None
+    )
+    # Always crawl store home first (even when seed URL is a PDP).
+    home_seed = origin_home if seed_kind != PAGE_TYPE_HOME else seed_normalized
+
     if on_progress:
         on_progress(CRAWL_STAGE_START)
 
-    disallows, robots_text = _load_robots(seed_normalized)
+    with CrawlSession() as session:
+        # Skip robots.txt fetch — saves ~3–4s and avoids an extra Shopify hit.
+        # Checklist targets (home/product/cart) are not robots-sensitive for audits.
+        disallows: list[str] = []
 
-    if on_progress:
-        on_progress(CRAWL_STAGE_SITEMAP)
+        if on_progress:
+            on_progress(CRAWL_STAGE_SITEMAP)
 
-    sitemap_urls = discover_sitemap_urls(
-        seed_normalized,
-        seed_host=seed_host,
-        max_urls=limits["sitemap_max_urls"],
-        robots_text=robots_text,
-    )
+        # Checklist crawl skips sitemap — extra GETs burn Shopify rate limit
+        # and freeze progress around 28% while waiting on 429s.
+        sitemap_enqueued = 0
+        if on_progress:
+            on_progress(CRAWL_STAGE_HOMEPAGE)
 
-    queue: deque[tuple[str, int]] = deque([(seed_normalized, 0)])
-    seen: set[str] = {seed_normalized}
-    sitemap_enqueued = 0
-    # Keep seed at front; among sitemap candidates prefer cart/product order.
-    for sm_url in prioritize_urls(sitemap_urls):
-        if sm_url in seen:
-            continue
-        # Keep room for seed + crawl budget; sitemap only adds candidates.
-        if len(seen) >= limits["max_pages"] + limits["sitemap_max_urls"]:
-            break
-        seen.add(sm_url)
-        queue.append((sm_url, 1))
-        sitemap_enqueued += 1
+        queue: deque[tuple[str, int]] = deque([(home_seed, 0)])
+        seen: set[str] = {home_seed}
+        product_candidates = 1 if preferred_product_url else 0
+        # Success target (how many PDPs we want). Few candidates only.
+        max_products = max(1, int(limits.get("max_product_pages", 1)))
+        max_product_candidates = max(max_products * 2, 3)
 
-    fetched = 0
-    failed = 0
-    homepage_ok = False
-    stored_files = 0
-    concurrency = max(1, int(limits["concurrency"]))
-    max_seen = limits["max_pages"] + limits["sitemap_max_urls"]
+        fetched = 0
+        failed = 0
+        homepage_ok = False
+        cart_ok = False
+        products_fetched = 0
+        stored_files = 0
+        timed_out = False
+        max_seen = int(limits["max_pages"]) + 4
+        crawl_deadline = time.monotonic() + float(limits.get("max_seconds", 45.0))
 
-    def _process_result(url: str, depth: int, result: FetchResult) -> AuditPage:
-        nonlocal fetched, failed, homepage_ok, stored_files
-        page = _apply_fetch_to_page(
-            db,
-            audit_id=audit.id,
-            depth=depth,
-            result=result,
-        )
-        db.commit()
-        if page.html_storage_key:
-            stored_files += 1
-        if page.status == PAGE_STATUS_FETCHED:
-            fetched += 1
-            if depth == 0:
-                homepage_ok = True
-                _ensure_shopify_targets(
-                    seed_url=seed_normalized,
-                    seen=seen,
-                    queue=queue,
-                    max_seen=max_seen,
-                    disallows=disallows,
-                )
-        else:
-            failed += 1
-            if depth == 0 and result.error_code in HOMEPAGE_FATAL_CODES:
-                raise ValueError(format_error(result.error_code, result.error_message))
-        budget_used = fetched + failed
-        if on_progress and limits["max_pages"] > 0:
-            ratio = min(1.0, budget_used / limits["max_pages"])
-            progress = CRAWL_STAGE_HOMEPAGE + int(
-                (CRAWL_STAGE_LINKS - CRAWL_STAGE_HOMEPAGE) * ratio
+        def _drop_extra_product_urls() -> None:
+            """Only after successful PDP(s) — never on 429 alone."""
+            nonlocal queue
+            if products_fetched < max_products:
+                return
+            kept: deque[tuple[str, int]] = deque()
+            while queue:
+                url, depth = queue.popleft()
+                if classify_page_type(url) == PAGE_TYPE_PRODUCT:
+                    continue
+                kept.append((url, depth))
+            queue = kept
+
+        def _coverage_ready() -> bool:
+            return homepage_ok and cart_ok and products_fetched >= 1
+
+        def _process_result(url: str, depth: int, result: FetchResult) -> AuditPage:
+            nonlocal fetched, failed, homepage_ok, cart_ok, stored_files, products_fetched
+            nonlocal product_candidates
+            page = _apply_fetch_to_page(
+                db,
+                audit_id=audit.id,
+                depth=depth,
+                result=result,
             )
-            on_progress(progress)
-        _enqueue_discovered_links(
-            page=page,
-            seed_host=seed_host,
-            depth=depth,
-            max_depth=limits["max_depth"],
-            seen=seen,
-            queue=queue,
-            max_seen=max_seen,
-            disallows=disallows,
-        )
-        return page
+            db.commit()
+            if page.html_storage_key:
+                stored_files += 1
+            page_kind = classify_page_type(page.normalized_url or page.url or url)
+            if page.status == PAGE_STATUS_FETCHED:
+                fetched += 1
+                if page_kind == PAGE_TYPE_PRODUCT:
+                    products_fetched += 1
+                    _drop_extra_product_urls()
+                if page_kind == PAGE_TYPE_CART:
+                    cart_ok = True
+                if depth == 0 or page_kind == PAGE_TYPE_HOME:
+                    homepage_ok = True
+                    _ensure_shopify_targets(
+                        seed_url=home_seed,
+                        seen=seen,
+                        queue=queue,
+                        max_seen=max_seen,
+                        disallows=disallows,
+                        preferred_product_url=preferred_product_url,
+                    )
+            else:
+                failed += 1
+                if depth == 0 and result.error_code in HOMEPAGE_FATAL_CODES:
+                    raise ValueError(
+                        format_error(result.error_code, result.error_message)
+                    )
+            budget_used = fetched + failed
+            if on_progress and limits["max_pages"] > 0:
+                ratio = min(1.0, budget_used / limits["max_pages"])
+                progress = CRAWL_STAGE_HOMEPAGE + int(
+                    (CRAWL_STAGE_LINKS - CRAWL_STAGE_HOMEPAGE) * ratio
+                )
+                on_progress(progress)
+            product_candidates = _enqueue_discovered_links(
+                page=page,
+                seed_host=seed_host,
+                depth=depth,
+                max_depth=limits["max_depth"],
+                seen=seen,
+                queue=queue,
+                max_seen=max_seen,
+                disallows=disallows,
+                product_candidates=product_candidates,
+                max_product_candidates=max_product_candidates,
+            )
+            if products_fetched >= max_products:
+                _drop_extra_product_urls()
+            return page
 
-    while queue and fetched + failed < limits["max_pages"]:
-        _assert_not_cancelled(db, audit.id)
+        while queue and fetched + failed < int(limits["max_pages"]):
+            _assert_not_cancelled(db, audit.id)
+            # Checklist crawl: home + cart + ≥1 product is enough — stop early.
+            if _coverage_ready():
+                break
+            if time.monotonic() >= crawl_deadline:
+                timed_out = True
+                break
 
-        # Homepage (depth 0) always runs alone so hard-fail policy stays clear.
-        if not homepage_ok and queue[0][1] == 0:
-            batch = [queue.popleft()]
-        else:
-            batch: list[tuple[str, int]] = []
-            while (
-                queue
-                and len(batch) < concurrency
-                and fetched + failed + len(batch) < limits["max_pages"]
-            ):
-                batch.append(queue.popleft())
+            batch = [queue.popleft()] if queue else []
 
-        runnable: list[tuple[str, int]] = []
-        for url, depth in batch:
-            path = urlparse(url).path or "/"
-            if is_disallowed(path, disallows):
+            runnable: list[tuple[str, int]] = []
+            for url, depth in batch:
+                path = urlparse(url).path or "/"
+                if is_disallowed(path, disallows):
+                    save_page(
+                        db,
+                        audit_id=audit.id,
+                        url=url,
+                        normalized_url=url,
+                        depth=depth,
+                        status=PAGE_STATUS_SKIPPED,
+                        error_message="Blocked by robots.txt",
+                    )
+                    db.commit()
+                    continue
                 save_page(
                     db,
                     audit_id=audit.id,
                     url=url,
                     normalized_url=url,
                     depth=depth,
-                    status=PAGE_STATUS_SKIPPED,
-                    error_message="Blocked by robots.txt",
+                    status=PAGE_STATUS_FETCHING,
                 )
                 db.commit()
+                runnable.append((url, depth))
+
+            if not runnable:
                 continue
-            save_page(
-                db,
-                audit_id=audit.id,
-                url=url,
-                normalized_url=url,
-                depth=depth,
-                status=PAGE_STATUS_FETCHING,
-            )
-            db.commit()
-            runnable.append((url, depth))
 
-        if not runnable:
-            continue
-
-        if len(runnable) == 1:
             url, depth = runnable[0]
-            _process_result(url, depth, fetch_url(url))
-        else:
-            with ThreadPoolExecutor(max_workers=min(concurrency, len(runnable))) as pool:
-                futures = {
-                    pool.submit(fetch_url, url): (url, depth) for url, depth in runnable
-                }
-                for fut in as_completed(futures):
-                    url, depth = futures[fut]
-                    _process_result(url, depth, fut.result())
+            # Heartbeat so UI does not sit frozen at ~28% during HTTP waits.
+            if on_progress:
+                budget_used = fetched + failed
+                ratio = min(1.0, (budget_used + 0.5) / max(1, int(limits["max_pages"])))
+                on_progress(
+                    CRAWL_STAGE_HOMEPAGE
+                    + int((CRAWL_STAGE_LINKS - CRAWL_STAGE_HOMEPAGE) * ratio)
+                )
+            _process_result(url, depth, _fetch_with_retry(url, session=session))
 
-    if not homepage_ok and fetched == 0:
-        raise ValueError(format_error("homepage_fetch_failed", "could not fetch seed URL"))
+        if not homepage_ok and fetched == 0:
+            raise ValueError(
+                format_error("homepage_fetch_failed", "could not fetch seed URL")
+            )
 
-    if on_progress:
-        on_progress(CRAWL_STAGE_LINKS)
+        if on_progress:
+            on_progress(CRAWL_STAGE_LINKS)
 
-    # Day 16: homepage screenshot (non-fatal).
-    if on_progress:
-        on_progress(CRAWL_STAGE_SCREENSHOTS)
-    screenshot_key = None
-    home_page = db.scalar(
-        select(AuditPage).where(
-            AuditPage.audit_id == audit.id,
-            AuditPage.depth == 0,
-            AuditPage.status == PAGE_STATUS_FETCHED,
-        )
-    )
-    if home_page is not None:
-        screenshot_key = capture_desktop_screenshot(
-            audit.id,
-            home_page.url,
-            name="home",
-        )
-        if screenshot_key:
-            home_page.screenshot_path = screenshot_key
-            db.add(home_page)
-            db.commit()
+        # Day 16: homepage screenshot (non-fatal).
+        if on_progress:
+            on_progress(CRAWL_STAGE_SCREENSHOTS)
+        screenshot_key = None
+        home_candidates = db.scalars(
+            select(AuditPage).where(
+                AuditPage.audit_id == audit.id,
+                AuditPage.status == PAGE_STATUS_FETCHED,
+            )
+        ).all()
+        home_page = None
+        for candidate in home_candidates:
+            if classify_page_type(candidate.normalized_url or candidate.url) == PAGE_TYPE_HOME:
+                home_page = candidate
+                break
+        if home_page is None and home_candidates:
+            home_page = home_candidates[0]
+        if home_page is not None:
+            screenshot_key = capture_desktop_screenshot(
+                audit.id,
+                home_page.url,
+                name="home",
+            )
+            if screenshot_key:
+                home_page.screenshot_path = screenshot_key
+                db.add(home_page)
+                db.commit()
 
-    # Stop at extract — Day 21+ engines run analyze → finalize in the worker.
-    if on_progress:
-        on_progress(CRAWL_STAGE_EXTRACT)
+        # Stop at extract — engines run analyze → finalize in the worker.
+        if on_progress:
+            on_progress(CRAWL_STAGE_EXTRACT)
 
-    db.commit()
+        db.commit()
 
-    warning_message = None
-    if failed > 0 and fetched > 0:
-        warning_message = (
-            f"completed_with_warnings: {failed} page(s) failed; {fetched} fetched"
-        )
+        warning_message = None
+        if timed_out:
+            warning_message = (
+                f"crawl_budget: stopped after {int(limits.get('max_seconds', 45))}s; "
+                f"{fetched} fetched, {failed} failed"
+            )
+        elif failed > 0 and fetched > 0:
+            warning_message = (
+                f"completed_with_warnings: {failed} page(s) failed; {fetched} fetched"
+            )
 
-    return {
-        "pages": count_pages(db, audit.id),
-        "fetched": count_fetched_pages(db, audit.id),
-        "failed": failed,
-        "queued_seen": len(seen),
-        "sitemap_enqueued": sitemap_enqueued,
-        "stored_files": stored_files,
-        "screenshot": screenshot_key,
-        "warning_message": warning_message,
-        "stub_mode": False,
-        "limits": limits,
-        "stages": {
-            "start": CRAWL_STAGE_START,
-            "sitemap": CRAWL_STAGE_SITEMAP,
-            "homepage": CRAWL_STAGE_HOMEPAGE,
-            "links": CRAWL_STAGE_LINKS,
-            "screenshots": CRAWL_STAGE_SCREENSHOTS,
-            "extract": CRAWL_STAGE_EXTRACT,
-            "analyze": CRAWL_STAGE_ANALYZE,
-            "finalize": CRAWL_STAGE_FINALIZE,
-        },
-    }
+        return {
+            "pages": count_pages(db, audit.id),
+            "fetched": count_fetched_pages(db, audit.id),
+            "failed": failed,
+            "queued_seen": len(seen),
+            "sitemap_enqueued": sitemap_enqueued,
+            "stored_files": stored_files,
+            "screenshot": screenshot_key,
+            "warning_message": warning_message,
+            "stub_mode": False,
+            "limits": limits,
+            "stages": {
+                "start": CRAWL_STAGE_START,
+                "sitemap": CRAWL_STAGE_SITEMAP,
+                "homepage": CRAWL_STAGE_HOMEPAGE,
+                "links": CRAWL_STAGE_LINKS,
+                "screenshots": CRAWL_STAGE_SCREENSHOTS,
+                "extract": CRAWL_STAGE_EXTRACT,
+                "analyze": CRAWL_STAGE_ANALYZE,
+                "finalize": CRAWL_STAGE_FINALIZE,
+            },
+        }

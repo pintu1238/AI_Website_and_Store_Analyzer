@@ -29,8 +29,9 @@ PAGE_TYPES = {
 
 # Lower number = fetch sooner when prioritizing the crawl queue.
 PAGE_TYPE_PRIORITY = {
-    PAGE_TYPE_CART: 0,
-    PAGE_TYPE_PRODUCT: 1,
+    # Prefer PDP before cart so checklist engines get product HTML sooner.
+    PAGE_TYPE_PRODUCT: 0,
+    PAGE_TYPE_CART: 1,
     PAGE_TYPE_HOME: 2,
     PAGE_TYPE_OTHER: 3,
 }

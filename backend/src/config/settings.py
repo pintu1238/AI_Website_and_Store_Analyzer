@@ -32,12 +32,12 @@ class Settings(BaseSettings):
     celery_result_backend: str | None = None
     # Day 9 SSRF / fetch safety (also used by future crawl).
     url_dns_timeout_seconds: float = 3.0
-    url_request_timeout_seconds: float = 10.0
+    url_request_timeout_seconds: float = 20.0
     url_max_redirects: int = 5
     # Day 11 crawl limits (real fetch arrives Day 12+).
-    crawl_max_pages: int = 20
+    crawl_max_pages: int = 6
     crawl_max_depth: int = 2
-    crawl_concurrency: int = 2
+    crawl_concurrency: int = 1
     # Day 11 stub; Day 12+ should keep false for real HTTP crawl.
     crawl_stub_mode: bool = False
     # Day 14 local HTML storage (relative to backend/ unless absolute).
@@ -45,9 +45,16 @@ class Settings(BaseSettings):
     crawl_html_max_bytes: int = 1_500_000
     crawl_excerpt_max_chars: int = 50_000
     # Day 15 sitemap candidate cap (crawl still limited by crawl_max_pages).
-    crawl_sitemap_max_urls: int = 50
-    # Day 16 Playwright screenshots
-    crawl_screenshots_enabled: bool = True
+    crawl_sitemap_max_urls: int = 8
+    # How many successful product pages to fetch (candidates may be higher).
+    crawl_max_product_pages: int = 1
+    # Soft crawl: short gap between requests (long delays freeze UI at ~28%).
+    crawl_request_delay_seconds: float = 0.25
+    # Hard wall-clock budget for the HTTP crawl loop (excludes engines).
+    crawl_max_seconds: float = 28.0
+
+    # Day 16 Playwright screenshots (off by default — Chromium cold-start is slow).
+    crawl_screenshots_enabled: bool = False
     crawl_screenshot_width: int = 1440
     crawl_screenshot_height: int = 900
     # Day 20: per-user audit start rate limit

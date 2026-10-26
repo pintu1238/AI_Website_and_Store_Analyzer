@@ -1,8 +1,12 @@
-"""HTTP fetch with SSRF checks on every redirect hop (Day 12)."""
+"""HTTP fetch with SSRF checks on every redirect hop (Day 12).
+
+Day 2 soft-crawl: shared cookie jar + inter-request delay avoids Shopify 429 storms.
+"""
 
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from urllib.parse import urljoin
 
@@ -19,8 +23,16 @@ from constants.errors import (
 )
 from utils.url_validation import UrlSecurityError, validate_public_url
 
-DEFAULT_USER_AGENT = "AI-Website-Analyzer/0.1 (+local; audit-crawler)"
+# Shopify rate-limits obvious bot UAs; use a normal browser UA for store audits.
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/122.0.0.0 Safari/537.36"
+)
 _TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+# One short retry only — long backoff freezes audit progress in the UI.
+_RATE_LIMIT_RETRIES = 1
+_RATE_LIMIT_MAX_SLEEP = 1.5
 
 
 @dataclass
@@ -77,42 +89,89 @@ def _empty_result(
     )
 
 
-def fetch_url(url: str) -> FetchResult:
-    settings = get_settings()
-    timeout = settings.url_request_timeout_seconds
-    max_redirects = settings.url_max_redirects
-    max_bytes = settings.crawl_html_max_bytes
-    excerpt_chars = settings.crawl_excerpt_max_chars
+class CrawlSession:
+    """One browser-like HTTP session for an audit crawl (cookies + polite delay)."""
 
-    try:
-        current, _host = validate_public_url(url, resolve_dns=True)
-    except UrlSecurityError as exc:
-        return _empty_result(
-            requested_url=url,
-            final_url=url,
-            normalized_url=url,
-            error_code=getattr(exc, "code", None) or ERROR_SSRF_BLOCKED,
-            error_message=str(exc),
+    def __init__(
+        self,
+        *,
+        delay_seconds: float | None = None,
+        timeout: float | None = None,
+        max_redirects: int | None = None,
+    ) -> None:
+        settings = get_settings()
+        self.delay_seconds = (
+            settings.crawl_request_delay_seconds
+            if delay_seconds is None
+            else max(0.0, float(delay_seconds))
+        )
+        self.timeout = (
+            settings.url_request_timeout_seconds if timeout is None else float(timeout)
+        )
+        self.max_redirects = (
+            settings.url_max_redirects if max_redirects is None else int(max_redirects)
+        )
+        self.max_bytes = settings.crawl_html_max_bytes
+        self.excerpt_chars = settings.crawl_excerpt_max_chars
+        self._last_request_at = 0.0
+        self._referer: str | None = None
+        # Keep headers minimal — Shopify human-signals returns 403 on Sec-Fetch-*.
+        self._client = httpx.Client(
+            follow_redirects=False,
+            timeout=self.timeout,
+            headers={
+                "User-Agent": DEFAULT_USER_AGENT,
+                "Accept": (
+                    "text/html,application/xhtml+xml,application/xml;q=0.9,"
+                    "*/*;q=0.8"
+                ),
+                "Accept-Language": "en-US,en;q=0.9",
+            },
         )
 
-    headers = {
-        "User-Agent": DEFAULT_USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.8",
-    }
+    def close(self) -> None:
+        self._client.close()
 
-    try:
-        with httpx.Client(
-            follow_redirects=False,
-            timeout=timeout,
-            headers=headers,
-        ) as client:
+    def __enter__(self) -> CrawlSession:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()
+
+    def _throttle(self) -> None:
+        if self.delay_seconds <= 0:
+            return
+        now = time.monotonic()
+        wait = self.delay_seconds - (now - self._last_request_at)
+        if wait > 0:
+            time.sleep(wait)
+
+    def fetch(self, url: str) -> FetchResult:
+        try:
+            current, _host = validate_public_url(url, resolve_dns=True)
+        except UrlSecurityError as exc:
+            return _empty_result(
+                requested_url=url,
+                final_url=url,
+                normalized_url=url,
+                error_code=getattr(exc, "code", None) or ERROR_SSRF_BLOCKED,
+                error_message=str(exc),
+            )
+
+        try:
             hops = 0
+            rate_limit_attempts = 0
             while True:
-                response = client.get(current)
+                self._throttle()
+                headers: dict[str, str] = {}
+                if self._referer:
+                    headers["Referer"] = self._referer
+                response = self._client.get(current, headers=headers or None)
+                self._last_request_at = time.monotonic()
+
                 if response.is_redirect:
                     hops += 1
-                    if hops > max_redirects:
+                    if hops > self.max_redirects:
                         return _empty_result(
                             requested_url=url,
                             final_url=str(response.url),
@@ -120,7 +179,7 @@ def fetch_url(url: str) -> FetchResult:
                             status_code=response.status_code,
                             content_type=response.headers.get("content-type"),
                             error_code=ERROR_TOO_MANY_REDIRECTS,
-                            error_message=f"Exceeded max redirects ({max_redirects})",
+                            error_message=f"Exceeded max redirects ({self.max_redirects})",
                         )
                     location = response.headers.get("location")
                     if not location:
@@ -148,6 +207,21 @@ def fetch_url(url: str) -> FetchResult:
                         )
                     continue
 
+                if (
+                    response.status_code == 429
+                    and rate_limit_attempts < _RATE_LIMIT_RETRIES
+                ):
+                    rate_limit_attempts += 1
+                    retry_after = response.headers.get("retry-after")
+                    try:
+                        delay = float(retry_after) if retry_after else 0.0
+                    except ValueError:
+                        delay = 0.0
+                    if delay <= 0:
+                        delay = 1.5
+                    time.sleep(min(_RATE_LIMIT_MAX_SLEEP, delay))
+                    continue
+
                 content_type = response.headers.get("content-type")
                 ctype = (content_type or "").lower()
                 body_text: str | None = None
@@ -155,10 +229,11 @@ def fetch_url(url: str) -> FetchResult:
                 if (
                     "html" in ctype
                     or "xml" in ctype
+                    or "json" in ctype
                     or ctype.startswith("text/")
                     or not ctype
                 ):
-                    body_text = _cap_text(response.text, max_bytes)
+                    body_text = _cap_text(response.text, self.max_bytes)
                     if "html" in ctype or (body_text and "<html" in body_text.lower()):
                         title = _extract_title(body_text)
 
@@ -175,12 +250,16 @@ def fetch_url(url: str) -> FetchResult:
 
                 excerpt = None
                 if body_text is not None:
-                    excerpt = body_text[:excerpt_chars]
+                    excerpt = body_text[: self.excerpt_chars]
 
                 response_headers = {
                     str(k).lower(): str(v)
                     for k, v in response.headers.multi_items()
                 }
+                # Keep cookies warm for next same-store request.
+                if response.status_code < 400:
+                    self._referer = str(response.url)
+
                 return FetchResult(
                     requested_url=url,
                     final_url=str(response.url),
@@ -194,19 +273,27 @@ def fetch_url(url: str) -> FetchResult:
                     error_message=error_message,
                     response_headers=response_headers,
                 )
-    except httpx.TimeoutException:
-        return _empty_result(
-            requested_url=url,
-            final_url=url,
-            normalized_url=current,
-            error_code=ERROR_TIMEOUT,
-            error_message="Request timed out",
-        )
-    except httpx.HTTPError as exc:
-        return _empty_result(
-            requested_url=url,
-            final_url=url,
-            normalized_url=current,
-            error_code=ERROR_TLS if "ssl" in str(exc).lower() else ERROR_HTTP,
-            error_message=str(exc),
-        )
+        except httpx.TimeoutException:
+            return _empty_result(
+                requested_url=url,
+                final_url=url,
+                normalized_url=current,
+                error_code=ERROR_TIMEOUT,
+                error_message="Request timed out",
+            )
+        except httpx.HTTPError as exc:
+            return _empty_result(
+                requested_url=url,
+                final_url=url,
+                normalized_url=current,
+                error_code=ERROR_TLS if "ssl" in str(exc).lower() else ERROR_HTTP,
+                error_message=str(exc),
+            )
+
+
+def fetch_url(url: str, *, session: CrawlSession | None = None) -> FetchResult:
+    """Fetch a URL. Prefer a shared CrawlSession during multi-page audits."""
+    if session is not None:
+        return session.fetch(url)
+    with CrawlSession(delay_seconds=0.0) as owned:
+        return owned.fetch(url)
