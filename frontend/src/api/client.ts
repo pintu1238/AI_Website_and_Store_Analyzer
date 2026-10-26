@@ -80,11 +80,32 @@ async function requestOnce<T>(
     }
   }
 
-  return fetch(`${API_URL}${path}`, {
-    ...options,
-    headers,
-    cache: "no-store",
-  });
+  const timeoutMs = 10_000;
+  const controller = new AbortController();
+  const timeoutId =
+    typeof window !== "undefined"
+      ? window.setTimeout(() => controller.abort(), timeoutMs)
+      : undefined;
+
+  try {
+    return await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers,
+      cache: "no-store",
+      signal: options.signal ?? controller.signal,
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error(
+        `Backend did not respond within ${timeoutMs / 1000}s (${API_URL})`,
+      );
+    }
+    throw error;
+  } finally {
+    if (timeoutId !== undefined) {
+      window.clearTimeout(timeoutId);
+    }
+  }
 }
 
 export async function apiFetch<T>(

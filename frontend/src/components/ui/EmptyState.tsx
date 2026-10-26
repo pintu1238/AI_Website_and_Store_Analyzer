@@ -27,7 +27,7 @@ export function EmptyState({
       )}
     >
       {icon && (
-        <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--primary)]">
+        <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#505b3b] text-[#f7f9f4]">
           {icon}
         </div>
       )}
@@ -36,7 +36,7 @@ export function EmptyState({
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
-          className="btn-brand mt-6 inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-medium"
+          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#505b3b] px-4 text-sm font-medium text-[#f7f9f4] hover:bg-[#434d32]"
         >
           {actionLabel}
         </Link>

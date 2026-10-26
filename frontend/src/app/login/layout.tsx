@@ -1,9 +1,9 @@
-"use client";
-
 import type { ReactNode } from "react";
 
-import { GuestRoute } from "@/components/auth/GuestRoute";
+import LoginLayoutClient from "./LoginLayoutClient";
+
+export const instant = false;
 
 export default function LoginLayout({ children }: { children: ReactNode }) {
-  return <GuestRoute>{children}</GuestRoute>;
+  return <LoginLayoutClient>{children}</LoginLayoutClient>;
 }

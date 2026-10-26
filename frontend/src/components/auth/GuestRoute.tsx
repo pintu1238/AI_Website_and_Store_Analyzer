@@ -16,13 +16,15 @@ export function GuestRoute({ children }: GuestRouteProps) {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace(ROUTES.dashboard);
+      const next = new URLSearchParams(window.location.search).get("next");
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+      router.replace(safeNext ?? ROUTES.dashboard);
     }
   }, [isLoading, isAuthenticated, router]);
 
   if (isLoading) {
     return (
-      <div className="flex min-h-full flex-1 items-center justify-center text-zinc-600">
+      <div className="flex min-h-full flex-1 items-center justify-center bg-[#f7f9f4] text-sm text-[#687064]">
         Loading...
       </div>
     );

@@ -21,7 +21,7 @@ import {
   type RegisterPayload,
   type User,
 } from "@/api/auth";
-import { getAccessToken, getRefreshToken } from "@/api/client";
+import { clearAuthTokens, getAccessToken, getRefreshToken } from "@/api/client";
 import { ROUTES } from "@/constants/routes";
 
 type AuthContextValue = {
@@ -60,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const me = await fetchMe();
         setUser(me);
       } catch {
-        await logoutUser();
+        clearAuthTokens();
         setUser(null);
       }
     } finally {

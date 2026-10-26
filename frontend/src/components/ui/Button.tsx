@@ -7,16 +7,16 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClass: Record<ButtonVariant, string> = {
   primary:
-    "btn-brand shadow-sm shadow-blue-500/20 hover:shadow-blue-500/30",
+    "rounded-full bg-[var(--brand)] text-[var(--on-brand)] shadow-sm hover:bg-[var(--brand-hover)]",
   secondary:
-    "border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--foreground)] hover:bg-[var(--surface)]",
-  ghost: "text-[var(--foreground)] hover:bg-[var(--surface)]",
+    "rounded-full border border-[#1b211814] bg-white text-[#1b2118] hover:bg-[#f7f9f4]",
+  ghost: "rounded-full text-[#1b2118] hover:bg-[#f7f9f4]",
 };
 
 const sizeClass: Record<ButtonSize, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-4 text-sm",
-  lg: "h-12 px-5 text-base",
+  sm: "h-9 px-4 text-sm",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-6 text-base",
 };
 
 type ButtonBaseProps = {
@@ -44,14 +44,22 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
   } = props;
 
   const classes = cn(
-    "inline-flex items-center justify-center rounded-xl font-medium transition disabled:opacity-60",
+    "inline-flex items-center justify-center font-medium transition disabled:opacity-60",
     variantClass[variant],
     sizeClass[size],
     className,
   );
 
   if ("href" in props && props.href) {
-    const { href, ...linkProps } = props;
+    const {
+      href,
+      children: _children,
+      className: _className,
+      variant: _variant,
+      size: _size,
+      disabled: _disabled,
+      ...linkProps
+    } = props;
     return (
       <Link href={href} className={classes} {...linkProps}>
         {children}

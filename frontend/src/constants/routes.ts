@@ -10,6 +10,12 @@ export const ROUTES = {
   history: "/history",
   settings: "/settings",
   audits: "/audits",
+  tools: "/tools",
+  compare: "/compare",
+  blog: "/blog",
+  privacy: "/privacy",
+  terms: "/terms",
+  cookies: "/cookies",
 } as const;
 
 export const PROTECTED_ROUTE_PREFIXES = [
@@ -20,4 +26,23 @@ export const PROTECTED_ROUTE_PREFIXES = [
   "/history",
   "/settings",
   "/audits",
+] as const;
+
+export const HOME_LINKS = [
+  { label: "How It Works", href: "/#how-it-works-heading", hint: "See the process" },
+  { label: "Features", href: "/#features", hint: "Everything you need" },
+  { label: "Comparison", href: "/#comparison-heading", hint: "Analyzer vs others" },
+  { label: "Workflows", href: "/#workflows-heading", hint: "Built for web teams" },
+  { label: "Pricing", href: "/#pricing", hint: "View access details" },
+  { label: "FAQ", href: "/#faq-heading", hint: "Common questions" },
+] as const;
+
+export const TOOL_LINKS = [
+  { label: "All tools", href: "/tools", hint: "Full audit tools directory" },
+  { label: "SEO Checker", href: "/tools/seo-checker", hint: "Full on-page SEO audit" },
+  { label: "Performance Checker", href: "/tools/performance-checker", hint: "Speed & Core Web Vitals" },
+  { label: "Accessibility Checker", href: "/tools/accessibility-checker", hint: "WCAG compliance scan" },
+  { label: "UI/UX Review", href: "/tools/ui-ux-review", hint: "AI-powered design feedback" },
+  { label: "Pre-Deployment SEO", href: "/tools/pre-deployment-seo-check", hint: "Pre-launch release gate" },
+  { label: "JavaScript SEO Audit", href: "/tools/javascript-seo-audit", hint: "SSR & hydration crawlability" },
 ] as const;

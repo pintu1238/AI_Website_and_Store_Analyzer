@@ -1,21 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 
-import {
-  IconDashboard,
-  IconHistory,
-  IconProfile,
-  IconScanner,
-  IconSettings,
-  IconWebsites,
-} from "@/components/icons/NavIcons";
-import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/Button";
-import { APP_NAV_ITEMS, type AppNavIcon } from "@/constants/navigation";
-import { APP_NAME } from "@/constants/app";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { APP_NAV_ITEMS } from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -26,130 +16,156 @@ type AppShellProps = {
   description?: string;
 };
 
-const navIconMap: Record<AppNavIcon, ReactNode> = {
-  dashboard: <IconDashboard />,
-  scanner: <IconScanner />,
-  websites: <IconWebsites />,
-  history: <IconHistory />,
-  settings: <IconSettings />,
-};
+function isNavActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function initialsFor(name: string | undefined) {
+  const parts = (name ?? "A").trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "A") + (parts[1]?.[0] ?? "")).toUpperCase();
+}
 
 export function AppShell({ children, title, description }: AppShellProps) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const showPageHeading =
+    pathname !== ROUTES.dashboard &&
+    pathname !== ROUTES.websites &&
+    pathname !== ROUTES.scanner;
 
-  return (
-    <div className="flex min-h-full flex-1 bg-[var(--surface)]">
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-[var(--sidebar)] text-[var(--sidebar-fg)] md:flex">
-        <div className="border-b border-slate-800 px-5 py-5">
-          <Link href={ROUTES.dashboard} className="flex items-center gap-2">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white">
-              AW
-            </span>
-            <div>
-              <p className="text-sm font-semibold">{APP_NAME}</p>
-              <p className="text-xs text-[var(--sidebar-muted)]">Analyzer workspace</p>
-            </div>
-          </Link>
-        </div>
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onPointer(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
-        <nav className="flex-1 space-y-1 p-3">
-          {APP_NAV_ITEMS.map((item) => {
-            const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
-                  active
-                    ? "bg-[var(--sidebar-active)] text-white"
-                    : "text-[var(--sidebar-muted)] hover:bg-[var(--sidebar-active)] hover:text-white",
-                )}
-              >
-                {navIconMap[item.icon]}
-                {item.label}
-              </Link>
-            );
-          })}
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  const navLinks = (
+    <>
+      {APP_NAV_ITEMS.map((item) => {
+        const active = isNavActive(pathname, item.href);
+        return (
           <Link
-            href={ROUTES.profile}
+            key={item.href}
+            href={item.href}
             className={cn(
-              "mt-2 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium",
-              pathname === ROUTES.profile
-                ? "bg-[var(--sidebar-active)] text-white"
-                : "text-[var(--sidebar-muted)] hover:bg-[var(--sidebar-active)] hover:text-white",
+              "inline-flex h-10 shrink-0 items-center rounded-full px-4 text-sm font-medium transition",
+              active
+                ? "bg-[#1b2118] text-white shadow-sm"
+                : "text-[#5c6558] hover:bg-white/70 hover:text-[#1b2118]",
             )}
           >
-            <IconProfile />
-            Profile
+            {item.label}
           </Link>
-        </nav>
+        );
+      })}
+    </>
+  );
 
-        <div className="border-t border-slate-800 p-4">
-          <p className="truncate text-sm font-medium text-white">{user?.full_name}</p>
-          <p className="truncate text-xs text-[var(--sidebar-muted)]">{user?.email}</p>
-          <button
-            type="button"
-            onClick={() => void logout()}
-            className="mt-3 w-full rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:bg-slate-800"
-          >
-            Logout
-          </button>
-        </div>
-      </aside>
+  return (
+    <div className="flex min-h-full flex-1 bg-[#d8e0cc] p-2.5 sm:p-4 lg:p-5">
+      <div className="mx-auto flex w-full max-w-[92rem] flex-1 flex-col rounded-[1.6rem] bg-[#f4f7ee] shadow-[0_24px_70px_rgba(27,33,24,0.12)] sm:rounded-[1.85rem] lg:rounded-[2.15rem]">
+        <header className="sticky top-0 z-40 bg-[#f4f7ee]/90 px-3 py-3.5 backdrop-blur-md sm:px-5 lg:px-7">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 lg:gap-x-8">
+            <div className="col-start-1 row-start-1 inline-flex items-center rounded-full border border-[#1b211814] bg-white py-1.5 pl-1.5 pr-4 shadow-sm">
+              <BrandLogo href={ROUTES.dashboard} tagline={false} />
+            </div>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-b border-[var(--border)] bg-[var(--background)]">
-          <Container className="flex min-h-[4.5rem] flex-wrap items-center justify-between gap-3 py-3">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-[var(--muted)] md:hidden">
-                {APP_NAME}
-              </p>
-              <h1 className="text-xl font-semibold text-[var(--foreground)]">{title}</h1>
-              {description && (
-                <p className="text-sm text-[var(--muted)]">{description}</p>
-              )}
-            </div>
-            <div className="flex items-center gap-2 md:hidden">
-              <Button href={ROUTES.scanner} size="sm">
-                Scan
-              </Button>
-            </div>
-            <div className="hidden items-center gap-2 md:flex">
-          <Button href={ROUTES.scanner} size="sm">
-            New scan
-          </Button>
-              <Button href={ROUTES.home} variant="secondary" size="sm">
-                Marketing site
-              </Button>
-            </div>
-          </Container>
+            <nav
+              className="col-span-3 row-start-2 flex items-center gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:justify-center [&::-webkit-scrollbar]:hidden"
+              aria-label="Workspace"
+            >
+              {navLinks}
+            </nav>
 
-          <nav className="flex gap-1 overflow-x-auto border-t border-[var(--border)] px-3 py-2 md:hidden">
-            {APP_NAV_ITEMS.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
+            <div className="relative col-start-3 row-start-1 ml-auto" ref={menuRef}>
+                <button
+                  type="button"
+                  aria-label="Account menu"
+                  aria-expanded={menuOpen}
+                  aria-controls={menuId}
+                  onClick={() => setMenuOpen((value) => !value)}
                   className={cn(
-                    "whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium",
-                    active
-                      ? "bg-[var(--primary-soft)] text-[var(--primary)]"
-                      : "text-[var(--muted)]",
+                    "inline-flex h-10 w-10 items-center justify-center rounded-full text-[11px] font-semibold transition",
+                    menuOpen
+                      ? "bg-[#505b3b] text-[#f7f9f4]"
+                      : "bg-[#1b2118] text-white hover:bg-[#111111]",
                   )}
                 >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+                  {initialsFor(user?.full_name)}
+                </button>
+                {menuOpen && (
+                  <div
+                    id={menuId}
+                    className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-[#1b211814] bg-white py-2 shadow-xl shadow-[#1b2118]/10"
+                  >
+                    <div className="px-4 py-2">
+                      <p className="truncate text-sm font-semibold text-[#1b2118]">{user?.full_name}</p>
+                      <p className="truncate text-xs text-[#687064]">{user?.email}</p>
+                    </div>
+                    <Link
+                      href={ROUTES.profile}
+                      className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                    >
+                      View profile
+                    </Link>
+                    <Link
+                      href={ROUTES.settings}
+                      className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                    >
+                      Settings
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void logout()}
+                      className="mx-2 mt-1 block w-[calc(100%-1rem)] rounded-xl px-3 py-2 text-left text-sm text-[#1b2118] hover:bg-[#f7f9f4]"
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                )}
+            </div>
+          </div>
         </header>
 
-        <main className="flex-1 py-6">
-          <Container size="wide">{children}</Container>
+        <main
+          className={cn(
+            "flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6",
+            (pathname === ROUTES.dashboard ||
+              pathname === ROUTES.websites ||
+              pathname === ROUTES.scanner) &&
+              "dashboard-canvas",
+          )}
+        >
+          {showPageHeading && (
+            <div className="mb-6">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#1b2118] sm:text-[2.1rem]">
+                {title}
+              </h1>
+              {description && (
+                <p className="mt-1 text-sm text-[#687064]">{description}</p>
+              )}
+            </div>
+          )}
+          {children}
         </main>
       </div>
     </div>

@@ -6,6 +6,7 @@ type ScoreRingProps = {
   caption?: string;
   size?: "sm" | "lg";
   preview?: boolean;
+  max?: number;
 };
 
 export function ScoreRing({
@@ -14,21 +15,23 @@ export function ScoreRing({
   caption,
   size = "lg",
   preview = false,
+  max = 10,
 }: ScoreRingProps) {
   const hasValue = typeof value === "number";
-  const displayValue = hasValue ? value.toFixed(1) : "—";
+  const displayValue = hasValue ? (max === 100 ? Math.round(value).toString() : value.toFixed(1)) : "—";
   const ringSize = size === "lg" ? 148 : 96;
   const stroke = size === "lg" ? 10 : 8;
   const radius = (ringSize - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
-  const progress = hasValue ? Math.min(value / 100, 1) : 0;
+  const progress = hasValue ? Math.min(value / max, 1) : 0;
   const dash = circumference * progress;
 
+  const ratio = hasValue ? value / max : 0;
   const tone = !hasValue
     ? "text-[var(--muted)]"
-    : value >= 80
+    : ratio >= 0.8
       ? "text-[var(--success)]"
-      : value >= 50
+      : ratio >= 0.5
         ? "text-[var(--warning)]"
         : "text-[var(--danger)]";
 
@@ -61,7 +64,7 @@ export function ScoreRing({
             {displayValue}
           </span>
           {size === "lg" && (
-            <span className="text-xs text-[var(--muted)]">out of 100</span>
+            <span className="text-xs text-[var(--muted)]">out of {max}</span>
           )}
         </div>
       </div>

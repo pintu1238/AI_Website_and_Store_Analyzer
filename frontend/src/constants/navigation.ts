@@ -5,7 +5,8 @@ export type AppNavIcon =
   | "scanner"
   | "websites"
   | "history"
-  | "settings";
+  | "settings"
+  | "profile";
 
 export type AppNavItem = {
   label: string;
@@ -18,31 +19,31 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
   {
     label: "Dashboard",
     href: ROUTES.dashboard,
-    description: "Overview and quick actions",
+    description: "Overview and latest scores",
     icon: "dashboard",
   },
   {
-    label: "Scanner",
+    label: "Analyze",
     href: ROUTES.scanner,
-    description: "Analyze a Shopify store URL",
+    description: "Run a 5-pillar website audit",
     icon: "scanner",
-  },
-  {
-    label: "Websites",
-    href: ROUTES.websites,
-    description: "Manage tracked Shopify stores",
-    icon: "websites",
   },
   {
     label: "History",
     href: ROUTES.history,
-    description: "Past store audit runs",
+    description: "Past audit runs",
     icon: "history",
   },
   {
-    label: "Settings",
-    href: ROUTES.settings,
-    description: "Account and app preferences",
-    icon: "settings",
+    label: "Reports",
+    href: ROUTES.websites,
+    description: "Tracked websites and reports",
+    icon: "websites",
+  },
+  {
+    label: "Profile",
+    href: ROUTES.profile,
+    description: "Your account details",
+    icon: "profile",
   },
 ];

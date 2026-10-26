@@ -2,28 +2,31 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0f172a;
-  --surface: #f1f5f9;
+  --foreground: #1b2118;
+  --surface: #f7f9f4;
   --surface-elevated: #ffffff;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  /* Brand/action colors — same contrast in light & dark UI */
-  --brand: #2563eb;
-  --brand-hover: #1d4ed8;
-  --on-brand: #ffffff;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #dbeafe;
-  --accent: #0ea5e9;
-  --accent-2: #8b5cf6;
-  --sidebar: #0f172a;
-  --sidebar-fg: #e2e8f0;
-  --sidebar-muted: #94a3b8;
-  --sidebar-active: #1e293b;
-  --success: #059669;
+  --muted: #687064;
+  --border: #1b211814;
+  /* Dark green, cream, charcoal — product default */
+  --olive: #505b3b;
+  --olive-hover: #434d32;
+  --olive-deep: #3d4630;
+  --olive-muted: #d8e0cc;
+  --cream: #f7f9f4;
+  --charcoal: #1b2118;
+  --brand: var(--olive);
+  --brand-hover: var(--olive-hover);
+  --on-brand: #f7f9f4;
+  --primary: var(--olive);
+  --primary-hover: var(--olive-hover);
+  --primary-soft: #e6e9e0;
+  --accent: #d97706;
+  --accent-2: #505b3b;
+  --success: #505b3b;
   --warning: #d97706;
   --danger: #dc2626;
-  --hero-glow: rgba(37, 99, 235, 0.12);
+  --sidebar: #1b2118;
+  --hero-glow: rgba(80, 91, 59, 0.22);
   --radius: 0.875rem;
 }
 
@@ -34,56 +37,222 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #f8fafc;
-    --surface: #0f172a;
-    --surface-elevated: #111827;
-    --muted: #94a3b8;
-    --border: #1e293b;
-    /* Keep brand blues for buttons (never white/light primary) */
-    --brand: #3b82f6;
-    --brand-hover: #2563eb;
-    --on-brand: #ffffff;
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
-    --primary-soft: #1e3a5f;
-    --accent: #38bdf8;
-    --accent-2: #a78bfa;
-    --sidebar: #020617;
-    --sidebar-fg: #e2e8f0;
-    --sidebar-muted: #64748b;
-    --sidebar-active: #1e293b;
-    --hero-glow: rgba(59, 130, 246, 0.18);
-  }
+html {
+  color-scheme: light only;
 }
 
 body {
-  background: var(--background);
+  background: #ffffff;
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), Inter, system-ui, sans-serif;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinematicEnter {
+  from {
+    opacity: 0;
+    transform: rotateX(18deg) translateY(80px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0) translateY(0) scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.7s ease-out both;
 }
 
 .hero-mesh {
-  background-color: var(--background);
+  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% -10%, var(--hero-glow), transparent),
-    radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.08), transparent 40%),
-    radial-gradient(circle at 10% 80%, rgba(139, 92, 246, 0.08), transparent 35%);
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--hero-glow), transparent),
+    radial-gradient(circle at 85% 20%, rgba(80, 91, 59, 0.14), transparent 42%);
 }
 
 .glass-card {
-  background: color-mix(in srgb, var(--surface-elevated) 88%, transparent);
+  background: color-mix(in srgb, #ffffff 88%, transparent);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
 }
 
 .btn-brand {
-  background-color: var(--brand);
-  color: var(--on-brand);
+  background-color: var(--brand) !important;
+  color: var(--on-brand) !important;
 }
 
 .btn-brand:hover:not(:disabled) {
-  background-color: var(--brand-hover);
+  background-color: var(--brand-hover) !important;
+}
+
+@keyframes dashIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dashScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ringDraw {
+  from {
+    stroke-dashoffset: var(--ring-circ);
+  }
+  to {
+    stroke-dashoffset: var(--ring-offset);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.dashboard-canvas {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 0% -10%, rgba(80, 91, 59, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgba(80, 91, 59, 0.12), transparent 50%);
+}
+
+.dash-in {
+  animation: dashIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-scale {
+  animation: dashScaleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-d1 {
+  animation-delay: 0.06s;
+}
+.dash-d2 {
+  animation-delay: 0.12s;
+}
+.dash-d3 {
+  animation-delay: 0.18s;
+}
+.dash-d4 {
+  animation-delay: 0.24s;
+}
+.dash-d5 {
+  animation-delay: 0.3s;
+}
+.dash-d6 {
+  animation-delay: 0.36s;
+}
+
+.dash-ring {
+  animation: ringDraw 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-bar {
+  transform-origin: left center;
+  animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dash-glow {
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.dash-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(80, 91, 59, 0.4) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSweep 2.8s linear infinite;
+}
+
+.dash-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.dash-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px rgba(27, 33, 24, 0.08);
+  border-color: color-mix(in srgb, var(--olive) 28%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-in,
+  .dash-scale,
+  .dash-ring,
+  .dash-bar,
+  .dash-glow,
+  .dash-shimmer,
+  .animate-float,
+  .animate-fade-up {
+    animation: none !important;
+  }
+
+  .dash-card:hover {
+    transform: none;
+  }
 }

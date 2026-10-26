@@ -16,7 +16,7 @@ export function Input({ label, className, id, ...props }: InputProps) {
         id={inputId}
         className={cn(
           "h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-4 text-sm text-[var(--foreground)] outline-none transition",
-          "placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:ring-4 focus:ring-[var(--primary-soft)]",
+          "placeholder:text-[var(--muted)] focus:border-[var(--brand)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--brand)_35%,transparent)]",
           className,
         )}
         {...props}

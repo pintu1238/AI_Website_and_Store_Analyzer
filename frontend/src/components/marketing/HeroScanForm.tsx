@@ -3,57 +3,109 @@
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
+import { auditProgressPath, startWebsiteAudit } from "@/api/audits";
+import { createWebsite } from "@/api/websites";
 import { Button } from "@/components/ui/Button";
+import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
-import { ROUTES } from "@/constants/routes";
+import { validateWebsiteUrlInput } from "@/utils/urlValidation";
 
-export function HeroScanForm() {
+const EXAMPLES = [
+  { label: "example.com", url: "https://example.com" },
+  { label: "web.dev", url: "https://web.dev" },
+];
+
+type HeroScanFormProps = {
+  compact?: boolean;
+};
+
+export function HeroScanForm({ compact = false }: HeroScanFormProps) {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
-  const [url, setUrl] = useState("https://");
+  const [url, setUrl] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = url.trim();
+    if (!trimmed) return;
+    setError(null);
+
     const destination = `${ROUTES.scanner}?url=${encodeURIComponent(trimmed)}`;
 
-    if (isAuthenticated) {
-      router.push(destination);
+    if (!isAuthenticated) {
+      router.push(
+        `${ROUTES.signup}?next=${encodeURIComponent(destination)}&url=${encodeURIComponent(trimmed)}`,
+      );
       return;
     }
 
-    router.push(
-      `${ROUTES.signup}?next=${encodeURIComponent(destination)}&url=${encodeURIComponent(trimmed)}`,
-    );
+    const validation = validateWebsiteUrlInput(trimmed);
+    if (!validation.valid) {
+      setError(validation.message);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const website = await createWebsite({ url: validation.normalized });
+      const audit = await startWebsiteAudit(website.id);
+      router.push(auditProgressPath(audit.id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start scan");
+      router.push(destination);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="glass-card mx-auto mt-10 max-w-2xl rounded-2xl p-2 shadow-xl shadow-blue-500/10"
-    >
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <input
-          required
-          type="url"
-          inputMode="url"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://your-store.myshopify.com"
-          className={cn(
-            "h-12 flex-1 rounded-xl border border-transparent bg-[var(--background)] px-4 text-sm text-[var(--foreground)] outline-none",
-            "placeholder:text-[var(--muted)] focus:border-[var(--primary)] focus:ring-4 focus:ring-[var(--primary-soft)]",
-          )}
-          aria-label="Shopify store URL"
-        />
-        <Button type="submit" size="lg" className="sm:min-w-[10.5rem]" disabled={isLoading}>
-          Analyze store
+    <div className={cn(!compact && "mx-auto mt-10 max-w-2xl")}>
+      <form
+        onSubmit={onSubmit}
+        className="flex flex-col gap-2 rounded-full border border-[#1b211814] bg-white p-1.5 shadow-[0_18px_50px_rgba(27,33,24,0.08)] sm:flex-row sm:items-center"
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-2 px-3">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#687064]" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M3 12h18M12 3a16 16 0 0 1 0 18M12 3a16 16 0 0 0 0 18" />
+          </svg>
+          <input
+            required
+            type="url"
+            inputMode="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://your-website.com"
+            className="h-11 w-full bg-transparent text-sm text-[#1b2118] outline-none placeholder:text-[#687064]"
+            aria-label="Website URL"
+          />
+        </div>
+        <Button type="submit" size="md" className="sm:min-w-[8.5rem]" disabled={isLoading || submitting}>
+          {submitting ? "Analyzing…" : "Analyze →"}
         </Button>
-      </div>
-      <p className="px-2 pb-1 pt-2 text-left text-xs text-[var(--muted)]">
-        Public Shopify store URL. Crawl prioritizes homepage, product, and cart.
-      </p>
-    </form>
+      </form>
+
+      {!compact && (
+        <p className="mt-3 text-center text-sm text-[#687064]">
+          Try an example:{" "}
+          {EXAMPLES.map((item, index) => (
+            <span key={item.url}>
+              <button
+                type="button"
+                className="font-medium text-[#1b2118] hover:underline"
+                onClick={() => setUrl(item.url)}
+              >
+                {item.label}
+              </button>
+              {index === 0 ? "  " : null}
+            </span>
+          ))}
+        </p>
+      )}
+      {error && <p className="mt-2 text-center text-sm text-red-600">{error}</p>}
+    </div>
   );
 }

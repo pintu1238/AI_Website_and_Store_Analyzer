@@ -1,9 +1,9 @@
-"use client";
-
 import type { ReactNode } from "react";
 
-import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import AppProtectedLayoutClient from "./AppProtectedLayoutClient";
+
+export const instant = false;
 
 export default function AppProtectedLayout({ children }: { children: ReactNode }) {
-  return <ProtectedRoute>{children}</ProtectedRoute>;
+  return <AppProtectedLayoutClient>{children}</AppProtectedLayoutClient>;
 }

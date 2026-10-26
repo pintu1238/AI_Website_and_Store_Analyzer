@@ -1,18 +1,17 @@
 import { Container } from "@/components/layout/Container";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 
 export function PlatformProperties() {
   return (
-    <section className="py-12">
+    <section id="scoring" className="py-12">
       <Container>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8">
           <h2 className="text-lg font-semibold text-[var(--foreground)]">
-            Shopify checklist groups
+            AI Website Analyzer properties
           </h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            {CHECKLIST_TOTAL_POINTS} equal-weight points rolled into four report
-            groups. Overall score = present / {CHECKLIST_TOTAL_POINTS} × 100.
+            Product scoring categories and audit engines planned for this SaaS (backend modules
+            connect in upcoming days).
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {AUDIT_CATEGORY_PREVIEWS.map((item) => (
@@ -24,7 +23,7 @@ export function PlatformProperties() {
               </span>
             ))}
             <span className="rounded-full border border-dashed border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)]">
-              + home / product / cart crawl focus
+              + Visual, Content, CRO, Technical…
             </span>
           </div>
         </div>
