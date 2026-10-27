@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { MarketingCompareGrid } from "@/components/marketing/MarketingCompareGrid";
+import { toHeadingCase } from "@/lib/headingCase";
 
 export default function ComparePage() {
   return (
@@ -13,7 +14,7 @@ export default function ComparePage() {
         <Container className="relative z-10">
           <div className="mx-auto max-w-2xl text-center">
             <h1 className="text-4xl font-semibold tracking-tight text-[#111111]">
-              Audit tool comparisons
+              {toHeadingCase("Audit tool comparisons")}
             </h1>
             <p className="mt-4 text-[#6b7280]">
               Evidence-based feature comparisons to help teams choose the right auditing workflow.

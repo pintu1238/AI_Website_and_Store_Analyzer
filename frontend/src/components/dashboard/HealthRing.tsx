@@ -19,7 +19,6 @@ export function HealthRing({ value, size = 168, label = "Health" }: HealthRingPr
 
   return (
     <div className="relative flex flex-col items-center">
-      <div className="absolute inset-6 rounded-full bg-[#c4f542]/70 blur-2xl dash-glow" />
       <svg width={size} height={size} className="relative -rotate-90" aria-hidden>
         <circle
           cx={size / 2}

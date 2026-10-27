@@ -69,10 +69,10 @@ export function AppShell({ children, title, description }: AppShellProps) {
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "inline-flex h-9 shrink-0 items-center rounded-full px-3 text-[13px] font-medium transition sm:h-10 sm:px-4 sm:text-sm",
+          "inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-[13px] font-bold tracking-tight text-[#111111] transition sm:h-10 sm:px-4 sm:text-sm",
           active
-            ? "bg-[#111111] text-white"
-            : "text-[#6b7280] hover:bg-[#eef6c4] hover:text-[#111111]",
+            ? "bg-[#111111] text-white shadow-sm"
+            : "hover:bg-[#c4f542] hover:text-[#111111]",
         )}
       >
         {item.label}
@@ -83,16 +83,16 @@ export function AppShell({ children, title, description }: AppShellProps) {
   return (
     <div className="flex min-h-full min-h-[100dvh] w-full flex-1 flex-col bg-[#f4f7ee]">
       <header
-        className="sticky top-0 z-40 w-full border-b border-[#e5e7eb]/70 bg-white/95 backdrop-blur-md"
+        className="sticky top-0 z-40 w-full border-b border-[#111111]/10 bg-white shadow-sm shadow-[#111111]/[0.04] backdrop-blur-md"
         role="banner"
       >
-        <div className="mx-auto flex w-full max-w-[92rem] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[92rem] items-center gap-2 px-4 py-3.5 sm:gap-3 sm:px-6 sm:py-4 lg:px-8">
           <div className="flex shrink-0 items-center sm:pr-2">
             <BrandLogo href={ROUTES.dashboard} size="header" />
           </div>
 
           <nav
-            className="flex min-w-0 flex-1 items-center justify-start gap-0.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden"
+            className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] md:justify-center md:gap-1.5 [&::-webkit-scrollbar]:hidden"
             aria-label="Workspace"
           >
             {navLinks}
@@ -129,12 +129,6 @@ export function AppShell({ children, title, description }: AppShellProps) {
                   >
                     View profile
                   </Link>
-                  <Link
-                    href={ROUTES.settings}
-                    className="mx-2 block rounded-xl px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
-                  >
-                    Settings
-                  </Link>
                   <button
                     type="button"
                     onClick={() => void logout()}
@@ -150,7 +144,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
 
       <main
         className={cn(
-          "mx-auto w-full max-w-[92rem] flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-6",
+          "mx-auto w-full max-w-[92rem] flex-1 px-4 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
           (pathname === ROUTES.dashboard ||
             pathname === ROUTES.websites ||
             pathname === ROUTES.scanner ||

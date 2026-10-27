@@ -36,6 +36,7 @@ import { Button } from "@/components/ui/Button";
 import { BLOG_POSTS, blogPostHref } from "@/data/blogPosts";
 import { SEO_CHECKER_LANDING } from "@/data/toolLandings";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const STATS = [
@@ -77,11 +78,11 @@ function ReportPreviewMock() {
     <div className={cn(interactiveCard, "p-5 sm:p-6")}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
-        Sample report
+        {toHeadingCase("Sample report")}
       </p>
       <div className="relative mt-4 flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-[#6b7280]">Search visibility</p>
+          <p className="text-sm font-medium text-[#6b7280]">{toHeadingCase("Search visibility")}</p>
           <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02]">
             72
             <span className="text-lg font-medium text-[#6b7280]">/100</span>
@@ -142,7 +143,7 @@ export function SearchVisibilityToolPage() {
                     {content.badge}
                   </p>
                   <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#111111] sm:text-[2.75rem] sm:leading-[1.1]">
-                    {content.title}
+                    {toHeadingCase(content.title)}
                   </h1>
                   <p className="mt-4 max-w-xl text-base leading-7 text-[#6b7280] sm:text-[17px]">
                     {content.intro}
@@ -171,7 +172,9 @@ export function SearchVisibilityToolPage() {
                   <div className="relative flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <ScanSearch className="h-5 w-5 text-[#111111]" aria-hidden />
-                      <h2 className="text-lg font-semibold text-[#111111]">{content.scanTitle}</h2>
+                      <h2 className="text-lg font-semibold text-[#111111]">
+                        {toHeadingCase(content.scanTitle)}
+                      </h2>
                     </div>
                     <span className={cardHoverArrow} aria-hidden>
                       <ArrowUpRight className="h-4 w-4" />
@@ -233,7 +236,7 @@ export function SearchVisibilityToolPage() {
                     Context
                   </p>
                   <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
-                    {content.whyTitle}
+                    {toHeadingCase(content.whyTitle)}
                   </h2>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">{content.whyParagraphs[0]}</p>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">{content.whyParagraphs[1]}</p>
@@ -250,7 +253,7 @@ export function SearchVisibilityToolPage() {
                 Score inputs
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111]">
-                {content.factorsTitle}
+                {toHeadingCase(content.factorsTitle)}
               </h2>
               <p className="mt-3 text-sm text-[#6b7280]">
                 Four crawl-facing checks on the URL you submit — mapped to your search visibility score.
@@ -267,7 +270,9 @@ export function SearchVisibilityToolPage() {
                   >
                     <div className={cardGlowOrb} aria-hidden />
                     <ToolFactorIcon set={content.factorSet} factor={factor.key} styleIndex={index} />
-                    <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">{factor.title}</h3>
+                    <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
+                      {toHeadingCase(factor.title)}
+                    </h3>
                     <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{factor.body}</p>
                     <div className={cardAccentLine} aria-hidden />
                   </article>
@@ -284,7 +289,7 @@ export function SearchVisibilityToolPage() {
                 Playbook
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
-                {content.interpretTitle}
+                {toHeadingCase(content.interpretTitle)}
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-[#6b7280]">{content.interpretParagraphs[0]}</p>
             </Reveal>
@@ -301,7 +306,9 @@ export function SearchVisibilityToolPage() {
                         Step {item.step}
                       </span>
                     </div>
-                    <h3 className="relative mt-4 font-semibold text-[#111111]">{item.title}</h3>
+                    <h3 className="relative mt-4 font-semibold text-[#111111]">
+                      {toHeadingCase(item.title)}
+                    </h3>
                     <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
                     <div className={cardAccentLine} aria-hidden />
                   </li>
@@ -329,9 +336,11 @@ export function SearchVisibilityToolPage() {
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Support</p>
               <h2 id="search-tool-faq" className="mt-2 text-2xl font-semibold text-[#111111]">
-                {content.faqTitle}
+                {toHeadingCase(content.faqTitle)}
               </h2>
-              <p className="mt-2 text-sm text-[#6b7280]">Search visibility, staging URLs, and rescans.</p>
+              <p className="mt-2 text-sm text-[#6b7280]">
+                {toHeadingCase("Search visibility")}, staging URLs, and rescans.
+              </p>
             </Reveal>
             <Reveal delay={80}>
               <div className="group mt-8 rounded-3xl border border-[#e5e7eb] bg-white p-1 transition-[border-color,box-shadow] duration-500 hover:border-[#c4f542]/45 hover:shadow-[0_20px_44px_rgba(17,17,17,0.07)]">
@@ -345,7 +354,9 @@ export function SearchVisibilityToolPage() {
           <Container>
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Read next</p>
-              <h2 className="mt-2 text-2xl font-semibold text-[#111111]">{content.relatedTitle}</h2>
+              <h2 className="mt-2 text-2xl font-semibold text-[#111111]">
+                {toHeadingCase(content.relatedTitle)}
+              </h2>
             </Reveal>
             <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
               {related.map((post, index) => (
@@ -356,7 +367,9 @@ export function SearchVisibilityToolPage() {
                       <p className="relative text-xs font-medium uppercase tracking-wide text-[#6b7280]">
                         {post.category}
                       </p>
-                      <h3 className="relative mt-2 text-lg font-semibold text-[#111111]">{post.title}</h3>
+                      <h3 className="relative mt-2 text-lg font-semibold text-[#111111]">
+                        {toHeadingCase(post.title)}
+                      </h3>
                       <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
                       <span className="relative mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#111111]">
                         Read guide

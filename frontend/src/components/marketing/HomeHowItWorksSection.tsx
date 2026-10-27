@@ -10,6 +10,7 @@ import {
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const steps: Array<{ title: string; body: string; Icon: LucideIcon }> = [
@@ -47,7 +48,9 @@ export function HomeHowItWorksSection() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
             Workflow
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">How Analyzer works</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
+            {toHeadingCase("How Analyzer works")}
+          </h2>
           <p className="mt-3 text-[#6b7280]">
             From URL to actionable insights in four steps. No extra setup required.
           </p>
@@ -73,7 +76,9 @@ export function HomeHowItWorksSection() {
                     Step {index + 1}
                   </span>
                 </div>
-                <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">{step.title}</h3>
+                <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">
+                  {toHeadingCase(step.title)}
+                </h3>
                 <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{step.body}</p>
                 <div className={cardAccentLine} aria-hidden />
               </li>

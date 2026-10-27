@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_TITLE = "Ready to audit your website?";
@@ -29,7 +30,7 @@ export function MarketingAuditCta({
         className,
       )}
     >
-      <h2 className="relative z-10 text-3xl font-semibold tracking-tight">{title}</h2>
+      <h2 className="relative z-10 text-3xl font-semibold tracking-tight">{toHeadingCase(title)}</h2>
       <p className="relative z-10 mx-auto mt-3 max-w-2xl text-sm text-white/70 sm:text-base">
         {description}
       </p>

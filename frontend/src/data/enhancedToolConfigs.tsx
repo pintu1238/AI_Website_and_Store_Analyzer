@@ -2,11 +2,16 @@ import type { LucideIcon } from "lucide-react";
 import {
   Accessibility,
   ClipboardList,
+  Code2,
+  FileSearch,
   Gauge,
   Layers,
   LayoutGrid,
   MousePointerClick,
   RefreshCw,
+  Rocket,
+  Server,
+  ShieldCheck,
   Smartphone,
   Timer,
   TrendingDown,
@@ -16,6 +21,7 @@ import {
 import type { ReactNode } from "react";
 
 import type { ToolLandingContent } from "@/components/marketing/ToolLandingPage";
+import { toHeadingCase } from "@/lib/headingCase";
 import {
   cardAccentLine,
   cardGlowOrb,
@@ -23,9 +29,12 @@ import {
 } from "@/components/marketing/marketingCardStyles";
 import {
   ACCESSIBILITY_CHECKER_LANDING,
+  JS_SEO_LANDING,
   PERFORMANCE_CHECKER_LANDING,
+  PRE_DEPLOY_SEO_LANDING,
   UI_UX_REVIEW_LANDING,
 } from "@/data/toolLandings";
+import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
 export type EnhancedToolPageConfig = {
@@ -49,7 +58,7 @@ function PerformanceReportPreview() {
     <div className={cn(interactiveCard, "p-5 sm:p-6")}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
-        Sample report
+        {toHeadingCase("Sample report")}
       </p>
       <div className="relative mt-4 flex items-end justify-between gap-4">
         <div>
@@ -95,7 +104,7 @@ function AccessibilityReportPreview() {
     <div className={cn(interactiveCard, "p-5 sm:p-6")}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
-        Sample report
+        {toHeadingCase("Sample report")}
       </p>
       <p className="relative mt-3 text-3xl font-semibold text-[#111111]">
         12 <span className="text-base font-medium text-[#6b7280]">issues</span>
@@ -120,12 +129,99 @@ function AccessibilityReportPreview() {
   );
 }
 
+function PreDeployReportPreview() {
+  const rows = [
+    { label: "Meta robots", status: "pass", detail: "index, follow" },
+    { label: "Canonical", status: "pass", detail: "Self-referencing" },
+    { label: "robots.txt", status: "warn", detail: "Disallow: /cart" },
+    { label: "Title / description", status: "fail", detail: "Missing on /collections/new" },
+  ] as const;
+
+  const tone = {
+    pass: "border-[#d9f99d] bg-[#f7fee7] text-[#3f6212]",
+    warn: "border-[#fed7aa] bg-[#fff7ed] text-[#9a3412]",
+    fail: "border-[#fecaca] bg-[#fef2f2] text-[#b91c1c]",
+  };
+
+  return (
+    <div className={cn(interactiveCard, "group/preview p-5 sm:p-6")}>
+      <div className={cardGlowOrb} aria-hidden />
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+        Sample gate
+      </p>
+      <div className="relative mt-3 flex items-center justify-between gap-3">
+        <p className="text-2xl font-semibold text-[#111111] transition-transform duration-500 group-hover/preview:scale-[1.02]">
+          1 blocker
+        </p>
+        <span className="rounded-full border border-[#fecaca] bg-[#fef2f2] px-3 py-1 text-xs font-semibold text-[#b91c1c]">
+          Hold deploy
+        </span>
+      </div>
+      <ul className="relative mt-5 space-y-2">
+        {rows.map((row) => (
+          <li
+            key={row.label}
+            className={cn(
+              "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[13px] transition-[transform,box-shadow] duration-300",
+              tone[row.status],
+              "hover:-translate-y-0.5 hover:shadow-sm",
+            )}
+          >
+            <span className="font-medium">{row.label}</span>
+            <span className="text-[12px] opacity-90">{row.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="relative mt-4 text-[11px] text-[#6b7280]">Pre-prod URL — re-scan after CMS publish.</p>
+      <div className={cardAccentLine} aria-hidden />
+    </div>
+  );
+}
+
+function JsSeoReportPreview() {
+  return (
+    <div className={cn(interactiveCard, "group/preview p-5 sm:p-6")}>
+      <div className={cardGlowOrb} aria-hidden />
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+        Crawl snapshot
+      </p>
+      <div className="relative mt-4 grid grid-cols-2 gap-2">
+        <div className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-3 py-3 transition-all duration-300 group-hover/preview:border-[#f97316]/50 group-hover/preview:bg-white">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6b7280]">Initial HTML</p>
+          <p className="mt-1 text-lg font-semibold tabular-nums text-[#f97316]">412</p>
+          <p className="text-[11px] text-[#6b7280]">words visible</p>
+        </div>
+        <div className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-3 py-3 transition-all duration-300 group-hover/preview:border-[#c4f542]/50 group-hover/preview:bg-white">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6b7280]">After hydration</p>
+          <p className="mt-1 text-lg font-semibold tabular-nums text-[#111111]">2.8k</p>
+          <p className="text-[11px] text-[#6b7280]">words in DOM</p>
+        </div>
+      </div>
+      <ul className="relative mt-4 space-y-2 text-[13px]">
+        {[
+          "Title only in client bundle",
+          "3 nav links missing href in HTML",
+        ].map((line) => (
+          <li
+            key={line}
+            className="rounded-lg border border-[#e5e7eb] bg-white px-3 py-2 text-[#6b7280] transition-all duration-300 hover:border-[#c4f542]/40 hover:text-[#111111]"
+          >
+            {line}
+          </li>
+        ))}
+      </ul>
+      <p className="relative mt-4 text-[11px] text-[#6b7280]">SSR gap — move metadata server-side.</p>
+      <div className={cardAccentLine} aria-hidden />
+    </div>
+  );
+}
+
 function UiUxReportPreview() {
   return (
     <div className={cn(interactiveCard, "p-5 sm:p-6")}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
-        Sample report
+        {toHeadingCase("Sample report")}
       </p>
       <div className="relative mt-4 grid grid-cols-2 gap-2 text-center text-[12px]">
         {[
@@ -286,4 +382,98 @@ export const UI_UX_TOOL_CONFIG: EnhancedToolPageConfig = {
   faqSectionId: "uiux-tool-faq",
   interpretSecondaryLabel: "Open store scanner",
   reportPreview: <UiUxReportPreview />,
+};
+
+export const PRE_DEPLOY_TOOL_CONFIG: EnhancedToolPageConfig = {
+  content: PRE_DEPLOY_SEO_LANDING,
+  badgeIcon: Rocket,
+  highlights: [
+    { icon: ShieldCheck, text: "Robots, canonical, and noindex mistakes before DNS cutover" },
+    { icon: FileSearch, text: "Live HTTP response — not just static templates in CI" },
+    { icon: RefreshCw, text: "Rescan the same staging URL until the gate is green" },
+  ],
+  stats: [
+    { label: "When", value: "Pre-launch" },
+    { label: "Pricing", value: "Free to start" },
+    { label: "Surfaces", value: "Staging · prod" },
+    { label: "Workspace", value: "Saved scans" },
+  ],
+  workflow: [
+    {
+      step: "01",
+      title: "Scan release candidate",
+      body: "Public staging or canary — the URL you are about to ship.",
+      Icon: Rocket,
+    },
+    {
+      step: "02",
+      title: "Block on critical reds",
+      body: "Indexing and canonical failures stay in the deploy checklist.",
+      Icon: ShieldCheck,
+    },
+    {
+      step: "03",
+      title: "Document in history",
+      body: "Prove the gate passed before marketing flips traffic.",
+      Icon: ClipboardList,
+    },
+  ],
+  whyAside: {
+    label: "Why it matters",
+    quote: "One stray noindex can silence a launch for weeks.",
+  },
+  factorsKicker: "Release checks",
+  factorsSubtitle: "Environment hygiene, robots, sitemap paths, and template metadata on the URL you gate.",
+  faqSubtitle: "Staging access, redirects, CI vs live fetch, and protected builds.",
+  faqSectionId: "predeploy-tool-faq",
+  interpretSecondaryHref: ROUTES.tools + "/seo-checker",
+  interpretSecondaryLabel: "On-page search checker",
+  reportPreview: <PreDeployReportPreview />,
+};
+
+export const JS_SEO_TOOL_CONFIG: EnhancedToolPageConfig = {
+  content: JS_SEO_LANDING,
+  badgeIcon: Code2,
+  highlights: [
+    { icon: Server, text: "See whether titles and copy exist before bundles run" },
+    { icon: Code2, text: "Hydration gaps and thin initial HTML on SPA routes" },
+    { icon: RefreshCw, text: "Re-audit after routing or lazy-load changes ship" },
+  ],
+  stats: [
+    { label: "Stacks", value: "React · Next · Vue" },
+    { label: "Pricing", value: "Free to start" },
+    { label: "Signals", value: "HTML + links" },
+    { label: "Workspace", value: "Saved scans" },
+  ],
+  workflow: [
+    {
+      step: "01",
+      title: "Audit production URL",
+      body: "Category, blog, or landing route — where JS owns the layout.",
+      Icon: Code2,
+    },
+    {
+      step: "02",
+      title: "SSR search-critical fields",
+      body: "Title, description, canonical, and primary copy in server HTML.",
+      Icon: Server,
+    },
+    {
+      step: "03",
+      title: "Pair with on-page check",
+      body: "Validate lengths and duplicates after crawl risk is clear.",
+      Icon: FileSearch,
+    },
+  ],
+  whyAside: {
+    label: "Why it matters",
+    quote: "Crawlers meet your HTML first — not your hydration event.",
+  },
+  factorsKicker: "Crawl signals",
+  factorsSubtitle: "Server render, hydration, crawlable links, and indexable metadata on the URL you submit.",
+  faqSubtitle: "Google rendering, App Router, Hydrogen, and rescan cadence.",
+  faqSectionId: "jsseo-tool-faq",
+  interpretSecondaryHref: ROUTES.tools + "/seo-checker",
+  interpretSecondaryLabel: "On-page search checker",
+  reportPreview: <JsSeoReportPreview />,
 };

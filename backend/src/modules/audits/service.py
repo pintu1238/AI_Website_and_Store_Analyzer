@@ -259,6 +259,7 @@ def list_audits_for_user(db: Session, user_id: UUID) -> tuple[list[Audit], int]:
     items = list(db.scalars(statement).unique().all())
     for item in items:
         _attach_page_counts(db, item)
+        _attach_findings_preview(db, item)
     count = db.scalar(
         select(func.count()).select_from(Audit).where(Audit.user_id == user_id)
     )

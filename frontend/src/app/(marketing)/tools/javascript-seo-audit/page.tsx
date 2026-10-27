@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-import { ToolLandingPage } from "@/components/marketing/ToolLandingPage";
-import { JS_SEO_LANDING } from "@/data/toolLandings";
+import { JsSeoToolPage } from "./JsSeoToolPage";
 
 export const metadata: Metadata = {
   title: "JavaScript crawl audit tool | Analyzer",
@@ -9,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function JavascriptSeoAuditPage() {
-  return <ToolLandingPage content={JS_SEO_LANDING} />;
+  return <JsSeoToolPage />;
 }

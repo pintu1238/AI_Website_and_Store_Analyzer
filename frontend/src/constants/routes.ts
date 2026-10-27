@@ -39,11 +39,11 @@ export const HOME_LINKS = [
 ] as const;
 
 export const TOOL_LINKS = [
-  { label: "All tools", href: "/tools", hint: "Full audit tools directory" },
-  { label: "Search visibility", href: "/tools/seo-checker", hint: "On-page metadata & crawl checks" },
+  { label: "All Tools", href: "/tools", hint: "Full audit tools directory" },
+  { label: "Search Visibility", href: "/tools/seo-checker", hint: "On-page metadata & crawl checks" },
   { label: "Performance Checker", href: "/tools/performance-checker", hint: "Speed & Core Web Vitals" },
   { label: "Accessibility Checker", href: "/tools/accessibility-checker", hint: "WCAG compliance scan" },
   { label: "UI/UX Review", href: "/tools/ui-ux-review", hint: "AI-powered design feedback" },
-  { label: "Pre-launch search check", href: "/tools/pre-deployment-seo-check", hint: "Pre-launch release gate" },
-  { label: "JavaScript crawl audit", href: "/tools/javascript-seo-audit", hint: "SSR & hydration crawlability" },
+  { label: "Pre-Launch Search Check", href: "/tools/pre-deployment-seo-check", hint: "Pre-launch release gate" },
+  { label: "JavaScript Crawl Audit", href: "/tools/javascript-seo-audit", hint: "SSR & hydration crawlability" },
 ] as const;

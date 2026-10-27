@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/Button";
 import type { EnhancedToolPageConfig } from "@/data/enhancedToolConfigs";
 import { BLOG_POSTS, blogPostHref } from "@/data/blogPosts";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type EnhancedToolLandingPageProps = {
@@ -59,7 +60,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                     {content.badge}
                   </p>
                   <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#111111] sm:text-[2.75rem] sm:leading-[1.1]">
-                    {content.title}
+                    {toHeadingCase(content.title)}
                   </h1>
                   <p className="mt-4 max-w-xl text-base leading-7 text-[#6b7280] sm:text-[17px]">
                     {content.intro}
@@ -88,7 +89,9 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                   <div className="relative flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <ScanSearch className="h-5 w-5 text-[#111111]" aria-hidden />
-                      <h2 className="text-lg font-semibold text-[#111111]">{content.scanTitle}</h2>
+                      <h2 className="text-lg font-semibold text-[#111111]">
+                        {toHeadingCase(content.scanTitle)}
+                      </h2>
                     </div>
                     <span className={cardHoverArrow} aria-hidden>
                       <ArrowUpRight className="h-4 w-4" />
@@ -146,7 +149,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Context</p>
                   <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
-                    {content.whyTitle}
+                    {toHeadingCase(content.whyTitle)}
                   </h2>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">{content.whyParagraphs[0]}</p>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">{content.whyParagraphs[1]}</p>
@@ -163,7 +166,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                 {config.factorsKicker}
               </p>
               <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111]">
-                {content.factorsTitle}
+                {toHeadingCase(content.factorsTitle)}
               </h2>
               <p className="mt-3 text-sm text-[#6b7280]">{config.factorsSubtitle}</p>
             </Reveal>
@@ -175,7 +178,9 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                   >
                     <div className={cardGlowOrb} aria-hidden />
                     <ToolFactorIcon set={content.factorSet} factor={factor.key} styleIndex={index} />
-                    <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">{factor.title}</h3>
+                    <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
+                      {toHeadingCase(factor.title)}
+                    </h3>
                     <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{factor.body}</p>
                     <div className={cardAccentLine} aria-hidden />
                   </article>
@@ -190,7 +195,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Playbook</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
-                {content.interpretTitle}
+                {toHeadingCase(content.interpretTitle)}
               </h2>
               <p className="mt-3 max-w-2xl text-sm text-[#6b7280]">{content.interpretParagraphs[0]}</p>
             </Reveal>
@@ -207,7 +212,9 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                         Step {item.step}
                       </span>
                     </div>
-                    <h3 className="relative mt-4 font-semibold text-[#111111]">{item.title}</h3>
+                    <h3 className="relative mt-4 font-semibold text-[#111111]">
+                      {toHeadingCase(item.title)}
+                    </h3>
                     <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
                     <div className={cardAccentLine} aria-hidden />
                   </li>
@@ -235,7 +242,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Support</p>
               <h2 id={config.faqSectionId} className="mt-2 text-2xl font-semibold text-[#111111]">
-                {content.faqTitle}
+                {toHeadingCase(content.faqTitle)}
               </h2>
               <p className="mt-2 text-sm text-[#6b7280]">{config.faqSubtitle}</p>
             </Reveal>
@@ -251,7 +258,9 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           <Container>
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Read next</p>
-              <h2 className="mt-2 text-2xl font-semibold text-[#111111]">{content.relatedTitle}</h2>
+              <h2 className="mt-2 text-2xl font-semibold text-[#111111]">
+                {toHeadingCase(content.relatedTitle)}
+              </h2>
             </Reveal>
             <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
               {related.map((post, index) => (
@@ -262,7 +271,9 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                       <p className="relative text-xs font-medium uppercase tracking-wide text-[#6b7280]">
                         {post.category}
                       </p>
-                      <h3 className="relative mt-2 text-lg font-semibold text-[#111111]">{post.title}</h3>
+                      <h3 className="relative mt-2 text-lg font-semibold text-[#111111]">
+                        {toHeadingCase(post.title)}
+                      </h3>
                       <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
                       <span className="relative mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#111111]">
                         Read guide

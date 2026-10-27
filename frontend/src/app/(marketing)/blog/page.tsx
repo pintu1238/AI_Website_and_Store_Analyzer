@@ -2,6 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { MarketingBlogIndex } from "@/components/marketing/MarketingBlogIndex";
 import { BLOG_POSTS, getFeaturedPost, getPublishedPosts } from "@/data/blogPosts";
+import { toHeadingCase } from "@/lib/headingCase";
 
 export default function BlogPage() {
   const featured = getFeaturedPost();
@@ -19,7 +20,7 @@ export default function BlogPage() {
             Engineering &amp; technical search blog
           </p>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl">
-            Actionable guides for modern web developers
+            {toHeadingCase("Actionable guides for modern web developers")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280] sm:text-lg">
             In-depth notes on crawl readiness, Core Web Vitals, accessibility audits, and shipping fixes

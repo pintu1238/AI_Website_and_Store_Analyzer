@@ -1,5 +1,6 @@
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 export function ReportPreview() {
@@ -8,7 +9,7 @@ export function ReportPreview() {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mb-8 max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-wide text-[var(--accent)]">
-            Report preview
+            {toHeadingCase("Report preview")}
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">
             Audit dashboard layout inspired by leading website analyzers
@@ -26,7 +27,7 @@ export function ReportPreview() {
           <div className="glass-card rounded-2xl p-6">
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
               <h3 className="text-sm font-medium text-[var(--foreground)]">
-                Category breakdown
+                {toHeadingCase("Category breakdown")}
               </h3>
               <span className="rounded-full bg-[var(--surface)] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
                 Example UI

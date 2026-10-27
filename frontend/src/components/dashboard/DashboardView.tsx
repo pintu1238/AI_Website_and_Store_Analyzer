@@ -5,13 +5,20 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 import { auditOpenPath, fetchAudits, type Audit } from "@/api/audits";
-import { fetchWebsites } from "@/api/websites";
+import { fetchWebsites, type Website } from "@/api/websites";
+import {
+  DashboardExplainerSection,
+  DashboardInsightsSection,
+  DashboardOnboardingSection,
+  scoreDeltaForLatest,
+} from "@/components/dashboard/DashboardPremiumSections";
 import { CountUp } from "@/components/dashboard/CountUp";
+import { DashboardHeroScore } from "@/components/dashboard/DashboardHeroScore";
 import { HealthRing } from "@/components/dashboard/HealthRing";
 import {
   IconHistory,
+  IconProfile,
   IconScanner,
-  IconSettings,
   IconWebsites,
 } from "@/components/icons/NavIcons";
 import { AppShell } from "@/components/layout/AppShell";
@@ -21,6 +28,7 @@ import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { firstName, greetingForHour, relativeTime } from "@/lib/time";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 function score100(value: number | null | undefined): number | null {
@@ -72,10 +80,10 @@ const QUICK_ACTIONS = [
     icon: <IconWebsites className="h-5 w-5" />,
   },
   {
-    href: ROUTES.settings,
-    title: "Settings",
-    description: "Tune account preferences as you grow.",
-    icon: <IconSettings className="h-5 w-5" />,
+    href: ROUTES.profile,
+    title: "Profile",
+    description: "Your account, identity, and workspace.",
+    icon: <IconProfile className="h-5 w-5" />,
   },
 ] as const;
 
@@ -83,8 +91,10 @@ export function DashboardView() {
   const { user } = useAuth();
   const searchParams = useSearchParams();
   const [websiteCount, setWebsiteCount] = useState(0);
+  const [websites, setWebsites] = useState<Website[]>([]);
   const [audits, setAudits] = useState<Audit[]>([]);
   const [ready, setReady] = useState(false);
+  const tipIndex = useMemo(() => new Date().getDate() % 4, []);
   const highlighted = searchParams.get("audit");
 
   useEffect(() => {
@@ -93,6 +103,7 @@ export function DashboardView() {
       .then(([sites, reports]) => {
         if (!alive) return;
         setWebsiteCount(sites.total);
+        setWebsites(sites.items ?? []);
         setAudits(reports.items);
       })
       .finally(() => {
@@ -104,7 +115,12 @@ export function DashboardView() {
   }, []);
 
   const latest = audits[0];
+  const latestCompleted = useMemo(
+    () => audits.find((item) => item.status === "completed") ?? latest,
+    [audits, latest],
+  );
   const latestScore = score100(latest?.overall_score);
+  const scoreDelta = useMemo(() => scoreDeltaForLatest(audits), [audits]);
   const scored = audits.filter((item) => item.overall_score != null);
   const avgScore =
     scored.length > 0
@@ -149,8 +165,6 @@ export function DashboardView() {
       )}
 
       <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-8">
-        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#c4f542] blur-3xl dash-glow" />
-        <div className="pointer-events-none absolute -bottom-20 left-10 h-40 w-40 rounded-full bg-[#c4f542]/10 blur-3xl" />
         <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
@@ -168,13 +182,13 @@ export function DashboardView() {
               <HeroScanForm compact />
             </div>
           </div>
-          <div className="hidden justify-center lg:flex">
-            <div className="dash-scale relative rounded-[1.6rem] border border-[#e5e7eb] bg-[#f4f5f3] px-8 py-6">
-              <HealthRing value={ready ? latestScore : null} label={latest ? "Latest" : "Ready"} />
-              <p className="mt-2 text-center text-xs text-[#6b7280]">
-                {latest?.website?.domain ?? "No audits yet — run your first scan"}
-              </p>
-            </div>
+          <div className="flex justify-center lg:justify-end">
+            <DashboardHeroScore
+              ready={ready}
+              latest={latest}
+              latestScore={latestScore}
+              scoreDelta={scoreDelta}
+            />
           </div>
         </div>
       </section>
@@ -210,11 +224,18 @@ export function DashboardView() {
         ))}
       </section>
 
+      <DashboardOnboardingSection
+        websiteCount={websiteCount}
+        audits={audits}
+        latest={latest}
+        tipIndex={tipIndex}
+      />
+
       <section className="mt-6 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
         <article className="dash-in dash-d3 rounded-[1.7rem] border border-[#e5e7eb] bg-white p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-[#111111]">Site health</h3>
+              <h3 className="font-semibold text-[#111111]">{toHeadingCase("Site health")}</h3>
               <p className="text-xs text-[#6b7280]">Latest checklist across four store groups</p>
             </div>
             {latestScore != null && (
@@ -278,7 +299,7 @@ export function DashboardView() {
         <article className="dash-in dash-d4 rounded-[1.7rem] border border-[#e5e7eb] bg-white p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-semibold text-[#111111]">Recent reports</h3>
+              <h3 className="font-semibold text-[#111111]">{toHeadingCase("Recent reports")}</h3>
               <p className="text-xs text-[#6b7280]">Your latest saved audits</p>
             </div>
             <Link href={ROUTES.history} className="text-sm font-medium text-[#111111] hover:underline">
@@ -288,7 +309,7 @@ export function DashboardView() {
 
           {audits.length === 0 ? (
             <div className="mt-8 rounded-2xl border border-dashed border-[#e5e7eb] px-4 py-10 text-center">
-              <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#c4f542] dash-glow" />
+              <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#c4f542]" />
               <p className="text-sm font-medium text-[#111111]">No reports yet</p>
               <p className="mt-1 text-xs text-[#6b7280]">Completed scans will appear with scores and timestamps.</p>
             </div>
@@ -327,6 +348,13 @@ export function DashboardView() {
         </article>
       </section>
 
+      <DashboardInsightsSection
+        audits={audits}
+        websites={websites}
+        latest={latestCompleted}
+        ready={ready}
+      />
+
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {QUICK_ACTIONS.map((item, index) => (
           <Link
@@ -340,7 +368,7 @@ export function DashboardView() {
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] transition group-hover:bg-[#111111] group-hover:text-[#c4f542]">
               {item.icon}
             </span>
-            <h3 className="mt-4 font-semibold text-[#111111]">{item.title}</h3>
+            <h3 className="mt-4 font-semibold text-[#111111]">{toHeadingCase(item.title)}</h3>
             <p className="mt-1 text-sm leading-6 text-[#6b7280]">{item.description}</p>
             <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5">
               Open →
@@ -348,6 +376,8 @@ export function DashboardView() {
           </Link>
         ))}
       </section>
+
+      <DashboardExplainerSection tipIndex={tipIndex} />
     </AppShell>
   );
 }

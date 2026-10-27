@@ -16,6 +16,11 @@ import { Container } from "@/components/layout/Container";
 import { Reveal, RevealHero } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
+
+const HOME_HERO_HEADLINE = toHeadingCase(
+  "AI-powered website analysis & search visibility audits",
+);
 
 const comparison = [
   ["Search, performance, accessibility & UI/UX in one scan", "Yes", "No", "Partial"],
@@ -51,13 +56,13 @@ export default function HomePage() {
         </div>
         <Container className="relative z-10 text-center">
           <RevealHero delay={0}>
-            <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-medium text-[#6b7280]">
-              AI-powered website analysis & search visibility audits
+            <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-semibold text-[#111111]">
+              {HOME_HERO_HEADLINE}
             </p>
           </RevealHero>
           <RevealHero delay={90}>
             <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[#111111] sm:text-6xl">
-              AI-powered website analysis & search visibility audits
+              {HOME_HERO_HEADLINE}
             </h1>
           </RevealHero>
           <RevealHero delay={160}>
@@ -73,7 +78,7 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#6b7280]">
               {["Search visibility", "Performance", "Accessibility", "UI/UX", "Best practices"].map((item) => (
                 <span key={item} className="motion-pill rounded-full bg-[#c4f542] px-3 py-1 text-[#111111]">
-                  {item}
+                  {toHeadingCase(item)}
                 </span>
               ))}
             </div>
@@ -93,7 +98,9 @@ export default function HomePage() {
       <section className="bg-[#f4f5f3] py-16 sm:py-20">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">See your audit in action</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
+              {toHeadingCase("See your audit in action")}
+            </h2>
             <p className="mt-3 text-[#6b7280]">
               Clear scores, prioritized issues, and a report layout your team can scan in seconds.
             </p>
@@ -106,7 +113,7 @@ export default function HomePage() {
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
-              Analyzer vs. the alternatives
+              {toHeadingCase("Analyzer vs. the alternatives")}
             </h2>
             <p className="mt-3 text-[#6b7280]">
               See how an AI-powered audit stacks up against manual reviews and basic free tools.
@@ -221,7 +228,7 @@ export default function HomePage() {
         <Container>
           <Reveal className="mx-auto mb-10 max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
-              Frequently asked questions
+              {toHeadingCase("Frequently asked questions")}
             </h2>
             <p className="mt-3 text-[#6b7280]">Everything you need to know about the website audit tool.</p>
           </Reveal>

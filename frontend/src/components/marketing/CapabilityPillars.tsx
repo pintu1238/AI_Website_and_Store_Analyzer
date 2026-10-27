@@ -5,6 +5,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/layout/Container";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const pillars: Array<{
@@ -63,7 +64,7 @@ export function CapabilityPillars() {
             Analyzer capabilities and standards
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
-            Built for teams who ship storefronts fast
+            {toHeadingCase("Built for teams who ship storefronts fast")}
           </h2>
         </Reveal>
 
@@ -108,7 +109,7 @@ export function CapabilityPillars() {
                   {item.kicker}
                 </p>
                 <h3 className="relative mt-3 text-lg font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover:text-[#111111]">
-                  {item.title}
+                  {toHeadingCase(item.title)}
                 </h3>
                 <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] transition-colors duration-300 group-hover:text-[#4b5563]">
                   {item.body}

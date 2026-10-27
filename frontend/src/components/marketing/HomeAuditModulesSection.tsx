@@ -13,6 +13,7 @@ import {
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const modules: Array<{ title: string; body: string; icon: AuditModuleIconKey }> = [
@@ -63,7 +64,7 @@ export function HomeAuditModulesSection() {
             Diagnostic modules
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
-            Everything you need for a complete website audit
+            {toHeadingCase("Everything you need for a complete website audit")}
           </h2>
           <p className="mt-3 text-[#6b7280]">
             Six analysis modules work together for a 360° view of site health, performance, and
@@ -88,7 +89,9 @@ export function HomeAuditModulesSection() {
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
-                <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
+                  {toHeadingCase(item.title)}
+                </h3>
                 <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{item.body}</p>
                 <div className={cardAccentLine} aria-hidden />
               </article>

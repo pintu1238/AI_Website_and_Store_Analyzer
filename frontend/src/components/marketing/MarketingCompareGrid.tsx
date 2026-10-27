@@ -8,6 +8,7 @@ import {
   interactiveCardInset,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 
 const comparisons = [
   {
@@ -49,7 +50,9 @@ export function MarketingCompareGrid() {
             <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] transition-transform duration-500 group-hover:scale-110">
               <Scale className="h-5 w-5" strokeWidth={2} aria-hidden />
             </span>
-            <h2 className="relative mt-4 text-lg font-semibold text-[#111111]">{item.title}</h2>
+            <h2 className="relative mt-4 text-lg font-semibold text-[#111111]">
+              {toHeadingCase(item.title)}
+            </h2>
             <p className="relative mt-3 text-sm leading-6 text-[#6b7280]">{item.body}</p>
             <p className="relative mt-5 text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
               Key differences

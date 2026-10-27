@@ -2,22 +2,47 @@
 
 import type { CSSProperties } from "react";
 
-import { cn } from "@/lib/utils";
 import { useRevealOnScroll } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
+import { cn } from "@/lib/utils";
 
 const rows = [
-  { label: "Search score", value: 72, tone: "bg-[#c4f542]" },
+  { label: "Search Score", value: 72, tone: "bg-[#c4f542]" },
   { label: "Performance", value: 85, tone: "bg-[#c4f542]" },
   { label: "Accessibility", value: 58, tone: "bg-[#f59e0b]" },
   { label: "UI/UX", value: 91, tone: "bg-[#c4f542]" },
 ];
 
 const issues = [
-  { title: "Missing meta description on 4 pages", tag: "Search" },
-  { title: "Images missing width/height attributes", tag: "Performance" },
-  { title: "Low contrast ratio on navigation links", tag: "Accessibility" },
-  { title: "Mobile viewport correctly configured", tag: "UI/UX" },
-];
+  {
+    title: "Missing meta description on 4 pages",
+    tag: "Search",
+    rowClass: "border-[#c4f542]/45 bg-[#eef6c4]",
+    titleClass: "text-[#1a2e05]",
+    tagClass: "bg-[#c4f542] text-[#111111]",
+  },
+  {
+    title: "Images missing width/height attributes",
+    tag: "Performance",
+    rowClass: "border-[#93c5fd]/55 bg-[#eff6ff]",
+    titleClass: "text-[#1e3a8a]",
+    tagClass: "bg-[#2563eb] text-white",
+  },
+  {
+    title: "Low contrast ratio on navigation links",
+    tag: "Accessibility",
+    rowClass: "border-[#fdba74]/55 bg-[#fff7ed]",
+    titleClass: "text-[#9a3412]",
+    tagClass: "bg-[#f97316] text-white",
+  },
+  {
+    title: "Mobile viewport correctly configured",
+    tag: "UI/UX",
+    rowClass: "border-[#111111]/15 bg-white",
+    titleClass: "text-[#111111]",
+    tagClass: "bg-[#111111] text-[#c4f542]",
+  },
+] as const;
 
 const RING_CIRC = 239;
 const RING_FILLED = 181;
@@ -42,12 +67,12 @@ export function HeroAuditMock() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-              Sample report
+              {toHeadingCase("Sample report")}
             </p>
             <p className="mt-1 text-sm font-semibold text-[#111111]">example-store.com</p>
           </div>
           <span className="rounded-full bg-[#c4f542] px-3 py-1 text-xs font-semibold text-[#111111]">
-            Overall health 76/100
+            {toHeadingCase("Overall health")} 76/100
           </span>
         </div>
 
@@ -92,7 +117,7 @@ export function HeroAuditMock() {
                 style={{ animationDelay: `${120 + index * 90}ms` }}
               >
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="text-[#6b7280]">{row.label}</span>
+                  <span className="text-[#6b7280]">{toHeadingCase(row.label)}</span>
                   <span className="font-medium tabular-nums text-[#111111]">{row.value}/100</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-[#f4f5f3]">
@@ -112,19 +137,29 @@ export function HeroAuditMock() {
         </div>
 
         <div className="mt-5 rounded-2xl bg-[#f4f5f3] p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Top issues found</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
+            {toHeadingCase("Top issues found")}
+          </p>
           <ul className="mt-3 space-y-2">
             {issues.map((issue, index) => (
               <li
                 key={issue.title}
                 className={cn(
-                  "flex items-center justify-between gap-3 text-sm",
+                  "flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm shadow-sm",
+                  issue.rowClass,
                   visible && "report-issue-in",
                 )}
                 style={{ animationDelay: `${400 + index * 70}ms` }}
               >
-                <span className="text-[#111111]">{issue.title}</span>
-                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#111111]">
+                <span className={cn("min-w-0 font-medium leading-snug", issue.titleClass)}>
+                  {issue.title}
+                </span>
+                <span
+                  className={cn(
+                    "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold",
+                    issue.tagClass,
+                  )}
+                >
                   {issue.tag}
                 </span>
               </li>

@@ -12,6 +12,7 @@ import {
   cardGlowOrb,
   interactiveCardLink,
 } from "@/components/marketing/marketingCardStyles";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const tools: Array<{
@@ -86,7 +87,9 @@ export function MarketingToolsGrid() {
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </div>
-          <h2 className="relative mt-4 text-lg font-semibold text-[#111111]">{tool.title}</h2>
+          <h2 className="relative mt-4 text-lg font-semibold text-[#111111]">
+            {toHeadingCase(tool.title)}
+          </h2>
           <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{tool.body}</p>
           <div className="relative mt-4 flex flex-wrap gap-2">
             {tool.tags.map((tag) => (

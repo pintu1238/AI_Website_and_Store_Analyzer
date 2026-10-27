@@ -12,6 +12,7 @@ import {
 import { Reveal } from "@/components/motion/Reveal";
 import type { BlogPost } from "@/data/blogPosts";
 import { blogPostHref } from "@/data/blogPosts";
+import { toHeadingCase } from "@/lib/headingCase";
 
 function CategoryChip({ label }: { label: string }) {
   return (
@@ -51,7 +52,7 @@ export function MarketingBlogIndex({ featured, posts, totalCount }: MarketingBlo
                 <div className="border-b border-[#e5e7eb] p-8 sm:p-10 lg:border-b-0 lg:border-r">
                   <CategoryChip label={featured.category} />
                   <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#111111] transition group-hover:text-[#111111] sm:text-3xl">
-                    {featured.title}
+                    {toHeadingCase(featured.title)}
                   </h2>
                   <p className="mt-4 text-sm leading-7 text-[#6b7280] sm:text-[15px]">{featured.excerpt}</p>
                   <PostMeta
@@ -84,7 +85,9 @@ export function MarketingBlogIndex({ featured, posts, totalCount }: MarketingBlo
       <section className="bg-[#f4f5f3] py-16 sm:py-20" aria-label="All published guides">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">All published guides</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
+              {toHeadingCase("All published guides")}
+            </h2>
             <p className="mt-3 text-[#6b7280]">
               {totalCount} articles on search, speed, and accessibility — written for teams who ship.
             </p>
@@ -96,7 +99,9 @@ export function MarketingBlogIndex({ featured, posts, totalCount }: MarketingBlo
                   <Link href={blogPostHref(post.slug)} className={interactiveCardLink}>
                     <CardGlow />
                     <CategoryChip label={post.category} />
-                    <h3 className="mt-3 text-lg font-semibold leading-snug text-[#111111]">{post.title}</h3>
+                    <h3 className="mt-3 text-lg font-semibold leading-snug text-[#111111]">
+                      {toHeadingCase(post.title)}
+                    </h3>
                     <p className="mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
                     <PostMeta author={post.author} date={post.date} readMinutes={post.readMinutes} />
                     <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#111111]">

@@ -11,6 +11,7 @@ import {
   interactiveCardTilt,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const engines: Array<{ title: string; body: string; Icon: LucideIcon }> = [
@@ -44,7 +45,9 @@ export function HomeEnginesSection() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
             Under the hood
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">What powers every audit</h2>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
+            {toHeadingCase("What powers every audit")}
+          </h2>
           <p className="mt-3 text-[#6b7280]">
             Industry-standard diagnostics plus an AI layer that turns findings into a plan.
           </p>
@@ -67,7 +70,9 @@ export function HomeEnginesSection() {
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
-                <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">
+                  {toHeadingCase(item.title)}
+                </h3>
                 <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
                 <div className={cardAccentLine} aria-hidden />
               </article>

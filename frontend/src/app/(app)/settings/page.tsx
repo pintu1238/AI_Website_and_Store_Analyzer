@@ -1,8 +1,8 @@
-import SettingsPageClient from "./SettingsPageClient";
+import { redirect } from "next/navigation";
 
-// Client shell; opt out of instant-nav segment validation (see Next.js cacheComponents).
-export const instant = false;
+import { ROUTES } from "@/constants/routes";
 
+// Settings UI paused until account preferences API is live — keep route for old bookmarks.
 export default function SettingsPage() {
-  return <SettingsPageClient />;
+  redirect(ROUTES.profile);
 }

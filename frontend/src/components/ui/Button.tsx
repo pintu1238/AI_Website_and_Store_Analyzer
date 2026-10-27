@@ -44,7 +44,7 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
   } = props;
 
   const classes = cn(
-    "inline-flex items-center justify-center font-medium transition disabled:opacity-60",
+    "inline-flex cursor-pointer items-center justify-center font-medium transition disabled:cursor-not-allowed disabled:opacity-60",
     variantClass[variant],
     sizeClass[size],
     className,

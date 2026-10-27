@@ -20,14 +20,14 @@ export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = [
   },
   {
     key: "pdp",
-    label: "Product page",
-    weight: "26%",
+    label: "Product Page",
+    weight: "29%",
     description: "PDP basics, FAQ, benefits, variants, comparison, how-to-use",
   },
   {
     key: "cart",
-    label: "Site & cart",
-    weight: "22%",
+    label: "Site & Cart",
+    weight: "19%",
     description: "Cart layout, footer FAQ, related products, wishlist, express pay",
   },
 ];
@@ -44,4 +44,3 @@ export const MARKETING_AUDIT_MODULES = [
 ];
 
 export { CHECKLIST_TOTAL_POINTS as SHOPIFY_CHECKLIST_TOTAL } from "@/constants/shopifyChecklist";
-

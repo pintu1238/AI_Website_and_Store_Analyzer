@@ -3,6 +3,7 @@
 import { Container } from "@/components/layout/Container";
 import { cardAccentLine, interactiveCardStat } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const stats = [
@@ -23,7 +24,7 @@ export function HomeStatsSection() {
                 <p className="text-3xl font-semibold text-[#111111] transition-transform duration-500 group-hover:scale-110">
                   {item.value}
                 </p>
-                <p className="mt-2 font-medium text-[#111111]">{item.label}</p>
+                <p className="mt-2 font-medium text-[#111111]">{toHeadingCase(item.label)}</p>
                 <p className="mt-1 text-sm text-[#6b7280]">{item.hint}</p>
                 <div className={cn(cardAccentLine, "mx-auto mt-4")} aria-hidden />
               </article>

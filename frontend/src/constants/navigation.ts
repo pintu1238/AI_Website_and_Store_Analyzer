@@ -5,7 +5,6 @@ export type AppNavIcon =
   | "scanner"
   | "websites"
   | "history"
-  | "settings"
   | "profile";
 
 export type AppNavItem = {

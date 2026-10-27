@@ -31,7 +31,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="max-w-sm">
             <BrandLogo size="footer" />
-            <p className="mt-4 text-sm leading-6 text-[#6b7280]">
+            <p className="mt-4 text-sm leading-6 text-[#111111]">
               AI-powered Shopify store analysis on a 21-point conversion checklist — scores,
               missing features, and fixes ranked so your team knows what to ship first.
             </p>
@@ -44,7 +44,7 @@ export function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block text-sm text-[#6b7280] hover:text-[#111111]"
+                  className="footer-nav-link"
                 >
                   {item.label}
                 </Link>
@@ -59,7 +59,7 @@ export function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block text-sm text-[#6b7280] hover:text-[#111111]"
+                  className="footer-nav-link"
                 >
                   {item.label}
                 </Link>
@@ -74,7 +74,7 @@ export function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block text-sm text-[#6b7280] hover:text-[#111111]"
+                  className="footer-nav-link"
                 >
                   {item.label}
                 </Link>
@@ -86,7 +86,7 @@ export function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block text-sm text-[#6b7280] hover:text-[#111111]"
+                  className="footer-nav-link"
                 >
                   {item.label}
                 </Link>

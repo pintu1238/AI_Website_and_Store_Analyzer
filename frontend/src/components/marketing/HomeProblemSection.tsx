@@ -16,6 +16,7 @@ import {
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const problems: Array<{ title: string; body: string; Icon: LucideIcon; tag: string }> = [
@@ -54,7 +55,7 @@ export function HomeProblemSection() {
             Common blockers
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
-            Why is your website not performing?
+            {toHeadingCase("Why is your website not performing?")}
           </h2>
           <p className="mt-3 text-[#6b7280]">
             Hidden issues silently hurt traffic, conversions, and rankings. These are the problems
@@ -80,7 +81,9 @@ export function HomeProblemSection() {
                     {item.tag}
                   </span>
                 </div>
-                <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
+                  {toHeadingCase(item.title)}
+                </h3>
                 <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{item.body}</p>
                 <span
                   className={cn(
