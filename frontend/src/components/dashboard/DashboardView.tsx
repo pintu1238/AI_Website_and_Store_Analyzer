@@ -13,7 +13,6 @@ import {
   scoreDeltaForLatest,
 } from "@/components/dashboard/DashboardPremiumSections";
 import { CountUp } from "@/components/dashboard/CountUp";
-import { DashboardHeroScore } from "@/components/dashboard/DashboardHeroScore";
 import { HealthRing } from "@/components/dashboard/HealthRing";
 import {
   IconHistory,
@@ -182,13 +181,33 @@ export function DashboardView() {
               <HeroScanForm compact />
             </div>
           </div>
-          <div className="flex justify-center lg:justify-end">
-            <DashboardHeroScore
-              ready={ready}
-              latest={latest}
-              latestScore={latestScore}
-              scoreDelta={scoreDelta}
-            />
+          <div className="hidden w-full justify-center lg:flex lg:justify-end">
+            <div className="dash-scale relative w-full max-w-[15.75rem] rounded-[1.6rem] border border-[#e5e7eb] bg-[#f4f5f3] px-7 py-6 shadow-[0_14px_36px_rgba(17,17,17,0.06)]">
+              <div className="rounded-[1.25rem] border border-[#e5e7eb]/80 bg-white px-4 py-5">
+                {scoreDelta != null && scoreDelta !== 0 && (
+                  <span
+                    className={cn(
+                      "absolute -right-1 -top-1 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums shadow-sm",
+                      scoreDelta > 0
+                        ? "bg-[#c4f542] text-[#111111]"
+                        : "bg-[#fef2f2] text-[#b91c1c]",
+                    )}
+                  >
+                    {scoreDelta > 0 ? "+" : ""}
+                    {scoreDelta} pts
+                  </span>
+                )}
+                <HealthRing value={ready ? latestScore : null} label={latest ? "Latest" : "Ready"} />
+              </div>
+              <p className="mt-3 text-center text-xs font-medium text-[#111111]">
+                {latest?.website?.domain ?? "No audits yet — run your first scan"}
+              </p>
+              {scoreDelta != null && scoreDelta !== 0 && (
+                <p className="mt-1 text-center text-[10px] font-medium text-[#6b7280]">
+                  vs previous scan on this store
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>

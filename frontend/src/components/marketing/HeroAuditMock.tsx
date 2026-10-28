@@ -7,42 +7,46 @@ import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const rows = [
-  { label: "Search Score", value: 72, tone: "bg-[#c4f542]" },
-  { label: "Performance", value: 85, tone: "bg-[#c4f542]" },
-  { label: "Accessibility", value: 58, tone: "bg-[#f59e0b]" },
-  { label: "UI/UX", value: 91, tone: "bg-[#c4f542]" },
-];
-
-const issues = [
   {
-    title: "Missing meta description on 4 pages",
-    tag: "Search",
-    rowClass: "border-[#c4f542]/45 bg-[#eef6c4]",
-    titleClass: "text-[#1a2e05]",
-    tagClass: "bg-[#c4f542] text-[#111111]",
+    label: "Search Score",
+    value: 72,
+    bar: "bg-[#a3e635]",
+    track: "bg-[#ecfccb]",
+    labelClass: "text-[#3f6212]",
+    scoreClass: "text-[#3f6212]",
   },
   {
-    title: "Images missing width/height attributes",
-    tag: "Performance",
-    rowClass: "border-[#93c5fd]/55 bg-[#eff6ff]",
-    titleClass: "text-[#1e3a8a]",
-    tagClass: "bg-[#2563eb] text-white",
+    label: "Performance",
+    value: 85,
+    bar: "bg-[#2563eb]",
+    track: "bg-[#dbeafe]",
+    labelClass: "text-[#1d4ed8]",
+    scoreClass: "text-[#1e40af]",
   },
   {
-    title: "Low contrast ratio on navigation links",
-    tag: "Accessibility",
-    rowClass: "border-[#fdba74]/55 bg-[#fff7ed]",
-    titleClass: "text-[#9a3412]",
-    tagClass: "bg-[#f97316] text-white",
+    label: "Accessibility",
+    value: 58,
+    bar: "bg-[#f97316]",
+    track: "bg-[#ffedd5]",
+    labelClass: "text-[#c2410c]",
+    scoreClass: "text-[#9a3412]",
   },
   {
-    title: "Mobile viewport correctly configured",
-    tag: "UI/UX",
-    rowClass: "border-[#111111]/15 bg-white",
-    titleClass: "text-[#111111]",
-    tagClass: "bg-[#111111] text-[#c4f542]",
+    label: "UI/UX",
+    value: 91,
+    bar: "bg-[#111111]",
+    track: "bg-[#e5e7eb]",
+    labelClass: "text-[#111111]",
+    scoreClass: "text-[#111111]",
   },
 ] as const;
+
+const issues = [
+  { title: "Missing meta description on 4 pages", tag: "Search" },
+  { title: "Images missing width/height attributes", tag: "Performance" },
+  { title: "Low contrast ratio on navigation links", tag: "Accessibility" },
+  { title: "Mobile viewport correctly configured", tag: "UI/UX" },
+];
 
 const RING_CIRC = 239;
 const RING_FILLED = 181;
@@ -117,12 +121,16 @@ export function HeroAuditMock() {
                 style={{ animationDelay: `${120 + index * 90}ms` }}
               >
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <span className="text-[#6b7280]">{toHeadingCase(row.label)}</span>
-                  <span className="font-medium tabular-nums text-[#111111]">{row.value}/100</span>
+                  <span className={cn("font-medium", row.labelClass)}>
+                    {toHeadingCase(row.label)}
+                  </span>
+                  <span className={cn("font-semibold tabular-nums", row.scoreClass)}>
+                    {row.value}/100
+                  </span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#f4f5f3]">
+                <div className={cn("h-2 overflow-hidden rounded-full", row.track)}>
                   <div
-                    className={cn("h-full rounded-full", row.tone, visible && "report-bar-fill")}
+                    className={cn("h-full rounded-full", row.bar, visible && "report-bar-fill")}
                     style={
                       {
                         width: `${row.value}%`,
@@ -145,21 +153,13 @@ export function HeroAuditMock() {
               <li
                 key={issue.title}
                 className={cn(
-                  "flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm shadow-sm",
-                  issue.rowClass,
+                  "flex items-center justify-between gap-3 text-sm",
                   visible && "report-issue-in",
                 )}
                 style={{ animationDelay: `${400 + index * 70}ms` }}
               >
-                <span className={cn("min-w-0 font-medium leading-snug", issue.titleClass)}>
-                  {issue.title}
-                </span>
-                <span
-                  className={cn(
-                    "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold",
-                    issue.tagClass,
-                  )}
-                >
+                <span className="text-[#111111]">{issue.title}</span>
+                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#111111]">
                   {issue.tag}
                 </span>
               </li>

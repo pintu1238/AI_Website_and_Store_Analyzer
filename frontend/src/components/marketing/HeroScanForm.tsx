@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
@@ -12,11 +11,6 @@ import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import { validateWebsiteUrlInput } from "@/utils/urlValidation";
-
-const EXAMPLES = [
-  { label: "myshopify demo", url: "https://y9yn6k-me.myshopify.com" },
-  { label: "shopify.com", url: "https://www.shopify.com" },
-];
 
 type HeroScanFormProps = {
   compact?: boolean;
@@ -91,44 +85,6 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
         </Button>
       </form>
 
-      {!compact && (
-        <div className="mt-4 space-y-2 text-center text-sm text-[#6b7280]">
-          <p>
-            <Link
-              href={ROUTES.sampleReport}
-              className="font-semibold text-[#111111] underline decoration-[#111111]/35 underline-offset-4 hover:underline"
-            >
-              See a live teardown
-            </Link>
-            <span> — sample report, no login</span>
-          </p>
-          <p>
-            Try an example:{" "}
-            {EXAMPLES.map((item, index) => (
-              <span key={item.url}>
-                {index > 0 ? " · " : null}
-                <button
-                  type="button"
-                  className="font-medium text-[#111111] hover:underline"
-                  onClick={() => setUrl(item.url)}
-                >
-                  {item.label}
-                </button>
-              </span>
-            ))}
-          </p>
-        </div>
-      )}
-      {compact ? (
-        <p className="mt-3 text-center text-sm">
-          <Link
-            href={ROUTES.sampleReport}
-            className="font-semibold text-[#c8f542] underline decoration-[#c8f542]/40 underline-offset-4 hover:text-white"
-          >
-            See a live teardown
-          </Link>
-        </p>
-      ) : null}
       {error && <p className="mt-2 text-center text-sm text-red-600">{error}</p>}
     </div>
   );
