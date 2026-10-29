@@ -196,7 +196,7 @@ export default function AuditOverviewClient() {
                   href={audit.website?.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 block truncate text-sm text-[var(--primary)] hover:underline"
+                  className="mt-1 block truncate text-sm text-[#111111] hover:underline"
                 >
                   {audit.website?.url}
                 </a>
