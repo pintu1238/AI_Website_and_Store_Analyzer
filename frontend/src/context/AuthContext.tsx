@@ -12,16 +12,16 @@ import {
 } from "react";
 
 import {
+  bootstrapSession,
   fetchMe,
   loginUser,
   logoutUser,
   registerUser,
-  refreshSession,
   type LoginPayload,
   type RegisterPayload,
   type User,
 } from "@/api/auth";
-import { clearAuthTokens, getAccessToken, getRefreshToken } from "@/api/client";
+import { clearAuthTokens } from "@/api/client";
 import { ROUTES } from "@/constants/routes";
 
 type AuthContextValue = {
@@ -41,36 +41,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const bootstrap = useCallback(async () => {
-    const hasAccess = Boolean(getAccessToken());
-    const hasRefresh = Boolean(getRefreshToken());
-
-    if (!hasAccess && !hasRefresh) {
-      setUser(null);
-      setIsLoading(false);
-      return;
-    }
-
-    try {
-      const me = await fetchMe();
-      setUser(me);
-    } catch {
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
       try {
-        await refreshSession();
-        const me = await fetchMe();
-        setUser(me);
+        const me = await bootstrapSession();
+        if (alive) setUser(me);
       } catch {
         clearAuthTokens();
-        setUser(null);
+        if (alive) setUser(null);
+      } finally {
+        if (alive) setIsLoading(false);
       }
-    } finally {
-      setIsLoading(false);
-    }
+    })();
+    return () => {
+      alive = false;
+    };
   }, []);
-
-  useEffect(() => {
-    void bootstrap();
-  }, [bootstrap]);
 
   const login = useCallback(async (payload: LoginPayload) => {
     const data = await loginUser(payload);

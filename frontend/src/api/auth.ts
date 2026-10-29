@@ -1,7 +1,10 @@
 import {
   apiFetch,
   clearAuthTokens,
+  ensureAuthSession,
+  getAccessToken,
   getRefreshToken,
+  isAccessTokenFresh,
   registerTokenRefresh,
   setAccessToken,
   setRefreshToken,
@@ -49,11 +52,11 @@ async function refreshTokensFromStorage(): Promise<boolean> {
     const data = await apiFetch<AuthResponse>("/auth/refresh", {
       method: "POST",
       body: JSON.stringify({ refresh_token }),
+      skipRefreshRetry: true,
     });
     applyAuthResponse(data);
     return true;
   } catch {
-    clearAuthTokens();
     return false;
   }
 }
@@ -80,17 +83,8 @@ export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
   return data;
 }
 
-export async function refreshSession(): Promise<AuthResponse> {
-  const refresh_token = getRefreshToken();
-  if (!refresh_token) {
-    throw new Error("No refresh token");
-  }
-  const data = await apiFetch<AuthResponse>("/auth/refresh", {
-    method: "POST",
-    body: JSON.stringify({ refresh_token }),
-  });
-  applyAuthResponse(data);
-  return data;
+export async function refreshSession(): Promise<boolean> {
+  return ensureAuthSession();
 }
 
 export async function logoutUser(): Promise<void> {
@@ -100,6 +94,7 @@ export async function logoutUser(): Promise<void> {
       await apiFetch<void>("/auth/logout", {
         method: "POST",
         body: JSON.stringify({ refresh_token }),
+        skipRefreshRetry: true,
       });
     } catch {
       // still clear local session
@@ -110,4 +105,50 @@ export async function logoutUser(): Promise<void> {
 
 export async function fetchMe(): Promise<User> {
   return apiFetch<User>("/auth/me", { auth: true });
+}
+
+let bootstrapInFlight: Promise<User | null> | null = null;
+
+async function runBootstrapSession(): Promise<User | null> {
+  const hasAccess = Boolean(getAccessToken());
+  const hasRefresh = Boolean(getRefreshToken());
+  if (!hasAccess && !hasRefresh) {
+    return null;
+  }
+
+  try {
+    if (!isAccessTokenFresh()) {
+      const refreshed = await ensureAuthSession();
+      if (!refreshed && !isAccessTokenFresh()) {
+        clearAuthTokens();
+        return null;
+      }
+    }
+    return await fetchMe();
+  } catch {
+    const refreshed = await ensureAuthSession();
+    if (!refreshed) {
+      clearAuthTokens();
+      return null;
+    }
+    try {
+      return await fetchMe();
+    } catch {
+      clearAuthTokens();
+      return null;
+    }
+  }
+}
+
+/**
+ * Bootstrap session once (single-flight): refresh if needed, then /me.
+ * Safe under React Strict Mode double-mount.
+ */
+export function bootstrapSession(): Promise<User | null> {
+  if (!bootstrapInFlight) {
+    bootstrapInFlight = runBootstrapSession().finally(() => {
+      bootstrapInFlight = null;
+    });
+  }
+  return bootstrapInFlight;
 }

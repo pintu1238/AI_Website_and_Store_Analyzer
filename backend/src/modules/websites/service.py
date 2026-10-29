@@ -34,15 +34,13 @@ def create_website(db: Session, user: User, payload: WebsiteCreateRequest) -> We
         )
     )
     if existing is not None:
-        if existing.archived_at is None:
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail="This website is already in your account",
-            )
-        existing.archived_at = None
-        existing.display_name = (
-            payload.display_name.strip() if payload.display_name else existing.display_name
-        )
+        # Idempotent: re-scan / re-add same URL returns existing row (no 409).
+        if existing.archived_at is not None:
+            existing.archived_at = None
+        if payload.display_name and payload.display_name.strip():
+            existing.display_name = payload.display_name.strip()
+        existing.url = normalized_url
+        existing.domain = domain
         db.add(existing)
         db.commit()
         db.refresh(existing)

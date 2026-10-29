@@ -38,6 +38,22 @@ export function clearAuthTokens(): void {
   clearRefreshToken();
 }
 
+/** True if JWT access token exists and is not expired (30s skew). */
+export function isAccessTokenFresh(): boolean {
+  const token = getAccessToken();
+  if (!token) return false;
+  try {
+    const parts = token.split(".");
+    if (parts.length < 2) return false;
+    const json = atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const payload = JSON.parse(json) as { exp?: number };
+    if (!payload.exp) return false;
+    return payload.exp * 1000 > Date.now() + 30_000;
+  } catch {
+    return false;
+  }
+}
+
 type TokenRefreshHandler = () => Promise<boolean>;
 
 let tokenRefreshHandler: TokenRefreshHandler | null = null;
@@ -47,16 +63,31 @@ export function registerTokenRefresh(handler: TokenRefreshHandler): void {
   tokenRefreshHandler = handler;
 }
 
-async function runTokenRefresh(): Promise<boolean> {
-  if (!tokenRefreshHandler) {
+/** Single-flight refresh — safe under React Strict Mode double-mount. */
+export async function ensureAuthSession(): Promise<boolean> {
+  if (isAccessTokenFresh()) {
+    return true;
+  }
+  if (!getRefreshToken() || !tokenRefreshHandler) {
     return false;
   }
   if (!refreshInFlight) {
-    refreshInFlight = tokenRefreshHandler().finally(() => {
-      refreshInFlight = null;
-    });
+    refreshInFlight = tokenRefreshHandler()
+      .then((ok) => {
+        if (!ok) {
+          clearAuthTokens();
+        }
+        return ok;
+      })
+      .finally(() => {
+        refreshInFlight = null;
+      });
   }
   return refreshInFlight;
+}
+
+async function runTokenRefresh(): Promise<boolean> {
+  return ensureAuthSession();
 }
 
 export type ApiFetchOptions = RequestInit & {
@@ -64,7 +95,7 @@ export type ApiFetchOptions = RequestInit & {
   skipRefreshRetry?: boolean;
 };
 
-async function requestOnce<T>(
+async function requestOnce(
   path: string,
   options: ApiFetchOptions,
 ): Promise<Response> {
@@ -80,7 +111,7 @@ async function requestOnce<T>(
     }
   }
 
-  const timeoutMs = 10_000;
+  const timeoutMs = 25_000;
   const controller = new AbortController();
   const timeoutId =
     typeof window !== "undefined"

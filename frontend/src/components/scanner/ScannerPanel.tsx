@@ -55,7 +55,17 @@ export function ScannerPanel() {
       setMessage(`Scan queued for ${website.domain}`);
       router.push(auditProgressPath(audit.id));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to start scan");
+      const msg = err instanceof Error ? err.message : "Failed to start scan";
+      const unauthorized =
+        /401|not authenticated|invalid or expired|unauthorized/i.test(msg);
+      if (unauthorized) {
+        const next = `${ROUTES.scanner}?url=${encodeURIComponent(validation.normalized)}`;
+        router.push(
+          `${ROUTES.login}?next=${encodeURIComponent(next)}`,
+        );
+        return;
+      }
+      setError(msg);
     } finally {
       setLoading(false);
     }
