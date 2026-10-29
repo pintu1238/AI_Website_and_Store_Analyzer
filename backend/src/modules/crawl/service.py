@@ -602,13 +602,15 @@ def start_crawl(
         if home_page is None and home_candidates:
             home_page = home_candidates[0]
         if home_page is not None:
-            screenshot_key = capture_desktop_screenshot(
+            captured = capture_desktop_screenshot(
                 audit.id,
                 home_page.url,
                 name="home",
             )
-            if screenshot_key:
+            if captured:
+                screenshot_key, screenshot_bytes = captured
                 home_page.screenshot_path = screenshot_key
+                home_page.screenshot_bytes = screenshot_bytes
                 db.add(home_page)
                 db.commit()
 

@@ -36,8 +36,8 @@ const CHECKLIST_CODE_GROUP = Object.fromEntries(
 const GROUP_LABELS: Record<string, string> = {
   urgency: "Urgency",
   trust: "Trust",
-  pdp: "Product page",
-  cart: "Site & cart",
+  pdp: "Product Page",
+  cart: "Site & Cart",
 };
 
 function recommendationCategory(code?: string | null): string {
@@ -173,7 +173,7 @@ export default function AuditOverviewClient() {
 
   return (
     <AppShell
-      title="Store audit overview"
+      title="Store Audit Overview"
       description={audit.website?.domain ?? "Shopify conversion checklist"}
     >
       <div className="space-y-6">
@@ -213,7 +213,7 @@ export default function AuditOverviewClient() {
 
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)]/80 px-6 py-4 text-center backdrop-blur-sm">
                 <p className="text-xs uppercase tracking-wide text-[var(--muted)]">
-                  Overall score
+                  Overall Score
                 </p>
                 <p className="mt-1 text-4xl font-semibold tabular-nums text-[var(--foreground)]">
                   {audit.overall_score != null
@@ -308,7 +308,7 @@ export default function AuditOverviewClient() {
 
         {isCompleted ? (
           <AnnotatedScreenshot
-            title="Annotated homepage"
+            title="Annotated Homepage"
             missingCodes={missingCodes}
             imageUrl={screenshotUrl}
             storeLabel={audit.website?.domain ?? "Homepage frame"}
@@ -319,7 +319,7 @@ export default function AuditOverviewClient() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                Checklist groups
+                Checklist Groups
               </h3>
               <p className="mt-1 text-sm text-[var(--muted)]">
                 Four Shopify groups from this crawl. Overall = present /

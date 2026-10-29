@@ -299,6 +299,32 @@ def get_audit_page(
     return page
 
 
+def _home_page_with_screenshot(db: Session, audit_id: UUID) -> AuditPage | None:
+    pages = list(
+        db.scalars(
+            select(AuditPage).where(
+                AuditPage.audit_id == audit_id,
+            )
+        ).all()
+    )
+    candidates = [
+        page
+        for page in pages
+        if page.screenshot_bytes or page.screenshot_path
+    ]
+    home = None
+    for page in candidates:
+        kind = page.page_type or classify_page_type(
+            page.normalized_url or page.url or ""
+        )
+        if kind == PAGE_TYPE_HOME or page.depth == 0:
+            home = page
+            break
+    if home is None and candidates:
+        home = candidates[0]
+    return home
+
+
 def get_home_screenshot_path(
     db: Session,
     user_id: UUID,
@@ -306,24 +332,7 @@ def get_home_screenshot_path(
 ) -> Path:
     """Return filesystem path for the homepage screenshot, or 404."""
     _load_audit(db, user_id, audit_id)
-    pages = list(
-        db.scalars(
-            select(AuditPage).where(
-                AuditPage.audit_id == audit_id,
-                AuditPage.screenshot_path.is_not(None),
-            )
-        ).all()
-    )
-    home = None
-    for page in pages:
-        kind = page.page_type or classify_page_type(
-            page.normalized_url or page.url or ""
-        )
-        if kind == PAGE_TYPE_HOME or page.depth == 0:
-            home = page
-            break
-    if home is None and pages:
-        home = pages[0]
+    home = _home_page_with_screenshot(db, audit_id)
     if home is None or not home.screenshot_path:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -336,3 +345,31 @@ def get_home_screenshot_path(
             detail="Homepage screenshot file missing",
         )
     return path
+
+
+def get_home_screenshot_bytes(
+    db: Session,
+    user_id: UUID,
+    audit_id: UUID,
+) -> bytes:
+    """
+    Return PNG bytes for the homepage screenshot.
+    Prefers DB bytes (works across API/worker hosts), then local disk.
+    """
+    _load_audit(db, user_id, audit_id)
+    home = _home_page_with_screenshot(db, audit_id)
+    if home is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Homepage screenshot not available",
+        )
+    if home.screenshot_bytes:
+        return bytes(home.screenshot_bytes)
+    if home.screenshot_path:
+        path = storage_root() / home.screenshot_path
+        if path.is_file() and path.stat().st_size > 0:
+            return path.read_bytes()
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Homepage screenshot file missing",
+    )

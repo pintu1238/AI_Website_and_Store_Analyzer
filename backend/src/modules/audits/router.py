@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from constants.engine_docs import CATEGORY_HOW_SCORED
@@ -24,7 +24,7 @@ from modules.audits.service import (
     get_audit_category_report,
     get_audit_for_user,
     get_audit_page,
-    get_home_screenshot_path,
+    get_home_screenshot_bytes,
     list_audit_findings,
     list_audit_pages,
     list_audits_for_user,
@@ -173,12 +173,12 @@ def get_audit_home_screenshot(
     audit_id: UUID,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> FileResponse:
-    path = get_home_screenshot_path(db, current_user.id, audit_id)
-    return FileResponse(
-        path,
+) -> Response:
+    png = get_home_screenshot_bytes(db, current_user.id, audit_id)
+    return Response(
+        content=png,
         media_type="image/png",
-        filename="home-screenshot.png",
+        headers={"Content-Disposition": 'inline; filename="home-screenshot.png"'},
     )
 
 

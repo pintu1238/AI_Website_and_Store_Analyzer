@@ -74,7 +74,7 @@ export function SampleReportView() {
 
               <div className="rounded-2xl border border-[#1b211814] bg-white/90 px-6 py-4 text-center">
                 <p className="text-xs uppercase tracking-wide text-[#687064]">
-                  Overall score
+                  Overall Score
                 </p>
                 <p className="mt-1 text-4xl font-semibold tabular-nums text-[#1b2118]">
                   {SAMPLE_OVERALL_SCORE.toFixed(1)}
@@ -100,7 +100,7 @@ export function SampleReportView() {
 
         <div className="mt-6">
           <AnnotatedScreenshot
-            title="Annotated homepage"
+            title="Annotated Homepage"
             missingCodes={SAMPLE_MISSING_CODES}
             storeLabel={SAMPLE_REPORT.domain}
             className="border-[#1b211814] shadow-[0_18px_50px_rgba(27,33,24,0.06)]"
@@ -109,7 +109,7 @@ export function SampleReportView() {
 
         <section className="mt-6 rounded-2xl border border-[#1b211814] bg-white p-6">
           <h3 className="text-sm font-semibold text-[#1b2118]">
-            Checklist groups
+            Checklist Groups
           </h3>
           <p className="mt-1 text-sm text-[#687064]">
             Four Shopify groups. Overall = present / {SAMPLE_TOTAL_POINTS} ×

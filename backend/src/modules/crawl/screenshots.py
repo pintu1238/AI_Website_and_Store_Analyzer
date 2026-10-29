@@ -14,10 +14,13 @@ def screenshot_key(audit_id: UUID, name: str = "home") -> str:
     return f"audits/{audit_id}/screenshots/{name}.png"
 
 
-def capture_desktop_screenshot(audit_id: UUID, url: str, *, name: str = "home") -> str | None:
+def capture_desktop_screenshot(
+    audit_id: UUID, url: str, *, name: str = "home"
+) -> tuple[str, bytes] | None:
     """
     Capture a desktop viewport screenshot.
-    Returns storage key on success, None on any failure.
+    Returns (storage_key, png_bytes) on success, None on any failure.
+    Bytes are required for multi-service deploys (API ≠ worker disk).
     """
     settings = get_settings()
     if not settings.crawl_screenshots_enabled:
@@ -63,7 +66,7 @@ def capture_desktop_screenshot(audit_id: UUID, url: str, *, name: str = "home") 
 
     if not dest.is_file() or dest.stat().st_size <= 0:
         return None
-    return key
+    return key, dest.read_bytes()
 
 
 def screenshot_exists(storage_key: str) -> bool:

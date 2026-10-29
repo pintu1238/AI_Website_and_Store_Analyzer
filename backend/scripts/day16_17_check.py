@@ -67,12 +67,13 @@ print("progress_stage_label OK")
 # --- unit: playwright screenshot helper ---
 from modules.crawl.screenshots import capture_desktop_screenshot
 
-key = capture_desktop_screenshot(
+captured = capture_desktop_screenshot(
     uuid.uuid4(),
     TARGET,
     name="unit-home",
 )
-assert key and screenshot_exists(key), key
+assert captured and screenshot_exists(captured[0]), captured
+key, _png = captured
 print("playwright screenshot unit OK", key)
 
 # --- E2E via API ---

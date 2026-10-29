@@ -70,7 +70,7 @@ function MarkerPin({ marker, index }: { marker: AnnotationMarker; index: number 
 }
 
 export function AnnotatedScreenshot({
-  title = "Annotated homepage",
+  title = "Annotated Homepage",
   missingCodes,
   imageUrl,
   storeLabel,

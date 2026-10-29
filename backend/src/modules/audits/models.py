@@ -8,6 +8,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    LargeBinary,
     Numeric,
     String,
     Text,
@@ -167,6 +168,8 @@ class AuditPage(Base):
     html_excerpt: Mapped[str | None] = mapped_column(Text, nullable=True)
     html_storage_key: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     screenshot_path: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    # Shared across API/worker hosts (Railway has no shared local disk).
+    screenshot_bytes: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
     response_headers: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     content_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)

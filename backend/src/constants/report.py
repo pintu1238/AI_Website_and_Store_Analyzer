@@ -8,6 +8,6 @@ AUDIT_CATEGORY_KEYS = (
 AUDIT_CATEGORY_LABELS = {
     "urgency": "Urgency",
     "trust": "Trust",
-    "pdp": "Product page",
-    "cart": "Site & cart",
+    "pdp": "Product Page",
+    "cart": "Site & Cart",
 }

@@ -21,8 +21,8 @@ Store URL
 |-----------|-------|--------|---------|
 | `urgency` | Urgency | 5 | 24% |
 | `trust` | Trust | 6 | 29% |
-| `pdp` | Product page | 6 | 29% |
-| `cart` | Site & cart | 4 | 19% |
+| `pdp` | Product Page | 6 | 29% |
+| `cart` | Site & Cart | 4 | 19% |
 
 Point definitions: `backend/src/constants/shopify_checklist.py`  
 Frontend mirror: `frontend/src/constants/shopifyChecklist.ts`
