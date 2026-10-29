@@ -14,6 +14,7 @@ export type HealthResponse = {
 };
 
 export async function fetchHealth(): Promise<HealthResponse> {
+  // Default /health skips Ollama probe (was adding ~2–3s on every check).
   return apiFetch<HealthResponse>("/health");
 }
 

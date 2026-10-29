@@ -12,16 +12,16 @@ from config.settings import get_settings
 @lru_cache
 def get_engine() -> Engine:
     settings = get_settings()
-    # Supabase session pooler caps ~15 clients. Keep local pools tiny so
-    # API + Celery worker do not exhaust the remote pool.
+    # Supabase session pooler ~15 clients. Size for API + worker without
+    # starving page loads when a crawl holds a connection.
     return create_engine(
         settings.database_url,
         pool_pre_ping=True,
         pool_recycle=300,
-        pool_size=2,
-        max_overflow=1,
-        pool_timeout=30,
-        connect_args={"connect_timeout": 10},
+        pool_size=max(2, int(settings.db_pool_size)),
+        max_overflow=max(0, int(settings.db_max_overflow)),
+        pool_timeout=max(3.0, float(settings.db_pool_timeout_seconds)),
+        connect_args={"connect_timeout": 8},
     )
 
 

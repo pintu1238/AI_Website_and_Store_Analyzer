@@ -5,7 +5,8 @@ from db.session import check_database_connection
 from modules.ai.ollama_client import ollama_ping
 
 
-def build_health_payload() -> dict:
+def build_health_payload(*, deep: bool = False) -> dict:
+    """Fast by default. Pass deep=True to also probe Ollama (can take seconds)."""
     settings = get_settings()
     database_status = "ok"
     database_error: str | None = None
@@ -16,7 +17,18 @@ def build_health_payload() -> dict:
         database_status = "error"
         database_error = str(exc)
 
-    ollama = ollama_ping(settings)
+    ollama = (
+        ollama_ping(settings)
+        if deep
+        else {
+            "status": "skipped",
+            "enabled": bool(getattr(settings, "ollama_enabled", False)),
+            "base_url": getattr(settings, "ollama_base_url", None),
+            "configured_model": getattr(settings, "ollama_model", None),
+            "models": [],
+            "model_present": None,
+        }
+    )
     overall_status = "ok" if database_status == "ok" else "degraded"
 
     return {

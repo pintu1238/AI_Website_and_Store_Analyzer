@@ -21,10 +21,48 @@ import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
+import {
+  CHECKLIST_POINTS,
+  CHECKLIST_TOTAL_POINTS,
+} from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
+
+const CHECKLIST_CODE_GROUP = Object.fromEntries(
+  CHECKLIST_POINTS.map((point) => [point.code, point.group]),
+) as Record<string, string>;
+
+const GROUP_LABELS: Record<string, string> = {
+  urgency: "Urgency",
+  trust: "Trust",
+  pdp: "Product page",
+  cart: "Site & cart",
+};
+
+function recommendationCategory(code?: string | null): string {
+  if (!code) return "General";
+  const group = CHECKLIST_CODE_GROUP[code];
+  return group ? GROUP_LABELS[group] ?? group : "General";
+}
+
+function priorityPillClass(priority?: string | null): string {
+  const p = (priority || "medium").toLowerCase();
+  if (p === "high") {
+    return "bg-[#fde8e8] text-[var(--danger)]";
+  }
+  if (p === "low") {
+    return "bg-[var(--lime-muted)] text-[var(--olive-deep)]";
+  }
+  return "bg-[#fff4e0] text-[var(--accent)]";
+}
+
+function priorityLabel(priority?: string | null): string {
+  const p = (priority || "medium").toLowerCase();
+  if (p === "high") return "High Priority";
+  if (p === "low") return "Low Priority";
+  return "Medium Priority";
+}
 
 export default function AuditOverviewClient() {
   const params = useParams<{ id: string }>();
@@ -39,6 +77,8 @@ export default function AuditOverviewClient() {
   const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
   const [recommendations, setRecommendations] =
     useState<RecommendationsResponse | null>(null);
+  const [openTips, setOpenTips] = useState<Record<string, boolean>>({});
+  const [openFindings, setOpenFindings] = useState<Record<string, boolean>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -379,57 +419,65 @@ export default function AuditOverviewClient() {
         </section>
 
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-sm font-semibold text-[var(--foreground)]">
-              Recommendations
-            </h3>
-            {recommendations?.source ? (
-              <span className="text-xs uppercase tracking-wide text-[var(--muted)]">
-                {recommendations.source === "ollama"
-                  ? "AI tips"
-                  : recommendations.source === "template_fallback"
-                    ? "Rule-based tips"
-                    : "Unavailable"}
-              </span>
-            ) : null}
-          </div>
+          <h3 className="text-sm font-semibold text-[var(--foreground)]">
+            Recommendations
+          </h3>
           <p className="mt-1 text-sm text-[var(--muted)]">
             Explain-only guidance. Official checklist scores stay deterministic.
           </p>
-          {recommendations?.message ? (
-            <p className="mt-2 text-xs text-[var(--muted)]">
-              {recommendations.message}
-            </p>
-          ) : null}
           {!recommendations || recommendations.items.length === 0 ? (
             <p className="mt-3 text-sm text-[var(--muted)]">
               No recommendations yet for this audit.
             </p>
           ) : (
             <ul className="mt-4 space-y-3">
-              {recommendations.items.map((item, index) => (
-                <li
-                  key={`${item.checklist_code ?? "tip"}-${index}`}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    {item.priority ? (
-                      <span className="text-xs uppercase tracking-wide text-[var(--muted)]">
-                        {item.priority}
-                      </span>
+              {recommendations.items.map((item, index) => {
+                const tipKey = `${item.checklist_code ?? "tip"}-${index}`;
+                const open = Boolean(openTips[tipKey]);
+                return (
+                  <li
+                    key={tipKey}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() =>
+                        setOpenTips((prev) => ({
+                          ...prev,
+                          [tipKey]: !prev[tipKey],
+                        }))
+                      }
+                      className="flex w-full cursor-pointer items-center gap-3 text-left"
+                    >
+                      <p className="min-w-0 flex-1 text-sm font-medium text-[var(--foreground)]">
+                        {item.title}
+                      </p>
+                      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                        <span className="text-xs text-[var(--muted)]">
+                          {recommendationCategory(item.checklist_code)}
+                        </span>
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${priorityPillClass(item.priority)}`}
+                        >
+                          {priorityLabel(item.priority)}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex h-8 w-8 items-center justify-center text-xl leading-none text-[var(--foreground)] transition-transform ${open ? "rotate-90" : ""}`}
+                        >
+                          ›
+                        </span>
+                      </div>
+                    </button>
+                    {open && item.detail ? (
+                      <p className="mt-3 border-t border-[var(--border)] pt-3 text-sm leading-relaxed text-[var(--muted)]">
+                        {item.detail}
+                      </p>
                     ) : null}
-                    {item.checklist_code ? (
-                      <span className="text-xs text-[var(--muted)]">
-                        {item.checklist_code}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
-                    {item.title}
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--muted)]">{item.detail}</p>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>
@@ -447,29 +495,57 @@ export default function AuditOverviewClient() {
             </p>
           ) : (
             <ul className="mt-4 space-y-3">
-              {findingsPreview.map((finding) => (
-                <li
-                  key={finding.id}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs uppercase tracking-wide text-[var(--muted)]">
-                      {finding.severity}
-                    </span>
-                    <span className="text-xs text-[var(--muted)]">
-                      {finding.category}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
-                    {finding.title}
-                  </p>
-                  {finding.detail ? (
-                    <p className="mt-1 text-xs text-[var(--muted)]">
-                      {finding.detail}
-                    </p>
-                  ) : null}
-                </li>
-              ))}
+              {findingsPreview.map((finding) => {
+                const open = Boolean(openFindings[finding.id]);
+                const categoryLabel =
+                  GROUP_LABELS[finding.category] ??
+                  AUDIT_CATEGORIES.find((c) => c.key === finding.category)
+                    ?.label ??
+                  finding.category;
+                return (
+                  <li
+                    key={finding.id}
+                    className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() =>
+                        setOpenFindings((prev) => ({
+                          ...prev,
+                          [finding.id]: !prev[finding.id],
+                        }))
+                      }
+                      className="flex w-full cursor-pointer items-center gap-3 text-left"
+                    >
+                      <p className="min-w-0 flex-1 text-sm font-medium text-[var(--foreground)]">
+                        {finding.title}
+                      </p>
+                      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                        <span className="text-xs text-[var(--muted)]">
+                          {categoryLabel}
+                        </span>
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${priorityPillClass(finding.severity)}`}
+                        >
+                          {priorityLabel(finding.severity)}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex h-8 w-8 items-center justify-center text-xl leading-none text-[var(--foreground)] transition-transform ${open ? "rotate-90" : ""}`}
+                        >
+                          ›
+                        </span>
+                      </div>
+                    </button>
+                    {open && finding.detail ? (
+                      <p className="mt-3 border-t border-[var(--border)] pt-3 text-sm leading-relaxed text-[var(--muted)]">
+                        {finding.detail}
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>

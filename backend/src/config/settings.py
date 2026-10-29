@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     port: int | None = None
     frontend_origin: str = "http://localhost:3000"
     database_url: str
+    # Supabase pooler is small — keep enough for API + 1–2 Celery workers.
+    db_pool_size: int = 8
+    db_max_overflow: int = 4
+    db_pool_timeout_seconds: float = 10.0
     jwt_secret: str = "change-me-in-production"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
