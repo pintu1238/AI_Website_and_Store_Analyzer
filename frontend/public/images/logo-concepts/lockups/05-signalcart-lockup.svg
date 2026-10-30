@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 72" fill="none" aria-label="SignalCart logo">
+  <path d="M36 12 L58 24 V48 L36 60 L14 48 V24 Z" fill="#1b2118" stroke="#c4f542" stroke-width="2"/>
+  <circle cx="36" cy="36" r="7" fill="#c4f542"/>
+  <line x1="78" y1="12" x2="78" y2="60" stroke="#6b7280" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="90" y="36" fill="#1b2118" font-size="24" font-weight="700" font-family="system-ui,sans-serif">SignalCart</text>
+  <text x="90" y="54" fill="#6b7280" font-size="8.5" font-weight="600" letter-spacing="0.16em" font-family="system-ui,sans-serif">TRUST · URGENCY · PDP</text>
+</svg>

@@ -7,8 +7,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { SiteMotion } from "@/components/motion/SiteMotion";
 import { APP_NAV_ITEMS } from "@/constants/navigation";
-import { ROUTES } from "@/constants/routes";
+import { PROTECTED_ROUTE_PREFIXES, ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type AppShellProps = {
@@ -35,9 +36,11 @@ export function AppShell({ children, title, description }: AppShellProps) {
   const showPageHeading =
     pathname !== ROUTES.dashboard &&
     pathname !== ROUTES.websites &&
+    !(pathname.startsWith(`${ROUTES.websites}/`) && pathname.length > ROUTES.websites.length + 1) &&
     pathname !== ROUTES.scanner &&
     pathname !== ROUTES.history &&
-    pathname !== ROUTES.profile;
+    pathname !== ROUTES.profile &&
+    !(pathname === ROUTES.audits || pathname.startsWith(`${ROUTES.audits}/`));
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -80,8 +83,17 @@ export function AppShell({ children, title, description }: AppShellProps) {
     );
   });
 
+  const isAppWorkspace = PROTECTED_ROUTE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+
   return (
-    <div className="flex min-h-full min-h-[100dvh] w-full flex-1 flex-col bg-[#f4f7ee]">
+    <div
+      className={cn(
+        "flex min-h-full min-h-[100dvh] w-full flex-1 flex-col",
+        isAppWorkspace ? "bg-[#ececea]" : "bg-[#f4f7ee]",
+      )}
+    >
       <header
         className="sticky top-0 z-40 w-full border-b border-[#111111]/10 bg-white shadow-sm shadow-[#111111]/[0.04] backdrop-blur-md"
         role="banner"
@@ -127,14 +139,14 @@ export function AppShell({ children, title, description }: AppShellProps) {
                     href={ROUTES.profile}
                     className="mx-2 mt-1 block rounded-xl px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
                   >
-                    View profile
+                    {toHeadingCase("View profile")}
                   </Link>
                   <button
                     type="button"
                     onClick={() => void logout()}
                     className="mx-2 mb-1 mt-1 block w-[calc(100%-1rem)] rounded-xl px-3 py-2 text-left text-sm text-[#111111] hover:bg-[#f4f5f3]"
                   >
-                    Sign out
+                    {toHeadingCase("Sign out")}
                   </button>
                 </div>
               )}
@@ -142,25 +154,17 @@ export function AppShell({ children, title, description }: AppShellProps) {
         </div>
       </header>
 
-      <main
-        className={cn(
-          "mx-auto w-full max-w-[92rem] flex-1 px-4 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
-          (pathname === ROUTES.dashboard ||
-            pathname === ROUTES.websites ||
-            pathname === ROUTES.scanner ||
-            pathname === ROUTES.history ||
-            pathname === ROUTES.profile) &&
-            "dashboard-canvas",
-        )}
-      >
+      <main className="mx-auto w-full max-w-[92rem] flex-1 bg-transparent px-4 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6">
         <SiteMotion variant="app">
           {showPageHeading && (
             <div className="mb-6">
               <h1 className="text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.1rem]">
-                {title}
+                {toHeadingCase(title)}
               </h1>
               {description && (
-                <p className="mt-1 text-sm text-[#6b7280]">{description}</p>
+                <p className="mt-1 text-sm text-[#6b7280]">
+                  {description.includes(".") ? description : toHeadingCase(description)}
+                </p>
               )}
             </div>
           )}

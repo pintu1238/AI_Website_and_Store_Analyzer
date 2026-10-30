@@ -4,6 +4,7 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { APP_NAME } from "@/constants/app";
 import { ROUTES, TOOL_LINKS } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 
 const productLinks = [
   { label: "All tools", href: ROUTES.tools },
@@ -46,7 +47,7 @@ export function Footer() {
                   href={item.href}
                   className="footer-nav-link"
                 >
-                  {item.label}
+                  {toHeadingCase(item.label)}
                 </Link>
               ))}
             </div>
@@ -61,7 +62,7 @@ export function Footer() {
                   href={item.href}
                   className="footer-nav-link"
                 >
-                  {item.label}
+                  {toHeadingCase(item.label)}
                 </Link>
               ))}
             </div>
@@ -76,7 +77,7 @@ export function Footer() {
                   href={item.href}
                   className="footer-nav-link"
                 >
-                  {item.label}
+                  {toHeadingCase(item.label)}
                 </Link>
               ))}
             </div>
@@ -88,7 +89,7 @@ export function Footer() {
                   href={item.href}
                   className="footer-nav-link"
                 >
-                  {item.label}
+                  {toHeadingCase(item.label)}
                 </Link>
               ))}
             </div>

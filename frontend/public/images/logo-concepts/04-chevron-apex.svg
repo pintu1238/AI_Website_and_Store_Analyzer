@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Logo concept  chevron apex">
+  <defs>
+    <linearGradient id="apexFill" x1="256" y1="80" x2="256" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#505b3b"/>
+      <stop offset="0.55" stop-color="#1b2118"/>
+      <stop offset="1" stop-color="#0f1410"/>
+    </linearGradient>
+    <linearGradient id="apexEdge" x1="128" y1="400" x2="384" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#637a1c"/>
+      <stop offset="1" stop-color="#d8f56a"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 72 448 400H64L256 72Z" fill="url(#apexFill)"/>
+  <path d="M256 72 448 400H64L256 72Z" stroke="url(#apexEdge)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 152 352 368H160L256 152Z" fill="#1b2118" fill-opacity="0.55"/>
+  <path d="M256 200v176M200 312h112" stroke="#c4f542" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="256" cy="200" r="16" fill="#c4f542"/>
+</svg>

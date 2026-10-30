@@ -187,7 +187,7 @@ export function DashboardOnboardingSection({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                Workspace setup
+                {toHeadingCase("Workspace setup")}
               </p>
               <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#111111]">
                 {toHeadingCase("Getting started")}
@@ -232,7 +232,7 @@ export function DashboardOnboardingSection({
                       step.done ? "text-[#6b7280] line-through decoration-[#c4f542]/60" : "text-[#111111]",
                     )}
                   >
-                    {step.title}
+                    {toHeadingCase(step.title)}
                   </p>
                   <p className="mt-0.5 text-xs leading-5 text-[#6b7280]">{step.description}</p>
                   {!step.done && (
@@ -240,7 +240,7 @@ export function DashboardOnboardingSection({
                       href={step.href}
                       className="mt-2 inline-flex text-xs font-semibold text-[#111111] underline decoration-[#c4f542] underline-offset-2 hover:decoration-2"
                     >
-                      {step.cta} →
+                      {toHeadingCase(step.cta)} →
                     </Link>
                   )}
                 </div>
@@ -252,14 +252,16 @@ export function DashboardOnboardingSection({
         <article className="dash-in dash-d6 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#111111] bg-[#111111] p-6 text-[#f4f5f3] sm:p-7">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c4f542]">
-              Suggested next step
+              {toHeadingCase("Suggested next step")}
             </p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight">{nextStep.title}</h3>
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight">
+              {toHeadingCase(nextStep.title)}
+            </h3>
             <p className="mt-2 text-sm leading-6 text-white/70">{nextStep.description}</p>
           </div>
           <div className="mt-6 space-y-3">
             <Button href={nextStep.href} className="w-full" size="md">
-              {nextStep.cta}
+              {toHeadingCase(nextStep.cta)}
             </Button>
             <p className="text-center text-[11px] text-white/45">
               Tip: {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
@@ -301,7 +303,7 @@ export function DashboardInsightsSection({
                 href={auditOpenPath(latest)}
                 className="text-xs font-semibold text-[#111111] hover:underline"
               >
-                Full report →
+                {toHeadingCase("Full report")} →
               </Link>
             )}
           </div>
@@ -315,9 +317,11 @@ export function DashboardInsightsSection({
           ) : topFindings.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/80 px-5 py-8 text-center">
               <p className="text-sm font-medium text-[#111111]">
-                {latest?.status === "completed"
-                  ? "No missing features flagged"
-                  : "No findings yet"}
+                {toHeadingCase(
+                  latest?.status === "completed"
+                    ? "No missing features flagged"
+                    : "No findings yet",
+                )}
               </p>
               <p className="mt-1 text-xs text-[#6b7280]">
                 {latest?.status === "completed"
@@ -335,7 +339,9 @@ export function DashboardInsightsSection({
                 size="sm"
                 className="mt-4"
               >
-                {latest?.status === "completed" ? "Open full report" : "Start a scan"}
+                {toHeadingCase(
+                  latest?.status === "completed" ? "Open full report" : "Start a scan",
+                )}
               </Button>
             </div>
           ) : (
@@ -372,7 +378,9 @@ export function DashboardInsightsSection({
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold text-[#111111]">{toHeadingCase("Recent activity")}</h3>
-              <p className="mt-0.5 text-xs text-[#6b7280]">Stores saved and scans across your workspace</p>
+              <p className="mt-0.5 text-xs text-[#6b7280]">
+                Stores saved and scans across your workspace
+              </p>
             </div>
           </div>
 
@@ -383,7 +391,9 @@ export function DashboardInsightsSection({
               ))}
             </div>
           ) : activity.length === 0 ? (
-            <p className="mt-6 text-sm text-[#6b7280]">Activity appears when you save stores or run scans.</p>
+            <p className="mt-6 text-sm text-[#6b7280]">
+              Activity appears when you save stores or run scans.
+            </p>
           ) : (
             <ul className="mt-5 space-y-1">
               {activity.map((event) => (
@@ -396,7 +406,7 @@ export function DashboardInsightsSection({
                     aria-hidden
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#111111]">{event.label}</p>
+                    <p className="text-sm font-medium text-[#111111]">{toHeadingCase(event.label)}</p>
                     <p className="truncate text-xs text-[#6b7280]">{event.detail}</p>
                   </div>
                   <time className="shrink-0 text-[10px] tabular-nums text-[#6b7280]">
@@ -410,7 +420,7 @@ export function DashboardInsightsSection({
             href={ROUTES.history}
             className="mt-4 inline-flex text-xs font-semibold text-[#111111] hover:underline"
           >
-            Open full history →
+            {toHeadingCase("Open full history")} →
           </Link>
         </article>
       </section>
@@ -424,10 +434,10 @@ export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
         <article className="dash-in overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-8">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-              Conversion checklist
+              {toHeadingCase("Conversion checklist")}
             </p>
             <h3 className="mt-1 text-xl font-semibold text-[#111111]">
-              What the {CHECKLIST_TOTAL_POINTS}-point scan covers
+              {toHeadingCase(`What the ${CHECKLIST_TOTAL_POINTS}-point scan covers`)}
             </h3>
             <p className="mt-2 text-sm leading-6 text-[#6b7280]">
               Four weighted groups on every storefront crawl — urgency, trust, product page, and cart.
@@ -458,7 +468,7 @@ export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
       <section className="dash-in mt-6 overflow-hidden rounded-[1.25rem] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <p className="text-sm font-semibold text-[#111111]">
           <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4f542]">
-            Pro tip
+            {toHeadingCase("Pro tip")}
           </span>
           {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
         </p>
@@ -466,7 +476,7 @@ export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
           href={ROUTES.scanner}
           className="mt-3 inline-flex shrink-0 text-sm font-bold text-[#111111] underline decoration-[#111111] underline-offset-4 sm:mt-0 hover:decoration-2"
         >
-          Run scan now →
+          {toHeadingCase("Run scan now")} →
         </Link>
       </section>
     </>

@@ -13,6 +13,7 @@ import {
   scoreDeltaForLatest,
 } from "@/components/dashboard/DashboardPremiumSections";
 import { CountUp } from "@/components/dashboard/CountUp";
+import { DashboardHeroSnapshot } from "@/components/dashboard/DashboardHeroSnapshot";
 import { HealthRing } from "@/components/dashboard/HealthRing";
 import {
   IconHistory,
@@ -156,21 +157,25 @@ export function DashboardView() {
   ];
 
   return (
-    <AppShell title="Dashboard" description="Workspace overview">
+    <AppShell title="Dashboard" description={toHeadingCase("Workspace overview")}>
       {highlighted && (
         <p className="dash-in mb-4 rounded-full border border-[#c4f542]/20 bg-[#c4f542] px-4 py-2 text-sm font-medium text-[#111111]">
           Latest audit is saved in your workspace.
         </p>
       )}
 
-      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-8">
-        <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#e5e7eb] bg-white px-6 py-7 shadow-[0_22px_48px_rgba(17,17,17,0.06)] sm:px-8">
+        <div
+          className="pointer-events-none absolute -right-24 top-0 h-56 w-56 rounded-full bg-[#c4f542]/12 blur-3xl"
+          aria-hidden
+        />
+        <div className="relative grid gap-10 lg:grid-cols-[1.15fr_minmax(17rem,26rem)] lg:items-center lg:gap-12">
           <div>
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
               {greeting}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
-              Welcome back, {name}
+              {toHeadingCase("Welcome back")}, {name}
             </h2>
             <p className="mt-2 max-w-lg text-sm leading-6 text-[#6b7280]">
               Paste a public Shopify or D2C storefront to run the {CHECKLIST_TOTAL_POINTS}-point
@@ -181,33 +186,13 @@ export function DashboardView() {
               <HeroScanForm compact />
             </div>
           </div>
-          <div className="hidden w-full justify-center lg:flex lg:justify-end">
-            <div className="dash-scale relative w-full max-w-[15.75rem] rounded-[1.6rem] border border-[#e5e7eb] bg-[#f4f5f3] px-7 py-6 shadow-[0_14px_36px_rgba(17,17,17,0.06)]">
-              <div className="rounded-[1.25rem] border border-[#e5e7eb]/80 bg-white px-4 py-5">
-                {scoreDelta != null && scoreDelta !== 0 && (
-                  <span
-                    className={cn(
-                      "absolute -right-1 -top-1 z-10 rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums shadow-sm",
-                      scoreDelta > 0
-                        ? "bg-[#c4f542] text-[#111111]"
-                        : "bg-[#fef2f2] text-[#b91c1c]",
-                    )}
-                  >
-                    {scoreDelta > 0 ? "+" : ""}
-                    {scoreDelta} pts
-                  </span>
-                )}
-                <HealthRing value={ready ? latestScore : null} label={latest ? "Latest" : "Ready"} />
-              </div>
-              <p className="mt-3 text-center text-xs font-medium text-[#111111]">
-                {latest?.website?.domain ?? "No audits yet — run your first scan"}
-              </p>
-              {scoreDelta != null && scoreDelta !== 0 && (
-                <p className="mt-1 text-center text-[10px] font-medium text-[#6b7280]">
-                  vs previous scan on this store
-                </p>
-              )}
-            </div>
+          <div className="flex w-full justify-center pt-4 lg:justify-end lg:pt-0">
+            <DashboardHeroSnapshot
+              ready={ready}
+              latest={latest}
+              latestScore={latestScore}
+              scoreDelta={scoreDelta}
+            />
           </div>
         </div>
       </section>
@@ -223,7 +208,7 @@ export function DashboardView() {
           >
             <div className="flex items-start justify-between gap-3">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                {stat.label}
+                {toHeadingCase(stat.label)}
               </p>
               <span className="h-2 w-2 rounded-full bg-[#c4f542]" />
             </div>
@@ -238,7 +223,7 @@ export function DashboardView() {
                 <span className="inline-block h-8 w-16 rounded-lg bg-[#f4f5f3] dash-shimmer" />
               )}
             </p>
-            <p className="mt-1 text-xs text-[#6b7280]">{stat.hint}</p>
+            <p className="mt-1 text-xs text-[#6b7280]">{toHeadingCase(stat.hint)}</p>
           </article>
         ))}
       </section>
@@ -255,7 +240,9 @@ export function DashboardView() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-semibold text-[#111111]">{toHeadingCase("Site health")}</h3>
-              <p className="text-xs text-[#6b7280]">Latest checklist across four store groups</p>
+              <p className="text-xs text-[#6b7280]">
+                {toHeadingCase("Latest checklist across four store groups")}
+              </p>
             </div>
             {latestScore != null && (
               <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", scoreTone(latestScore))}>
@@ -279,7 +266,7 @@ export function DashboardView() {
             ).map((item, index) => (
               <li key={item.key}>
                 <div className="mb-1 flex items-center justify-between gap-2 text-xs">
-                  <span className="flex items-center gap-2 font-medium capitalize text-[#111111]">
+                  <span className="flex items-center gap-2 font-medium text-[#111111]">
                     <span
                       className={cn(
                         "h-2 w-2 shrink-0 rounded-full",
@@ -287,7 +274,7 @@ export function DashboardView() {
                       )}
                       aria-hidden
                     />
-                    {item.label}
+                    {toHeadingCase(item.label)}
                   </span>
                   <span className="tabular-nums text-[#6b7280]">{item.value || "—"}</span>
                 </div>
@@ -311,7 +298,7 @@ export function DashboardView() {
             href={ROUTES.scanner}
             className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#c4f542] text-sm font-medium text-[#111111] transition hover:bg-[#b0e030]"
           >
-            {latest ? "Analyze another site" : "Run first scan"}
+            {toHeadingCase(latest ? "Analyze another site" : "Run first scan")}
           </Link>
         </article>
 
@@ -319,17 +306,17 @@ export function DashboardView() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="font-semibold text-[#111111]">{toHeadingCase("Recent reports")}</h3>
-              <p className="text-xs text-[#6b7280]">Your latest saved audits</p>
+              <p className="text-xs text-[#6b7280]">{toHeadingCase("Your latest saved audits")}</p>
             </div>
             <Link href={ROUTES.history} className="text-sm font-medium text-[#111111] hover:underline">
-              View all
+              {toHeadingCase("View all")}
             </Link>
           </div>
 
           {audits.length === 0 ? (
             <div className="mt-8 rounded-2xl border border-dashed border-[#e5e7eb] px-4 py-10 text-center">
               <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#c4f542]" />
-              <p className="text-sm font-medium text-[#111111]">No reports yet</p>
+              <p className="text-sm font-medium text-[#111111]">{toHeadingCase("No reports yet")}</p>
               <p className="mt-1 text-xs text-[#6b7280]">Completed scans will appear with scores and timestamps.</p>
             </div>
           ) : (
@@ -390,7 +377,7 @@ export function DashboardView() {
             <h3 className="mt-4 font-semibold text-[#111111]">{toHeadingCase(item.title)}</h3>
             <p className="mt-1 text-sm leading-6 text-[#6b7280]">{item.description}</p>
             <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5">
-              Open →
+              {toHeadingCase("Open")} →
             </span>
           </Link>
         ))}

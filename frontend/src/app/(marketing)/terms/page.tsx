@@ -180,7 +180,7 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="border-y border-[#e5e7eb] bg-[#f4f5f3] py-16 sm:py-20">
+      <section className="border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
@@ -218,7 +218,7 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="section-y">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">Quick summary</h2>

@@ -95,9 +95,9 @@ export function getScanTheaterCopy(
 
 /** Stepper labels — honest pipeline stages. */
 export const THEATER_STAGES = [
-  { id: "queued", label: "Queued", minProgress: 0 },
-  { id: "sitemap", label: "Open Storefront", minProgress: 5 },
-  { id: "crawling", label: "Checklist Crawl", minProgress: 15 },
+  { id: "queued", label: "Waiting to start", minProgress: 0 },
+  { id: "sitemap", label: "Open storefront", minProgress: 5 },
+  { id: "crawling", label: "Checklist crawl", minProgress: 15 },
   { id: "screenshots", label: "Snapshot", minProgress: 55 },
   { id: "extracting", label: "Read Product & Cart", minProgress: 80 },
   { id: "analyzing", label: "Score Checklist", minProgress: 90 },

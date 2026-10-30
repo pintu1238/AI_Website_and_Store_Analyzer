@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 72" fill="none" aria-label="MerchMeter logo">
+  <rect x="8" y="8" width="56" height="56" rx="16" fill="#f4f5f3"/>
+  <path d="M22 44 L36 22 L50 44 Z" fill="#1b2118"/>
+  <path d="M26 44 L36 30 L46 44 Z" fill="#c4f542"/>
+  <line x1="78" y1="12" x2="78" y2="60" stroke="#6b7280" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="90" y="36" fill="#1b2118" font-size="24" font-weight="700" font-family="system-ui,sans-serif">MerchMeter</text>
+  <text x="90" y="54" fill="#6b7280" font-size="8.5" font-weight="600" letter-spacing="0.16em" font-family="system-ui,sans-serif">21-POINT STORE SCORE</text>
+</svg>

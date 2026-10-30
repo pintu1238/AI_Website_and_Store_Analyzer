@@ -38,7 +38,7 @@ const steps: Array<{ title: string; body: string; Icon: LucideIcon }> = [
 
 export function HomeHowItWorksSection() {
   return (
-    <section id="how-it-works-heading" className="relative overflow-hidden bg-[#f4f5f3] py-16 sm:py-20">
+    <section id="how-it-works-heading" className="relative overflow-hidden bg-[#f4f5f3] section-y">
       <div
         className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#c4f542]/35 to-transparent lg:block"
         aria-hidden

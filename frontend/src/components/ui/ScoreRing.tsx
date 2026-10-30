@@ -1,3 +1,4 @@
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type ScoreRingProps = {
@@ -68,7 +69,7 @@ export function ScoreRing({
           )}
         </div>
       </div>
-      <p className="mt-3 text-sm font-medium text-[var(--foreground)]">{label}</p>
+      <p className="mt-3 text-sm font-medium text-[var(--foreground)]">{toHeadingCase(label)}</p>
       {caption && <p className="mt-1 text-xs text-[var(--muted)]">{caption}</p>}
       {preview && (
         <p className="mt-2 rounded-full bg-[var(--surface)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">

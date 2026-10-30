@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { IconCheck } from "@/components/icons/UiIcons";
 import { Container } from "@/components/layout/Container";
+import { OnThisPageNav } from "@/components/marketing/OnThisPageNav";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 
@@ -97,31 +98,12 @@ export default function PrivacyPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="section-y bg-white">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
-            <nav
-              aria-label="On this page"
-              className="lg:sticky lg:top-24 lg:self-start"
-            >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                On this page
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2 lg:block lg:space-y-1 lg:gap-0">
-                {toc.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="inline-flex rounded-full border border-[#e5e7eb] bg-[#f4f5f3] px-3 py-1.5 text-sm text-[#111111] hover:border-[#c4f542]/50 hover:bg-white lg:block lg:border-0 lg:bg-transparent lg:px-0 lg:py-1.5 lg:text-[#6b7280] lg:hover:bg-transparent lg:hover:text-[#111111]"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          <div className="grid min-w-0 gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
+            <OnThisPageNav items={toc} />
 
-            <article className="max-w-3xl">
+            <article className="min-w-0 max-w-3xl">
               <section id="overview" className="scroll-mt-28">
                 <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Overview</h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
@@ -276,7 +258,7 @@ export default function PrivacyPage() {
         </Container>
       </section>
 
-      <section className="bg-[#f4f5f3] py-16 sm:py-20">
+      <section className="section-y bg-[#f4f5f3]">
         <Container>
           <div className="mx-auto max-w-3xl rounded-[1.75rem] bg-white px-6 py-10 text-center sm:px-10">
             <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">

@@ -59,15 +59,25 @@ export function Reveal({
       return;
     }
 
+    const reveal = () => {
+      setVisible(true);
+      observer.disconnect();
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        if (entry?.isIntersecting) reveal();
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
     );
+
+    const rect = node.getBoundingClientRect();
+    const inView =
+      rect.top < window.innerHeight * 0.94 && rect.bottom > window.innerHeight * 0.04;
+    if (inView) {
+      reveal();
+      return;
+    }
 
     observer.observe(node);
     return () => observer.disconnect();
@@ -89,19 +99,15 @@ export function Reveal({
   );
 }
 
-/** Hero entrance on first paint (no scroll). */
+/** Hero entrance on first paint (no scroll, no scroll-reveal blur). */
 export function RevealHero({
   children,
   className,
   delay = 0,
   as: Tag = "div",
-  variant = "up",
-}: MotionBaseProps) {
+}: Omit<MotionBaseProps, "variant">) {
   return (
-    <Tag
-      className={cn("motion-hero", variantClass(variant), className)}
-      style={motionStyle(delay)}
-    >
+    <Tag className={cn("motion-hero", className)} style={motionStyle(delay)}>
       {children}
     </Tag>
   );
@@ -121,15 +127,25 @@ export function useRevealOnScroll() {
       return;
     }
 
+    const reveal = () => {
+      setVisible(true);
+      observer.disconnect();
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
+        if (entry?.isIntersecting) reveal();
       },
-      { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
     );
+
+    const rect = node.getBoundingClientRect();
+    const inView =
+      rect.top < window.innerHeight * 0.94 && rect.bottom > window.innerHeight * 0.04;
+    if (inView) {
+      reveal();
+      return;
+    }
 
     observer.observe(node);
     return () => observer.disconnect();

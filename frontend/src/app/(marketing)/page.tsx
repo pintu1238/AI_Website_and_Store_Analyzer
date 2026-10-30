@@ -95,7 +95,7 @@ export default function HomePage() {
 
       <HomeAuditModulesSection />
 
-      <section className="bg-[#f4f5f3] py-16 sm:py-20">
+      <section className="bg-[#f4f5f3] section-y">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
@@ -109,7 +109,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section id="comparison-heading" className="py-16 sm:py-20">
+      <section id="comparison-heading" className="section-y">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
@@ -157,24 +157,24 @@ export default function HomePage() {
 
       <HomeStatsSection />
 
-      <section id="pricing" className="bg-white py-20 sm:py-28">
+      <section id="pricing" className="section-y section-y-stack !pt-0 bg-white">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-[#c4f542] px-3.5 py-1.5 text-xs font-semibold text-[#111111]">
               <Sparkles className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden />
               100% Free During V1 Launch
             </p>
-            <h2 className="mt-6 text-[2.35rem] font-semibold leading-[1.12] tracking-tight text-[#111111] sm:text-5xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
               All Features Included. Zero Cost.
             </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-[#6b7280] sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-[#6b7280]">
               Analyzer V1 is built free-first. Enjoy complete access to our audit engine, Core Web
               Vitals analyzer, and AI issue remediation without commercial restrictions.
             </p>
           </Reveal>
 
           <Reveal delay={120} variant="scale">
-          <div className="mx-auto mt-12 max-w-[52rem] rounded-[1.75rem] border border-[#e5e7eb] bg-white px-6 py-8 sm:px-10 sm:py-11">
+          <div className="mx-auto mt-8 max-w-[52rem] rounded-[1.75rem] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-10 sm:py-9">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-md">
                 <h3 className="text-[1.35rem] font-semibold tracking-tight text-[#111111]">
@@ -224,9 +224,9 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section id="faq-heading" className="py-16 sm:py-20">
+      <section id="faq-heading" className="section-y section-y-stack !pt-0">
         <Container>
-          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-8 max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
               {toHeadingCase("Frequently asked questions")}
             </h2>
@@ -238,9 +238,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <Reveal variant="scale">
-        <MarketingAuditCta />
-      </Reveal>
+      <MarketingAuditCta />
     </>
   </div>
   );

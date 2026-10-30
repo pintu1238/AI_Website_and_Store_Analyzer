@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
 
 from config.settings import get_settings
 from modules.audits import models as audit_models  # noqa: F401
@@ -21,8 +23,21 @@ def create_app() -> FastAPI:
         redoc_url="/redoc",
     )
 
-    add_cors_middleware(app, settings)
     app.add_middleware(LoginRateLimitMiddleware)
+    add_cors_middleware(app, settings)
+
+    @app.exception_handler(OperationalError)
+    async def database_operational_handler(
+        _request: Request,
+        _exc: OperationalError,
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": "Database is busy. Please retry in a few seconds.",
+            },
+        )
+
     app.include_router(health_router)
     app.include_router(auth_router)
     app.include_router(websites_router)

@@ -17,6 +17,7 @@ export const ROUTES = {
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",
+  logoConcepts: "/logo-concepts",
 } as const;
 
 export const PROTECTED_ROUTE_PREFIXES = [

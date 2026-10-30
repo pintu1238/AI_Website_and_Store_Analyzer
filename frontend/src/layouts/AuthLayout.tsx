@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { AuthMotion } from "@/components/motion/AuthMotion";
 import { RevealHero } from "@/components/motion/Reveal";
+import { toHeadingCase } from "@/lib/headingCase";
 
 type AuthLayoutProps = {
   title: string;
@@ -27,7 +28,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
           </RevealHero>
           <RevealHero delay={120}>
             <h1 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
-              {title}
+              {toHeadingCase(title)}
             </h1>
             <p className="mt-2 text-center text-sm text-[#6b7280]">{subtitle}</p>
           </RevealHero>

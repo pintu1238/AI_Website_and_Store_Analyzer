@@ -1,6 +1,8 @@
 import { FileBarChart, Link2, Loader } from "lucide-react";
 
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
+import { toHeadingCase } from "@/lib/headingCase";
+import { cn } from "@/lib/utils";
 
 const steps = [
   {
@@ -23,15 +25,28 @@ const steps = [
   },
 ] as const;
 
-export function ScannerHowItWorks() {
+export function ScannerHowItWorks({
+  className,
+  embedded,
+}: {
+  className?: string;
+  embedded?: boolean;
+}) {
   return (
     <section
-      className="dash-in dash-d2 overflow-hidden border border-[#e5e7eb] bg-white px-5 py-6 sm:px-7 sm:py-7"
+      className={cn(
+        embedded
+          ? "border-b border-[#e5e7eb] bg-[#fafaf9] px-5 py-6 sm:px-8 sm:py-8"
+          : "app-lower-surface overflow-hidden px-5 py-6 sm:px-8 sm:py-8",
+        className,
+      )}
       aria-labelledby="scanner-how-heading"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">How it works</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
+        {toHeadingCase("How it works")}
+      </p>
       <h2 id="scanner-how-heading" className="mt-1 text-lg font-semibold text-[#111111]">
-        From URL to checklist report
+        {toHeadingCase("From URL to checklist report")}
       </h2>
       <ol className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-3">
         {steps.map(({ step, title, body, Icon }, index) => (
@@ -53,7 +68,7 @@ export function ScannerHowItWorks() {
                 Step {step}
               </span>
             </div>
-            <h3 className="mt-4 text-sm font-semibold text-[#111111]">{title}</h3>
+            <h3 className="mt-4 text-sm font-semibold text-[#111111]">{toHeadingCase(title)}</h3>
             <p className="mt-1.5 text-sm leading-6 text-[#6b7280]">{body}</p>
           </li>
         ))}

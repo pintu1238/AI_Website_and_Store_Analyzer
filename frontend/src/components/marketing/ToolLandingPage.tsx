@@ -82,7 +82,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-white py-14 sm:py-16">
+      <section className="bg-white section-y">
         <Container className="max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
             {toHeadingCase(content.whyTitle)}
@@ -92,7 +92,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-[#f4f5f3] py-14 sm:py-16">
+      <section className="bg-[#f4f5f3] section-y">
         <Container>
           <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
             {toHeadingCase(content.factorsTitle)}
@@ -113,7 +113,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-white py-14 sm:py-16">
+      <section className="bg-white section-y">
         <Container className="max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
             {toHeadingCase(content.interpretTitle)}
@@ -129,7 +129,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-[#f4f5f3] py-14 sm:py-16">
+      <section className="bg-[#f4f5f3] section-y">
         <Container className="max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
             {toHeadingCase(content.faqTitle)}
@@ -140,7 +140,7 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
         </Container>
       </section>
 
-      <section className="bg-white py-14 sm:py-16">
+      <section className="bg-white section-y">
         <Container>
           <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
             {toHeadingCase(content.relatedTitle)}

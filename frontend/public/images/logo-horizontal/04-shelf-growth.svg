@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none" role="img" aria-label="Horizontal logo  shelf growth">
+  <defs>
+    <linearGradient id="h4-glow" x1="80" y1="120" x2="560" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#637a1c"/>
+      <stop offset="1" stop-color="#d8f56a"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 112 V56 c0-10 8-18 18-18 h28 c10 0 18 8 18 18 v56 H80Z" fill="#1b2118"/>
+  <path d="M96 38 c20-16 44-16 64 0" stroke="#c4f542" stroke-width="5" stroke-linecap="round"/>
+  <path d="M244 112 V72 c0-10 8-18 18-18 h28 c10 0 18 8 18 18 v40 H244Z" fill="#505b3b"/>
+  <path d="M260 54 c16-12 36-12 52 0" stroke="#c4f542" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85"/>
+  <path d="M408 112 V48 c0-10 8-18 18-18 h28 c10 0 18 8 18 18 v64 H408Z" fill="#1b2118"/>
+  <path d="M424 30 c18-14 40-14 58 0" stroke="#d8f56a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 124 H576" stroke="#e5e7eb" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 124 C200 96 320 140 576 100" stroke="url(#h4-glow)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="576" cy="100" r="10" fill="#c4f542"/>
+</svg>

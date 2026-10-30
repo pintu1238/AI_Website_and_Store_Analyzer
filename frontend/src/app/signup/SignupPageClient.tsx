@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts/AuthLayout";
+import { toHeadingCase } from "@/lib/headingCase";
 
 function SignupForm() {
   const router = useRouter();
@@ -71,14 +72,14 @@ function SignupForm() {
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? "Creating account..." : "Get started"}
+          {loading ? toHeadingCase("Creating account...") : toHeadingCase("Get started")}
         </Button>
       </form>
 
       <p className="mt-4 text-sm text-[var(--muted)]">
         Already have an account?{" "}
         <Link href={ROUTES.login} className="font-medium text-[#111111]">
-          Sign in
+          {toHeadingCase("Sign in")}
         </Link>
       </p>
     </AuthLayout>

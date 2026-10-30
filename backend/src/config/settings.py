@@ -7,6 +7,21 @@ BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ENV_FILE = BACKEND_ROOT / ".env"
 
 
+def resolve_supabase_database_url(database_url: str) -> str:
+    """
+    Supabase session pooler (:5432) caps concurrent clients (~15). Dev + NullPool
+    opens a connection per request and quickly hits EMAXCONNSESSION. Prefer the
+    transaction pooler (:6543) for API workloads.
+    """
+    if "pooler.supabase.com" not in database_url.lower():
+        return database_url
+    if ":6543" in database_url:
+        return database_url
+    if ":5432" in database_url:
+        return database_url.replace(":5432", ":6543", 1)
+    return database_url
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=str(ENV_FILE),
@@ -22,10 +37,12 @@ class Settings(BaseSettings):
     port: int | None = None
     frontend_origin: str = "http://localhost:3000"
     database_url: str
-    # Supabase pooler is small — keep enough for API + 1–2 Celery workers.
-    db_pool_size: int = 8
-    db_max_overflow: int = 4
-    db_pool_timeout_seconds: float = 10.0
+    # Supabase session pooler (~15 clients): use NullPool in dev / when pooler host matches.
+    database_null_pool: bool = True
+    database_pool_size: int = 2
+    database_max_overflow: int = 1
+    # Supabase: session pooler :5432 caps clients; transaction :6543 is safer for APIs.
+    database_transaction_pooler: bool = True
     jwt_secret: str = "change-me-in-production"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
@@ -41,7 +58,7 @@ class Settings(BaseSettings):
     # Day 11 crawl limits (real fetch arrives Day 12+).
     crawl_max_pages: int = 6
     crawl_max_depth: int = 2
-    crawl_concurrency: int = 1
+    crawl_concurrency: int = 2
     # Day 11 stub; Day 12+ should keep false for real HTTP crawl.
     crawl_stub_mode: bool = False
     # Day 14 local HTML storage (relative to backend/ unless absolute).
@@ -53,17 +70,19 @@ class Settings(BaseSettings):
     # How many successful product pages to fetch (candidates may be higher).
     crawl_max_product_pages: int = 1
     # Soft crawl: short gap between requests (long delays freeze UI at ~28%).
-    crawl_request_delay_seconds: float = 0.25
+    crawl_request_delay_seconds: float = 0.1
     # Hard wall-clock budget for the HTTP crawl loop (excludes engines).
-    crawl_max_seconds: float = 28.0
+    crawl_max_seconds: float = 24.0
 
-    # Day 16 Playwright screenshots (off by default — Chromium cold-start is slow).
+    # Day 16 Playwright screenshots — slow on cold start; off by default for faster scans.
     crawl_screenshots_enabled: bool = False
     crawl_screenshot_width: int = 1440
     crawl_screenshot_height: int = 900
     # Day 20: per-user audit start rate limit
     audit_rate_limit_max: int = 10
     audit_rate_limit_window_seconds: int = 60
+    # None = auto: inline thread in development, Celery queue in production.
+    audit_use_celery: bool | None = None
 
     # Day 31 / Phase 7 — Ollama explain layer (never changes official scores)
     ollama_enabled: bool = False
@@ -78,6 +97,21 @@ class Settings(BaseSettings):
     @property
     def result_backend_url(self) -> str:
         return self.celery_result_backend or self.redis_url
+
+    @property
+    def effective_database_url(self) -> str:
+        url = self.database_url
+        if self.database_transaction_pooler:
+            url = resolve_supabase_database_url(url)
+        return url
+
+
+def audit_runs_on_celery(settings: Settings | None = None) -> bool:
+    """Whether audits are queued to Celery (requires Redis + run_worker.py)."""
+    s = settings or get_settings()
+    if s.audit_use_celery is not None:
+        return s.audit_use_celery
+    return s.app_env.lower() not in {"development", "dev", "local", "test"}
 
 
 @lru_cache

@@ -3,7 +3,7 @@ import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 
 export function PlatformProperties() {
   return (
-    <section id="scoring" className="py-12">
+    <section id="scoring" className="section-y">
       <Container>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8">
           <h2 className="text-lg font-semibold text-[var(--foreground)]">

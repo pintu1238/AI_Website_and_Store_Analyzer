@@ -10,6 +10,7 @@ import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { HOME_LINKS, ROUTES, TOOL_LINKS } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type NavbarProps = {
@@ -73,10 +74,16 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
   const [desktopDropdown, setDesktopDropdown] = useState<NavDropdownId | null>(null);
 
   const startHref = isAuthenticated ? ROUTES.dashboard : ROUTES.signup;
-  const startLabel = isAuthenticated ? "Open dashboard" : "Get started";
+  const startLabel = toHeadingCase(isAuthenticated ? "Open dashboard" : "Get started");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
+        open &&
+          "max-lg:border-[#d8dcc8] max-lg:bg-[#f0f2eb]/98 max-lg:shadow-[0_12px_32px_rgba(17,17,17,0.06)]",
+      )}
+    >
       <Container className="flex min-h-[4.25rem] items-center justify-between gap-4 py-2.5" size="wide">
         <BrandLogo size="header" />
 
@@ -170,7 +177,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               ) : (
                 <>
                   <Button href={ROUTES.login} variant="ghost" size="sm">
-                    Sign in
+                    {toHeadingCase("Sign in")}
                   </Button>
                   <Button href={startHref} size="sm">
                     {startLabel}
@@ -181,7 +188,12 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e7eb] text-[#111111] lg:hidden"
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-full border text-[#111111] transition-colors lg:hidden",
+                open
+                  ? "border-[#c4f542]/50 bg-[#eef6c4]/80 shadow-[0_0_0_3px_rgba(196,245,66,0.18)]"
+                  : "border-[#e5e7eb] bg-white",
+              )}
               aria-expanded={open}
               aria-label="Toggle navigation"
               onClick={() => setOpen((value) => !value)}
@@ -195,17 +207,17 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
           </>
         ) : (
           <Button href={ROUTES.login} variant="secondary" size="sm">
-            Sign in
+            {toHeadingCase("Sign in")}
           </Button>
         )}
       </Container>
 
       {variant === "marketing" && open && (
-        <div className="border-t border-[#e5e7eb] bg-white lg:hidden">
-          <Container className="space-y-1 py-4">
+        <div className="border-t border-[#d8dcc8] bg-gradient-to-b from-[#eef6c4]/55 via-[#f4f5f3] to-[#ececea] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] lg:hidden">
+          <Container className="space-y-1 py-4 pb-6">
             <button
               type="button"
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-bold text-[#111111]"
+              className="flex w-full items-center justify-between rounded-xl bg-white/50 px-3 py-2.5 text-left text-sm font-bold text-[#111111] transition-colors hover:bg-white/80"
               onClick={() => setMobileSection((value) => (value === "home" ? null : "home"))}
             >
               Home <Chevron open={mobileSection === "home"} />
@@ -216,7 +228,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-5 py-2 text-sm font-bold text-[#6b7280]"
+                  className="block rounded-xl px-5 py-2 text-sm font-semibold text-[#505b3b] transition-colors hover:bg-white/60 hover:text-[#111111]"
                 >
                   {item.label}
                 </Link>
@@ -224,7 +236,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
 
             <button
               type="button"
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-bold text-[#111111]"
+              className="flex w-full items-center justify-between rounded-xl bg-white/50 px-3 py-2.5 text-left text-sm font-bold text-[#111111] transition-colors hover:bg-white/80"
               onClick={() => setMobileSection((value) => (value === "tools" ? null : "tools"))}
             >
               Tools <Chevron open={mobileSection === "tools"} />
@@ -235,26 +247,38 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-xl px-5 py-2 text-sm font-bold text-[#6b7280]"
+                  className="block rounded-xl px-5 py-2 text-sm font-semibold text-[#505b3b] transition-colors hover:bg-white/60 hover:text-[#111111]"
                 >
                   {item.label}
                 </Link>
               ))}
 
-            <Link href={ROUTES.compare} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-bold text-[#111111]">
+            <Link
+              href={ROUTES.compare}
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-bold text-[#111111] transition-colors hover:bg-white/60"
+            >
               Compare
             </Link>
-            <Link href="/#pricing" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-bold text-[#111111]">
+            <Link
+              href="/#pricing"
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-bold text-[#111111] transition-colors hover:bg-white/60"
+            >
               Pricing
             </Link>
-            <Link href={ROUTES.blog} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-2 text-sm font-bold text-[#111111]">
+            <Link
+              href={ROUTES.blog}
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-bold text-[#111111] transition-colors hover:bg-white/60"
+            >
               Blog
             </Link>
 
-            <div className="flex gap-2 pt-3">
+            <div className="mt-2 flex gap-2 border-t border-[#d8dcc8]/80 pt-4">
               {!isAuthenticated && (
                 <Button href={ROUTES.login} variant="secondary" size="sm" className="flex-1">
-                  Sign in
+                  {toHeadingCase("Sign in")}
                 </Button>
               )}
               <Button href={startHref} size="sm" className="flex-1">

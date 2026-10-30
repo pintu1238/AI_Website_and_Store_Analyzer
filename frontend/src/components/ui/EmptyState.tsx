@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type EmptyStateProps = {
@@ -31,14 +32,14 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <h2 className="text-lg font-semibold text-[var(--foreground)]">{title}</h2>
+      <h2 className="text-lg font-semibold text-[var(--foreground)]">{toHeadingCase(title)}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">{description}</p>
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
           className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#c4f542] px-4 text-sm font-medium text-[#111111] hover:bg-[#b0e030]"
         >
-          {actionLabel}
+          {toHeadingCase(actionLabel)}
         </Link>
       )}
     </div>

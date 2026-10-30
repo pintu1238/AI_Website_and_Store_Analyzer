@@ -46,7 +46,7 @@ export function BlogArticle({
           </p>
         </Container>
       </section>
-      <section className="py-12 sm:py-16">
+      <section className="section-y">
         <Container className="max-w-3xl">
           <div className="space-y-5 text-[15px] leading-7 text-[#6b7280]">{children}</div>
           <div className="marketing-card mt-12 rounded-[1.75rem] border border-[#e5e7eb] bg-[#f4f5f3] px-6 py-8 text-center sm:px-10">

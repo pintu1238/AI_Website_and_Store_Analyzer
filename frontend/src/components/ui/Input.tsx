@@ -1,3 +1,4 @@
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
@@ -10,7 +11,7 @@ export function Input({ label, className, id, ...props }: InputProps) {
   return (
     <label className="block space-y-1.5" htmlFor={inputId}>
       {label && (
-        <span className="text-sm font-medium text-[var(--foreground)]">{label}</span>
+        <span className="text-sm font-medium text-[var(--foreground)]">{toHeadingCase(label)}</span>
       )}
       <input
         id={inputId}

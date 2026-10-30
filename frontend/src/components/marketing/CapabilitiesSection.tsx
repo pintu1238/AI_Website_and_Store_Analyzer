@@ -3,7 +3,7 @@ import { Container } from "@/components/layout/Container";
 
 export function CapabilitiesSection() {
   return (
-    <section id="features" className="border-y border-[var(--border)] bg-[var(--surface)] py-16 sm:py-20">
+    <section id="features" className="border-y border-[var(--border)] bg-[var(--surface)] section-y">
       <Container>
         <div className="max-w-2xl">
           <h2 className="text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts/AuthLayout";
+import { toHeadingCase } from "@/lib/headingCase";
 
 export default function LoginPageClient() {
   const router = useRouter();
@@ -57,21 +58,21 @@ export default function LoginPageClient() {
             href={ROUTES.forgotPassword}
             className="text-sm font-medium text-[#111111] hover:underline"
           >
-            Forgot password?
+            {toHeadingCase("Forgot password?")}
           </Link>
         </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <Button type="submit" disabled={loading} className="w-full">
-          {loading ? "Signing in..." : "Sign in"}
+          {loading ? toHeadingCase("Signing in...") : toHeadingCase("Sign in")}
         </Button>
       </form>
 
       <p className="mt-4 text-sm text-[var(--muted)]">
         New here?{" "}
         <Link href={ROUTES.signup} className="font-medium text-[#111111]">
-          Create account
+          {toHeadingCase("Create account")}
         </Link>
       </p>
     </AuthLayout>

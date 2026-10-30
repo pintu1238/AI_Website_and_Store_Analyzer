@@ -9,6 +9,7 @@ import {
   type AuditCategoryReport,
 } from "@/api/audits";
 import { ChecklistPanel } from "@/components/audit/ChecklistPanel";
+import { toHeadingCase } from "@/lib/headingCase";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { AUDIT_CATEGORIES } from "@/constants/report";
@@ -126,7 +127,7 @@ export default function CategoryReportClient() {
                   {report.category} · weight {(report.weight * 100).toFixed(0)}%
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold text-[var(--foreground)]">
-                  {report.label}
+                  {toHeadingCase(report.label)}
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
                   {report.how_scored}
@@ -149,7 +150,7 @@ export default function CategoryReportClient() {
 
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">
             <h3 className="text-sm font-semibold text-[var(--foreground)]">
-              Conversion checklist
+              {toHeadingCase("Conversion checklist")}
             </h3>
             <p className="mt-1 text-sm text-[var(--muted)]">
               Each Notes point is present or missing for this store group.
@@ -168,7 +169,7 @@ export default function CategoryReportClient() {
 
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-6">
             <h3 className="text-sm font-semibold text-[var(--foreground)]">
-              Missing findings ({report.findings_total})
+              {toHeadingCase(`Missing findings (${report.findings_total})`)}
             </h3>
             {report.findings.length === 0 ? (
               <p className="mt-3 text-sm text-[var(--muted)]">

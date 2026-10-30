@@ -39,7 +39,7 @@ const engines: Array<{ title: string; body: string; Icon: LucideIcon }> = [
 
 export function HomeEnginesSection() {
   return (
-    <section id="workflows-heading" className="bg-[#f4f5f3] py-16 sm:py-20">
+    <section id="workflows-heading" className="section-y bg-[#f4f5f3]">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">

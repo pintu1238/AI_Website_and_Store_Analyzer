@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Logo concept  lens and metrics">
+  <defs>
+    <linearGradient id="lensBody" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b2118"/>
+      <stop offset="1" stop-color="#3d4f14"/>
+    </linearGradient>
+    <linearGradient id="lensBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8f56a"/>
+      <stop offset="1" stop-color="#637a1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="96" y="96" width="224" height="224" rx="56" fill="url(#lensBody)"/>
+  <circle cx="208" cy="208" r="92" stroke="#c4f542" stroke-width="6" stroke-opacity="0.85"/>
+  <circle cx="208" cy="208" r="68" fill="#1b2118" stroke="#687064" stroke-width="3" stroke-opacity="0.4"/>
+  <path d="M268 268l88 88" stroke="#c4f542" stroke-width="14" stroke-linecap="round"/>
+  <rect x="296" y="320" width="36" height="96" rx="10" fill="#687064" fill-opacity="0.45"/>
+  <rect x="348" y="288" width="36" height="128" rx="10" fill="url(#lensBar)"/>
+  <rect x="400" y="256" width="36" height="160" rx="10" fill="#c4f542"/>
+  <path d="M136 168h48M136 208h72M136 248h56" stroke="#c4f542" stroke-width="5" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

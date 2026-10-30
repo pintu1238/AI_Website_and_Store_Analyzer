@@ -194,7 +194,9 @@ export default function ProfilePageClient() {
         <section className="mb-6 overflow-hidden rounded-[1.5rem] border border-[#f59e0b]/35 bg-gradient-to-r from-[#fffbeb] via-white to-[#eef6c4] px-5 py-4 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[13px] font-semibold text-[#111111]">Verify your email address</p>
+              <p className="text-[13px] font-semibold text-[#111111]">
+                {toHeadingCase("Verify your email address")}
+              </p>
               <p className="mt-1 text-[13px] leading-relaxed text-[#6b7280]">
                 Confirm {user.email} so saved audits and website history stay securely tied to this
                 profile.
@@ -240,13 +242,13 @@ export default function ProfilePageClient() {
                   }
                 >
                   <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
-                  {user.is_verified ? "Verified account" : "Email not verified"}
+                  {toHeadingCase(user.is_verified ? "Verified account" : "Email not verified")}
                 </span>
                 <span className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-[12px] font-medium text-[#111111]">
                   {user.is_active ? "Active" : "Inactive"}
                 </span>
                 <span className="inline-flex items-center rounded-full bg-[#111111] px-3 py-1 text-[12px] font-medium text-[#c4f542]">
-                  V1 workspace
+                  {toHeadingCase("V1 workspace")}
                 </span>
               </div>
             </div>
@@ -258,7 +260,7 @@ export default function ProfilePageClient() {
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#c4f542] px-5 text-[14px] font-semibold text-[#111111] transition hover:bg-[#b0e030]"
             >
               <ScanSearch className="h-4 w-4" aria-hidden />
-              Analyze a website
+              {toHeadingCase("Analyze a website")}
             </Link>
           </div>
         </div>
@@ -304,7 +306,7 @@ export default function ProfilePageClient() {
             >
               <div className={cardGlowOrb} aria-hidden />
               <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
-                {stat.label}
+                {toHeadingCase(stat.label)}
               </p>
               <p className="relative mt-2 text-[2rem] font-semibold tracking-tight text-[#111111]">
                 {typeof stat.value === "number" ? (
@@ -316,7 +318,9 @@ export default function ProfilePageClient() {
                   stat.value
                 )}
               </p>
-              <p className="relative mt-1 truncate text-[12px] text-[#6b7280]">{stat.hint}</p>
+              <p className="relative mt-1 truncate text-[12px] text-[#6b7280]">
+                {toHeadingCase(stat.hint)}
+              </p>
               <div className={cn(cardAccentLine, "relative mt-4 max-w-[3rem] group-hover:w-full")} aria-hidden />
             </article>
           ))
@@ -336,7 +340,7 @@ export default function ProfilePageClient() {
               href={ROUTES.history}
               className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#111111] transition hover:text-[#6b7280]"
             >
-              View all
+              {toHeadingCase("View all")}
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
@@ -350,7 +354,9 @@ export default function ProfilePageClient() {
           ) : recentAudits.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#f4f5f3] px-5 py-10 text-center">
               <History className="mx-auto h-8 w-8 text-[#6b7280]" aria-hidden />
-              <p className="mt-3 text-[15px] font-semibold text-[#111111]">No audits yet</p>
+              <p className="mt-3 text-[15px] font-semibold text-[#111111]">
+                {toHeadingCase("No audits yet")}
+              </p>
               <p className="mt-1 text-[13px] text-[#6b7280]">
                 Run your first scan and activity will show up here automatically.
               </p>
@@ -358,7 +364,7 @@ export default function ProfilePageClient() {
                 href={ROUTES.scanner}
                 className="mt-5 inline-flex h-10 items-center rounded-full bg-[#c4f542] px-5 text-[13px] font-semibold text-[#111111] transition hover:bg-[#b0e030]"
               >
-                Open scanner
+                {toHeadingCase("Open scanner")}
               </Link>
             </div>
           ) : (
@@ -416,7 +422,7 @@ export default function ProfilePageClient() {
                 label={latestCompleted ? "Latest" : "Ready"}
               />
               <p className="mt-2 max-w-[16rem] truncate text-center text-xs text-[#6b7280]">
-                {latestCompleted?.website?.domain ?? "No completed audit yet"}
+                {latestCompleted?.website?.domain ?? toHeadingCase("No completed audit yet")}
               </p>
             </div>
           </section>
@@ -449,7 +455,7 @@ export default function ProfilePageClient() {
                     {item.done ? "✓" : "·"}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-[#111111]">{item.label}</p>
+                    <p className="text-[13px] font-semibold text-[#111111]">{toHeadingCase(item.label)}</p>
                     <p className="text-[12px] text-[#6b7280]">{item.hint}</p>
                   </div>
                 </li>
@@ -517,7 +523,7 @@ export default function ProfilePageClient() {
               >
                 <dt className="flex items-center gap-2 text-[13px] font-medium text-[#6b7280]">
                   <row.icon className="h-4 w-4 shrink-0 opacity-70" aria-hidden />
-                  {row.label}
+                  {toHeadingCase(row.label)}
                 </dt>
                 <dd className="text-[14px] font-medium text-[#111111] sm:text-right">{row.value}</dd>
               </div>
@@ -539,14 +545,14 @@ export default function ProfilePageClient() {
               href={ROUTES.forgotPassword}
               className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 bg-white/5 px-4 text-[13px] font-semibold text-white transition hover:bg-white/10"
             >
-              Reset password
+              {toHeadingCase("Reset password")}
             </Link>
             <button
               type="button"
               onClick={() => void logout()}
               className="inline-flex h-10 items-center justify-center rounded-full bg-[#c4f542] px-4 text-[13px] font-semibold text-[#111111] transition hover:bg-[#b0e030]"
             >
-              Sign out
+              {toHeadingCase("Sign out")}
             </button>
           </div>
         </div>
@@ -568,7 +574,7 @@ export default function ProfilePageClient() {
             </h3>
             <p className="relative mt-2 flex-1 text-[13px] leading-relaxed text-[#6b7280]">{item.body}</p>
             <span className="relative mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#111111]">
-              Open
+              {toHeadingCase("Open")}
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden />
             </span>
             <div className={cardAccentLine} aria-hidden />

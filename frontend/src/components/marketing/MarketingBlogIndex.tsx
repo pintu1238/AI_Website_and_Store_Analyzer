@@ -39,7 +39,7 @@ type MarketingBlogIndexProps = {
 export function MarketingBlogIndex({ featured, posts, totalCount }: MarketingBlogIndexProps) {
   return (
     <>
-      <section className="border-y border-[#e5e7eb] bg-white py-14 sm:py-16" aria-label="Featured article">
+      <section className="section-y border-y border-[#e5e7eb] bg-white" aria-label="Featured article">
         <Container>
           <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">Featured</p>
           <Reveal delay={60}>
@@ -82,7 +82,7 @@ export function MarketingBlogIndex({ featured, posts, totalCount }: MarketingBlo
         </Container>
       </section>
 
-      <section className="bg-[#f4f5f3] py-16 sm:py-20" aria-label="All published guides">
+      <section className="section-y bg-[#f4f5f3]" aria-label="All published guides">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">

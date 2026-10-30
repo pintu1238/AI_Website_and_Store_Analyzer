@@ -6,9 +6,10 @@ type HealthRingProps = {
   value: number | null;
   size?: number;
   label?: string;
+  onDark?: boolean;
 };
 
-export function HealthRing({ value, size = 168, label = "Health" }: HealthRingProps) {
+export function HealthRing({ value, size = 168, label = "Health", onDark = false }: HealthRingProps) {
   const stroke = 12;
   const radius = (size - stroke) / 2;
   const circ = 2 * Math.PI * radius;
@@ -25,7 +26,7 @@ export function HealthRing({ value, size = 168, label = "Health" }: HealthRingPr
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#f0f1ef"
+          stroke={onDark ? "rgba(255,255,255,0.12)" : "#f0f1ef"}
           strokeWidth={stroke}
         />
         <circle
@@ -51,12 +52,23 @@ export function HealthRing({ value, size = 168, label = "Health" }: HealthRingPr
         <span
           className={cn(
             "text-4xl font-semibold tabular-nums tracking-tight",
-            value == null ? "text-[#6b7280]" : "text-[#111111]",
+            value == null
+              ? onDark
+                ? "text-[#9ca3af]"
+                : "text-[#6b7280]"
+              : onDark
+                ? "text-white"
+                : "text-[#111111]",
           )}
         >
           {value == null ? "—" : Math.round(value)}
         </span>
-        <span className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#6b7280]">
+        <span
+          className={cn(
+            "mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em]",
+            onDark ? "text-[#9ca3af]" : "text-[#6b7280]",
+          )}
+        >
           {label}
         </span>
       </div>

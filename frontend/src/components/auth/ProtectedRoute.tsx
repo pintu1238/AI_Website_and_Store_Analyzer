@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
-import { useAuth } from "@/hooks/useAuth";
+import { SessionBootSplash } from "@/components/auth/SessionBootSplash";
 import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/hooks/useAuth";
 
 type ProtectedRouteProps = {
   children: ReactNode;
@@ -21,16 +22,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }, [isLoading, isAuthenticated, router]);
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-2 bg-[#f4f5f3] px-4 text-center text-sm text-[#6b7280]">
-        <p>Checking session…</p>
-        <p className="max-w-sm text-xs text-[#6b7280]/80">
-          If this lasts more than a few seconds, start the FastAPI backend and confirm{" "}
-          <code className="rounded bg-white px-1">NEXT_PUBLIC_API_URL</code> in{" "}
-          <code className="rounded bg-white px-1">.env.local</code>.
-        </p>
-      </div>
-    );
+    return <SessionBootSplash subtitle="Verifying your session…" />;
   }
 
   if (!isAuthenticated) {

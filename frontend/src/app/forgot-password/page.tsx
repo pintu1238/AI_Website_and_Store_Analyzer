@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 
 import { ROUTES } from "@/constants/routes";
 import { AuthLayout } from "@/layouts/AuthLayout";
+import { toHeadingCase } from "@/lib/headingCase";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -36,7 +37,7 @@ export default function ForgotPasswordPage() {
             href={ROUTES.login}
             className="inline-flex text-sm font-medium text-[#111111]"
           >
-            Back to login
+            {toHeadingCase("Back to login")}
           </Link>
         </div>
       ) : (
@@ -57,7 +58,7 @@ export default function ForgotPasswordPage() {
             disabled={loading}
             className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#c4f542] text-sm font-medium text-[#111111] hover:bg-[#b0e030] disabled:opacity-60"
           >
-            {loading ? "Sending..." : "Send reset link"}
+            {loading ? toHeadingCase("Sending...") : toHeadingCase("Send reset link")}
           </button>
 
           <p className="text-sm text-[#6b7280]">

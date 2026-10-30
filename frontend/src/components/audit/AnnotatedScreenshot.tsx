@@ -87,27 +87,27 @@ export function AnnotatedScreenshot({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]",
+        "app-lower-surface dash-in overflow-hidden rounded-[1.5rem]",
         className,
       )}
     >
-      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border)] px-5 py-4">
+      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#e5e7eb] px-5 py-4 sm:px-6">
         <div>
-          <h3 className="text-sm font-semibold text-[var(--foreground)]">{title}</h3>
-          <p className="mt-1 text-sm text-[var(--muted)]">
+          <h3 className="text-sm font-semibold text-[#111111]">{title}</h3>
+          <p className="mt-1 text-sm text-[#6b7280]">
             Sticky markers on missing conversion cues
             {showPhoto ? " · live capture" : " · teardown frame"}
             {markers.length === 0 ? " · nothing critical flagged" : null}
           </p>
         </div>
         {markers.length > 0 ? (
-          <p className="text-xs font-medium text-[var(--muted)]">
+          <p className="text-xs font-medium text-[#6b7280]">
             {markers.length} callout{markers.length === 1 ? "" : "s"}
           </p>
         ) : null}
       </div>
 
-      <div className="relative mx-auto aspect-[16/10] w-full max-w-4xl bg-[var(--surface)]">
+      <div className="relative mx-auto aspect-[16/10] w-full max-w-4xl bg-[#f4f5f3]">
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -131,11 +131,11 @@ export function AnnotatedScreenshot({
       </div>
 
       {markers.length > 0 ? (
-        <ol className="grid gap-2 border-t border-[var(--border)] px-5 py-4 sm:grid-cols-2">
+        <ol className="grid gap-2 border-t border-[#e5e7eb] px-5 py-4 sm:grid-cols-2 sm:px-6">
           {markers.map((marker, index) => (
             <li
               key={marker.id}
-              className="flex items-start gap-2 text-sm text-[var(--foreground)]"
+              className="flex items-start gap-2 text-sm text-[#111111]"
             >
               <span
                 className={cn(

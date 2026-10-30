@@ -1,3 +1,5 @@
+import logging
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID
@@ -6,6 +8,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
+from config.settings import audit_runs_on_celery, get_settings
 from constants.audit import (
     AUDIT_STATUS_CANCELLED,
     AUDIT_STATUS_COMPLETED,
@@ -21,6 +24,8 @@ from modules.crawl.storage import storage_root
 from modules.websites.models import Website
 from utils.audit_rate_limit import is_audit_rate_limited, record_audit_start
 from utils.url_validation import assert_public_website_url
+
+logger = logging.getLogger(__name__)
 
 _TERMINAL_STATUSES = {
     AUDIT_STATUS_COMPLETED,
@@ -79,8 +84,54 @@ def _attach_page_counts(db: Session, audit: Audit) -> Audit:
     return audit
 
 
+def _attach_page_counts_batch(db: Session, audits: list[Audit]) -> None:
+    if not audits:
+        return
+    audit_ids = [audit.id for audit in audits]
+    total_rows = db.execute(
+        select(AuditPage.audit_id, func.count())
+        .where(AuditPage.audit_id.in_(audit_ids))
+        .group_by(AuditPage.audit_id),
+    ).all()
+    fetched_rows = db.execute(
+        select(AuditPage.audit_id, func.count())
+        .where(
+            AuditPage.audit_id.in_(audit_ids),
+            AuditPage.status == PAGE_STATUS_FETCHED,
+        )
+        .group_by(AuditPage.audit_id),
+    ).all()
+    totals = {row[0]: int(row[1]) for row in total_rows}
+    fetched = {row[0]: int(row[1]) for row in fetched_rows}
+    for audit in audits:
+        setattr(audit, "pages_count", totals.get(audit.id, 0))
+        setattr(audit, "pages_fetched", fetched.get(audit.id, 0))
+
+
 def _enqueue_celery(db: Session, audit: Audit) -> None:
-    from tasks.audit_jobs import enqueue_audit_job
+    from tasks.audit_jobs import enqueue_audit_job, run_audit_job
+
+    settings = get_settings()
+    if not audit_runs_on_celery(settings):
+        audit_id = str(audit.id)
+        if audit.job is not None:
+            audit.job.celery_task_id = f"inline:{audit_id}"
+            audit.job.status = AUDIT_STATUS_QUEUED
+            db.add(audit.job)
+            db.commit()
+
+        def _run_inline() -> None:
+            try:
+                run_audit_job.run(audit_id)
+            except Exception:
+                logger.exception("Inline audit job failed for %s", audit_id)
+
+        threading.Thread(
+            target=_run_inline,
+            daemon=True,
+            name=f"audit-{audit_id[:8]}",
+        ).start()
+        return
 
     task_id = enqueue_audit_job(audit.id)
     if audit.job is not None:
@@ -249,20 +300,30 @@ def get_audit_category_report(
     return audit, items, total
 
 
-def list_audits_for_user(db: Session, user_id: UUID) -> tuple[list[Audit], int]:
+def list_audits_for_user(
+    db: Session,
+    user_id: UUID,
+    *,
+    limit: int | None = None,
+) -> tuple[list[Audit], int]:
+    count = db.scalar(
+        select(func.count()).select_from(Audit).where(Audit.user_id == user_id)
+    )
     statement = (
         select(Audit)
         .options(joinedload(Audit.website), joinedload(Audit.job))
         .where(Audit.user_id == user_id)
         .order_by(Audit.created_at.desc())
     )
+    if limit is not None:
+        statement = statement.limit(limit)
     items = list(db.scalars(statement).unique().all())
-    for item in items:
-        _attach_page_counts(db, item)
-        _attach_findings_preview(db, item)
-    count = db.scalar(
-        select(func.count()).select_from(Audit).where(Audit.user_id == user_id)
-    )
+    _attach_page_counts_batch(db, items)
+    for index, item in enumerate(items):
+        if index == 0:
+            _attach_findings_preview(db, item)
+        else:
+            setattr(item, "findings_preview", [])
     return items, int(count or 0)
 
 
@@ -329,21 +390,15 @@ def get_home_screenshot_path(
     db: Session,
     user_id: UUID,
     audit_id: UUID,
-) -> Path:
-    """Return filesystem path for the homepage screenshot, or 404."""
+) -> Path | None:
+    """Return filesystem path for the homepage screenshot, or None if unavailable."""
     _load_audit(db, user_id, audit_id)
     home = _home_page_with_screenshot(db, audit_id)
     if home is None or not home.screenshot_path:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Homepage screenshot not available",
-        )
+        return None
     path = storage_root() / home.screenshot_path
     if not path.is_file() or path.stat().st_size <= 0:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Homepage screenshot file missing",
-        )
+        return None
     return path
 
 

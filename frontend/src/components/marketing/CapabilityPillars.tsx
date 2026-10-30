@@ -53,7 +53,7 @@ const iconBox: Record<(typeof pillars)[number]["accent"], string> = {
 
 export function CapabilityPillars() {
   return (
-    <section className="relative overflow-hidden border-y border-[#e5e7eb] bg-[#f4f5f3] py-16 sm:py-20">
+    <section className="relative overflow-hidden border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
       <div
         className="pointer-events-none absolute left-1/2 top-0 h-48 w-[min(100%,36rem)] -translate-x-1/2 rounded-full bg-[#c4f542]/20 blur-3xl"
         aria-hidden

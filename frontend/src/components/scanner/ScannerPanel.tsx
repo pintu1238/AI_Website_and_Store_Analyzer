@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
 import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
+import { toHeadingCase } from "@/lib/headingCase";
+import { cn } from "@/lib/utils";
 import { validateWebsiteUrlInput } from "@/utils/urlValidation";
 
 const eligibility = [
@@ -19,7 +21,13 @@ const eligibility = [
   "Best results on home, product (PDP), and cart templates",
 ];
 
-export function ScannerPanel() {
+export function ScannerPanel({
+  className,
+  embedded,
+}: {
+  className?: string;
+  embedded?: boolean;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [url, setUrl] = useState("https://");
@@ -72,11 +80,23 @@ export function ScannerPanel() {
   }
 
   return (
-    <div className="dash-in dash-d1 overflow-hidden border border-[#e5e7eb] bg-white shadow-[0_1px_0_rgba(17,17,17,0.04)]">
-      <div className="border-b border-[#e5e7eb] bg-gradient-to-r from-[#eef6c4]/90 via-[#eef6c4]/40 to-white px-6 py-5">
+    <div
+      className={cn(
+        "dash-in dash-d1 overflow-hidden",
+        embedded ? "app-scanner-inner" : "app-scanner-inner app-workspace",
+        className,
+      )}
+    >
+      <div className="relative border-b border-[#e5e7eb] bg-gradient-to-r from-[#eef6c4] via-[#f4f5f3] to-white px-6 py-6">
+        <div
+          className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#c4f542]/25 blur-3xl"
+          aria-hidden
+        />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-[#111111]">Shopify store scanner</h2>
+            <h2 className="text-lg font-semibold text-[#111111]">
+              {toHeadingCase("Shopify store scanner")}
+            </h2>
             <p className="mt-1 text-sm text-[#6b7280]">
               Queue a {CHECKLIST_TOTAL_POINTS}-point conversion checklist. Progress updates live, then
               open the full report.
@@ -108,7 +128,7 @@ export function ScannerPanel() {
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#c4f542]" {...lucideDefaults} />
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#c8d4b8]">
-              Before you scan
+              {toHeadingCase("Before you scan")}
             </p>
             <ul className="mt-2 space-y-1 text-sm leading-6 text-[#e5e7eb]">
               {eligibility.map((line) => (
@@ -119,18 +139,20 @@ export function ScannerPanel() {
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-4 p-6">
-        <Input
-          label="Shopify store URL"
-          name="url"
-          type="url"
-          required
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://your-store.myshopify.com"
-        />
+      <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-7">
+        <div className="rounded-2xl border border-[#e5e7eb] bg-[#fafaf9] p-4">
+          <Input
+            label="Shopify store URL"
+            name="url"
+            type="url"
+            required
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://your-store.myshopify.com"
+          />
+        </div>
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" size="md" disabled={loading}>
+          <Button type="submit" size="md" className="min-w-[10.5rem] shadow-[0_8px_24px_rgba(196,245,66,0.35)]" disabled={loading}>
             {loading ? "Starting scan…" : "Start store scan"}
           </Button>
           <Button href={ROUTES.websites} variant="secondary" size="md">

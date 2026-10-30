@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none" role="img" aria-label="Horizontal logo  flow pulse">
+  <defs>
+    <linearGradient id="h2-line" x1="48" y1="88" x2="592" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#505b3b"/>
+      <stop offset="0.5" stop-color="#c4f542"/>
+      <stop offset="1" stop-color="#637a1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="28" width="592" height="104" rx="20" fill="#f4f5f3" fill-opacity="0.01"/>
+  <path d="M56 88 C120 88, 140 48, 200 48 S280 128, 340 128 S460 48, 520 48 S580 88, 600 88" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 88 C120 88, 140 48, 200 48 S280 128, 340 128 S460 48, 520 48 S580 88, 600 88" stroke="url(#h2-line)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="200" cy="48" r="12" fill="#1b2118" stroke="#c4f542" stroke-width="4"/>
+  <circle cx="340" cy="128" r="10" fill="#637a1c"/>
+  <circle cx="520" cy="48" r="12" fill="#c4f542" stroke="#1b2118" stroke-width="3"/>
+  <rect x="56" y="108" width="128" height="6" rx="3" fill="#687064" fill-opacity="0.25"/>
+  <rect x="56" y="108" width="92" height="6" rx="3" fill="#c4f542"/>
+</svg>

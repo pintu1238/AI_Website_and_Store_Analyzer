@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 72" fill="none" aria-label="VantageStore logo">
+  <rect x="18" y="26" width="36" height="28" rx="4" fill="#505b3b" stroke="#c4f542" stroke-width="2"/>
+  <path d="M22 26 C22 18 30 12 36 12 C42 12 50 18 50 26" stroke="#c4f542" stroke-width="2" fill="none"/>
+  <path d="M12 56 C20 48 28 60 36 52 C44 44 52 56 60 50" stroke="#c4f542" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <line x1="78" y1="12" x2="78" y2="60" stroke="#6b7280" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="90" y="36" fill="#1b2118" font-size="24" font-weight="700" font-family="system-ui,sans-serif">VantageStore</text>
+  <text x="90" y="54" fill="#6b7280" font-size="8.5" font-weight="600" letter-spacing="0.16em" font-family="system-ui,sans-serif">ANALYZE · FIX · RESCAN</text>
+</svg>

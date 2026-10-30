@@ -1,25 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ScanSearch } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { ToolFactorIcon } from "@/components/icons/ToolFactorIcons";
 import { Container } from "@/components/layout/Container";
 import { FaqAccordion } from "@/components/marketing/FaqAccordion";
-import { HeroScanForm } from "@/components/marketing/HeroScanForm";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import {
   cardAccentLine,
   cardGlowOrb,
-  cardHoverArrow,
-  interactiveCard,
   interactiveCardLink,
   interactiveCardSlide,
   interactiveCardSoft,
-  interactiveCardStat,
 } from "@/components/marketing/marketingCardStyles";
-import { ToolBreadcrumbs } from "@/components/marketing/ToolBreadcrumbs";
+import { ToolLandingHero } from "@/components/marketing/ToolLandingHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import type { EnhancedToolPageConfig } from "@/data/enhancedToolConfigs";
@@ -45,85 +41,20 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
   return (
     <>
       <div className="bg-[#f4f5f3]">
-        <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="hero-orb hero-orb-1" />
-            <div className="hero-orb hero-orb-2" />
-          </div>
-          <Container className="relative z-10">
-            <ToolBreadcrumbs current={content.breadcrumb} />
-            <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
-              <Reveal>
-                <div>
-                  <p className="inline-flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
-                    <BadgeIcon className="h-3.5 w-3.5 text-[#c4f542]" aria-hidden />
-                    {content.badge}
-                  </p>
-                  <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#111111] sm:text-[2.75rem] sm:leading-[1.1]">
-                    {toHeadingCase(content.title)}
-                  </h1>
-                  <p className="mt-4 max-w-xl text-base leading-7 text-[#6b7280] sm:text-[17px]">
-                    {content.intro}
-                  </p>
-                  <ul className="mt-6 space-y-2">
-                    {highlights.map(({ icon: Icon, text }) => (
-                      <li
-                        key={text}
-                        className="group/item flex gap-3 rounded-xl border border-transparent p-2 transition-[border-color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:border-[#e5e7eb] hover:bg-white/80"
-                      >
-                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] transition-[transform,background-color] duration-500 group-hover/item:scale-110 group-hover/item:-rotate-3">
-                          <Icon className="h-4 w-4" aria-hidden />
-                        </span>
-                        <span className="leading-6 text-[#6b7280] transition-colors group-hover/item:text-[#111111]">
-                          {text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
+        <ToolLandingHero
+          breadcrumb={content.breadcrumb}
+          badge={content.badge}
+          badgeIcon={BadgeIcon}
+          title={content.title}
+          intro={content.intro}
+          highlights={highlights}
+          scanTitle={content.scanTitle}
+          scanSubtitle={content.scanSubtitle}
+          reportPreview={reportPreview}
+          stats={stats}
+        />
 
-              <Reveal delay={120} className="space-y-4">
-                <div className={cn(interactiveCard, "p-6 sm:p-8")}>
-                  <div className={cardGlowOrb} aria-hidden />
-                  <div className="relative flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <ScanSearch className="h-5 w-5 text-[#111111]" aria-hidden />
-                      <h2 className="text-lg font-semibold text-[#111111]">
-                        {toHeadingCase(content.scanTitle)}
-                      </h2>
-                    </div>
-                    <span className={cardHoverArrow} aria-hidden>
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{content.scanSubtitle}</p>
-                  <div className="relative mt-5">
-                    <HeroScanForm compact />
-                  </div>
-                  <div className={cardAccentLine} aria-hidden />
-                </div>
-                {reportPreview}
-              </Reveal>
-            </div>
-
-            <dl className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {stats.map((stat, index) => (
-                <Reveal key={stat.label} delay={index * 70} className="h-full">
-                  <div className={cn(interactiveCardStat, "px-4 py-4 sm:px-5")}>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-1.5 text-sm font-semibold text-[#111111]">{stat.value}</dd>
-                    <div className={cn(cardAccentLine, "mx-auto mt-3")} aria-hidden />
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
-          </Container>
-        </section>
-
-        <section className="border-y border-[#e5e7eb]/60 bg-white py-16 sm:py-20">
+        <section className="border-y border-[#e5e7eb]/60 bg-white section-y">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
               <Reveal>
@@ -159,7 +90,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="py-16 sm:py-20">
+        <section className="section-y">
           <Container>
             <Reveal className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
@@ -190,7 +121,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="border-t border-[#e5e7eb]/60 bg-[#f4f5f3] py-16 sm:py-20">
+        <section className="border-t border-[#e5e7eb]/60 bg-[#f4f5f3] section-y">
           <Container className="max-w-5xl">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Playbook</p>
@@ -237,7 +168,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="py-16 sm:py-20" aria-labelledby={config.faqSectionId}>
+        <section className="section-y" aria-labelledby={config.faqSectionId}>
           <Container className="max-w-3xl">
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Support</p>
@@ -254,7 +185,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="border-t border-[#e5e7eb]/60 bg-white py-16 sm:py-20">
+        <section className="border-t border-[#e5e7eb]/60 bg-white section-y">
           <Container>
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Read next</p>

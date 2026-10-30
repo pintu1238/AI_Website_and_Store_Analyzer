@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Logo concept  radar pulse">
+  <defs>
+    <linearGradient id="radarSweep" x1="256" y1="256" x2="456" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4f542" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#c4f542" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#c4f542"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="200" stroke="#e5e7eb" stroke-width="8"/>
+  <circle cx="256" cy="256" r="148" stroke="#d1d5db" stroke-width="6"/>
+  <circle cx="256" cy="256" r="96" stroke="#9ca3af" stroke-width="4" stroke-opacity="0.6"/>
+  <path d="M256 256V56" stroke="#687064" stroke-width="3" stroke-opacity="0.35"/>
+  <path d="M256 256h200" stroke="#687064" stroke-width="3" stroke-opacity="0.35"/>
+  <path d="M256 256 430 120" stroke="url(#radarSweep)" stroke-width="48" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="256" cy="256" r="28" fill="#1b2118"/>
+  <circle cx="256" cy="256" r="14" fill="#c4f542"/>
+  <circle cx="340" cy="172" r="12" fill="#c4f542"/>
+  <circle cx="172" cy="312" r="9" fill="#637a1c"/>
+  <circle cx="368" cy="296" r="7" fill="#505b3b"/>
+</svg>

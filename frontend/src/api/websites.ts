@@ -29,7 +29,10 @@ export function websiteDetailPath(id: string): string {
 }
 
 export async function fetchWebsites(): Promise<WebsiteListResponse> {
-  return apiFetch<WebsiteListResponse>("/websites", { auth: true });
+  return apiFetch<WebsiteListResponse>("/websites", {
+    auth: true,
+    timeoutMs: 12_000,
+  });
 }
 
 export async function createWebsite(
@@ -39,6 +42,7 @@ export async function createWebsite(
     method: "POST",
     auth: true,
     body: JSON.stringify(payload),
+    timeoutMs: 25_000,
   });
 }
 

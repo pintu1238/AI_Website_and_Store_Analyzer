@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none" role="img" aria-label="Horizontal logo  orbit bar">
+  <defs>
+    <linearGradient id="h5-arc" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c4f542"/>
+      <stop offset="1" stop-color="#637a1c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="80" rx="88" ry="52" stroke="#e8ebe3" stroke-width="8"/>
+  <ellipse cx="120" cy="80" rx="88" ry="52" stroke="url(#h5-arc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="110" transform="rotate(-12 120 80)"/>
+  <circle cx="120" cy="80" r="18" fill="#1b2118" stroke="#c4f542" stroke-width="4"/>
+  <rect x="240" y="56" width="368" height="48" rx="24" fill="#1b2118"/>
+  <rect x="256" y="72" width="120" height="16" rx="8" fill="#c4f542"/>
+  <rect x="388" y="72" width="88" height="16" rx="8" fill="#637a1c"/>
+  <rect x="488" y="72" width="96" height="16" rx="8" fill="#687064" fill-opacity="0.5"/>
+  <circle cx="552" cy="44" r="8" fill="#d8f56a"/>
+</svg>

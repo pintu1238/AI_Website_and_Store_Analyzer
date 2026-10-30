@@ -15,7 +15,7 @@ const stats = [
 
 export function HomeStatsSection() {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="section-y">
       <Container>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((item, index) => (

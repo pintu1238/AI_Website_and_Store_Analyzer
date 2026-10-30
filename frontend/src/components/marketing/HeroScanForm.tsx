@@ -9,6 +9,7 @@ import { IconGlobe } from "@/components/icons/UiIcons";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 import { validateWebsiteUrlInput } from "@/utils/urlValidation";
 
@@ -58,34 +59,51 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
   }
 
   return (
-    <div className={cn(!compact && "mx-auto mt-10 max-w-2xl")}>
+    <div
+      className={cn(
+        "w-full",
+        !compact && "mx-auto mt-10 max-w-2xl max-sm:px-1",
+        compact && "max-sm:min-w-0",
+      )}
+    >
       <form
         onSubmit={onSubmit}
         className={cn(
-          "flex flex-col gap-2 rounded-full border border-[#e5e7eb] bg-white p-1.5 sm:flex-row sm:items-center",
-          !compact && "shadow-[0_18px_50px_rgba(17,17,17,0.08)]",
-          compact && "shadow-[0_14px_44px_rgba(0,0,0,0.22)]",
+          "flex w-full flex-col gap-2 rounded-[1.75rem] border border-[#e5e7eb] bg-white p-2",
+          "max-sm:shadow-[0_20px_52px_rgba(17,17,17,0.1)]",
+          "sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5",
+          !compact && "sm:shadow-[0_18px_50px_rgba(17,17,17,0.08)]",
+          compact &&
+            "max-sm:border-[#e5e7eb] max-sm:shadow-[0_10px_28px_rgba(17,17,17,0.07)] sm:shadow-[0_14px_44px_rgba(0,0,0,0.22)]",
         )}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2 px-3">
-          <IconGlobe className="text-[#6b7280]" />
+        <div className="flex min-h-[3rem] min-w-0 flex-1 items-center gap-2.5 rounded-2xl bg-[#f4f5f3]/70 px-3.5 py-0.5 sm:min-h-0 sm:rounded-none sm:bg-transparent sm:px-3 sm:py-0">
+          <IconGlobe className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#6b7280] sm:h-4 sm:w-4" />
           <input
             required
             type="url"
             inputMode="url"
+            autoComplete="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://your-website.com"
-            className="h-11 w-full bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#6b7280]"
+            className="h-12 w-full min-w-0 bg-transparent text-base text-[#111111] outline-none placeholder:text-[#6b7280] sm:h-11 sm:text-sm"
             aria-label="Website URL"
           />
         </div>
-        <Button type="submit" size="md" className="sm:min-w-[8.5rem]" disabled={isLoading || submitting}>
-          {submitting ? "Analyzing…" : "Analyze →"}
+        <Button
+          type="submit"
+          size="md"
+          className="h-12 w-full min-h-[3rem] shrink-0 text-[15px] font-semibold tracking-tight shadow-[0_10px_28px_rgba(196,245,66,0.32)] sm:h-11 sm:min-h-0 sm:w-auto sm:min-w-[8.5rem] sm:text-sm sm:font-medium sm:shadow-none"
+          disabled={isLoading || submitting}
+        >
+          {submitting ? toHeadingCase("Analyzing…") : `${toHeadingCase("Analyze")} →`}
         </Button>
       </form>
 
-      {error && <p className="mt-2 text-center text-sm text-red-600">{error}</p>}
+      {error && (
+        <p className="mt-2.5 px-1 text-left text-sm text-red-600 sm:px-0 sm:text-center">{error}</p>
+      )}
     </div>
   );
 }

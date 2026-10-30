@@ -93,42 +93,45 @@ async function runTokenRefresh(): Promise<boolean> {
 export type ApiFetchOptions = RequestInit & {
   auth?: boolean;
   skipRefreshRetry?: boolean;
+  timeoutMs?: number;
 };
 
 async function requestOnce(
   path: string,
   options: ApiFetchOptions,
 ): Promise<Response> {
-  const headers = new Headers(options.headers);
-  if (!headers.has("Content-Type") && options.body) {
+  const { auth, skipRefreshRetry: _skip, timeoutMs, ...init } = options;
+  const headers = new Headers(init.headers);
+  if (!headers.has("Content-Type") && init.body) {
     headers.set("Content-Type", "application/json");
   }
 
-  if (options.auth) {
+  if (auth) {
     const token = getAccessToken();
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
     }
   }
 
-  const timeoutMs = 25_000;
+  const requestTimeoutMs = timeoutMs ?? 25_000;
   const controller = new AbortController();
   const timeoutId =
     typeof window !== "undefined"
-      ? window.setTimeout(() => controller.abort(), timeoutMs)
+      ? window.setTimeout(() => controller.abort(), requestTimeoutMs)
       : undefined;
 
   try {
     return await fetch(`${API_URL}${path}`, {
-      ...options,
+      ...init,
       headers,
       cache: "no-store",
-      signal: options.signal ?? controller.signal,
+      signal: init.signal ?? controller.signal,
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
       throw new Error(
-        `Backend did not respond within ${timeoutMs / 1000}s (${API_URL})`,
+        `Backend did not respond within ${requestTimeoutMs / 1000}s (${API_URL}). ` +
+          "Confirm the API is running (python run.py in backend/), Redis on port 6380 if scans queue, then retry.",
       );
     }
     throw error;
@@ -139,7 +142,22 @@ async function requestOnce(
   }
 }
 
-export async function apiFetch<T>(
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+function isRetryableApiError(message: string): boolean {
+  const lower = message.toLowerCase();
+  return (
+    message.includes("503") ||
+    lower.includes("database connection") ||
+    lower.includes("temporarily unavailable")
+  );
+}
+
+async function apiFetchOnce<T>(
   path: string,
   options: ApiFetchOptions = {},
 ): Promise<T> {
@@ -160,7 +178,10 @@ export async function apiFetch<T>(
   }
 
   if (!response.ok) {
-    let detail = `Request failed with ${response.status}`;
+    let detail =
+      response.status === 503
+        ? "Database is temporarily unavailable. Wait a few seconds and refresh."
+        : `Request failed with ${response.status}`;
     try {
       const body: unknown = await response.json();
       detail = parseApiErrorBody(body, detail);
@@ -175,4 +196,27 @@ export async function apiFetch<T>(
   }
 
   return response.json() as Promise<T>;
+}
+
+export async function apiFetch<T>(
+  path: string,
+  options: ApiFetchOptions = {},
+): Promise<T> {
+  const maxAttempts =
+    path.startsWith("/health") || options.auth === false ? 1 : 2;
+  let lastError: Error | undefined;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      return await apiFetchOnce<T>(path, options);
+    } catch (error) {
+      lastError = error instanceof Error ? error : new Error(String(error));
+      if (!isRetryableApiError(lastError.message) || attempt === maxAttempts - 1) {
+        throw lastError;
+      }
+      await sleep(250 * (attempt + 1));
+    }
+  }
+
+  throw lastError ?? new Error("Request failed");
 }

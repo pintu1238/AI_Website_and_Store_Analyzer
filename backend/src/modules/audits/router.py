@@ -1,7 +1,7 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from sqlalchemy.orm import Session
 
 from constants.engine_docs import CATEGORY_HOW_SCORED
@@ -24,7 +24,7 @@ from modules.audits.service import (
     get_audit_category_report,
     get_audit_for_user,
     get_audit_page,
-    get_home_screenshot_bytes,
+    get_home_screenshot_path,
     list_audit_findings,
     list_audit_pages,
     list_audits_for_user,
@@ -58,8 +58,9 @@ def create_website_audit(
 def list_audits(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    limit: int | None = Query(None, ge=1, le=200),
 ) -> AuditListResponse:
-    items, total = list_audits_for_user(db, current_user.id)
+    items, total = list_audits_for_user(db, current_user.id, limit=limit)
     return AuditListResponse(
         items=[AuditResponse.model_validate(item) for item in items],
         total=total,
@@ -173,10 +174,12 @@ def get_audit_home_screenshot(
     audit_id: UUID,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
-) -> Response:
-    png = get_home_screenshot_bytes(db, current_user.id, audit_id)
-    return Response(
-        content=png,
+) -> FileResponse | Response:
+    path = get_home_screenshot_path(db, current_user.id, audit_id)
+    if path is None:
+        return Response(status_code=204)
+    return FileResponse(
+        path,
         media_type="image/png",
         headers={"Content-Disposition": 'inline; filename="home-screenshot.png"'},
     )

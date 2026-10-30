@@ -174,11 +174,16 @@ export async function startWebsiteAudit(websiteId: string): Promise<Audit> {
   return apiFetch<Audit>(`/websites/${websiteId}/audits`, {
     method: "POST",
     auth: true,
+    timeoutMs: 45_000,
   });
 }
 
-export async function fetchAudits(): Promise<AuditListResponse> {
-  return apiFetch<AuditListResponse>("/audits", { auth: true });
+export async function fetchAudits(limit?: number): Promise<AuditListResponse> {
+  const query = limit != null ? `?limit=${limit}` : "";
+  return apiFetch<AuditListResponse>(`/audits${query}`, {
+    auth: true,
+    timeoutMs: 12_000,
+  });
 }
 
 export async function fetchAuditById(id: string): Promise<Audit> {
@@ -209,10 +214,22 @@ export async function fetchAuditPages(auditId: string): Promise<AuditPageListRes
   return apiFetch<AuditPageListResponse>(`/audits/${auditId}/pages`, { auth: true });
 }
 
+export function auditHasHomeScreenshot(pages: readonly AuditPage[]): boolean {
+  return pages.some((page) => Boolean(page.screenshot_path?.trim()));
+}
+
 /** Auth-aware blob URL for homepage capture (caller should revokeObjectURL). */
 export async function fetchHomeScreenshotObjectUrl(
   auditId: string,
+  options?: { skipUnlessKnown?: boolean; pages?: AuditPage[] },
 ): Promise<string | null> {
+  if (
+    options?.skipUnlessKnown &&
+    options.pages &&
+    !auditHasHomeScreenshot(options.pages)
+  ) {
+    return null;
+  }
   try {
     const token = getAccessToken();
     const response = await fetch(
@@ -222,7 +239,7 @@ export async function fetchHomeScreenshotObjectUrl(
         cache: "no-store",
       },
     );
-    if (!response.ok) return null;
+    if (response.status === 204 || !response.ok) return null;
     const blob = await response.blob();
     if (!blob.size) return null;
     return URL.createObjectURL(blob);

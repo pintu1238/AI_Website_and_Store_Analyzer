@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export function ReportPreview() {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="section-y">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mb-8 max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-wide text-[var(--accent)]">

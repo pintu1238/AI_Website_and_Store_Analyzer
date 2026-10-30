@@ -21,6 +21,7 @@ import {
   interactiveCardSlide,
   interactiveCardStat,
 } from "@/components/marketing/marketingCardStyles";
+import { OnThisPageNav } from "@/components/marketing/OnThisPageNav";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "@/constants/app";
@@ -209,7 +210,7 @@ export function CookiesPolicyPage() {
         </Container>
       </section>
 
-      <section className="border-y border-[#e5e7eb] bg-[#f4f5f3] py-12 sm:py-14">
+      <section className="section-y border-y border-[#e5e7eb] bg-[#f4f5f3]">
         <Container>
           <Reveal className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b7280]">
@@ -231,30 +232,14 @@ export function CookiesPolicyPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="section-y bg-white">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
-            <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
-              <Reveal>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                  On this page
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-2 lg:block lg:space-y-1 lg:gap-0">
-                  {toc.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        className="cookie-toc-link inline-flex rounded-full border border-[#e5e7eb] bg-[#f4f5f3] px-3 py-1.5 text-sm text-[#111111] lg:block lg:rounded-md lg:border-0 lg:bg-transparent lg:px-0 lg:py-1.5 lg:text-[#6b7280]"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </nav>
+          <div className="grid min-w-0 gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
+            <Reveal>
+              <OnThisPageNav items={toc} />
+            </Reveal>
 
-            <article className="max-w-3xl">
+            <article className="min-w-0 max-w-3xl">
               <Reveal>
                 <section id="introduction" className="scroll-mt-28">
                   <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#111111]">

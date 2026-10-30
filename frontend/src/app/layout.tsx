@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Website Analyzer — Search, Performance & Accessibility Audits",
+  title: "SignalCart — Shopify conversion checklist audits",
   description:
-    "AI-powered website analyzer that scores search visibility, performance, accessibility, and UI/UX, then tells you what to fix first.",
+    "SignalCart scores Shopify storefronts on a 21-point conversion checklist — urgency, trust, product page, and cart — with fixes ranked first.",
   icons: {
-    icon: "/images/ai-analyzer-mark.svg",
-    apple: "/images/ai-analyzer-mark.svg",
+    icon: "/images/logo-concepts/05-node-constellation.svg",
+    apple: "/images/logo-concepts/05-node-constellation.svg",
   },
 };
 

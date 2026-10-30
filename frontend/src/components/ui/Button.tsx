@@ -1,6 +1,11 @@
 import Link from "next/link";
 
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
+
+function buttonLabel(children: React.ReactNode): React.ReactNode {
+  return typeof children === "string" ? toHeadingCase(children) : children;
+}
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -62,7 +67,7 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
     } = props;
     return (
       <Link href={href} className={classes} {...linkProps}>
-        {children}
+        {buttonLabel(children)}
       </Link>
     );
   }
@@ -75,7 +80,7 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
       disabled={disabled}
       onClick={buttonProps.onClick}
     >
-      {children}
+      {buttonLabel(children)}
     </button>
   );
 }

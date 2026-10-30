@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 72" fill="none" aria-label="ConvertLane logo">
+  <circle cx="36" cy="36" r="28" fill="#1b2118"/>
+  <path d="M36 36 L36 10 A26 26 0 0 1 58 24 Z" fill="#c4f542" fill-opacity="0.9"/>
+  <circle cx="36" cy="36" r="4" fill="#c4f542"/>
+  <line x1="78" y1="12" x2="78" y2="60" stroke="#6b7280" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="90" y="36" fill="#1b2118" font-size="24" font-weight="700" font-family="system-ui,sans-serif">ConvertLane</text>
+  <text x="90" y="54" fill="#6b7280" font-size="8.5" font-weight="600" letter-spacing="0.16em" font-family="system-ui,sans-serif">MERCH &amp; THEME QA</text>
+</svg>

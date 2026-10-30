@@ -57,7 +57,7 @@ const iconVariants = [
 
 export function HomeAuditModulesSection() {
   return (
-    <section id="features" className="py-16 sm:py-20">
+    <section id="features" className="section-y">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">

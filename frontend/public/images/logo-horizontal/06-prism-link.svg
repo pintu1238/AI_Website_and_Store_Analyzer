@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none" role="img" aria-label="Horizontal logo  prism link">
+  <defs>
+    <linearGradient id="h6-body" x1="48" y1="80" x2="592" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b2118"/>
+      <stop offset="0.45" stop-color="#2a3520"/>
+      <stop offset="1" stop-color="#505b3b"/>
+    </linearGradient>
+    <linearGradient id="h6-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 48 h320 c22 0 40 18 40 40 v24 c0 22-18 40-40 40 H48 V48Z" fill="url(#h6-body)"/>
+  <path d="M56 56 h304 c18 0 32 14 32 32 v8 c0 18-14 32-32 32 H56 V56Z" fill="url(#h6-shine)"/>
+  <path d="M388 80 h204" stroke="#687064" stroke-width="3" stroke-dasharray="8 10" stroke-opacity="0.5"/>
+  <path d="M388 80 h140" stroke="#c4f542" stroke-width="4" stroke-linecap="round"/>
+  <rect x="80" y="72" width="48" height="48" rx="12" fill="#0f1410" stroke="#c4f542" stroke-width="3"/>
+  <path d="M92 96 h24 M104 84 v24" stroke="#c4f542" stroke-width="3" stroke-linecap="round"/>
+  <rect x="148" y="80" width="10" height="32" rx="3" fill="#687064"/>
+  <rect x="168" y="72" width="10" height="40" rx="3" fill="#637a1c"/>
+  <rect x="188" y="64" width="10" height="48" rx="3" fill="#c4f542"/>
+  <rect x="208" y="76" width="10" height="36" rx="3" fill="#9ab832"/>
+  <circle cx="556" cy="80" r="28" fill="#1b2118" stroke="#c4f542" stroke-width="4"/>
+  <path d="M546 80 l8 8 16-18" stroke="#c4f542" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

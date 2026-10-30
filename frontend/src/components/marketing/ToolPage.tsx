@@ -10,7 +10,7 @@ type ToolPageProps = {
 
 export function ToolPage({ title, kicker, description, points }: ToolPageProps) {
   return (
-    <div className="hero-mesh py-16 sm:py-20">
+    <div className="hero-mesh section-y">
       <Container className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#111111]">{kicker}</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-[#111111]">{title}</h1>

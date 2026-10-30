@@ -22,11 +22,12 @@ import type { ReactNode } from "react";
 
 import type { ToolLandingContent } from "@/components/marketing/ToolLandingPage";
 import { toHeadingCase } from "@/lib/headingCase";
+import { cardAccentLine, cardGlowOrb } from "@/components/marketing/marketingCardStyles";
 import {
-  cardAccentLine,
-  cardGlowOrb,
-  interactiveCard,
-} from "@/components/marketing/marketingCardStyles";
+  toolReportPreviewBadgeChip,
+  toolReportPreviewCard,
+  toolReportPreviewScoreRow,
+} from "@/components/marketing/toolReportPreviewStyles";
 import {
   ACCESSIBILITY_CHECKER_LANDING,
   JS_SEO_LANDING,
@@ -55,20 +56,20 @@ export type EnhancedToolPageConfig = {
 
 function PerformanceReportPreview() {
   return (
-    <div className={cn(interactiveCard, "p-5 sm:p-6")}>
+    <div className={toolReportPreviewCard}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
         {toHeadingCase("Sample report")}
       </p>
-      <div className="relative mt-4 flex items-end justify-between gap-4">
+      <div className={toolReportPreviewScoreRow}>
         <div>
           <p className="text-sm font-medium text-[#6b7280]">Performance</p>
-          <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02]">
+          <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02] sm:text-4xl">
             85
-            <span className="text-lg font-medium text-[#6b7280]">/100</span>
+            <span className="text-base font-medium text-[#6b7280] sm:text-lg">/100</span>
           </p>
         </div>
-        <span className="rounded-full bg-[#c4f542] px-3 py-1 text-xs font-semibold text-[#111111]">Core Web Vitals</span>
+        <span className={toolReportPreviewBadgeChip}>Core Web Vitals</span>
       </div>
       <ul className="relative mt-5 space-y-2.5 text-sm">
         {[
@@ -101,12 +102,12 @@ function PerformanceReportPreview() {
 
 function AccessibilityReportPreview() {
   return (
-    <div className={cn(interactiveCard, "p-5 sm:p-6")}>
+    <div className={toolReportPreviewCard}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
         {toHeadingCase("Sample report")}
       </p>
-      <p className="relative mt-3 text-3xl font-semibold text-[#111111]">
+      <p className="relative mt-3 text-2xl font-semibold text-[#111111] sm:text-3xl">
         12 <span className="text-base font-medium text-[#6b7280]">issues</span>
       </p>
       <ul className="relative mt-5 space-y-2 text-sm">
@@ -144,16 +145,16 @@ function PreDeployReportPreview() {
   };
 
   return (
-    <div className={cn(interactiveCard, "group/preview p-5 sm:p-6")}>
+    <div className={cn(toolReportPreviewCard, "group/preview")}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
         Sample gate
       </p>
-      <div className="relative mt-3 flex items-center justify-between gap-3">
-        <p className="text-2xl font-semibold text-[#111111] transition-transform duration-500 group-hover/preview:scale-[1.02]">
+      <div className={cn(toolReportPreviewScoreRow, "items-start sm:items-center")}>
+        <p className="text-xl font-semibold text-[#111111] transition-transform duration-500 group-hover/preview:scale-[1.02] sm:text-2xl">
           1 blocker
         </p>
-        <span className="rounded-full border border-[#fecaca] bg-[#fef2f2] px-3 py-1 text-xs font-semibold text-[#b91c1c]">
+        <span className="inline-flex w-fit rounded-full border border-[#fecaca] bg-[#fef2f2] px-3 py-1 text-[11px] font-semibold text-[#b91c1c] sm:text-xs">
           Hold deploy
         </span>
       </div>
@@ -162,13 +163,13 @@ function PreDeployReportPreview() {
           <li
             key={row.label}
             className={cn(
-              "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-[13px] transition-[transform,box-shadow] duration-300",
+              "flex flex-col gap-1 rounded-xl border px-3 py-2 text-[13px] transition-[transform,box-shadow] duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-2",
               tone[row.status],
               "hover:-translate-y-0.5 hover:shadow-sm",
             )}
           >
             <span className="font-medium">{row.label}</span>
-            <span className="text-[12px] opacity-90">{row.detail}</span>
+            <span className="text-[12px] leading-snug opacity-90 sm:text-right">{row.detail}</span>
           </li>
         ))}
       </ul>
@@ -180,12 +181,12 @@ function PreDeployReportPreview() {
 
 function JsSeoReportPreview() {
   return (
-    <div className={cn(interactiveCard, "group/preview p-5 sm:p-6")}>
+    <div className={cn(toolReportPreviewCard, "group/preview")}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
         Crawl snapshot
       </p>
-      <div className="relative mt-4 grid grid-cols-2 gap-2">
+      <div className="relative mt-4 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
         <div className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-3 py-3 transition-all duration-300 group-hover/preview:border-[#f97316]/50 group-hover/preview:bg-white">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6b7280]">Initial HTML</p>
           <p className="mt-1 text-lg font-semibold tabular-nums text-[#f97316]">412</p>
@@ -218,12 +219,12 @@ function JsSeoReportPreview() {
 
 function UiUxReportPreview() {
   return (
-    <div className={cn(interactiveCard, "p-5 sm:p-6")}>
+    <div className={toolReportPreviewCard}>
       <div className={cardGlowOrb} aria-hidden />
       <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
         {toHeadingCase("Sample report")}
       </p>
-      <div className="relative mt-4 grid grid-cols-2 gap-2 text-center text-[12px]">
+      <div className="relative mt-4 grid grid-cols-2 gap-2 text-center text-[11px] sm:text-[12px]">
         {[
           { label: "Hierarchy", score: "B+" },
           { label: "Mobile", score: "A-" },

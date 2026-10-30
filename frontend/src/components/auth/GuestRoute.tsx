@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
-import { useAuth } from "@/hooks/useAuth";
+import { SessionBootSplash } from "@/components/auth/SessionBootSplash";
 import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/hooks/useAuth";
 
 type GuestRouteProps = {
   children: ReactNode;
@@ -23,11 +24,7 @@ export function GuestRoute({ children }: GuestRouteProps) {
   }, [isLoading, isAuthenticated, router]);
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-full flex-1 items-center justify-center bg-[#f4f5f3] text-sm text-[#6b7280]">
-        Loading...
-      </div>
-    );
+    return <SessionBootSplash subtitle="Preparing sign-in…" className="min-h-full flex-1" />;
   }
 
   if (isAuthenticated) {

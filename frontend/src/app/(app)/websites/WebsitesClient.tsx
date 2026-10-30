@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
-  History,
+  ExternalLink,
+  MoreHorizontal,
   Plus,
   RefreshCw,
   ScanLine,
   Search,
-  Sparkles,
+  Settings2,
   Store,
+  Trash2,
 } from "lucide-react";
 
 import { auditOpenPath, auditProgressPath, fetchAudits, startWebsiteAudit, type Audit } from "@/api/audits";
@@ -27,6 +29,7 @@ import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { FilterSelect } from "@/components/ui/FilterSelect";
+import { ScoreRing } from "@/components/ui/ScoreRing";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
@@ -196,234 +199,173 @@ export default function WebsitesClient() {
 
   return (
     <AppShell title="Reports" description="Tracked storefronts in your workspace">
-      <section className="dash-in relative overflow-hidden border border-[#e5e7eb] bg-white px-5 py-6 sm:px-8 sm:py-8">
-        <div className="pointer-events-none absolute -right-12 top-0 h-36 w-36 rounded-full bg-[#c4f542]/20 blur-3xl" />
+      <section className="app-hero-dark dash-in px-6 py-8 sm:px-10 sm:py-10" data-motion-manual>
+        <div className="app-hero-dark__orb -left-16 top-0 h-52 w-52 bg-[#c4f542]/25" aria-hidden />
+        <div className="app-hero-dark__orb -right-10 bottom-0 h-44 w-44 bg-white/10" aria-hidden />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
-          <div className="flex flex-wrap items-start gap-4">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#111111] text-[#c4f542]">
-              <Store className="h-7 w-7" {...lucideDefaults} />
-            </span>
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                <Sparkles className="h-3.5 w-3.5 text-[#111111]" {...lucideDefaults} />
-                Store inventory
-              </p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.1rem]">
-                Your tracked stores
-              </h1>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b7280]">
-                Pin Shopify storefronts you audit often. Start a checklist scan in one click, open the
-                last report, or manage labels from each card.
-              </p>
-            </div>
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8d4b8]">
+              Workspace · Reports
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.35rem] sm:leading-[1.08]">
+              Tracked stores
+            </h1>
+            <p className="mt-3 text-sm leading-6 text-[#c8d4b8] sm:text-[15px]">
+              Save storefronts once, run the 21-point checklist anytime, and compare scores in History.
+            </p>
           </div>
-          <Button href={ROUTES.scanner} variant="secondary" size="md" className="shrink-0">
-            Open store scanner
-          </Button>
+          <div className="relative flex flex-wrap gap-2">
+            <Button href={ROUTES.scanner} size="md" className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]">
+              New scan
+            </Button>
+            <Button href={ROUTES.history} variant="secondary" size="md" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
+              History
+            </Button>
+          </div>
+        </div>
+        <div className="relative mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <HeroStat label="Saved" value={loading ? "—" : String(stats.saved)} />
+          <HeroStat label="Scanned" value={loading ? "—" : String(stats.withScan)} />
+          <HeroStat label="Best score" value={loading || stats.best == null ? "—" : String(Math.round(stats.best))} />
+          <HeroStat label="Awaiting scan" value={loading ? "—" : String(stats.stale)} accent={stats.stale > 0} />
         </div>
       </section>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Saved stores" value={loading ? "—" : String(stats.saved)} hint="Active in workspace" />
-        <StatCard label="With scans" value={loading ? "—" : String(stats.withScan)} hint="At least one audit" />
-        <StatCard
-          label="Best score"
-          value={loading || stats.best == null ? "—" : String(Math.round(stats.best))}
-          hint="Latest completed runs"
-        />
-        <StatCard
-          label="Not scanned yet"
-          value={loading ? "—" : String(stats.stale)}
-          hint="Run first checklist"
-          highlight={stats.stale > 0}
-        />
-      </div>
-
-      <section className="dash-in mt-6 overflow-hidden border border-[#e5e7eb] bg-white px-5 py-6 sm:px-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">How it works</p>
-        <ol className="mt-4 grid list-none gap-3 p-0 sm:grid-cols-3">
-          {[
-            { step: "01", title: "Save the URL", body: "Add a public storefront with an optional label." },
-            { step: "02", title: "Run checklist", body: "Scan now uses the same 21-point store audit as Scanner." },
-            { step: "03", title: "Track in History", body: "Compare scores across runs from History and reports." },
-          ].map((item) => (
-            <li
-              key={item.step}
-              className="rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/50 px-4 py-3 transition-colors hover:border-[#c4f542]/40 hover:bg-white"
-            >
-              <span className="text-[11px] font-bold uppercase tracking-wide text-[#6b7280]">
-                Step {item.step}
+      <section className="app-workspace mt-6 dash-in dash-d1">
+        <div className="border-b border-[#e5e7eb] bg-[#fafaf9] px-5 py-6 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+                <Plus className="h-4 w-4" {...lucideDefaults} />
               </span>
-              <p className="mt-1 text-sm font-semibold text-[#111111]">{item.title}</p>
-              <p className="mt-0.5 text-xs leading-5 text-[#6b7280]">{item.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div className="mt-6 space-y-4" data-motion-manual>
-        <section className="dash-in dash-d1 w-full shrink-0 rounded-2xl border border-[#e5e7eb] bg-white p-5 sm:p-6">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-            <div className="flex min-w-0 items-start gap-3 lg:max-w-xs lg:shrink-0">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111]">
-                <Plus className="h-5 w-5" {...lucideDefaults} />
-              </span>
-              <div className="min-w-0">
-                <h2 className="text-lg font-semibold text-[#111111]">Add a store</h2>
-                <p className="mt-0.5 text-sm text-[#6b7280]">Public URL only — validated before save.</p>
+              <div>
+                <h2 className="text-base font-semibold text-[#111111]">Add storefront</h2>
+                <p className="text-xs text-[#6b7280]">Public URL · optional label</p>
               </div>
             </div>
-
-            <form
-              onSubmit={onSubmit}
-              className="flex w-full min-w-0 flex-1 flex-col gap-3 lg:flex-row lg:items-end"
-            >
-              <label className="block min-w-0 flex-1 space-y-1.5">
-                <span className="text-sm font-medium text-[#111111]">Store URL</span>
-                <div className="flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/90 px-3 focus-within:border-[#c4f542] focus-within:ring-2 focus-within:ring-[#c4f542]/35">
-                  <IconWebsites className="h-4 w-4 shrink-0 text-[#6b7280]" />
-                  <input
-                    name="url"
-                    type="text"
-                    inputMode="url"
-                    required
-                    value={url}
-                    onChange={(e) => {
-                      setUrl(stripRedundantUrlSchemes(e.target.value));
-                      setFieldError(null);
-                    }}
-                    onPaste={(e) => {
-                      const pasted = e.clipboardData.getData("text");
-                      if (!pasted) return;
-                      e.preventDefault();
-                      setUrl(stripRedundantUrlSchemes(pasted));
-                      setFieldError(null);
-                    }}
-                    placeholder="your-store.myshopify.com"
-                    className="h-11 w-full min-w-0 bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#6b7280]"
-                  />
-                </div>
-              </label>
-
-              <label className="block min-w-0 flex-1 space-y-1.5 lg:max-w-[14rem]">
-                <span className="text-sm font-medium text-[#111111]">Label (optional)</span>
-                <input
-                  name="display_name"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Flagship storefront"
-                  className="h-11 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 text-sm text-[#111111] outline-none transition placeholder:text-[#6b7280] focus:border-[#c4f542] focus:ring-2 focus:ring-[#c4f542]/35"
-                />
-              </label>
-
-              <Button type="submit" disabled={submitting} className="w-full shrink-0 lg:w-auto lg:min-w-[10.5rem]">
-                {submitting ? "Saving…" : "Save to workspace"}
-              </Button>
-            </form>
           </div>
-
+          <form
+            onSubmit={onSubmit}
+            className="mt-5 grid gap-3 lg:grid-cols-[1fr_13rem_auto] lg:items-end"
+          >
+            <label className="block min-w-0 space-y-1.5">
+              <span className="text-xs font-medium text-[#6b7280]">Store URL</span>
+              <div className="flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-3 shadow-sm focus-within:border-[#c4f542] focus-within:ring-2 focus-within:ring-[#c4f542]/30">
+                <IconWebsites className="h-4 w-4 shrink-0 text-[#6b7280]" />
+                <input
+                  name="url"
+                  type="text"
+                  inputMode="url"
+                  required
+                  value={url}
+                  onChange={(e) => {
+                    setUrl(stripRedundantUrlSchemes(e.target.value));
+                    setFieldError(null);
+                  }}
+                  onPaste={(e) => {
+                    const pasted = e.clipboardData.getData("text");
+                    if (!pasted) return;
+                    e.preventDefault();
+                    setUrl(stripRedundantUrlSchemes(pasted));
+                    setFieldError(null);
+                  }}
+                  placeholder="your-store.myshopify.com"
+                  className="h-11 w-full min-w-0 bg-transparent text-sm text-[#111111] outline-none"
+                />
+              </div>
+            </label>
+            <label className="block min-w-0 space-y-1.5">
+              <span className="text-xs font-medium text-[#6b7280]">Label</span>
+              <input
+                name="display_name"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="Optional"
+                className="h-11 w-full rounded-xl border border-[#e5e7eb] bg-white px-3 text-sm text-[#111111] shadow-sm outline-none focus:border-[#c4f542] focus:ring-2 focus:ring-[#c4f542]/30"
+              />
+            </label>
+            <Button type="submit" disabled={submitting} className="h-11 w-full lg:w-auto">
+              {submitting ? "Saving…" : "Save store"}
+            </Button>
+          </form>
           {(fieldError || error) && (
             <div className="mt-3 space-y-2">
-              {fieldError && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-                  {fieldError}
-                </p>
-              )}
-              {error && (
-                <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-                  {error}
-                </p>
-              )}
+              {fieldError && <p className="text-sm text-red-600">{fieldError}</p>}
+              {error && <p className="text-sm text-red-600">{error}</p>}
             </div>
           )}
+        </div>
 
-          <p className="mt-3 text-[12px] leading-5 text-[#6b7280]">
-            Before you save: public Shopify or D2C storefront, no password previews, and permission to
-            audit this store.
-          </p>
-        </section>
-
-        <div className="min-w-0 space-y-4">
-          <section className="dash-in border border-[#e5e7eb] bg-white p-4 sm:p-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="relative min-w-0 flex-1">
-                <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
-                  {...lucideDefaults}
-                />
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search stores…"
-                  className="h-11 w-full rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-sm text-[#111111] outline-none focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)]"
-                />
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <FilterSelect
-                  ariaLabel="Sort stores"
-                  value={sortKey}
-                  onChange={setSortKey}
-                  options={[
-                    { value: "lastScan", label: "Last scanned" },
-                    { value: "added", label: "Date added" },
-                    { value: "name", label: "Name A–Z" },
-                    { value: "score", label: "Highest score" },
-                  ]}
-                />
-                <button
-                  type="button"
-                  onClick={() => void load()}
-                  disabled={loading}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 text-sm font-medium text-[#111111] hover:bg-[#f4f5f3] disabled:opacity-60"
-                >
-                  <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
-                  Refresh
-                </button>
-                <Link
-                  href={ROUTES.history}
-                  className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-[#c4f542] px-4 text-sm font-semibold text-[#111111] transition hover:bg-[#b0e030]"
-                >
-                  <History className="h-4 w-4" {...lucideDefaults} />
-                  History
-                </Link>
-              </div>
+        <div className="border-b border-[#e5e7eb] px-5 py-4 sm:px-8">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
+                {...lucideDefaults}
+              />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name or domain…"
+                className="h-11 w-full rounded-full border border-transparent bg-[#f4f5f3] pl-10 pr-4 text-sm text-[#111111] outline-none transition focus:border-[#e5e7eb] focus:bg-white focus:shadow-sm"
+              />
             </div>
-            <p className="mt-3 text-xs text-[#6b7280]">
-              {loading ? "Loading…" : `${filtered.length} store${filtered.length === 1 ? "" : "s"} shown`}
-            </p>
-          </section>
+            <div className="flex flex-wrap items-center gap-2">
+              <FilterSelect
+                ariaLabel="Sort stores"
+                value={sortKey}
+                onChange={setSortKey}
+                options={[
+                  { value: "lastScan", label: "Last scanned" },
+                  { value: "added", label: "Date added" },
+                  { value: "name", label: "Name A–Z" },
+                  { value: "score", label: "Highest score" },
+                ]}
+              />
+              <button
+                type="button"
+                onClick={() => void load()}
+                disabled={loading}
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-4 text-sm font-medium text-[#111111] transition hover:bg-[#f4f5f3] disabled:opacity-50"
+              >
+                <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
+              </button>
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-[#6b7280]">
+            {loading ? "Loading stores…" : `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`}
+          </p>
+        </div>
 
+        <div className="p-5 sm:p-8">
           {loading ? (
-            <div className="space-y-3">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="h-36 animate-pulse rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]"
-                />
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="h-64 animate-pulse rounded-[1.35rem] bg-[#f4f5f3]" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#e5e7eb] bg-white px-6 py-12 text-center">
-              <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f4f5f3] text-[#111111]">
-                <IconWebsites className="h-6 w-6" />
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d1d5db] bg-[#fafaf9] px-6 py-16 text-center">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-[#e5e7eb]">
+                <Store className="h-7 w-7 text-[#111111]" {...lucideDefaults} />
               </span>
-              <p className="mt-4 text-base font-semibold text-[#111111]">
-                {items.length === 0 ? "No stores yet" : "No matches"}
+              <p className="mt-4 text-lg font-semibold text-[#111111]">
+                {items.length === 0 ? "No stores saved yet" : "No results"}
               </p>
-              <p className="mt-1 text-sm text-[#6b7280]">
+              <p className="mt-2 max-w-sm text-sm text-[#6b7280]">
                 {items.length === 0
-                  ? "Add a URL above or open the scanner to create your first store."
-                  : "Try a different search or clear filters."}
+                  ? "Add your first storefront above to pin it in your workspace."
+                  : "Try another search term."}
               </p>
               {items.length === 0 && (
-                <Button href={ROUTES.scanner} size="sm" className="mt-5">
-                  Open scanner
+                <Button href={ROUTES.scanner} className="mt-6">
+                  Scan without saving
                 </Button>
               )}
             </div>
           ) : (
-            <ul className="space-y-3">
+            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {filtered.map((site) => (
                 <StoreCard
                   key={site.id}
@@ -437,50 +379,25 @@ export default function WebsitesClient() {
             </ul>
           )}
         </div>
-      </div>
-
-      <section className="mt-6 rounded-2xl border border-[#e5e7eb] bg-gradient-to-r from-[#eef6c4]/70 via-white to-[#f4f5f3] px-5 py-5 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
-        <div>
-          <p className="text-sm font-semibold text-[#111111]">Stores Power History and Scanner</p>
-          <p className="mt-1 text-sm text-[#6b7280]">
-            Every scan is tied to a saved URL so you can rescan and compare checklist scores over time.
-          </p>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
-          <Button href={ROUTES.history} size="sm">
-            Audit history
-          </Button>
-          <Button href={ROUTES.scanner} variant="secondary" size="sm">
-            New scan URL
-          </Button>
-        </div>
       </section>
     </AppShell>
   );
 }
 
-function StatCard({
+function HeroStat({
   label,
   value,
-  hint,
-  highlight,
+  accent,
 }: {
   label: string;
   value: string;
-  hint: string;
-  highlight?: boolean;
+  accent?: boolean;
 }) {
   return (
-    <article
-      className={cn(
-        "dash-in rounded-2xl border border-[#e5e7eb] bg-white px-4 py-4 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
-        highlight && "border-[#c4f542]/50 ring-1 ring-[#c4f542]/30",
-      )}
-    >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums text-[#111111]">{value}</p>
-      <p className="mt-1 text-xs text-[#6b7280]">{hint}</p>
-    </article>
+    <div className={cn("app-hero-stat", accent && "border-[#c4f542]/40 bg-[#c4f542]/10")}>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">{label}</p>
+      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
+    </div>
   );
 }
 
@@ -500,92 +417,119 @@ function StoreCard({
   const reportHref = latest ? auditOpenPath(latest) : null;
   const score =
     latest?.status === "completed" && typeof latest.overall_score === "number"
-      ? Math.round(latest.overall_score)
+      ? latest.overall_score
       : null;
 
   return (
-    <li className="group dash-card overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white p-4 sm:p-5">
-      <div className="flex gap-4">
-        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-sm font-bold text-[#111111] shadow-sm transition-transform duration-300 group-hover:scale-105">
-          {siteMark(site.domain)}
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div className="min-w-0">
-              <Link
-                href={websiteDetailPath(site.id)}
-                className="text-base font-semibold text-[#111111] hover:underline underline-offset-2"
-              >
-                {site.display_name ?? site.domain}
-              </Link>
-              <p className="mt-0.5 truncate text-sm text-[#6b7280]">{site.url}</p>
-              <p className="mt-1 text-xs text-[#6b7280]">Added {formatAdded(site.created_at)}</p>
-            </div>
-            {score != null && (
-              <span className="rounded-xl border border-[#c4f542]/50 bg-[#eef6c4] px-3 py-1 text-lg font-semibold tabular-nums text-[#111111]">
-                {score}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {latest ? (
-              <>
-                <StatusBadge status={latest.status} />
-                <span className="text-xs text-[#6b7280]">
-                  Last scan {new Date(latest.created_at).toLocaleDateString()}
-                </span>
-              </>
-            ) : (
-              <span className="rounded-full border border-[#fed7aa] bg-[#fff7ed] px-2.5 py-0.5 text-xs font-medium text-[#9a3412]">
-                No scans yet
-              </span>
-            )}
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={onScan}
-              disabled={scanning}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#111111] px-3.5 text-xs font-semibold text-[#f4f5f3] transition-opacity hover:opacity-90 disabled:opacity-60"
-            >
-              <ScanLine className="h-3.5 w-3.5" {...lucideDefaults} />
-              {scanning ? "Starting…" : "Scan now"}
-            </button>
-            {reportHref && (
-              <Link
-                href={reportHref}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#e5e7eb] bg-white px-3 text-xs font-semibold text-[#111111] hover:bg-[#f4f5f3]"
-              >
-                Last report
-                <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
-              </Link>
-            )}
+    <li className="app-store-tile">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-xs font-bold text-[#c4f542]">
+            {siteMark(site.domain)}
+          </span>
+          <div className="min-w-0">
             <Link
               href={websiteDetailPath(site.id)}
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-[#e5e7eb] px-3 text-xs font-semibold text-[#111111] hover:bg-[#f4f5f3]"
+              className="block truncate text-sm font-semibold text-[#111111] hover:underline"
             >
-              Manage
+              {site.display_name ?? site.domain}
             </Link>
-            <a
-              href={site.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-[#e5e7eb] px-3 text-xs font-medium text-[#6b7280] hover:text-[#111111]"
-            >
-              Visit
-            </a>
-            <button
-              type="button"
-              onClick={onArchive}
-              className="inline-flex h-9 items-center justify-center rounded-lg border border-red-200 px-3 text-xs font-medium text-red-700 hover:bg-red-50"
-            >
-              Archive
-            </button>
+            <p className="truncate text-xs text-[#6b7280]">{site.domain}</p>
           </div>
         </div>
+        <StoreCardMenu site={site} onArchive={onArchive} />
       </div>
+
+      <p className="mt-3 line-clamp-1 text-xs text-[#9ca3af]">{site.url}</p>
+
+      <p className="mt-4 flex flex-wrap items-center gap-2">
+        {latest ? (
+          <>
+            <StatusBadge status={latest.status} />
+            <span className="text-[11px] text-[#6b7280]">
+              {new Date(latest.created_at).toLocaleDateString()}
+            </span>
+          </>
+        ) : (
+          <span className="text-[11px] font-medium text-[#9a3412]">Needs first scan</span>
+        )}
+      </p>
+
+      <div className="mt-4 flex flex-1 flex-col items-center justify-center py-2">
+        {score != null ? (
+          <ScoreRing size="sm" label="Checklist" value={score} max={100} caption="Last run" />
+        ) : (
+          <div className="text-center">
+            <p className="text-3xl font-semibold text-[#d1d5db]">—</p>
+            <p className="mt-1 text-[11px] uppercase tracking-wide text-[#9ca3af]">No score yet</p>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-4 grid gap-2">
+        <button
+          type="button"
+          onClick={onScan}
+          disabled={scanning}
+          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#111111] text-sm font-semibold text-white transition hover:bg-black disabled:opacity-60"
+        >
+          <ScanLine className="h-4 w-4" {...lucideDefaults} />
+          {scanning ? "Starting…" : "Run checklist scan"}
+        </button>
+        {reportHref && (
+          <Link
+            href={reportHref}
+            className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] text-sm font-medium text-[#111111] transition hover:bg-[#f4f5f3]"
+          >
+            View last report
+            <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
+          </Link>
+        )}
+      </div>
+
+      <p className="mt-3 text-center text-[11px] text-[#9ca3af]">Added {formatAdded(site.created_at)}</p>
     </li>
+  );
+}
+
+function StoreCardMenu({
+  site,
+  onArchive,
+}: {
+  site: Website;
+  onArchive: () => void;
+}) {
+  return (
+    <details className="group/menu relative">
+      <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-transparent text-[#6b7280] transition hover:border-[#e5e7eb] hover:bg-[#f4f5f3] [&::-webkit-details-marker]:hidden">
+        <MoreHorizontal className="h-4 w-4" {...lucideDefaults} />
+      </summary>
+      <div className="absolute right-0 z-20 mt-1 min-w-[10.5rem] overflow-hidden rounded-xl border border-[#e5e7eb] bg-white py-1 shadow-[0_16px_40px_rgba(17,17,17,0.12)]">
+        <Link
+          href={websiteDetailPath(site.id)}
+          className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
+        >
+          <Settings2 className="h-4 w-4" {...lucideDefaults} />
+          Manage
+        </Link>
+        <a
+          href={site.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
+        >
+          <ExternalLink className="h-4 w-4" {...lucideDefaults} />
+          Visit site
+        </a>
+        <button
+          type="button"
+          onClick={onArchive}
+          className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
+        >
+          <Trash2 className="h-4 w-4" {...lucideDefaults} />
+          Archive
+        </button>
+      </div>
+    </details>
   );
 }

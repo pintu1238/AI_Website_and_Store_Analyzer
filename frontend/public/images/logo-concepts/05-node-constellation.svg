@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Logo concept  node constellation">
+  <defs>
+    <linearGradient id="hubGrad" x1="200" y1="200" x2="312" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#637a1c"/>
+      <stop offset="1" stop-color="#c4f542"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 120 360 200 320 328 192 328 152 200 256 120Z" stroke="#d1d5db" stroke-width="4" fill="#f4f5f3" fill-opacity="0.5"/>
+  <path d="M256 120v80M360 200H280M320 328H240M192 328h80M152 200h80" stroke="#687064" stroke-width="3" stroke-opacity="0.35"/>
+  <path d="M256 120 320 328M152 200 360 200M192 328 360 200" stroke="#505b3b" stroke-width="4" stroke-opacity="0.5" stroke-linecap="round"/>
+  <circle cx="256" cy="120" r="22" fill="#505b3b"/>
+  <circle cx="360" cy="200" r="18" fill="#687064"/>
+  <circle cx="320" cy="328" r="20" fill="#637a1c"/>
+  <circle cx="192" cy="328" r="18" fill="#687064"/>
+  <circle cx="152" cy="200" r="16" fill="#505b3b"/>
+  <circle cx="256" cy="256" r="56" fill="url(#hubGrad)"/>
+  <circle cx="256" cy="256" r="36" fill="#1b2118"/>
+  <circle cx="256" cy="256" r="18" fill="#c4f542"/>
+</svg>

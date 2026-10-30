@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { useAuth } from "@/hooks/useAuth";
 import {
   ArrowUpRight,
   History,
@@ -16,6 +18,7 @@ import { auditOpenPath, fetchAudits, type Audit } from "@/api/audits";
 import { websiteDetailPath } from "@/api/websites";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AppShell } from "@/components/layout/AppShell";
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ScoreRing } from "@/components/ui/ScoreRing";
@@ -23,6 +26,7 @@ import { FilterSelect } from "@/components/ui/FilterSelect";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type StatusFilter = "all" | "completed" | "active" | "failed";
@@ -47,12 +51,13 @@ function auditDuration(audit: Audit): string | null {
 }
 
 function openLabel(status: string) {
-  if (status === "completed") return "Open report";
-  if (status === "failed") return "View details";
-  return "View progress";
+  if (status === "completed") return toHeadingCase("Open report");
+  if (status === "failed") return toHeadingCase("View details");
+  return toHeadingCase("View progress");
 }
 
 export default function HistoryPageClient() {
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const [items, setItems] = useState<Audit[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -76,8 +81,9 @@ export default function HistoryPageClient() {
   }, []);
 
   useEffect(() => {
+    if (authLoading || !isAuthenticated) return;
     void load();
-  }, [load]);
+  }, [load, authLoading, isAuthenticated]);
 
   const stats = useMemo(() => {
     const completed = items.filter((a) => a.status === "completed");
@@ -148,53 +154,78 @@ export default function HistoryPageClient() {
 
   return (
     <AppShell title="History" description="Previous audit runs and scores">
-      <section className="dash-in relative overflow-hidden border border-[#e5e7eb] bg-white px-5 py-6 sm:px-8 sm:py-8">
-        <div className="pointer-events-none absolute -right-12 top-0 h-36 w-36 rounded-full bg-[#c4f542]/20 blur-3xl" />
+      <div className="history-motion contents">
+      <section className="app-hero-dark dash-in px-6 py-8 sm:px-10 sm:py-10" data-motion-manual>
+        <div className="app-hero-dark__orb -right-10 bottom-0 h-44 w-44 bg-white/10" aria-hidden />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
-          <div className="flex flex-wrap items-start gap-4">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#111111] text-[#c4f542] shadow-sm">
+          <div className="flex max-w-2xl flex-wrap items-start gap-4">
+            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
               <History className="h-7 w-7" {...lucideDefaults} />
             </span>
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                <Sparkles className="h-3.5 w-3.5 text-[#111111]" {...lucideDefaults} />
-                Audit log
+            <div className="min-w-0 flex-1">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8d4b8]">
+                <Sparkles className="h-3.5 w-3.5 text-[#c4f542]" {...lucideDefaults} />
+                {toHeadingCase("Audit log")}
               </p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.1rem]">
-                Your scan history
+              <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-[2.35rem] sm:leading-[1.08]">
+                {toHeadingCase("Your scan history")}
               </h1>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b7280]">
+              <p className="mt-3 text-sm leading-6 text-[#c8d4b8] sm:text-[15px]">
                 Every storefront checklist run lives here — reopen reports, track in-progress audits,
                 or rescan after theme and merchandising updates.
               </p>
             </div>
           </div>
-          <Button href={ROUTES.scanner} size="md" className="shrink-0">
-            New store scan
-          </Button>
+          <div className="relative flex shrink-0 flex-wrap gap-2">
+            <Button
+              href={ROUTES.scanner}
+              size="md"
+              className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]"
+            >
+              {toHeadingCase("New store scan")}
+            </Button>
+            <Button
+              href={ROUTES.websites}
+              variant="secondary"
+              size="md"
+              className="border-white/20 bg-white/10 text-white hover:bg-white/15"
+            >
+              Saved stores
+            </Button>
+          </div>
+        </div>
+        <div className="relative mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <HeroStat label="Total audits" value={loading ? "—" : String(stats.total)} accent />
+          <HeroStat label="Completed" value={loading ? "—" : String(stats.completed)} />
+          <HeroStat
+            label="Average score"
+            value={loading || stats.avgScore == null ? "—" : String(stats.avgScore)}
+          />
+          <HeroStat
+            label="In progress"
+            value={loading ? "—" : String(stats.active)}
+            accent={stats.active > 0}
+            sub={
+              !loading && stats.failed > 0
+                ? `${stats.failed} failed`
+                : undefined
+            }
+          />
         </div>
       </section>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total audits" value={loading ? "—" : String(stats.total)} hint="All runs in workspace" delay="dash-d1" />
-        <StatCard label="Completed" value={loading ? "—" : String(stats.completed)} hint="Full reports ready" delay="dash-d2" />
-        <StatCard
-          label="Average score"
-          value={loading || stats.avgScore == null ? "—" : String(stats.avgScore)}
-          hint="Completed runs only"
-          delay="dash-d3"
-        />
-        <StatCard
-          label="In progress"
-          value={loading ? "—" : String(stats.active)}
-          hint={stats.failed > 0 ? `${stats.failed} failed` : "Active or queued"}
-          delay="dash-d4"
-          highlight={stats.active > 0}
-        />
-      </div>
-
-      <section className="dash-in mt-6 border border-[#e5e7eb] bg-white p-4 sm:p-5">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <Reveal delay={60} variant="fade" className="mt-6 block">
+      <section className="app-lower-surface dash-in p-4 sm:p-6">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#e5e7eb] pb-4">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+            <Search className="h-4 w-4" {...lucideDefaults} />
+          </span>
+          <div>
+            <h2 className="text-base font-semibold text-[#111111]">Find an audit</h2>
+            <p className="text-xs text-[#6b7280]">Search, filter, and sort your runs</p>
+          </div>
+        </div>
+        <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative min-w-0 flex-1">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
@@ -248,15 +279,19 @@ export default function HistoryPageClient() {
             : `${filtered.length} of ${total} audit${total === 1 ? "" : "s"} shown`}
         </p>
       </section>
+      </Reveal>
 
       {loading ? (
-        <div className="mt-6 space-y-3">
+        <Reveal className="mt-6 block">
+        <div className="space-y-3">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-28 animate-pulse rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]" />
           ))}
         </div>
+        </Reveal>
       ) : error ? (
-        <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+        <Reveal className="mt-6 block">
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
           {error}
           <button
             type="button"
@@ -266,25 +301,34 @@ export default function HistoryPageClient() {
             Retry
           </button>
         </div>
+        </Reveal>
       ) : items.length === 0 ? (
-        <div className="mt-6">
+        <Reveal className="mt-6 block" variant="scale">
           <EmptyState
             title="No audit history yet"
             description="Run your first conversion checklist from the store scanner. Completed and in-progress runs will appear here."
             actionLabel="Open store scanner"
             actionHref={ROUTES.scanner}
             icon={<History className="h-6 w-6" {...lucideDefaults} />}
-            className="border-[#e5e7eb] bg-white"
+            className="app-lower-surface border-0"
           />
-        </div>
+        </Reveal>
       ) : (
-        <div className="mt-6 space-y-8">
+        <div className="mt-6 space-y-8" data-motion-manual>
           {showActiveSection && (
             <section aria-labelledby="history-active-heading">
-              <h2 id="history-active-heading" className="text-sm font-semibold text-[#111111]">
-                In progress
-              </h2>
-              <ul className="mt-3 space-y-3">
+              <Reveal>
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c4f542] opacity-40" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c4f542]" />
+                  </span>
+                  <h2 id="history-active-heading" className="text-sm font-semibold text-[#111111]">
+                    {toHeadingCase("In progress")}
+                  </h2>
+                </div>
+              </Reveal>
+              <ul className="mt-4 list-none space-y-3 p-0">
                 {activeFiltered.map((audit) => (
                   <AuditCard key={audit.id} audit={audit} variant="active" />
                 ))}
@@ -293,16 +337,20 @@ export default function HistoryPageClient() {
           )}
 
           <section aria-labelledby="history-all-heading">
-            <h2 id="history-all-heading" className="text-sm font-semibold text-[#111111]">
-              {statusFilter === "all" ? "All audits" : "Filtered audits"}
-            </h2>
+            <Reveal delay={40}>
+              <h2 id="history-all-heading" className="text-sm font-semibold text-[#111111]">
+                {toHeadingCase(statusFilter === "all" ? "All audits" : "Filtered audits")}
+              </h2>
+            </Reveal>
             {mainList.length === 0 && activeFiltered.length === 0 ? (
-              <p className="mt-4 rounded-2xl border border-dashed border-[#e5e7eb] bg-white px-5 py-8 text-center text-sm text-[#6b7280]">
-                No audits match your search or filters. Try clearing the search box or choosing &quot;All
-                statuses&quot;.
-              </p>
+              <Reveal delay={80} className="mt-4 block">
+                <p className="app-lower-surface border-dashed px-5 py-8 text-center text-sm text-[#6b7280]">
+                  No audits match your search or filters. Try clearing the search box or choosing &quot;All
+                  statuses&quot;.
+                </p>
+              </Reveal>
             ) : mainList.length === 0 ? null : (
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-3 list-none space-y-3 p-0">
                 {mainList.map((audit) => (
                   <AuditCard
                     key={audit.id}
@@ -314,54 +362,52 @@ export default function HistoryPageClient() {
             )}
           </section>
 
-          <section className="rounded-2xl border border-[#e5e7eb] bg-gradient-to-r from-[#eef6c4]/80 via-white to-[#f4f5f3] px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-4">
-            <div>
-              <p className="text-sm font-semibold text-[#111111]">Compare runs over time</p>
-              <p className="mt-1 text-sm text-[#6b7280]">
-                Rescan after fixes, then open each report to see category and checklist changes.
-              </p>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
-              <Button href={ROUTES.scanner} size="sm">
-                New scan
-              </Button>
-              <Button href={ROUTES.websites} variant="secondary" size="sm">
-                Saved stores
-              </Button>
-            </div>
-          </section>
+          <Reveal variant="scale" delay={40}>
+            <section className="app-lower-surface app-lower-surface--accent dash-in px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-4">
+              <div>
+                <p className="text-sm font-semibold text-[#111111]">
+                  {toHeadingCase("Compare runs over time")}
+                </p>
+                <p className="mt-1 text-sm text-[#6b7280]">
+                  Rescan after fixes, then open each report to see category and checklist changes.
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
+                <Button href={ROUTES.scanner} size="sm">
+                  New scan
+                </Button>
+                <Button href={ROUTES.websites} variant="secondary" size="sm">
+                  Saved stores
+                </Button>
+              </div>
+            </section>
+          </Reveal>
         </div>
       )}
+      </div>
     </AppShell>
   );
 }
 
-function StatCard({
+function HeroStat({
   label,
   value,
-  hint,
-  delay,
-  highlight,
+  accent,
+  sub,
 }: {
   label: string;
   value: string;
-  hint: string;
-  delay: string;
-  highlight?: boolean;
+  accent?: boolean;
+  sub?: string;
 }) {
   return (
-    <article
-      className={cn(
-        "dash-in rounded-2xl border border-[#e5e7eb] bg-white px-4 py-4 sm:px-5",
-        delay,
-        "transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
-        highlight && "border-[#c4f542]/50 ring-1 ring-[#c4f542]/30",
-      )}
-    >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-[#111111]">{value}</p>
-      <p className="mt-1 text-xs text-[#6b7280]">{hint}</p>
-    </article>
+    <div className={cn("app-hero-stat", accent && "border-[#c4f542]/40 bg-[#c4f542]/10")}>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">
+        {toHeadingCase(label)}
+      </p>
+      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
+      {sub ? <p className="mt-1 text-[11px] text-[#c8d4b8]">{sub}</p> : null}
+    </div>
   );
 }
 
@@ -385,13 +431,13 @@ function AuditCard({
   return (
     <li
       className={cn(
-        "group dash-card overflow-hidden rounded-2xl border bg-white p-4 sm:p-5",
+        "dash-card overflow-hidden rounded-2xl border bg-white p-4 sm:p-5",
         variant === "active"
           ? "border-[#c4f542]/50 bg-gradient-to-r from-[#eef6c4]/50 to-white"
           : "border-[#e5e7eb]",
       )}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-base font-semibold text-[#111111]">{domain}</p>
@@ -406,10 +452,10 @@ function AuditCard({
               ? ` · ${audit.progress}%`
               : null}
           </p>
-          {audit.status === "failed" && audit.error_message && (
+          {audit.status === "failed" && audit.error_message ? (
             <p className="mt-2 line-clamp-2 text-xs text-red-700">{audit.error_message}</p>
-          )}
-          {scores && audit.status === "completed" && (
+          ) : null}
+          {scores && audit.status === "completed" ? (
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {AUDIT_CATEGORY_PREVIEWS.map((cat) => {
                 const val = scores[cat.key];
@@ -430,10 +476,10 @@ function AuditCard({
                 );
               })}
             </div>
-          )}
+          ) : null}
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-3 sm:flex-col sm:items-end">
+        <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-col lg:items-end">
           {audit.status === "completed" && typeof audit.overall_score === "number" ? (
             <ScoreRing
               size="sm"
@@ -449,7 +495,7 @@ function AuditCard({
             </div>
           ) : null}
 
-          <div className="flex flex-wrap gap-2 sm:justify-end">
+          <div className="flex flex-wrap gap-2 lg:justify-end">
             <Link
               href={href}
               className="inline-flex items-center gap-1 rounded-lg bg-[#111111] px-3 py-1.5 text-xs font-semibold text-[#f4f5f3] transition-opacity hover:opacity-90"

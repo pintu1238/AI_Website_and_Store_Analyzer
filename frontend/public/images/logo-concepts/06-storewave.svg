@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Logo concept  storefront wave">
+  <defs>
+    <linearGradient id="storeArch" x1="128" y1="96" x2="384" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b2118"/>
+      <stop offset="1" stop-color="#3d4f14"/>
+    </linearGradient>
+    <linearGradient id="storeWave" x1="64" y1="380" x2="448" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#637a1c"/>
+      <stop offset="0.5" stop-color="#c4f542"/>
+      <stop offset="1" stop-color="#d8f56a"/>
+    </linearGradient>
+  </defs>
+  <rect x="128" y="200" width="256" height="200" rx="24" fill="url(#storeArch)"/>
+  <path d="M128 200c64-88 192-88 256 0" stroke="#c4f542" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <rect x="176" y="264" width="64" height="96" rx="8" fill="#c4f542" fill-opacity="0.25" stroke="#c4f542" stroke-width="4"/>
+  <rect x="272" y="264" width="64" height="96" rx="8" fill="#c4f542" fill-opacity="0.25" stroke="#c4f542" stroke-width="4"/>
+  <path d="M96 368c72-56 144-40 160-8s120 64 192 8" stroke="url(#storeWave)" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M120 400c56-32 104-24 136 0s88 40 136 0" stroke="#c4f542" stroke-width="6" stroke-linecap="round" fill="none" stroke-opacity="0.7"/>
+  <circle cx="256" cy="148" r="20" fill="#c4f542"/>
+</svg>

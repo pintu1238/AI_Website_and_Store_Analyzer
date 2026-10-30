@@ -55,7 +55,10 @@ export function HeroAuditMock() {
   const { ref, visible } = useRevealOnScroll();
 
   return (
-    <div ref={ref} className="relative mx-auto mt-16 max-w-3xl [perspective:1200px]">
+    <div
+      ref={ref}
+      className="relative mx-auto mt-10 w-full max-w-3xl px-1 sm:mt-16 sm:px-0 [perspective:1200px]"
+    >
       <div className="pointer-events-none absolute -left-10 top-8 h-40 w-40 rounded-full bg-[#c4f542] blur-3xl hero-orb-drift" />
       <div
         className="pointer-events-none absolute -right-8 bottom-4 h-44 w-44 rounded-full bg-[#c4f542]/15 blur-3xl hero-orb-drift-reverse"
@@ -64,18 +67,20 @@ export function HeroAuditMock() {
 
       <div
         className={cn(
-          "report-mock-card relative overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white p-5 sm:p-6",
+          "report-mock-card relative overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white p-4 sm:rounded-[1.75rem] sm:p-6",
           visible && "report-mock-card--in",
         )}
       >
-        <div className="flex items-center justify-between gap-3">
-          <div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
               {toHeadingCase("Sample report")}
             </p>
-            <p className="mt-1 text-sm font-semibold text-[#111111]">example-store.com</p>
+            <p className="mt-1 break-all text-sm font-semibold text-[#111111] sm:break-normal">
+              example-store.com
+            </p>
           </div>
-          <span className="rounded-full bg-[#c4f542] px-3 py-1 text-xs font-semibold text-[#111111]">
+          <span className="inline-flex w-fit max-w-full shrink-0 self-start rounded-full bg-[#c4f542] px-3 py-1 text-[11px] font-semibold leading-snug text-[#111111] sm:self-auto sm:text-xs">
             {toHeadingCase("Overall health")} 76/100
           </span>
         </div>
@@ -144,22 +149,24 @@ export function HeroAuditMock() {
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl bg-[#f4f5f3] p-4">
+        <div className="mt-5 rounded-2xl bg-[#f4f5f3] p-3.5 sm:p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
             {toHeadingCase("Top issues found")}
           </p>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 space-y-3 sm:space-y-2">
             {issues.map((issue, index) => (
               <li
                 key={issue.title}
                 className={cn(
-                  "flex items-center justify-between gap-3 text-sm",
+                  "flex flex-col gap-1.5 rounded-xl bg-white/60 p-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:bg-transparent sm:p-0",
                   visible && "report-issue-in",
                 )}
                 style={{ animationDelay: `${400 + index * 70}ms` }}
               >
-                <span className="text-[#111111]">{issue.title}</span>
-                <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#111111]">
+                <span className="min-w-0 text-left text-[13px] font-medium leading-snug text-[#111111] sm:text-sm">
+                  {issue.title}
+                </span>
+                <span className="w-fit shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#111111] shadow-sm sm:shadow-none">
                   {issue.tag}
                 </span>
               </li>

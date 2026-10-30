@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none" role="img" aria-label="Horizontal logo  lens rail">
+  <defs>
+    <linearGradient id="h3-rail" x1="160" y1="80" x2="620" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b2118"/>
+      <stop offset="1" stop-color="#505b3b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="108" cy="80" r="56" fill="#1b2118"/>
+  <circle cx="108" cy="80" r="40" stroke="#c4f542" stroke-width="5"/>
+  <circle cx="108" cy="80" r="22" fill="#0f1410" stroke="#687064" stroke-width="2" stroke-opacity="0.5"/>
+  <path d="M148 108 L196 156" stroke="#c4f542" stroke-width="12" stroke-linecap="round"/>
+  <rect x="200" y="64" width="408" height="32" rx="16" fill="url(#h3-rail)"/>
+  <rect x="212" y="72" width="96" height="16" rx="8" fill="#c4f542" fill-opacity="0.2"/>
+  <rect x="220" y="76" width="280" height="8" rx="4" fill="#687064" fill-opacity="0.35"/>
+  <rect x="220" y="76" width="196" height="8" rx="4" fill="#c4f542"/>
+  <circle cx="432" cy="80" r="14" fill="#c4f542" stroke="#1b2118" stroke-width="4"/>
+  <path d="M428 80l4 4 8-8" stroke="#1b2118" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
