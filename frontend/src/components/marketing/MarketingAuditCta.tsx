@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
+import { Reveal } from "@/components/motion/Reveal";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,8 @@ export function MarketingAuditCta({
   embedded = false,
 }: MarketingAuditCtaProps) {
   const card = (
-    <div
+    <Reveal
+      variant="scale"
       className={cn(
         "cta-glow rounded-[2rem] bg-[#111111] px-8 py-12 text-center text-white sm:px-12",
         className,
@@ -37,7 +39,7 @@ export function MarketingAuditCta({
       <div className="relative z-10 mx-auto mt-8 w-full max-w-2xl">
         <HeroScanForm compact />
       </div>
-    </div>
+    </Reveal>
   );
 
   if (embedded) return card;

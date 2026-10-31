@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+
+import {
+  exampleButtonVisible,
+  getExampleEntry,
+  hasExampleTemplates,
+} from "@/data/exampleTemplates";
+import { cn } from "@/lib/utils";
+
+import { ExampleModal } from "./ExampleModal";
+
+type ExampleButtonProps = {
+  code?: string | null;
+  className?: string;
+  /** Stop parent row click (accordion) from firing */
+  stopPropagation?: boolean;
+};
+
+export function ExampleButton({
+  code,
+  className,
+  stopPropagation = true,
+}: ExampleButtonProps) {
+  const [open, setOpen] = useState(false);
+  const entry = getExampleEntry(code);
+
+  if (!exampleButtonVisible(code) || !entry) {
+    return null;
+  }
+
+  const ready = hasExampleTemplates(code);
+  const label = ready ? "Example" : "Example · soon";
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={`${label}: ${entry.label}`}
+        onClick={(e) => {
+          if (stopPropagation) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
+          setOpen(true);
+        }}
+        className={cn(
+          "inline-flex min-h-8 cursor-pointer items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold transition",
+          ready
+            ? "border-[#111111] bg-[#111111] text-[var(--lime)] hover:bg-[#222]"
+            : "border-[var(--border)] bg-[var(--background)] text-[var(--muted)] hover:border-[#111111]/40 hover:text-[var(--foreground)]",
+          className,
+        )}
+      >
+        {label}
+      </button>
+      <ExampleModal entry={entry} open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}

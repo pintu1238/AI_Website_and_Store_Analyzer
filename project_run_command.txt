@@ -1,0 +1,22 @@
+1) Redis
+
+cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
+.\start_redis.ps1
+
+2) Backend API
+
+cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
+..\.venv\Scripts\python run.py
+→ http://localhost:8000
+
+3) Celery worker (audits/crawl ke liye zaroori)
+
+cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
+..\.venv\Scripts\python run_worker.py
+
+
+4) Frontend
+
+cd C:\Users\pintu\Desktop\AI-website-analyzer\frontend
+npm run dev
+→ http://localhost:3000

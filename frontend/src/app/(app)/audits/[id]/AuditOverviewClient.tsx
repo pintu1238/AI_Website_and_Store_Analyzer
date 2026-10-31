@@ -30,6 +30,7 @@ import {
 import { websiteDetailPath } from "@/api/websites";
 import { AnnotatedScreenshot } from "@/components/audit/AnnotatedScreenshot";
 import { HealthRing } from "@/components/dashboard/HealthRing";
+import { ExampleButton } from "@/components/examples/ExampleButton";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
@@ -58,6 +59,13 @@ function categoryBarTone(key: string, value: number) {
   };
   return byKey[key] ?? "bg-[#c4f542]";
 }
+
+const GROUP_LABELS: Record<string, string> = {
+  urgency: "Urgency",
+  trust: "Trust",
+  pdp: "Product Page",
+  cart: "Site & Cart",
+};
 
 function severityTone(severity: string) {
   const s = severity.toLowerCase();
@@ -105,6 +113,7 @@ export default function AuditOverviewClient() {
   const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
   const [recommendations, setRecommendations] =
     useState<RecommendationsResponse | null>(null);
+  const [openFindings, setOpenFindings] = useState<Record<string, boolean>>({});
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -499,33 +508,62 @@ export default function AuditOverviewClient() {
               </h3>
             </div>
             <p className="text-xs text-[#6b7280]">
-              Highest-impact missing checklist points
+              Highest-impact missing checklist points — open Example for style mocks
             </p>
           </div>
           {findingsPreview.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280]">No findings recorded for this audit.</p>
           ) : (
             <ul className="mt-4 space-y-3">
-              {findingsPreview.map((finding) => (
-                <li
-                  key={finding.id}
-                  className={cn(
-                    "rounded-xl border px-4 py-3",
-                    severityTone(finding.severity),
-                  )}
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wide">
-                      {finding.severity}
-                    </span>
-                    <span className="text-xs opacity-80">{finding.category}</span>
-                  </div>
-                  <p className="mt-1 text-sm font-semibold">{finding.title}</p>
-                  {finding.detail ? (
-                    <p className="mt-1 text-xs opacity-90">{finding.detail}</p>
-                  ) : null}
-                </li>
-              ))}
+              {findingsPreview.map((finding) => {
+                const open = Boolean(openFindings[finding.id]);
+                const categoryLabel =
+                  GROUP_LABELS[finding.category] ??
+                  AUDIT_CATEGORIES.find((c) => c.key === finding.category)
+                    ?.label ??
+                  finding.category;
+                return (
+                  <li
+                    key={finding.id}
+                    className={cn(
+                      "rounded-xl border px-4 py-3",
+                      severityTone(finding.severity),
+                    )}
+                  >
+                    <div className="flex w-full items-center gap-3">
+                      <button
+                        type="button"
+                        aria-expanded={open}
+                        onClick={() =>
+                          setOpenFindings((prev) => ({
+                            ...prev,
+                            [finding.id]: !prev[finding.id],
+                          }))
+                        }
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
+                      >
+                        <p className="min-w-0 flex-1 text-sm font-semibold">{finding.title}</p>
+                        <span className="shrink-0 text-xs opacity-80">{categoryLabel}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wide">
+                          {finding.severity}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center text-xl leading-none transition-transform ${open ? "rotate-90" : ""}`}
+                        >
+                          ›
+                        </span>
+                      </button>
+                      <ExampleButton code={finding.code} />
+                    </div>
+                    {open && finding.detail ? (
+                      <p className="mt-3 border-t border-black/10 pt-3 text-xs opacity-90">
+                        {finding.detail}
+                      </p>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>
@@ -572,7 +610,10 @@ export default function AuditOverviewClient() {
                       </span>
                     ) : null}
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-[#111111]">{item.title}</p>
+                  <div className="mt-1 flex flex-wrap items-start justify-between gap-2">
+                    <p className="text-sm font-semibold text-[#111111]">{item.title}</p>
+                    <ExampleButton code={item.checklist_code} />
+                  </div>
                   <p className="mt-1 text-xs leading-5 text-[#6b7280]">{item.detail}</p>
                 </li>
               ))}

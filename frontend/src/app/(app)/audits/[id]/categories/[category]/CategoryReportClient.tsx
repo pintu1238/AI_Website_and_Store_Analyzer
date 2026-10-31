@@ -9,15 +9,16 @@ import {
   type AuditCategoryReport,
 } from "@/api/audits";
 import { ChecklistPanel } from "@/components/audit/ChecklistPanel";
-import { toHeadingCase } from "@/lib/headingCase";
+import { ExampleButton } from "@/components/examples/ExampleButton";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { AUDIT_CATEGORIES } from "@/constants/report";
+import { ROUTES } from "@/constants/routes";
 import {
   CHECKLIST_POINTS,
   type ChecklistGroup,
 } from "@/constants/shopifyChecklist";
-import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 
 function fallbackChecklist(
   category: string,
@@ -153,7 +154,8 @@ export default function CategoryReportClient() {
               {toHeadingCase("Conversion checklist")}
             </h3>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Each Notes point is present or missing for this store group.
+              Each Notes point is present or missing for this store group. Present and
+              missing rows both include <span className="font-medium text-[var(--foreground)]">Example</span>.
             </p>
             <div className="mt-4">
               <ChecklistPanel
@@ -182,9 +184,10 @@ export default function CategoryReportClient() {
                     key={finding.id}
                     className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
                   >
-                    <div className="flex flex-wrap gap-2 text-xs uppercase tracking-wide text-[var(--muted)]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wide text-[var(--muted)]">
                       <span>{finding.severity}</span>
                       <span>{finding.code}</span>
+                      <ExampleButton code={finding.code} className="normal-case tracking-normal" />
                     </div>
                     <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
                       {finding.title}

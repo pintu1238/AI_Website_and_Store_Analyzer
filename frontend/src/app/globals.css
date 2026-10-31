@@ -97,6 +97,19 @@ select:disabled,
   }
 }
 
+@keyframes brand-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-brand-marquee {
+  animation: brand-marquee 22s linear infinite;
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;

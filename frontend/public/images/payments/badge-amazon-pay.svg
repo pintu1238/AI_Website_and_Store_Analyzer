@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40" role="img" aria-label="Amazon Pay">
+  <rect width="64" height="40" rx="6" fill="#ffffff"/>
+  <text x="32" y="21" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#232F3E">a</text>
+  <path d="M20 26c8 5 18 5 26-1" fill="none" stroke="#FF9900" stroke-width="2" stroke-linecap="round"/>
+</svg>

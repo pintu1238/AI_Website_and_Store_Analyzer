@@ -52,11 +52,18 @@ class LoginRateLimitMiddleware(BaseHTTPMiddleware):
         if request.url.path == "/auth/login" and request.method == "POST":
             client_key = _client_key(request)
             if is_login_rate_limited(client_key):
+                origin = request.headers.get("origin")
+                headers = {}
+                if origin in {"http://localhost:3000", "http://127.0.0.1:3000"}:
+                    headers["Access-Control-Allow-Origin"] = origin
+                    headers["Access-Control-Allow-Credentials"] = "true"
+                    headers["Vary"] = "Origin"
                 return JSONResponse(
                     status_code=429,
                     content={
                         "detail": "Too many login attempts. Try again later.",
                     },
+                    headers=headers,
                 )
         response: Response = await call_next(request)
         return response
