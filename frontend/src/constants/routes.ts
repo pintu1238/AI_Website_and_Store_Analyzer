@@ -10,6 +10,7 @@ export const ROUTES = {
   history: "/history",
   settings: "/settings",
   audits: "/audits",
+  viewStore: "/view-store",
   sampleReport: "/sample-report",
   tools: "/tools",
   compare: "/compare",
@@ -28,6 +29,7 @@ export const PROTECTED_ROUTE_PREFIXES = [
   "/history",
   "/settings",
   "/audits",
+  "/view-store",
 ] as const;
 
 export const HOME_LINKS = [

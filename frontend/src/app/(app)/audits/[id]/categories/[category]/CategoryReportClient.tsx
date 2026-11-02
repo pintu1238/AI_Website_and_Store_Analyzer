@@ -9,7 +9,7 @@ import {
   type AuditCategoryReport,
 } from "@/api/audits";
 import { ChecklistPanel } from "@/components/audit/ChecklistPanel";
-import { ExampleButton } from "@/components/examples/ExampleButton";
+import { FindingActions } from "@/components/examples/FindingActions";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { AUDIT_CATEGORIES } from "@/constants/report";
@@ -187,7 +187,7 @@ export default function CategoryReportClient() {
                     <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wide text-[var(--muted)]">
                       <span>{finding.severity}</span>
                       <span>{finding.code}</span>
-                      <ExampleButton code={finding.code} className="normal-case tracking-normal" />
+                      <FindingActions code={finding.code} className="normal-case tracking-normal" />
                     </div>
                     <p className="mt-1 text-sm font-medium text-[var(--foreground)]">
                       {finding.title}

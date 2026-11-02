@@ -1,6 +1,6 @@
 "use client";
 
-import { ExampleButton } from "@/components/examples/ExampleButton";
+import { FindingActions } from "@/components/examples/FindingActions";
 import { cn } from "@/lib/utils";
 
 export type ChecklistRow = {
@@ -77,7 +77,7 @@ export function ChecklistPanel({
                     {item.present ? "Present" : "Missing"} ·{" "}
                     {item.marks.toFixed(1)} pts
                   </span>
-                  <ExampleButton code={item.code} className="ml-auto sm:ml-0" />
+                  <FindingActions code={item.code} className="ml-auto sm:ml-0" />
                 </div>
                 <p className="mt-1 text-xs text-[var(--muted)]">
                   {item.present

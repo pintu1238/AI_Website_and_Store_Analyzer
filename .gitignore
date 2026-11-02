@@ -30,3 +30,8 @@ tools/redis/*
 
 # Crawl HTML storage (Day 14)
 backend/storage/
+
+# Local Shopify theme ZIPs (too large for git)
+.theme-zips/
+.theme-extract/
+

@@ -32,7 +32,7 @@ import { websiteDetailPath } from "@/api/websites";
 import { ImpactLevelBadge } from "@/components/audit/FindingMetaBadges";
 import { AnnotatedScreenshot } from "@/components/audit/AnnotatedScreenshot";
 import { HealthRing } from "@/components/dashboard/HealthRing";
-import { ExampleButton } from "@/components/examples/ExampleButton";
+import { FindingActions } from "@/components/examples/FindingActions";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
@@ -186,8 +186,9 @@ export default function AuditOverviewClient() {
           setAuditFindings(findingsRes.items);
         }
 
+        // Prefer pages metadata when present; still try endpoint if list omits paths.
         const shot = await fetchHomeScreenshotObjectUrl(audit.id, {
-          skipUnlessKnown: true,
+          skipUnlessKnown: false,
           pages: pagesRes.items,
         });
 
@@ -223,13 +224,16 @@ export default function AuditOverviewClient() {
 
   useEffect(() => {
     void load();
+  }, [load]);
+
+  useEffect(() => {
     return () => {
       setScreenshotUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return null;
       });
     };
-  }, [load]);
+  }, [auditId]);
 
   async function onRescan() {
     if (!audit) return;
@@ -635,7 +639,10 @@ export default function AuditOverviewClient() {
                         ) : (
                           <span className="min-w-0 flex-1" aria-hidden />
                         )}
-                        <ExampleButton code={checklistCode ?? finding.code} className="shrink-0" />
+                        <FindingActions
+                          code={checklistCode ?? finding.code}
+                          className="shrink-0"
+                        />
                       </div>
                     ) : null}
                   </li>
@@ -724,7 +731,10 @@ export default function AuditOverviewClient() {
                         ) : (
                           <span className="min-w-0 flex-1" aria-hidden />
                         )}
-                        <ExampleButton code={item.checklist_code} className="shrink-0" />
+                        <FindingActions
+                          code={item.checklist_code}
+                          className="shrink-0"
+                        />
                       </div>
                     ) : null}
                   </li>

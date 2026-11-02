@@ -198,6 +198,8 @@ class AuditPageListItem(BaseModel):
     error_message: str | None
     error_code: str | None = None
     fetched_at: datetime | None
+    # Needed by annotated homepage — frontend skips screenshot fetch without this.
+    screenshot_path: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -218,6 +220,7 @@ class AuditPageListItem(BaseModel):
                 "status_code": getattr(data, "status_code", None),
                 "error_message": getattr(data, "error_message", None),
                 "fetched_at": getattr(data, "fetched_at", None),
+                "screenshot_path": getattr(data, "screenshot_path", None),
             }
         if not payload.get("page_type"):
             payload["page_type"] = "other"

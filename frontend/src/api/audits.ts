@@ -223,9 +223,12 @@ export async function fetchHomeScreenshotObjectUrl(
   auditId: string,
   options?: { skipUnlessKnown?: boolean; pages?: AuditPage[] },
 ): Promise<string | null> {
+  // Only skip when we already loaded pages and none claim a screenshot.
+  // If pages failed to load, still attempt the screenshot endpoint.
   if (
     options?.skipUnlessKnown &&
-    options.pages &&
+    Array.isArray(options.pages) &&
+    options.pages.length > 0 &&
     !auditHasHomeScreenshot(options.pages)
   ) {
     return null;
@@ -242,6 +245,14 @@ export async function fetchHomeScreenshotObjectUrl(
     if (response.status === 204 || !response.ok) return null;
     const blob = await response.blob();
     if (!blob.size) return null;
+    // Reject JSON/HTML error bodies mistaken for images
+    if (
+      blob.type &&
+      !blob.type.startsWith("image/") &&
+      (blob.type.includes("json") || blob.type.includes("text"))
+    ) {
+      return null;
+    }
     return URL.createObjectURL(blob);
   } catch {
     return null;

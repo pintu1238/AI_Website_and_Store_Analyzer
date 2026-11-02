@@ -24,6 +24,7 @@ from modules.audits.service import (
     get_audit_category_report,
     get_audit_for_user,
     get_audit_page,
+    get_home_screenshot_bytes,
     get_home_screenshot_path,
     list_audit_findings,
     list_audit_pages,
@@ -175,11 +176,23 @@ def get_audit_home_screenshot(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> FileResponse | Response:
+    # Prefer disk FileResponse; fall back to DB bytes so API still works
+    # when the worker wrote bytes but the file isn't on this host.
     path = get_home_screenshot_path(db, current_user.id, audit_id)
-    if path is None:
+    if path is not None:
+        return FileResponse(
+            path,
+            media_type="image/png",
+            headers={"Content-Disposition": 'inline; filename="home-screenshot.png"'},
+        )
+    try:
+        data = get_home_screenshot_bytes(db, current_user.id, audit_id)
+    except Exception:
         return Response(status_code=204)
-    return FileResponse(
-        path,
+    if not data:
+        return Response(status_code=204)
+    return Response(
+        content=data,
         media_type="image/png",
         headers={"Content-Disposition": 'inline; filename="home-screenshot.png"'},
     )
