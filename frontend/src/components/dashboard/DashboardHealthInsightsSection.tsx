@@ -142,15 +142,15 @@ function ScoreTrendChart({
   points: TrendPoint[];
   gradientId: string;
 }) {
-  const w = 560;
+  const w = 640;
   const h = 220;
-  const pad = { t: 14, r: 6, b: 30, l: 28 };
+  const pad = { t: 12, r: 8, b: 28, l: 28 };
   const innerW = w - pad.l - pad.r;
   const innerH = h - pad.t - pad.b;
 
   if (points.length === 0) {
     return (
-      <div className="flex h-[240px] w-[90%] max-w-full items-center justify-center self-center rounded-[10px] border border-dashed border-[#c4f542]/35 bg-[#fafaf9]/80 text-sm text-[#6b7280] dark:border-[rgba(196,245,66,0.25)] dark:bg-[#141416] dark:text-[#a1a1aa]">
+      <div className="flex h-[240px] w-full items-center justify-center rounded-[10px] border border-dashed border-[#c4f542]/35 bg-[#fafaf9]/80 text-sm text-[#6b7280] dark:border-[rgba(196,245,66,0.25)] dark:bg-[#141416] dark:text-[#a1a1aa]">
         Run more completed scans to see your trend line.
       </div>
     );
@@ -169,13 +169,13 @@ function ScoreTrendChart({
   const areaPath = `${line(points.map((p) => p.overall))} L ${xs[xs.length - 1]} ${pad.t + innerH} L ${xs[0]} ${pad.t + innerH} Z`;
 
   return (
-    <div className="dash-scale mx-auto w-[90%] max-w-full">
+    <div className="dash-scale w-full">
       <svg
         viewBox={`0 0 ${w} ${h}`}
         className="h-[240px] w-full overflow-visible"
         role="img"
         aria-label="Score trend chart"
-        preserveAspectRatio="xMidYMid meet"
+        preserveAspectRatio="none"
       >
         <defs>
           <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
@@ -425,11 +425,11 @@ export function DashboardHealthInsightsSection({
             </span>
           </div>
 
-          <div className="relative mt-2 flex min-h-[240px] w-full items-center justify-center">
+          <div className="relative mt-2 min-h-[240px] w-full">
             {ready ? (
               <ScoreTrendChart points={trendPoints} gradientId={gradientId} />
             ) : (
-              <div className="mx-auto h-[240px] w-[90%] max-w-full animate-pulse rounded-[10px] bg-[#f4f5f3] dash-shimmer dark:bg-[#141416]" />
+              <div className="h-[240px] w-full animate-pulse rounded-[10px] bg-[#f4f5f3] dash-shimmer dark:bg-[#141416]" />
             )}
           </div>
         </article>
