@@ -120,7 +120,6 @@ export default function AuditOverviewClient() {
     setError(null);
     try {
       const data = await fetchAuditById(auditId);
-      setAudit(data);
       if (
         data.status === "queued" ||
         data.status === "pending" ||
@@ -129,30 +128,9 @@ export default function AuditOverviewClient() {
         router.replace(auditProgressPath(data.id));
         return;
       }
+      setAudit(data);
       if (data.status === "completed") {
-        const [findingsRes, pagesRes, tips] = await Promise.all([
-          fetchAuditFindings(data.id).catch(() => null),
-          fetchAuditPages(data.id).catch(() => ({ items: [], total: 0 })),
-          fetchAuditRecommendations(data.id).catch(() => null),
-        ]);
-        const shot = await fetchHomeScreenshotObjectUrl(data.id, {
-          skipUnlessKnown: true,
-          pages: pagesRes.items,
-        });
-        const fromFindings = findingsRes
-          ? missingCodesFromFindings(findingsRes.items)
-          : [];
-        const fromPreview = missingCodesFromFindings(
-          data.findings_preview ?? [],
-        );
-        setMissingCodes(
-          fromFindings.length > 0 ? fromFindings : fromPreview,
-        );
-        setScreenshotUrl((prev) => {
-          if (prev) URL.revokeObjectURL(prev);
-          return shot;
-        });
-        setRecommendations(tips);
+        setMissingCodes(missingCodesFromFindings(data.findings_preview ?? []));
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Audit not found");
@@ -160,6 +138,56 @@ export default function AuditOverviewClient() {
       setLoading(false);
     }
   }, [auditId, router]);
+
+  useEffect(() => {
+    if (!audit || audit.status !== "completed") return;
+
+    let cancelled = false;
+
+    void (async () => {
+      try {
+        const [findingsRes, pagesRes, tips] = await Promise.all([
+          fetchAuditFindings(audit.id).catch(() => null),
+          fetchAuditPages(audit.id).catch(() => ({ items: [], total: 0 })),
+          fetchAuditRecommendations(audit.id).catch(() => null),
+        ]);
+
+        if (cancelled) return;
+
+        const shot = await fetchHomeScreenshotObjectUrl(audit.id, {
+          skipUnlessKnown: true,
+          pages: pagesRes.items,
+        });
+
+        if (cancelled) {
+          if (shot) URL.revokeObjectURL(shot);
+          return;
+        }
+
+        const fromFindings = findingsRes
+          ? missingCodesFromFindings(findingsRes.items)
+          : [];
+        const fromPreview = missingCodesFromFindings(audit.findings_preview ?? []);
+        if (fromFindings.length > 0) {
+          setMissingCodes(fromFindings);
+        } else if (fromPreview.length > 0) {
+          setMissingCodes(fromPreview);
+        }
+
+        setScreenshotUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return shot;
+        });
+        setRecommendations(tips);
+      } catch {
+        /* extras are optional; overview already rendered */
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [audit?.id, audit?.status]);
 
   useEffect(() => {
     void load();

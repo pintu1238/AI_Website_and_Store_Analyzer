@@ -129,12 +129,25 @@ export default function AuditProgressClient() {
   }, [audit?.id, audit?.status, audit?.progress]);
 
   useEffect(() => {
+    if (!audit) return;
+    const target = auditDetailPath(audit.id);
+    const almostDone =
+      audit.status === "completed" ||
+      audit.progress >= 92 ||
+      audit.progress_stage === "finalizing" ||
+      audit.progress_stage === "done";
+    if (almostDone) router.prefetch(target);
+  }, [audit, router]);
+
+  useEffect(() => {
     if (!audit || audit.status !== "completed" || redirectedRef.current) return;
     redirectedRef.current = true;
-    const timer = window.setTimeout(() => {
-      router.push(auditDetailPath(audit.id));
-    }, 1600);
-    return () => window.clearTimeout(timer);
+    const target = auditDetailPath(audit.id);
+    void fetchAuditById(audit.id);
+    const frame = window.requestAnimationFrame(() => {
+      router.replace(target);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [audit, router]);
 
   async function onRetry() {

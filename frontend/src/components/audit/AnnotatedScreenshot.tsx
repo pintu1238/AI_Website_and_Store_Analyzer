@@ -107,7 +107,7 @@ export function AnnotatedScreenshot({
         ) : null}
       </div>
 
-      <div className="relative mx-auto aspect-[16/10] w-full max-w-4xl bg-[#f4f5f3]">
+      <div className="relative mx-auto hidden aspect-[16/10] w-full max-w-4xl bg-[#f4f5f3] md:block">
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

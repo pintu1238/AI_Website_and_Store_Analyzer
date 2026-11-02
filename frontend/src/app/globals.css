@@ -605,7 +605,7 @@ select:disabled,
 }
 
 .app-hero-stat {
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   border: 1px solid rgba(255, 255, 255, 0.09);
   background: rgba(255, 255, 255, 0.05);
   padding: 0.85rem 1rem;

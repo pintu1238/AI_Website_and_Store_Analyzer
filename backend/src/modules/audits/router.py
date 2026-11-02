@@ -169,7 +169,7 @@ def get_audit_page_detail(
     return AuditPageDetail.model_validate(page)
 
 
-@router.get("/audits/{audit_id}/home-screenshot")
+@router.get("/audits/{audit_id}/home-screenshot", response_model=None)
 def get_audit_home_screenshot(
     audit_id: UUID,
     db: Session = Depends(get_db),

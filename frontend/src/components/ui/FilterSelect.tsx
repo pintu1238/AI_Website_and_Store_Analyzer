@@ -22,7 +22,8 @@ type FilterSelectProps<T extends string> = {
   align?: "left" | "right";
 };
 
-let activeFilterClose: (() => void) | null = null;
+let openFilterId: string | null = null;
+let openFilterDismiss: (() => void) | null = null;
 
 export function FilterSelect<T extends string>({
   value,
@@ -32,11 +33,13 @@ export function FilterSelect<T extends string>({
   className,
   align = "right",
 }: FilterSelectProps<T>) {
+  const instanceId = useId();
   const [open, setOpen] = useState(false);
   const [menuReady, setMenuReady] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const justOpenedRef = useRef(false);
   const listId = useId();
   const [panelStyle, setPanelStyle] = useState<{
     top: number;
@@ -45,16 +48,16 @@ export function FilterSelect<T extends string>({
     transformOrigin: string;
   } | null>(null);
   const selected = options.find((o) => o.value === value);
-  const closeRef = useRef(() => {
-    setOpen(false);
-  });
 
-  closeRef.current = () => {
+  const dismiss = useCallback(() => {
     setOpen(false);
     setMenuReady(false);
     setPanelStyle(null);
-    if (activeFilterClose === closeRef.current) activeFilterClose = null;
-  };
+    if (openFilterId === instanceId) {
+      openFilterId = null;
+      openFilterDismiss = null;
+    }
+  }, [instanceId]);
 
   const updatePanelPosition = useCallback(() => {
     const trigger = triggerRef.current;
@@ -83,14 +86,11 @@ export function FilterSelect<T extends string>({
     });
   }, [align, options.length]);
 
-  function dismiss() {
-    closeRef.current();
-  }
-
   useEffect(() => {
     if (!open) return;
 
     const onDocPointer = (event: PointerEvent) => {
+      if (justOpenedRef.current) return;
       const target = event.target as Node;
       const root = rootRef.current;
       const panel = panelRef.current;
@@ -102,18 +102,14 @@ export function FilterSelect<T extends string>({
       if (event.key === "Escape") dismiss();
     };
 
-    const timer = window.setTimeout(() => {
-      document.addEventListener("pointerdown", onDocPointer);
-    }, 0);
-
+    document.addEventListener("pointerdown", onDocPointer, true);
     document.addEventListener("keydown", onEsc);
 
     return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("pointerdown", onDocPointer);
+      document.removeEventListener("pointerdown", onDocPointer, true);
       document.removeEventListener("keydown", onEsc);
     };
-  }, [open]);
+  }, [open, dismiss]);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -121,6 +117,7 @@ export function FilterSelect<T extends string>({
     const frame = window.requestAnimationFrame(() => {
       updatePanelPosition();
       setMenuReady(true);
+      justOpenedRef.current = false;
     });
 
     const onViewportChange = () => updatePanelPosition();
@@ -134,19 +131,32 @@ export function FilterSelect<T extends string>({
     };
   }, [open, updatePanelPosition, options.length, value]);
 
+  useEffect(() => {
+    return () => {
+      if (openFilterId === instanceId) {
+        openFilterId = null;
+        openFilterDismiss = null;
+      }
+    };
+  }, [instanceId]);
+
   function handleTriggerClick(event: React.MouseEvent) {
     event.stopPropagation();
-    setOpen((wasOpen) => {
-      if (wasOpen) {
-        if (activeFilterClose === closeRef.current) activeFilterClose = null;
-        return false;
-      }
-      if (activeFilterClose && activeFilterClose !== closeRef.current) {
-        activeFilterClose();
-      }
-      activeFilterClose = closeRef.current;
-      return true;
-    });
+    event.preventDefault();
+
+    if (open) {
+      dismiss();
+      return;
+    }
+
+    if (openFilterDismiss && openFilterId !== instanceId) {
+      openFilterDismiss();
+    }
+
+    justOpenedRef.current = true;
+    openFilterId = instanceId;
+    openFilterDismiss = dismiss;
+    setOpen(true);
   }
 
   return (
@@ -160,7 +170,7 @@ export function FilterSelect<T extends string>({
         aria-controls={open ? listId : undefined}
         onClick={handleTriggerClick}
         className={cn(
-          "inline-flex h-11 w-full min-w-[10.5rem] cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#e5e7eb] bg-white pl-3.5 pr-2.5 text-sm font-medium text-[#111111]",
+          "inline-flex h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#e5e7eb] bg-white pl-3.5 pr-2.5 text-sm font-medium text-[#111111] sm:min-w-[10.5rem]",
           "transition-[border-color,box-shadow,background-color] duration-200 ease-out",
           "hover:border-[#111111]/12 hover:bg-[#fafaf9]",
           open &&

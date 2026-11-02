@@ -24,7 +24,6 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { FilterSelect } from "@/components/ui/FilterSelect";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
@@ -155,32 +154,38 @@ export default function HistoryPageClient() {
   return (
     <AppShell title="History" description="Previous audit runs and scores">
       <div className="history-motion contents">
-      <section className="app-hero-dark dash-in px-6 py-8 sm:px-10 sm:py-10" data-motion-manual>
-        <div className="app-hero-dark__orb -right-10 bottom-0 h-44 w-44 bg-white/10" aria-hidden />
-        <div className="relative flex flex-wrap items-start justify-between gap-4">
-          <div className="flex max-w-2xl flex-wrap items-start gap-4">
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
-              <History className="h-7 w-7" {...lucideDefaults} />
+      <section
+        className="app-hero-dark dash-in px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-10"
+        data-motion-manual
+      >
+        <div className="app-hero-dark__orb -left-12 top-0 h-40 w-40 bg-[#c4f542]/16 sm:h-52 sm:w-52" aria-hidden />
+        <div className="app-hero-dark__orb -right-10 bottom-0 h-36 w-36 bg-white/10 sm:h-44 sm:w-44" aria-hidden />
+        <div className="relative">
+          <div className="flex items-start gap-3 sm:gap-4">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:h-14 sm:w-14 sm:rounded-2xl">
+              <History className="h-6 w-6 sm:h-7 sm:w-7" {...lucideDefaults} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8d4b8]">
-                <Sparkles className="h-3.5 w-3.5 text-[#c4f542]" {...lucideDefaults} />
+              <p className="inline-flex max-w-full flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c8d4b8] sm:text-[11px] sm:tracking-[0.2em]">
+                <Sparkles className="h-3 w-3 shrink-0 text-[#c4f542] sm:h-3.5 sm:w-3.5" {...lucideDefaults} />
                 {toHeadingCase("Audit log")}
               </p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-[2.35rem] sm:leading-[1.08]">
+              <h1 className="mt-1.5 text-[1.6rem] font-semibold leading-[1.12] tracking-tight sm:mt-2 sm:text-3xl md:text-[2.35rem] md:leading-[1.08]">
                 {toHeadingCase("Your scan history")}
               </h1>
-              <p className="mt-3 text-sm leading-6 text-[#c8d4b8] sm:text-[15px]">
-                Every storefront checklist run lives here — reopen reports, track in-progress audits,
-                or rescan after theme and merchandising updates.
-              </p>
             </div>
           </div>
-          <div className="relative flex shrink-0 flex-wrap gap-2">
+
+          <p className="relative mt-4 max-w-2xl text-[13px] leading-[1.55] text-[#c8d4b8] sm:mt-3 sm:text-sm sm:leading-6 md:text-[15px]">
+            Every storefront checklist run lives here — reopen reports, track in-progress audits, or
+            rescan after theme and merchandising updates.
+          </p>
+
+          <div className="relative mt-4 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:mt-5 md:flex md:flex-wrap md:gap-2">
             <Button
               href={ROUTES.scanner}
               size="md"
-              className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]"
+              className="h-12 w-full justify-center text-sm font-semibold sm:h-11 md:w-auto md:font-medium bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]"
             >
               {toHeadingCase("New store scan")}
             </Button>
@@ -188,13 +193,13 @@ export default function HistoryPageClient() {
               href={ROUTES.websites}
               variant="secondary"
               size="md"
-              className="border-white/20 bg-white/10 text-white hover:bg-white/15"
+              className="h-12 w-full justify-center border-white/20 bg-white/10 text-sm font-semibold text-white hover:bg-white/15 sm:h-11 md:w-auto md:font-medium"
             >
-              Saved stores
+              {toHeadingCase("Saved stores")}
             </Button>
           </div>
         </div>
-        <div className="relative mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="relative mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-3 lg:grid-cols-4">
           <HeroStat label="Total audits" value={loading ? "—" : String(stats.total)} accent />
           <HeroStat label="Completed" value={loading ? "—" : String(stats.completed)} />
           <HeroStat
@@ -215,20 +220,24 @@ export default function HistoryPageClient() {
       </section>
 
       <Reveal delay={60} variant="fade" className="mt-6 block">
-      <section className="app-lower-surface dash-in p-4 sm:p-6">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#e5e7eb] pb-4">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+      <section className="app-lower-surface dash-in p-3.5 sm:p-5 md:p-6 lg:p-6">
+        <div className="flex items-start gap-3 border-b border-[#e5e7eb] pb-3.5 sm:flex-wrap sm:items-center sm:pb-4 md:gap-2">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542] sm:h-9 sm:w-9">
             <Search className="h-4 w-4" {...lucideDefaults} />
           </span>
-          <div>
-            <h2 className="text-base font-semibold text-[#111111]">Find an audit</h2>
-            <p className="text-xs text-[#6b7280]">Search, filter, and sort your runs</p>
+          <div className="min-w-0">
+            <h2 className="text-[15px] font-semibold text-[#111111] sm:text-base">
+              {toHeadingCase("Find an audit")}
+            </h2>
+            <p className="mt-0.5 text-xs leading-snug text-[#6b7280] md:mt-0">
+              Search, filter, and sort your runs
+            </p>
           </div>
         </div>
-        <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative min-w-0 flex-1">
+        <div className="mt-4 flex flex-col gap-3 sm:mt-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative min-w-0 w-full flex-1 lg:w-auto">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280] md:left-3"
               {...lucideDefaults}
             />
             <input
@@ -236,11 +245,13 @@ export default function HistoryPageClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search domain or URL…"
-              className="h-11 w-full rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-sm text-[#111111] outline-none transition-[border-color,box-shadow] focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)]"
+              className="h-12 w-full rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-base text-[#111111] outline-none transition-[border-color,box-shadow] focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)] sm:h-11 md:h-11 md:text-sm"
             />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 lg:flex lg:w-auto lg:flex-wrap lg:gap-2">
             <FilterSelect
+              className="min-w-0 w-full lg:w-auto"
+              align="left"
               ariaLabel="Filter by status"
               value={statusFilter}
               onChange={setStatusFilter}
@@ -252,6 +263,8 @@ export default function HistoryPageClient() {
               ]}
             />
             <FilterSelect
+              className="min-w-0 w-full lg:w-auto"
+              align="left"
               ariaLabel="Sort audits"
               value={sortKey}
               onChange={setSortKey}
@@ -266,14 +279,14 @@ export default function HistoryPageClient() {
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 text-sm font-medium text-[#111111] transition-colors hover:bg-[#f4f5f3] disabled:opacity-60"
+              className="col-span-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] shadow-sm transition-colors hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/40 disabled:opacity-60 max-lg:col-span-2 lg:col-auto lg:h-11 lg:w-auto lg:font-medium lg:shadow-none lg:hover:bg-[#f4f5f3]"
             >
               <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
-              Refresh
+              {toHeadingCase("Refresh")}
             </button>
           </div>
         </div>
-        <p className="mt-3 text-xs text-[#6b7280]">
+        <p className="mt-3 text-center text-xs text-[#6b7280] md:text-left">
           {loading
             ? "Loading audits…"
             : `${filtered.length} of ${total} audit${total === 1 ? "" : "s"} shown`}
@@ -401,12 +414,19 @@ function HeroStat({
   sub?: string;
 }) {
   return (
-    <div className={cn("app-hero-stat", accent && "border-[#c4f542]/40 bg-[#c4f542]/10")}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">
+    <div
+      className={cn(
+        "app-hero-stat min-w-0 px-3 py-3 sm:px-4 sm:py-[0.85rem]",
+        accent && "border-[#c4f542]/40 bg-[#c4f542]/10",
+      )}
+    >
+      <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#9ca3af] sm:text-[10px] sm:tracking-[0.14em]">
         {toHeadingCase(label)}
       </p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
-      {sub ? <p className="mt-1 text-[11px] text-[#c8d4b8]">{sub}</p> : null}
+      <p className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight sm:mt-1 sm:text-2xl">
+        {value}
+      </p>
+      {sub ? <p className="mt-1 text-[10px] leading-snug text-[#c8d4b8] sm:text-[11px]">{sub}</p> : null}
     </div>
   );
 }
@@ -426,96 +446,111 @@ function AuditCard({
     : ROUTES.scanner;
   const storeHref = audit.website_id ? websiteDetailPath(audit.website_id) : ROUTES.websites;
   const duration = auditDuration(audit);
-  const scores = audit.category_scores;
+  const isActive = ACTIVE.has(audit.status);
+  const showScore = audit.status === "completed" && typeof audit.overall_score === "number";
+
+  const metaParts = [
+    formatWhen(audit.created_at),
+    duration,
+    typeof audit.pages_count === "number" ? `${audit.pages_count} pages` : null,
+    !isActive && audit.overall_score == null ? `${audit.progress}%` : null,
+  ].filter(Boolean);
 
   return (
     <li
       className={cn(
-        "dash-card overflow-hidden rounded-2xl border bg-white p-4 sm:p-5",
+        "dash-card overflow-hidden rounded-2xl border bg-white p-3.5 shadow-sm sm:p-4 lg:p-5",
         variant === "active"
-          ? "border-[#c4f542]/50 bg-gradient-to-r from-[#eef6c4]/50 to-white"
+          ? "border-[#c4f542]/45 bg-gradient-to-br from-[#eef6c4]/70 via-[#fafdf3] to-white"
           : "border-[#e5e7eb]",
       )}
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="text-base font-semibold text-[#111111]">{domain}</p>
-            <StatusBadge status={audit.status} />
-          </div>
-          <p className="mt-1 truncate text-sm text-[#6b7280]">{url}</p>
-          <p className="mt-2 text-xs text-[#6b7280]">
-            {formatWhen(audit.created_at)}
-            {duration ? ` · ${duration}` : null}
-            {typeof audit.pages_count === "number" ? ` · ${audit.pages_count} pages` : null}
-            {!ACTIVE.has(audit.status) && audit.overall_score == null
-              ? ` · ${audit.progress}%`
-              : null}
-          </p>
-          {audit.status === "failed" && audit.error_message ? (
-            <p className="mt-2 line-clamp-2 text-xs text-red-700">{audit.error_message}</p>
-          ) : null}
-          {scores && audit.status === "completed" ? (
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {AUDIT_CATEGORY_PREVIEWS.map((cat) => {
-                const val = scores[cat.key];
-                if (typeof val !== "number") return null;
-                return (
-                  <div key={cat.key}>
-                    <div className="mb-0.5 flex justify-between text-[11px]">
-                      <span className="text-[#6b7280]">{cat.label}</span>
-                      <span className="font-medium tabular-nums text-[#111111]">{Math.round(val)}</span>
-                    </div>
-                    <div className="h-1 overflow-hidden rounded-full bg-[#eef6c4]">
-                      <div
-                        className="h-full rounded-full bg-[#c4f542] transition-[width] duration-500"
-                        style={{ width: `${Math.min(val, 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="max-w-full truncate text-[15px] font-semibold leading-snug text-[#111111] sm:text-base">
+                  {domain}
+                </p>
+                <StatusBadge status={audit.status} />
+              </div>
             </div>
+            {isActive ? (
+              <div className="shrink-0 rounded-xl border border-[#c4f542]/35 bg-white/80 px-3 py-2 text-center shadow-sm lg:hidden">
+                <p className="text-xl font-semibold tabular-nums text-[#111111]">{audit.progress}%</p>
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280]">
+                  {toHeadingCase("Progress")}
+                </p>
+              </div>
+            ) : null}
+            {showScore ? (
+              <div className="shrink-0 rounded-xl border border-[#c4f542]/40 bg-[#eef6c4]/70 px-3 py-2 text-center shadow-sm lg:hidden">
+                <p className="text-xl font-semibold tabular-nums text-[#111111]">
+                  {Math.round(audit.overall_score!)}
+                </p>
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280]">
+                  {toHeadingCase("Score")}
+                </p>
+              </div>
+            ) : null}
+          </div>
+
+          {url ? (
+            <p className="truncate text-[13px] text-[#6b7280] sm:text-sm">{url}</p>
+          ) : null}
+
+          <p className="text-xs leading-relaxed text-[#6b7280]">{metaParts.join(" · ")}</p>
+
+          {audit.status === "failed" && audit.error_message ? (
+            <p className="rounded-lg border border-red-100 bg-red-50/80 px-2.5 py-2 text-xs leading-relaxed text-red-700">
+              {audit.error_message}
+            </p>
           ) : null}
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-col lg:items-end">
-          {audit.status === "completed" && typeof audit.overall_score === "number" ? (
-            <ScoreRing
-              size="sm"
-              label="Score"
-              value={audit.overall_score}
-              max={100}
-              caption="Checklist"
-            />
-          ) : ACTIVE.has(audit.status) ? (
-            <div className="text-right">
+        <div className="flex w-full flex-col gap-3 lg:w-auto lg:shrink-0 lg:items-end">
+          {showScore ? (
+            <div className="hidden lg:block">
+              <ScoreRing
+                size="sm"
+                label="Score"
+                value={audit.overall_score}
+                max={100}
+                caption="Checklist"
+              />
+            </div>
+          ) : null}
+          {isActive ? (
+            <div className="hidden text-right lg:block">
               <p className="text-3xl font-semibold tabular-nums text-[#111111]">{audit.progress}%</p>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280]">Progress</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280]">
+                {toHeadingCase("Progress")}
+              </p>
             </div>
           ) : null}
 
-          <div className="flex flex-wrap gap-2 lg:justify-end">
+          <div className="grid w-full grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:justify-end">
             <Link
               href={href}
-              className="inline-flex items-center gap-1 rounded-lg bg-[#111111] px-3 py-1.5 text-xs font-semibold text-[#f4f5f3] transition-opacity hover:opacity-90"
+              className="col-span-2 inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-xl bg-[#111111] px-3 py-2 text-xs font-semibold text-[#f4f5f3] shadow-sm transition-opacity hover:opacity-90 sm:min-h-[2.5rem] lg:col-span-1 lg:inline-flex lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
               {openLabel(audit.status)}
-              <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
             </Link>
             <Link
               href={rescanHref}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#e5e7eb] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20"
+              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
-              <RotateCw className="h-3.5 w-3.5" {...lucideDefaults} />
-              Rescan
+              <RotateCw className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              {toHeadingCase("Rescan")}
             </Link>
             <Link
               href={storeHref}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#e5e7eb] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20"
+              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
-              <Store className="h-3.5 w-3.5" {...lucideDefaults} />
-              Store
+              <Store className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              {toHeadingCase("Store")}
             </Link>
           </div>
         </div>

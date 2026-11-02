@@ -77,7 +77,7 @@ export function ScannerRecentActivity({
         className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#c4f542]/30 blur-3xl"
         aria-hidden
       />
-      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#c4f542]/20 bg-white/50 px-5 py-4 backdrop-blur-sm sm:px-6">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#c4f542]/20 bg-white/50 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-4 md:px-6">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#111111] text-[#c4f542]">
             <History className="h-4 w-4" {...lucideDefaults} />
@@ -94,7 +94,7 @@ export function ScannerRecentActivity({
         </Link>
       </div>
 
-      <div className="relative flex min-h-0 flex-1 flex-col p-5 sm:p-6">
+      <div className="relative flex min-h-0 flex-1 flex-col p-4 sm:p-5 md:p-6">
         {authLoading || loading ? (
           <div
             className="flex min-h-0 flex-1 flex-col gap-2.5"
@@ -104,7 +104,7 @@ export function ScannerRecentActivity({
             {Array.from({ length: RECENT_AUDIT_LIMIT }, (_, i) => i + 1).map((row) => (
               <div
                 key={row}
-                className="h-14 shrink-0 animate-pulse rounded-xl border border-[#e5e7eb] bg-white/80"
+                className="h-[4.75rem] shrink-0 animate-pulse rounded-2xl border border-[#e5e7eb] bg-white/80 sm:h-14 sm:rounded-xl"
               />
             ))}
           </div>
@@ -147,7 +147,7 @@ export function ScannerRecentActivity({
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
                   {toHeadingCase("Latest audits")}
                 </p>
-                <ul className="mt-3 flex flex-col gap-2">
+                <ul className="mt-3 flex flex-col gap-2.5 sm:gap-2">
                   {audits.map((audit) => {
                     const domain = audit.website?.domain ?? "Unknown store";
                     const href = auditOpenPath(audit);
@@ -157,33 +157,37 @@ export function ScannerRecentActivity({
                     return (
                       <li
                         key={audit.id}
-                        className="group flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e5e7eb] bg-white/85 px-4 py-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#c4f542]/45 hover:shadow-[0_8px_20px_rgba(17,17,17,0.06)] sm:py-4"
+                        className="group shrink-0 rounded-2xl border border-[#e5e7eb] bg-white/90 p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#c4f542]/45 hover:shadow-[0_8px_20px_rgba(17,17,17,0.06)] sm:rounded-xl sm:p-0 sm:px-4 sm:py-3.5 md:py-4"
                       >
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-[#111111]">{domain}</p>
-                          <div className="mt-1 flex flex-wrap items-center gap-2">
-                            <StatusBadge status={audit.status} />
-                            {typeof audit.overall_score === "number" && (
-                              <span className="text-[12px] text-[#6b7280]">
-                                Score {Math.round(audit.overall_score)}
-                              </span>
-                            )}
+                        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-[15px] font-semibold leading-snug text-[#111111] sm:text-sm">
+                              {domain}
+                            </p>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-2 sm:mt-1">
+                              <StatusBadge status={audit.status} />
+                              {typeof audit.overall_score === "number" ? (
+                                <span className="rounded-full bg-[#f4f5f3] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[#505b3b] sm:bg-transparent sm:px-0 sm:text-[12px] sm:text-[#6b7280]">
+                                  Score {Math.round(audit.overall_score)}
+                                </span>
+                              ) : null}
+                            </div>
                           </div>
-                        </div>
-                        <div className="flex shrink-0 gap-2">
-                          <Link
-                            href={href}
-                            className="rounded-lg border border-[#e5e7eb] bg-[#f4f5f3] px-2.5 py-1 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/15 hover:bg-white"
-                          >
-                            Open
-                          </Link>
-                          <Link
-                            href={rescanUrl}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#c4f542] px-2.5 py-1 text-xs font-semibold text-[#111111] shadow-sm transition-opacity hover:opacity-90"
-                          >
-                            <RotateCw className="h-3 w-3" {...lucideDefaults} />
-                            Rescan
-                          </Link>
+                          <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                            <Link
+                              href={href}
+                              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-xl border border-[#e5e7eb] bg-[#f4f5f3] px-3 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/15 hover:bg-white sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1"
+                            >
+                              {toHeadingCase("Open")}
+                            </Link>
+                            <Link
+                              href={rescanUrl}
+                              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-xl bg-[#c4f542] px-3 text-xs font-semibold text-[#111111] shadow-sm transition-opacity hover:opacity-90 sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1"
+                            >
+                              <RotateCw className="h-3.5 w-3.5 sm:h-3 sm:w-3" {...lucideDefaults} />
+                              {toHeadingCase("Rescan")}
+                            </Link>
+                          </div>
                         </div>
                       </li>
                     );
@@ -213,7 +217,7 @@ export function ScannerRecentActivity({
                     <li key={site.id} className="min-w-0">
                       <Link
                         href={`${ROUTES.scanner}?url=${encodeURIComponent(site.url)}`}
-                        className="flex min-h-[2.75rem] items-center rounded-xl border border-[#e5e7eb] bg-white/90 px-3 py-2 text-xs font-medium text-[#111111] transition-all hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/60"
+                        className="flex min-h-[2.85rem] items-center rounded-xl border border-[#e5e7eb] bg-white/90 px-3.5 py-2.5 text-[13px] font-medium text-[#111111] transition-all hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/60 sm:min-h-[2.75rem] sm:px-3 sm:py-2 sm:text-xs"
                       >
                         <span className="truncate">{site.display_name ?? site.domain}</span>
                       </Link>

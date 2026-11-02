@@ -37,7 +37,9 @@ export function BrandLogo({
       className={cn(
         "inline-flex shrink-0 items-center transition-opacity hover:opacity-[0.92]",
         variant === "full" && resolved === "footer" && "max-w-[min(100%,22rem)]",
-        variant === "full" && resolved === "header" && "max-w-[min(100%,19rem)]",
+        variant === "full" &&
+          resolved === "header" &&
+          "max-w-[min(100%,calc(100vw-4.5rem))] sm:max-w-[min(100%,19rem)]",
       )}
     >
       <span className={cn("flex items-center", sizeClass)}>

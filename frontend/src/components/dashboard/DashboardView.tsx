@@ -186,7 +186,7 @@ export function DashboardView() {
               <HeroScanForm compact />
             </div>
           </div>
-          <div className="flex w-full justify-center pt-4 lg:justify-end lg:pt-0">
+          <div className="hidden w-full justify-center pt-4 md:flex lg:justify-end lg:pt-0">
             <DashboardHeroSnapshot
               ready={ready}
               latest={latest}
