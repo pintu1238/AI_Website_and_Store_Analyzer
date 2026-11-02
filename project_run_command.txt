@@ -20,3 +20,4 @@ cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
 cd C:\Users\pintu\Desktop\AI-website-analyzer\frontend
 npm run dev
 → http://localhost:3000
+
