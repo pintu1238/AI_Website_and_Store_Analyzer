@@ -107,8 +107,13 @@ export default function ScannerPageClient() {
       <div className="mt-8 space-y-8">
         <ScannerHowItWorks className="dash-in dash-d1" />
 
-        <div className="app-scanner-workspace dash-in dash-d2 overflow-hidden py-4 sm:py-5 lg:py-6">
-          <div className="grid gap-5 px-4 sm:px-5 lg:px-6 lg:grid-cols-[1.32fr_0.68fr] lg:items-stretch">
+        <div
+          className={cn(
+            scannerTheme.shell,
+            "dash-in dash-d2 overflow-hidden py-5 sm:py-6 lg:py-7",
+          )}
+        >
+          <div className="grid gap-5 px-5 sm:px-6 lg:px-8 lg:grid-cols-[1.32fr_0.68fr] lg:items-stretch">
             <div className="flex min-h-0 flex-col gap-5">
               <Suspense
                 fallback={

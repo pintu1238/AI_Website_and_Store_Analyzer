@@ -121,7 +121,7 @@ export function ScannerPanel({
         </div>
       )}
 
-      <div className={cn("mx-5 mb-4 mt-2 px-5 py-4 sm:mx-6", scannerTheme.noteBox)}>
+      <div className={cn("mx-6 mb-4 mt-2 px-4 py-4 sm:mx-7 sm:px-5", scannerTheme.noteBox)}>
         <div className="flex items-start gap-2.5">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#637a1c]" {...lucideDefaults} />
           <div>
