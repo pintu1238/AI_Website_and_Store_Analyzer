@@ -38,7 +38,7 @@ export function ScannerHowItWorks({
       className={cn(
         embedded
           ? "border-b border-[#e5e7eb] bg-[#fafaf9] px-5 py-6 sm:px-8 sm:py-8"
-          : cn(scannerTheme.shell, "overflow-hidden px-5 py-6 sm:px-8 sm:py-8"),
+          : cn(scannerTheme.outlineSection, "overflow-hidden px-5 py-6 sm:px-8 sm:py-8"),
         className,
       )}
       aria-labelledby="scanner-how-heading"
@@ -53,8 +53,8 @@ export function ScannerHowItWorks({
             key={step}
             className={cn(
               "group relative p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5",
-              scannerTheme.inset,
-              "hover:border-[#c4f542]/45 hover:bg-white hover:shadow-[0_16px_32px_rgba(17,17,17,0.06)]",
+              scannerTheme.outlineInset,
+              "hover:border-[#c4f542]/65 hover:shadow-[0_16px_32px_rgba(17,17,17,0.06)]",
             )}
           >
             {index < steps.length - 1 && (

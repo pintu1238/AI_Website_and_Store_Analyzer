@@ -68,14 +68,16 @@ export function ScannerRecentActivity({
 
   return (
     <section
-      className={cn(scannerTheme.shell, "flex h-full min-h-[inherit] w-full flex-1 flex-col", className)}
+      className={cn(
+        scannerTheme.outlineSection,
+        "flex h-full min-h-[inherit] w-full flex-1 flex-col",
+        className,
+      )}
       aria-labelledby="scanner-recent-heading"
     >
-      <div className={scannerTheme.glowOrb} aria-hidden />
       <div
         className={cn(
-          "relative flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4 md:px-6",
-          scannerTheme.headerBar,
+          "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#c4f542]/35 bg-white px-4 py-3 sm:px-5 sm:py-4 md:px-6",
         )}
       >
         <div className="flex items-center gap-2">

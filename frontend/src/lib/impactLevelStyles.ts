@@ -25,13 +25,15 @@ export function impactBadgeClass(level: string, surface: "plain" | "tinted") {
 
 export function impactRowSurface(level: string) {
   const key = normalizeImpact(level);
-  if (key === "high")
-    return "border border-red-300/90 bg-gradient-to-br from-red-50 via-[#fff5f5] to-white";
-  if (key === "medium")
-    return "border border-amber-300/90 bg-gradient-to-br from-amber-50 via-[#fffbeb] to-white";
-  if (key === "low")
-    return "border border-lime-400/50 bg-gradient-to-br from-lime-50 via-[#f7fee7] to-white";
+  if (key === "high") return "border border-red-300/90 bg-white";
+  if (key === "medium") return "border border-amber-400/90 bg-white";
+  if (key === "low") return "border border-lime-500/55 bg-white";
   return "border border-[#e5e7eb] bg-white";
+}
+
+/** Recommendations accordion — lime outline (brand), not severity tint. */
+export function recommendationRowSurface() {
+  return "border border-[#9dcc2e]/85 bg-white ring-1 ring-[#c4f542]/25";
 }
 
 export function impactBadgeLabel(level: string) {

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 function HeroStat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className={cn("min-w-0", scannerTheme.stat, accent && scannerTheme.statAccent)}>
+    <div className={cn("min-w-0", scannerTheme.outlineStat, accent && scannerTheme.outlineStatAccent)}>
       <p className={cn("text-[9px] sm:text-[10px]", scannerTheme.eyebrow)}>{label}</p>
       <p className={cn("mt-0.5 text-xl tabular-nums tracking-tight sm:mt-1 sm:text-2xl", scannerTheme.title)}>
         {value}
@@ -35,14 +35,9 @@ export default function ScannerPageClient() {
       description="Submit a public Shopify store URL for a conversion checklist audit"
     >
       <section
-        className={cn(
-          scannerTheme.shell,
-          "dash-in px-5 py-6 sm:px-6 sm:py-8 md:py-10",
-        )}
+        className={cn(scannerTheme.outlineSection, "dash-in px-5 py-6 sm:px-6 sm:py-8 md:py-10")}
         data-motion-manual
       >
-        <div className={cn(scannerTheme.glowOrbLeft, "sm:h-52 sm:w-52")} aria-hidden />
-        <div className={cn(scannerTheme.glowOrb, "-right-10 bottom-0 top-auto h-36 w-36 sm:h-44 sm:w-44")} aria-hidden />
         <div className="relative grid items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_auto] lg:gap-10">
           <div className="min-w-0">
             <div className="flex items-start gap-3 sm:gap-4">
@@ -84,7 +79,7 @@ export default function ScannerPageClient() {
                 "Saved to History",
               ].map((chip) => (
                 <li key={chip}>
-                  <span className={cn("flex w-full sm:inline-flex sm:w-auto", scannerTheme.chip)}>
+                  <span className={cn("flex w-full sm:inline-flex sm:w-auto", scannerTheme.outlineChip)}>
                     {toHeadingCase(chip)}
                   </span>
                 </li>
@@ -109,7 +104,7 @@ export default function ScannerPageClient() {
 
         <div
           className={cn(
-            scannerTheme.shell,
+            scannerTheme.outlineSection,
             "dash-in dash-d2 overflow-hidden py-5 sm:py-6 lg:py-7",
           )}
         >

@@ -24,8 +24,6 @@ import { ChecklistGroupMatrixCard } from "@/components/scanner/ChecklistGroupMat
 import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 
-const sectionSurface = cn(scannerTheme.shell, "px-5 py-8 sm:px-8 sm:py-10");
-
 const reportDeliverables = [
   {
     title: "Overall checklist score",
@@ -116,7 +114,12 @@ const GROUP_ORDER: ChecklistGroup[] = ["urgency", "trust", "pdp", "cart"];
 export function ScannerPageLowerSections() {
   return (
     <div className="mt-8 space-y-8 pb-4">
-      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-report-heading">
+      <section
+        className={cn(
+          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+        )}
+        aria-labelledby="scanner-report-heading"
+      >
         <p className={scannerTheme.eyebrow}>{toHeadingCase("Deliverables")}</p>
         <h2
           id="scanner-report-heading"
@@ -135,7 +138,12 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-full-checklist-heading">
+      <section
+        className={cn(
+          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+        )}
+        aria-labelledby="scanner-full-checklist-heading"
+      >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className={scannerTheme.eyebrow}>{toHeadingCase("Full matrix")}</p>
@@ -162,7 +170,12 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-vs-tools-heading">
+      <section
+        className={cn(
+          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+        )}
+        aria-labelledby="scanner-vs-tools-heading"
+      >
         <p className={scannerTheme.eyebrow}>Compare</p>
         <h2 id="scanner-vs-tools-heading" className={cn("mt-1 text-2xl", scannerTheme.title)}>
           {toHeadingCase("Store scanner vs single-page tools")}
@@ -171,10 +184,10 @@ export function ScannerPageLowerSections() {
           Use the scanner for holistic Shopify conversion readiness. Use marketing tools when you only
           need one URL diagnosed for search, speed, accessibility, or UX.
         </p>
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 overflow-x-auto rounded-xl border border-[#c4f542]/40 bg-white">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
             <thead>
-              <tr className={cn("border-b border-[#c4f542]/20", scannerTheme.headerBar)}>
+              <tr className="border-b border-[#c4f542]/35 bg-white">
                 <th className={cn("px-4 py-3", scannerTheme.title)}>{toHeadingCase("Capability")}</th>
                 <th className={cn("px-4 py-3", scannerTheme.title)}>{toHeadingCase("Store scanner")}</th>
                 <th className={cn("px-4 py-3", scannerTheme.title)}>{toHeadingCase("Marketing tools")}</th>
@@ -188,7 +201,7 @@ export function ScannerPageLowerSections() {
                 ["Output", "Weighted score + category reports", "Module score + issues"],
                 ["Workspace", "History & saved stores", "Same account, separate runs"],
               ].map(([cap, scanner, tools]) => (
-                <tr key={cap} className="border-b border-[#e5e7eb] last:border-0">
+                <tr key={cap} className="border-b border-[#e5e7eb] bg-white last:border-0">
                   <td className={cn("px-4 py-3 font-medium", scannerTheme.title)}>{toHeadingCase(cap)}</td>
                   <td className="px-4 py-3">{scanner}</td>
                   <td className="px-4 py-3">{tools}</td>
@@ -199,7 +212,12 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-rescan-heading">
+      <section
+        className={cn(
+          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+        )}
+        aria-labelledby="scanner-rescan-heading"
+      >
         <div className="flex items-start gap-3">
           <span className={cn("h-11 w-11 shrink-0", scannerTheme.iconBadge)}>
             <CalendarClock className="h-5 w-5" {...lucideDefaults} />
@@ -217,10 +235,7 @@ export function ScannerPageLowerSections() {
           {rescanMoments.map((item) => (
             <div
               key={item.title}
-              className={cn(
-                "px-4 py-4 transition-colors hover:border-[#c4f542]/45 hover:bg-white",
-                scannerTheme.inset,
-              )}
+              className="rounded-xl border border-[#c4f542]/40 bg-white px-4 py-4 transition-colors hover:border-[#c4f542]/65"
             >
               <h3 className={cn("text-sm", scannerTheme.title)}>{toHeadingCase(item.title)}</h3>
               <p className={cn("mt-2 text-sm leading-6", scannerTheme.body)}>{item.body}</p>
@@ -229,7 +244,12 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-faq-heading">
+      <section
+        className={cn(
+          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+        )}
+        aria-labelledby="scanner-faq-heading"
+      >
         <div className="mb-6 max-w-2xl">
           <p className={scannerTheme.eyebrow}>Support</p>
           <h2 id="scanner-faq-heading" className={cn("mt-1 text-2xl", scannerTheme.title)}>
@@ -239,11 +259,13 @@ export function ScannerPageLowerSections() {
             Common questions about URLs, timing, and how this differs from the tools directory.
           </p>
         </div>
-        <FaqAccordion items={scannerFaqs} id="scanner-faq" />
+        <FaqAccordion items={scannerFaqs} id="scanner-faq" className="border-[#c4f542]/40" />
       </section>
 
       <section
-        className={cn(scannerTheme.shell, scannerTheme.statAccent, "dash-in px-6 py-8 sm:px-10 sm:py-9")}
+        className={cn(
+          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-6 py-8 shadow-sm sm:px-10 sm:py-9",
+        )}
       >
         <h2 className={cn("text-lg", scannerTheme.title)}>
           {toHeadingCase("Keep momentum after the first scan")}
@@ -280,9 +302,8 @@ function ReportCard({
   return (
     <article
       className={cn(
-        "group p-5 transition-[transform,box-shadow,border-color] duration-300",
-        scannerTheme.inset,
-        "hover:-translate-y-0.5 hover:border-[#c4f542]/50 hover:bg-white hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
+        "group rounded-xl border border-[#c4f542]/40 bg-white p-5 transition-[transform,box-shadow,border-color] duration-300",
+        "hover:-translate-y-0.5 hover:border-[#c4f542]/65 hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
       )}
     >
       <span

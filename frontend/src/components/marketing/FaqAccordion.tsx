@@ -1,17 +1,29 @@
 import { ChevronDown } from "lucide-react";
 
 import { toHeadingCase } from "@/lib/headingCase";
+import { cn } from "@/lib/utils";
 
 type FaqItem = {
   question: string;
   answer: string;
 };
 
-export function FaqAccordion({ items, id }: { items: FaqItem[]; id?: string }) {
+export function FaqAccordion({
+  items,
+  id,
+  className,
+}: {
+  items: FaqItem[];
+  id?: string;
+  className?: string;
+}) {
   return (
     <div
       id={id}
-      className="divide-y divide-[#e5e7eb] overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white"
+      className={cn(
+        "divide-y divide-[#e5e7eb] overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white",
+        className,
+      )}
     >
       {items.map((item) => (
         <details key={item.question} className="faq-details group px-5 py-4">

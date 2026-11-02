@@ -668,9 +668,9 @@ select:disabled,
 .app-scanner-inner {
   overflow: hidden;
   border-radius: 1.25rem;
-  border: 1px solid rgba(196, 245, 66, 0.25);
-  background: linear-gradient(165deg, #ffffff 0%, #f8faf3 55%, #eef6c4 120%);
-  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.05);
+  border: 1px solid rgba(196, 245, 66, 0.55);
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(17, 17, 17, 0.04);
 }
 
 .app-scanner-aside {

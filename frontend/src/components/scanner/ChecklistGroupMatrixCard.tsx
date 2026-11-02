@@ -26,13 +26,13 @@ export function ChecklistGroupMatrixCard({
               {meta?.description}
             </p>
           </div>
-          <span className={cn("inline-flex shrink-0 tabular-nums", scannerTheme.chip, "text-[11px] font-bold")}>
+          <span className="inline-flex shrink-0 rounded-full border border-[#c4f542]/45 bg-white px-2.5 py-1 text-[11px] font-bold tabular-nums text-[#505b3b]">
             {points.length} · {meta?.weight}
           </span>
         </div>
       </header>
 
-      <ol className="flex-1 divide-y divide-[#e5e7eb]">
+      <ol className="flex-1 divide-y divide-[#e5e7eb] bg-white">
         {points.map((point, index) => (
           <li
             key={point.code}

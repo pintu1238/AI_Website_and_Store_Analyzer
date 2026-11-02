@@ -88,7 +88,7 @@ export function ScannerPanel({
         className,
       )}
     >
-      <div className={cn("relative border-b px-6 py-6", scannerTheme.headerBar)}>
+      <div className="relative border-b border-[#c4f542]/35 bg-white px-6 py-6">
         <div className={cn(scannerTheme.glowOrb, "-right-8 -top-8 h-32 w-32")} aria-hidden />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -121,7 +121,7 @@ export function ScannerPanel({
         </div>
       )}
 
-      <div className={cn("mx-6 mb-4 mt-2 px-4 py-4 sm:mx-7 sm:px-5", scannerTheme.noteBox)}>
+      <div className={cn("mx-6 mb-4 mt-2 px-4 py-4 sm:mx-7 sm:px-5", scannerTheme.outlineInset)}>
         <div className="flex items-start gap-2.5">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#637a1c]" {...lucideDefaults} />
           <div>
@@ -136,7 +136,7 @@ export function ScannerPanel({
       </div>
 
       <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-7">
-        <div className={cn("p-4", scannerTheme.inset)}>
+        <div className={cn("p-4", scannerTheme.outlineInset)}>
           <Input
             label="Shopify store URL"
             name="url"

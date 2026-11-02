@@ -42,7 +42,7 @@ import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { categoryBarTone } from "@/lib/categoryBarTone";
-import { impactRowSurface } from "@/lib/impactLevelStyles";
+import { impactRowSurface, recommendationRowSurface } from "@/lib/impactLevelStyles";
 import { toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { cn } from "@/lib/utils";
@@ -629,7 +629,7 @@ export default function AuditOverviewClient() {
                     {open ? (
                       <div className="mt-3 flex items-start gap-3 border-t border-[#111111]/10 pt-3">
                         {finding.detail ? (
-                          <p className="min-w-0 flex-1 text-[13px] font-medium leading-6 text-[#171616]">
+                          <p className="min-w-0 flex-1 text-[15px] font-normal leading-7 text-[#6b7280]">
                             {finding.detail}
                           </p>
                         ) : (
@@ -651,14 +651,14 @@ export default function AuditOverviewClient() {
           ) : null}
         </section>
 
-        <section className="app-lower-surface app-lower-surface--accent dash-in p-5 sm:p-6">
+        <section className="app-lower-surface dash-in p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
             <h3 className="text-sm font-semibold text-[#111111]">
               {toHeadingCase("Recommendations")}
             </h3>
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-[#505b3b]">
+          <p className="mt-1 text-sm leading-relaxed text-[#6b7280]">
             Explain-only guidance — official checklist scores stay deterministic.
           </p>
           {recommendationRows.length === 0 ? (
@@ -678,7 +678,7 @@ export default function AuditOverviewClient() {
                     key={rowKey}
                     className={cn(
                       "rounded-2xl px-4 py-3.5 shadow-sm shadow-[#111111]/[0.04] sm:px-5",
-                      impactRowSurface(impact),
+                      recommendationRowSurface(),
                     )}
                   >
                     <button
@@ -718,7 +718,7 @@ export default function AuditOverviewClient() {
                     {open ? (
                       <div className="mt-3 flex items-start gap-3 border-t border-[#111111]/10 pt-3">
                         {item.detail ? (
-                          <p className="min-w-0 flex-1 text-[13px] font-medium leading-6 text-[#171616]">
+                          <p className="min-w-0 flex-1 text-[15px] font-normal leading-7 text-[#6b7280]">
                             {item.detail}
                           </p>
                         ) : (

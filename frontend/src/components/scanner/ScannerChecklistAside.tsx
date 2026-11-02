@@ -62,7 +62,7 @@ export function ScannerChecklistAside({
     <aside
       className={cn(
         "flex h-full min-h-0 flex-col gap-5 p-5 sm:p-6 lg:sticky lg:top-24 lg:self-stretch",
-        embedded ? "border-0" : "app-scanner-aside",
+        embedded ? "border-0" : "rounded-[1.35rem] border border-[#c4f542]/40 bg-white",
         className,
       )}
     >
@@ -175,7 +175,7 @@ export function ScannerChecklistAside({
         </ul>
       </div>
 
-      <div className={cn(scannerTheme.inset, "rounded-2xl px-4 py-4")}>
+      <div className={cn(scannerTheme.outlineInset, "rounded-2xl px-4 py-4")}>
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">Tips</p>
         <ul className="mt-2 space-y-1.5 text-sm leading-6 text-[#6b7280]">
           <li>Focus on home, PDP, and cart templates</li>

@@ -2,11 +2,22 @@ import { cn } from "@/lib/utils";
 
 /** Shared scanner page palette — lime wash, white cards, olive typography. */
 export const scannerTheme = {
+  /** Lime gradient shell — use only for preview report mock */
   shell: cn(
     "relative overflow-hidden rounded-2xl border border-[#c4f542]/25",
     "bg-gradient-to-br from-[#eef6c4] via-[#f8faf3] to-white",
     "shadow-[0_12px_32px_rgba(17,17,17,0.05)]",
   ),
+  outlineSection: cn(
+    "relative overflow-hidden rounded-2xl border border-[#c4f542]/55 bg-white shadow-sm",
+  ),
+  outlineInset: "rounded-xl border border-[#c4f542]/40 bg-white",
+  outlineChip:
+    "rounded-full border border-[#c4f542]/45 bg-white px-3 py-1 text-xs font-medium text-[#505b3b]",
+  outlineStat: cn(
+    "rounded-xl border border-[#c4f542]/40 bg-white px-3 py-3 shadow-sm",
+  ),
+  outlineStatAccent: "border-[#c4f542]/70",
   glowOrb: cn(
     "pointer-events-none absolute rounded-full bg-[#c4f542]/30 blur-3xl",
     "-right-12 -top-12 h-36 w-36",
@@ -20,12 +31,11 @@ export const scannerTheme = {
   listRow:
     "rounded-xl border border-[#e5e7eb] bg-white/90 shadow-sm transition-[border-color,box-shadow] hover:border-[#c4f542]/45 hover:shadow-[0_8px_20px_rgba(17,17,17,0.06)]",
   matrixCard: cn(
-    "flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-[#c4f542]/20",
-    "bg-gradient-to-b from-white to-[#fafaf9]",
-    "shadow-[0_12px_32px_rgba(17,17,17,0.05)]",
+    "flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-[#c4f542]/55",
+    "bg-white shadow-sm",
   ),
   matrixHeader:
-    "border-b border-[#c4f542]/20 bg-gradient-to-r from-[#eef6c4]/90 via-white to-[#f8faf3] px-5 py-4 sm:px-6 sm:py-5",
+    "border-b border-[#c4f542]/35 bg-white px-5 py-4 sm:px-6 sm:py-5",
   eyebrow: "text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505b3b]",
   title: "font-semibold text-[#111111]",
   body: "text-[#6b7280]",
