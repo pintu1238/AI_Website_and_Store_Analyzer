@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { AiAnalyzerLogo } from "@/components/brand/AiAnalyzerLogo";
+import { SignalCartLogo } from "@/components/brand/SignalCartLogo";
 import { cn } from "@/lib/utils";
 
 type SessionBootSplashProps = {
@@ -36,8 +36,12 @@ export function SessionBootSplash({
       aria-busy="true"
     >
       <div className="w-full max-w-sm rounded-[1.75rem] border border-[#e5e7eb] bg-white px-8 py-10 text-center shadow-[0_24px_60px_rgba(17,17,17,0.06)]">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center">
-          <AiAnalyzerLogo variant="mark" className="h-14 w-14" title="Loading workspace" />
+        <div className="mx-auto flex justify-center">
+          <SignalCartLogo
+            variant="full"
+            title="Loading workspace"
+            className="h-[38px] w-auto max-w-[min(260px,85vw)] sm:h-[44px]"
+          />
         </div>
 
         <p className="mt-6 text-base font-semibold tracking-tight text-[#111111]">

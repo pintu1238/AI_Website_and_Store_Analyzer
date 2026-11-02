@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   ExternalLink,
@@ -25,9 +25,11 @@ import {
   fetchHomeScreenshotObjectUrl,
   retryAudit,
   type Audit,
+  type AuditFinding,
   type RecommendationsResponse,
 } from "@/api/audits";
 import { websiteDetailPath } from "@/api/websites";
+import { ImpactLevelBadge } from "@/components/audit/FindingMetaBadges";
 import { AnnotatedScreenshot } from "@/components/audit/AnnotatedScreenshot";
 import { HealthRing } from "@/components/dashboard/HealthRing";
 import { ExampleButton } from "@/components/examples/ExampleButton";
@@ -39,6 +41,8 @@ import { AUDIT_CATEGORIES } from "@/constants/report";
 import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
+import { categoryBarTone } from "@/lib/categoryBarTone";
+import { impactRowSurface } from "@/lib/impactLevelStyles";
 import { toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { cn } from "@/lib/utils";
@@ -49,29 +53,28 @@ function score100(value: number | null | undefined): number | null {
   return n <= 10 ? Math.round(n * 10) : Math.round(n);
 }
 
-function categoryBarTone(key: string, value: number) {
-  if (!value) return "bg-[#e5e7eb]";
-  const byKey: Record<string, string> = {
-    urgency: "bg-[#ef4444]",
-    trust: "bg-[#111111]",
-    pdp: "bg-[#c4f542]",
-    cart: "bg-[#f59e0b]",
-  };
-  return byKey[key] ?? "bg-[#c4f542]";
+function checklistCodeFromFinding(finding: AuditFinding): string | null {
+  const code = (finding.code ?? "").trim();
+  if (!code) return null;
+  if (code.startsWith("missing_")) return code.slice("missing_".length);
+  return code;
 }
 
-const GROUP_LABELS: Record<string, string> = {
-  urgency: "Urgency",
-  trust: "Trust",
-  pdp: "Product Page",
-  cart: "Site & Cart",
+const TOP_FINDINGS_LIMIT = 5;
+
+const SEVERITY_RANK: Record<string, number> = {
+  critical: 0,
+  high: 0,
+  medium: 1,
+  low: 2,
+  info: 3,
 };
 
-function severityTone(severity: string) {
-  const s = severity.toLowerCase();
-  if (s === "critical" || s === "high") return "border-red-200 bg-red-50 text-red-900";
-  if (s === "medium") return "border-amber-200 bg-amber-50 text-amber-950";
-  return "border-[#e5e7eb] bg-[#f4f5f3] text-[#111111]";
+function compareFindingsByImpact(a: AuditFinding, b: AuditFinding) {
+  const ra = SEVERITY_RANK[a.severity?.toLowerCase() ?? ""] ?? 9;
+  const rb = SEVERITY_RANK[b.severity?.toLowerCase() ?? ""] ?? 9;
+  if (ra !== rb) return ra - rb;
+  return a.title.localeCompare(b.title);
 }
 
 function formatWhen(iso: string) {
@@ -114,6 +117,31 @@ export default function AuditOverviewClient() {
   const [recommendations, setRecommendations] =
     useState<RecommendationsResponse | null>(null);
   const [openFindings, setOpenFindings] = useState<Record<string, boolean>>({});
+  const [openRecommendations, setOpenRecommendations] = useState<Record<string, boolean>>({});
+  const [auditFindings, setAuditFindings] = useState<AuditFinding[]>([]);
+
+  const findingsTotalCount = useMemo(() => {
+    if (auditFindings.length > 0) return auditFindings.length;
+    return audit?.findings_preview?.length ?? 0;
+  }, [auditFindings.length, audit?.findings_preview]);
+
+  const topFindingsRows = useMemo(() => {
+    const source =
+      auditFindings.length > 0 ? auditFindings : (audit?.findings_preview ?? []);
+    return [...source].sort(compareFindingsByImpact).slice(0, TOP_FINDINGS_LIMIT);
+  }, [auditFindings, audit?.findings_preview]);
+
+  const recommendationRows = useMemo(() => {
+    const items = recommendations?.items ?? [];
+    const topCodes = new Set(
+      topFindingsRows
+        .map((finding) => checklistCodeFromFinding(finding))
+        .filter((code): code is string => Boolean(code)),
+    );
+    return items.filter(
+      (item) => !item.checklist_code || !topCodes.has(item.checklist_code),
+    );
+  }, [recommendations?.items, topFindingsRows]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -153,6 +181,10 @@ export default function AuditOverviewClient() {
         ]);
 
         if (cancelled) return;
+
+        if (findingsRes?.items?.length) {
+          setAuditFindings(findingsRes.items);
+        }
 
         const shot = await fetchHomeScreenshotObjectUrl(audit.id, {
           skipUnlessKnown: true,
@@ -232,7 +264,7 @@ export default function AuditOverviewClient() {
   if (!audit) {
     return (
       <AppShell title="Audit report" description="Report unavailable">
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+        <div className="rounded-2xl border border-red-200 bg-red-50 py-4 text-sm text-red-700">
           {error ?? "Audit not found"}
         </div>
         <Button href={ROUTES.history} variant="secondary" className="mt-4">
@@ -247,7 +279,6 @@ export default function AuditOverviewClient() {
   const strengths = audit.strengths ?? [];
   const weaknesses = audit.weaknesses ?? [];
   const categoryScores = audit.category_scores ?? {};
-  const findingsPreview = audit.findings_preview ?? [];
   const overall = score100(audit.overall_score);
   const displayName =
     audit.website?.display_name ?? audit.website?.domain ?? "Storefront";
@@ -259,7 +290,10 @@ export default function AuditOverviewClient() {
       description={domain}
     >
       <div className="space-y-6">
-        <section className="app-hero-dark dash-in overflow-hidden px-6 py-8 sm:px-10 sm:py-10" data-motion-manual>
+        <section
+          className="app-hero-dark dash-in overflow-hidden px-5 py-8 sm:px-6 sm:py-10 lg:px-8"
+          data-motion-manual
+        >
           <div className="app-hero-dark__orb -left-12 top-0 h-48 w-48 bg-[#c4f542]/18" aria-hidden />
           <div className="app-hero-dark__orb -right-8 bottom-0 h-40 w-40 bg-white/10" aria-hidden />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -321,7 +355,7 @@ export default function AuditOverviewClient() {
             />
             <HeroStat
               label="Findings"
-              value={String(findingsPreview.length)}
+              value={String(findingsTotalCount)}
             />
             <HeroStat
               label="Groups scored"
@@ -363,7 +397,7 @@ export default function AuditOverviewClient() {
         </section>
 
         {isFailed && (
-          <section className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+          <section className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800 sm:px-6">
             {audit.error_code ? (
               <span className="font-semibold">{audit.error_code}: </span>
             ) : null}
@@ -372,7 +406,7 @@ export default function AuditOverviewClient() {
         )}
 
         {isCompleted && audit.error_message?.startsWith("completed_with_warnings") ? (
-          <section className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900 sm:px-6">
             {audit.error_message.includes("low_shopify_confidence")
               ? "This URL may not be a Shopify store — checklist results can be weaker. "
               : null}
@@ -535,116 +569,167 @@ export default function AuditOverviewClient() {
                 {toHeadingCase("Top findings")}
               </h3>
             </div>
-            <p className="text-xs text-[#6b7280]">
-              Highest-impact missing checklist points — open Example for style mocks
+            <p className="max-w-md text-xs leading-relaxed text-[#6b7280] sm:text-right">
+              Crawl facts — top {TOP_FINDINGS_LIMIT} by severity (not implementation tips)
             </p>
           </div>
-          {findingsPreview.length === 0 ? (
+          <p className="mt-2 text-sm leading-relaxed text-[#6b7280]">
+            What the engines recorded as missing on this audit. Titles use checklist wording; expand
+            for detail and Example mocks.
+          </p>
+          {topFindingsRows.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280]">No findings recorded for this audit.</p>
           ) : (
-            <ul className="mt-4 space-y-3">
-              {findingsPreview.map((finding) => {
+            <ul className="mt-4 space-y-2.5">
+              {topFindingsRows.map((finding) => {
+                const checklistCode = checklistCodeFromFinding(finding);
                 const open = Boolean(openFindings[finding.id]);
-                const categoryLabel =
-                  GROUP_LABELS[finding.category] ??
-                  AUDIT_CATEGORIES.find((c) => c.key === finding.category)
-                    ?.label ??
-                  finding.category;
                 return (
                   <li
                     key={finding.id}
                     className={cn(
-                      "rounded-xl border px-4 py-3",
-                      severityTone(finding.severity),
+                      "rounded-2xl px-4 py-3.5 shadow-sm shadow-[#111111]/[0.04] sm:px-5",
+                      impactRowSurface(finding.severity),
                     )}
                   >
-                    <div className="flex w-full items-center gap-3">
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        onClick={() =>
-                          setOpenFindings((prev) => ({
-                            ...prev,
-                            [finding.id]: !prev[finding.id],
-                          }))
-                        }
-                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() =>
+                        setOpenFindings((prev) => ({
+                          ...prev,
+                          [finding.id]: !prev[finding.id],
+                        }))
+                      }
+                      className="flex w-full cursor-pointer items-center gap-3 text-left"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-2 flex flex-wrap items-center gap-2">
+                          <ImpactLevelBadge label={finding.severity} surface="tinted" />
+                          {checklistCode ? (
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] shadow-sm">
+                              {checklistCode}
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="text-[15px] font-semibold leading-snug text-[#111111]">
+                          {finding.title}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#111111]/10 bg-white text-lg leading-none text-[#6b7280] shadow-sm transition-transform",
+                          open && "rotate-90",
+                        )}
                       >
-                        <p className="min-w-0 flex-1 text-sm font-semibold">{finding.title}</p>
-                        <span className="shrink-0 text-xs opacity-80">{categoryLabel}</span>
-                        <span className="text-[10px] font-bold uppercase tracking-wide">
-                          {finding.severity}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center text-xl leading-none transition-transform ${open ? "rotate-90" : ""}`}
-                        >
-                          ›
-                        </span>
-                      </button>
-                      <ExampleButton code={finding.code} />
-                    </div>
-                    {open && finding.detail ? (
-                      <p className="mt-3 border-t border-black/10 pt-3 text-xs opacity-90">
-                        {finding.detail}
-                      </p>
+                        ›
+                      </span>
+                    </button>
+                    {open ? (
+                      <div className="mt-3 flex items-start gap-3 border-t border-[#111111]/10 pt-3">
+                        {finding.detail ? (
+                          <p className="min-w-0 flex-1 text-[13px] font-medium leading-6 text-[#171616]">
+                            {finding.detail}
+                          </p>
+                        ) : (
+                          <span className="min-w-0 flex-1" aria-hidden />
+                        )}
+                        <ExampleButton code={checklistCode ?? finding.code} className="shrink-0" />
+                      </div>
                     ) : null}
                   </li>
                 );
               })}
             </ul>
           )}
+          {findingsTotalCount > TOP_FINDINGS_LIMIT ? (
+            <p className="mt-3 text-xs leading-relaxed text-[#6b7280]">
+              Showing {TOP_FINDINGS_LIMIT} of {findingsTotalCount} findings. Extra checklist gaps
+              get fix guides in Recommendations when they are not covered above.
+            </p>
+          ) : null}
         </section>
 
         <section className="app-lower-surface app-lower-surface--accent dash-in p-5 sm:p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
             <h3 className="text-sm font-semibold text-[#111111]">
               {toHeadingCase("Recommendations")}
             </h3>
-            {recommendations?.source ? (
-              <span className="rounded-full bg-[#c4f542]/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#3f6212]">
-                {recommendations.source === "ollama"
-                  ? toHeadingCase("AI tips")
-                  : recommendations.source === "template_fallback"
-                    ? toHeadingCase("Rule-based")
-                    : toHeadingCase("Unavailable")}
-              </span>
-            ) : null}
           </div>
-          <p className="mt-1 text-sm text-[#6b7280]">
+          <p className="mt-1 text-sm leading-relaxed text-[#505b3b]">
             Explain-only guidance — official checklist scores stay deterministic.
           </p>
-          {recommendations?.message ? (
-            <p className="mt-2 text-xs text-[#6b7280]">{recommendations.message}</p>
-          ) : null}
-          {!recommendations || recommendations.items.length === 0 ? (
-            <p className="mt-4 text-sm text-[#6b7280]">No recommendations yet for this audit.</p>
+          {recommendationRows.length === 0 ? (
+            <p className="mt-4 text-sm text-[#6b7280]">
+              {recommendations?.items?.length
+                ? "Every guided tip matches a code already in Top findings — expand those rows for Examples, or open checklist groups above."
+                : "No recommendations yet for this audit."}
+            </p>
           ) : (
-            <ul className="mt-4 space-y-3">
-              {recommendations.items.map((item, index) => (
-                <li
-                  key={`${item.checklist_code ?? "tip"}-${index}`}
-                  className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 shadow-sm"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    {item.priority ? (
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-[#6b7280]">
-                        {item.priority}
+            <ul className="mt-4 space-y-2.5">
+              {recommendationRows.map((item, index) => {
+                const rowKey = `${item.checklist_code ?? "tip"}-${index}`;
+                const impact = item.priority ?? "medium";
+                const open = Boolean(openRecommendations[rowKey]);
+                return (
+                  <li
+                    key={rowKey}
+                    className={cn(
+                      "rounded-2xl px-4 py-3.5 shadow-sm shadow-[#111111]/[0.04] sm:px-5",
+                      impactRowSurface(impact),
+                    )}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() =>
+                        setOpenRecommendations((prev) => ({
+                          ...prev,
+                          [rowKey]: !prev[rowKey],
+                        }))
+                      }
+                      className="flex w-full cursor-pointer items-center gap-3 text-left"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-2 flex flex-wrap items-center gap-2">
+                          <ImpactLevelBadge label={impact} surface="tinted" />
+                          {item.checklist_code ? (
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] shadow-sm">
+                              {item.checklist_code}
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="text-[15px] font-semibold leading-snug text-[#111111]">
+                          {item.title}
+                        </p>
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#111111]/10 bg-white text-lg leading-none text-[#6b7280] shadow-sm transition-transform",
+                          open && "rotate-90",
+                        )}
+                      >
+                        ›
                       </span>
+                    </button>
+                    {open ? (
+                      <div className="mt-3 flex items-start gap-3 border-t border-[#111111]/10 pt-3">
+                        {item.detail ? (
+                          <p className="min-w-0 flex-1 text-[13px] font-medium leading-6 text-[#171616]">
+                            {item.detail}
+                          </p>
+                        ) : (
+                          <span className="min-w-0 flex-1" aria-hidden />
+                        )}
+                        <ExampleButton code={item.checklist_code} className="shrink-0" />
+                      </div>
                     ) : null}
-                    {item.checklist_code ? (
-                      <span className="rounded bg-[#f4f5f3] px-1.5 py-0.5 font-mono text-[10px] text-[#111111]">
-                        {item.checklist_code}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="mt-1 flex flex-wrap items-start justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#111111]">{item.title}</p>
-                    <ExampleButton code={item.checklist_code} />
-                  </div>
-                  <p className="mt-1 text-xs leading-5 text-[#6b7280]">{item.detail}</p>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </section>

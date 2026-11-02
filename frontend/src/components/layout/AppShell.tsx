@@ -341,7 +341,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
 
       <main
         className={cn(
-          "mx-auto w-full max-w-[92rem] flex-1 bg-transparent px-4 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
+          "mx-auto w-full max-w-[92rem] flex-1 bg-transparent px-3 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
           mobileNavOpen && "max-md:invisible",
         )}
         aria-hidden={mobileNavOpen ? true : undefined}

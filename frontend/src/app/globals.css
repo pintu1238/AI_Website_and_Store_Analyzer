@@ -668,18 +668,24 @@ select:disabled,
 .app-scanner-inner {
   overflow: hidden;
   border-radius: 1.25rem;
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  background: #ffffff;
-  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.06);
+  border: 1px solid rgba(196, 245, 66, 0.25);
+  background: linear-gradient(165deg, #ffffff 0%, #f8faf3 55%, #eef6c4 120%);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.05);
 }
 
 .app-scanner-aside {
   border-radius: 1.35rem;
-  border: 1px solid rgba(17, 17, 17, 0.08);
-  background: linear-gradient(180deg, #fafaf9 0%, #ffffff 42%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 16px 36px rgba(17, 17, 17, 0.06);
+  border: 1px solid rgba(196, 245, 66, 0.25);
+  background: linear-gradient(165deg, #eef6c4 0%, #f8faf3 45%, #ffffff 100%);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.05);
+}
+
+.app-scanner-workspace {
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(196, 245, 66, 0.28);
+  background: linear-gradient(165deg, #f8faf3 0%, #ffffff 40%, #eef6c4 100%);
+  box-shadow: 0 22px 44px rgba(17, 17, 17, 0.06);
 }
 
 .app-lower-surface {

@@ -30,9 +30,9 @@ DEFAULT_USER_AGENT = (
     "Chrome/122.0.0.0 Safari/537.36"
 )
 _TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
-# One short retry only — long backoff freezes audit progress in the UI.
-_RATE_LIMIT_RETRIES = 1
-_RATE_LIMIT_MAX_SLEEP = 1.5
+# Short 429 retries — Shopify PDP often 429s right after home/cart.
+_RATE_LIMIT_RETRIES = 2
+_RATE_LIMIT_MAX_SLEEP = 3.0
 
 
 @dataclass

@@ -2,6 +2,7 @@
 
 import { CHECKLIST_POINTS, type ChecklistGroup } from "@/constants/shopifyChecklist";
 import type { AuditCategoryPreview } from "@/data/auditCategories";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 
 export function ChecklistGroupMatrixCard({
@@ -14,18 +15,18 @@ export function ChecklistGroupMatrixCard({
   const points = CHECKLIST_POINTS.filter((p) => p.group === groupKey);
 
   return (
-    <article className="flex h-full min-h-0 flex-col overflow-hidden rounded-[1.5rem] border border-[#e5e7eb] bg-white shadow-[0_16px_40px_rgba(17,17,17,0.04)]">
-      <header className="border-b border-[#e5e7eb] bg-[#111111] px-5 py-4 sm:px-6 sm:py-5">
+    <article className={scannerTheme.matrixCard}>
+      <header className={scannerTheme.matrixHeader}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-base font-semibold tracking-tight text-white sm:text-[1.05rem]">
+            <h3 className={cn("text-base tracking-tight sm:text-[1.05rem]", scannerTheme.title)}>
               {meta?.label ?? groupKey}
             </h3>
-            <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#c8d4b8] sm:text-[13px]">
+            <p className={cn("mt-1 line-clamp-2 text-[12px] leading-relaxed sm:text-[13px]", scannerTheme.body)}>
               {meta?.description}
             </p>
           </div>
-          <span className="inline-flex shrink-0 rounded-full bg-[#c4f542] px-2.5 py-1 text-[11px] font-bold tabular-nums text-[#111111]">
+          <span className={cn("inline-flex shrink-0 tabular-nums", scannerTheme.chip, "text-[11px] font-bold")}>
             {points.length} · {meta?.weight}
           </span>
         </div>

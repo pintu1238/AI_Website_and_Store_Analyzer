@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { toHeadingCase } from "@/lib/headingCase";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 
 const RECENT_AUDIT_LIMIT = 5;
@@ -67,22 +68,21 @@ export function ScannerRecentActivity({
 
   return (
     <section
-      className={cn(
-        "relative flex h-full min-h-[inherit] w-full flex-1 flex-col overflow-hidden rounded-2xl border border-[#c4f542]/25 bg-gradient-to-br from-[#eef6c4] via-[#f8faf3] to-white shadow-[0_12px_32px_rgba(17,17,17,0.05)]",
-        className,
-      )}
+      className={cn(scannerTheme.shell, "flex h-full min-h-[inherit] w-full flex-1 flex-col", className)}
       aria-labelledby="scanner-recent-heading"
     >
+      <div className={scannerTheme.glowOrb} aria-hidden />
       <div
-        className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#c4f542]/30 blur-3xl"
-        aria-hidden
-      />
-      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[#c4f542]/20 bg-white/50 px-4 py-3 backdrop-blur-sm sm:px-5 sm:py-4 md:px-6">
+        className={cn(
+          "relative flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4 md:px-6",
+          scannerTheme.headerBar,
+        )}
+      >
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#111111] text-[#c4f542]">
+          <span className={cn("h-8 w-8", scannerTheme.iconBadge)}>
             <History className="h-4 w-4" {...lucideDefaults} />
           </span>
-          <h2 id="scanner-recent-heading" className="text-sm font-semibold text-[#111111]">
+          <h2 id="scanner-recent-heading" className={cn("text-sm", scannerTheme.title)}>
             {toHeadingCase("Recent activity")}
           </h2>
         </div>
@@ -157,7 +157,10 @@ export function ScannerRecentActivity({
                     return (
                       <li
                         key={audit.id}
-                        className="group shrink-0 rounded-2xl border border-[#e5e7eb] bg-white/90 p-3.5 shadow-sm transition-[border-color,box-shadow] hover:border-[#c4f542]/45 hover:shadow-[0_8px_20px_rgba(17,17,17,0.06)] sm:rounded-xl sm:p-0 sm:px-4 sm:py-3.5 md:py-4"
+                        className={cn(
+                          "group shrink-0 p-3.5 sm:rounded-xl sm:p-0 sm:px-4 sm:py-3.5 md:py-4",
+                          scannerTheme.listRow,
+                        )}
                       >
                         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                           <div className="min-w-0 flex-1">

@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
-import { auditOpenPath, fetchAudits, type Audit } from "@/api/audits";
+import { fetchAudits, type Audit } from "@/api/audits";
 import { fetchWebsites, type Website } from "@/api/websites";
+import { DashboardHealthInsightsSection } from "@/components/dashboard/DashboardHealthInsightsSection";
 import {
   DashboardExplainerSection,
   DashboardInsightsSection,
@@ -14,7 +15,6 @@ import {
 } from "@/components/dashboard/DashboardPremiumSections";
 import { CountUp } from "@/components/dashboard/CountUp";
 import { DashboardHeroSnapshot } from "@/components/dashboard/DashboardHeroSnapshot";
-import { HealthRing } from "@/components/dashboard/HealthRing";
 import {
   IconHistory,
   IconProfile,
@@ -23,11 +23,10 @@ import {
 } from "@/components/icons/NavIcons";
 import { AppShell } from "@/components/layout/AppShell";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
-import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
-import { firstName, greetingForHour, relativeTime } from "@/lib/time";
+import { firstName, greetingForHour } from "@/lib/time";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -43,22 +42,6 @@ function scoreTone(value: number | null) {
   if (value >= 50) return "bg-[#fff7ed] text-[#9a3412]";
   return "bg-[#fef2f2] text-[#b91c1c]";
 }
-
-/** Distinct bar color per Shopify checklist group (not score-based). */
-function categoryBarTone(key: string, value: number) {
-  if (!value) return "bg-[#e5e7eb]";
-  const byKey: Record<string, string> = {
-    urgency: "bg-[#ef4444]",
-    trust: "bg-[#111111]",
-    pdp: "bg-[#c4f542]",
-    cart: "bg-[#f59e0b]",
-  };
-  return byKey[key] ?? (value >= 80 ? "bg-[#c4f542]" : value >= 50 ? "bg-[#f59e0b]" : "bg-[#ef4444]");
-}
-
-const CATEGORY_LABELS: Record<string, string> = Object.fromEntries(
-  AUDIT_CATEGORY_PREVIEWS.map((item) => [item.key, item.label]),
-);
 
 const QUICK_ACTIONS = [
   {
@@ -99,7 +82,10 @@ export function DashboardView() {
 
   useEffect(() => {
     let alive = true;
-    Promise.all([fetchWebsites().catch(() => ({ total: 0, items: [] })), fetchAudits().catch(() => ({ items: [], total: 0 }))])
+    Promise.all([
+      fetchWebsites().catch(() => ({ total: 0, items: [] })),
+      fetchAudits(120).catch(() => ({ items: [], total: 0 })),
+    ])
       .then(([sites, reports]) => {
         if (!alive) return;
         setWebsiteCount(sites.total);
@@ -132,17 +118,6 @@ export function DashboardView() {
     (sum, item) => sum + (item.findings_preview?.length ?? 0),
     0,
   );
-
-  const categories = useMemo(() => {
-    const raw = latest?.category_scores ?? {};
-    return Object.entries(raw)
-      .map(([key, value]) => ({
-        key,
-        label: CATEGORY_LABELS[key] ?? key.replaceAll("_", " "),
-        value: score100(value) ?? 0,
-      }))
-      .slice(0, 6);
-  }, [latest]);
 
   if (!user) return null;
 
@@ -235,124 +210,11 @@ export function DashboardView() {
         tipIndex={tipIndex}
       />
 
-      <section className="mt-6 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-        <article className="dash-in dash-d3 rounded-[1.7rem] border border-[#e5e7eb] bg-white p-6">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h3 className="font-semibold text-[#111111]">{toHeadingCase("Site health")}</h3>
-              <p className="text-xs text-[#6b7280]">
-                {toHeadingCase("Latest checklist across four store groups")}
-              </p>
-            </div>
-            {latestScore != null && (
-              <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", scoreTone(latestScore))}>
-                {latestScore}/100
-              </span>
-            )}
-          </div>
-
-          <div className="mt-5 flex justify-center lg:hidden">
-            <HealthRing value={ready ? latestScore : null} size={140} />
-          </div>
-
-          <ul className="mt-6 space-y-3">
-            {(categories.length > 0
-              ? categories
-              : AUDIT_CATEGORY_PREVIEWS.map((item) => ({
-                  key: item.key,
-                  label: item.label,
-                  value: 0,
-                }))
-            ).map((item, index) => (
-              <li key={item.key}>
-                <div className="mb-1 flex items-center justify-between gap-2 text-xs">
-                  <span className="flex items-center gap-2 font-medium text-[#111111]">
-                    <span
-                      className={cn(
-                        "h-2 w-2 shrink-0 rounded-full",
-                        categoryBarTone(item.key, item.value || 0),
-                      )}
-                      aria-hidden
-                    />
-                    {toHeadingCase(item.label)}
-                  </span>
-                  <span className="tabular-nums text-[#6b7280]">{item.value || "—"}</span>
-                </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#f4f5f3]">
-                  <div
-                    className={cn(
-                      "dash-bar h-full rounded-full",
-                      categoryBarTone(item.key, item.value ?? 0),
-                    )}
-                    style={{
-                      width: `${item.value || 12}%`,
-                      animationDelay: `${0.2 + index * 0.08}s`,
-                    }}
-                  />
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <Link
-            href={ROUTES.scanner}
-            className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#c4f542] text-sm font-medium text-[#111111] transition hover:bg-[#b0e030]"
-          >
-            {toHeadingCase(latest ? "Analyze another site" : "Run first scan")}
-          </Link>
-        </article>
-
-        <article className="dash-in dash-d4 rounded-[1.7rem] border border-[#e5e7eb] bg-white p-6">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h3 className="font-semibold text-[#111111]">{toHeadingCase("Recent reports")}</h3>
-              <p className="text-xs text-[#6b7280]">{toHeadingCase("Your latest saved audits")}</p>
-            </div>
-            <Link href={ROUTES.history} className="text-sm font-medium text-[#111111] hover:underline">
-              {toHeadingCase("View all")}
-            </Link>
-          </div>
-
-          {audits.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-[#e5e7eb] px-4 py-10 text-center">
-              <div className="mx-auto mb-3 h-12 w-12 rounded-2xl bg-[#c4f542]" />
-              <p className="text-sm font-medium text-[#111111]">{toHeadingCase("No reports yet")}</p>
-              <p className="mt-1 text-xs text-[#6b7280]">Completed scans will appear with scores and timestamps.</p>
-            </div>
-          ) : (
-            <ul className="mt-5 space-y-2">
-              {audits.slice(0, 5).map((audit) => {
-                const score = score100(audit.overall_score);
-                return (
-                  <li key={audit.id}>
-                    <Link
-                      href={auditOpenPath(audit)}
-                      className="dash-card flex items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-3 hover:border-[#e5e7eb] hover:bg-[#f4f5f3]"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#c4f542] text-xs font-semibold uppercase text-[#111111]">
-                          {(audit.website?.domain ?? "W").slice(0, 2)}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-[#111111]">
-                            {audit.website?.display_name ?? audit.website?.domain ?? "Website"}
-                          </p>
-                          <p className="truncate text-xs text-[#6b7280]">
-                            {relativeTime(audit.finished_at ?? audit.created_at)} · {audit.status}
-                          </p>
-                        </div>
-                      </div>
-                      <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums", scoreTone(score))}>
-                        {score ?? "—"}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </article>
-      </section>
+      <DashboardHealthInsightsSection
+        audits={audits}
+        ready={ready}
+        latestCompleted={latestCompleted}
+      />
 
       <DashboardInsightsSection
         audits={audits}

@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
 import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { toHeadingCase } from "@/lib/headingCase";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 import { validateWebsiteUrlInput } from "@/utils/urlValidation";
 
@@ -83,15 +84,12 @@ export function ScannerPanel({
     <div
       className={cn(
         "dash-in dash-d1 overflow-hidden",
-        embedded ? "app-scanner-inner" : "app-scanner-inner app-workspace",
+        "app-scanner-inner",
         className,
       )}
     >
-      <div className="relative border-b border-[#e5e7eb] bg-gradient-to-r from-[#eef6c4] via-[#f4f5f3] to-white px-6 py-6">
-        <div
-          className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[#c4f542]/25 blur-3xl"
-          aria-hidden
-        />
+      <div className={cn("relative border-b px-6 py-6", scannerTheme.headerBar)}>
+        <div className={cn(scannerTheme.glowOrb, "-right-8 -top-8 h-32 w-32")} aria-hidden />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-[#111111]">
@@ -123,14 +121,12 @@ export function ScannerPanel({
         </div>
       )}
 
-      <div className="border-b border-[#e5e7eb] bg-[#111111] px-6 py-4 text-[#f4f5f3]">
+      <div className={cn("mx-5 mb-4 mt-2 px-5 py-4 sm:mx-6", scannerTheme.noteBox)}>
         <div className="flex items-start gap-2.5">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#c4f542]" {...lucideDefaults} />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#637a1c]" {...lucideDefaults} />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#c8d4b8]">
-              {toHeadingCase("Before you scan")}
-            </p>
-            <ul className="mt-2 space-y-1 text-sm leading-6 text-[#e5e7eb]">
+            <p className={scannerTheme.eyebrow}>{toHeadingCase("Before you scan")}</p>
+            <ul className={cn("mt-2 space-y-1 text-sm leading-6", scannerTheme.body)}>
               {eligibility.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -140,7 +136,7 @@ export function ScannerPanel({
       </div>
 
       <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-7">
-        <div className="rounded-2xl border border-[#e5e7eb] bg-[#fafaf9] p-4">
+        <div className={cn("p-4", scannerTheme.inset)}>
           <Input
             label="Shopify store URL"
             name="url"

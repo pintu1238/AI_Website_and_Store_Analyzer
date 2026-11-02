@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 
 import { CHECKLIST_GROUP_THEME } from "@/components/scanner/scannerChecklistTheme";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { Button } from "@/components/ui/Button";
@@ -65,12 +66,14 @@ export function ScannerChecklistAside({
         className,
       )}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-[#c4f542]/25 bg-gradient-to-br from-[#eef6c4] via-[#f8faf3] to-white p-5 text-center shadow-[0_12px_32px_rgba(17,17,17,0.05)]">
-        <div
-          className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#c4f542]/35 blur-3xl"
-          aria-hidden
-        />
-        <p className="relative inline-flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#505b3b]">
+      <div className={cn(scannerTheme.shell, "p-5 text-center")}>
+        <div className={scannerTheme.glowOrb} aria-hidden />
+        <p
+          className={cn(
+            "relative inline-flex items-center justify-center gap-1.5",
+            scannerTheme.eyebrow,
+          )}
+        >
           <Sparkles className="h-3.5 w-3.5 text-[#637a1c]" {...lucideDefaults} />
           {toHeadingCase("Preview report")}
         </p>
@@ -84,7 +87,7 @@ export function ScannerChecklistAside({
             caption={`Out of 100 · ${CHECKLIST_TOTAL_POINTS} points`}
           />
         </div>
-        <ul className="relative mt-5 space-y-3 rounded-xl border border-[#c4f542]/20 bg-white/70 p-4 text-left backdrop-blur-sm">
+        <ul className={cn("relative mt-5 space-y-3 p-4 text-left", scannerTheme.inset)}>
           {AUDIT_CATEGORY_PREVIEWS.map((group) => {
             const g = group.key as ChecklistGroup;
             const pct = EXAMPLE_BREAKDOWN[g];
@@ -137,7 +140,7 @@ export function ScannerChecklistAside({
                   onClick={() => setOpenGroup(isOpen ? null : g)}
                   aria-expanded={isOpen}
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+                  <span className={cn("h-10 w-10 shrink-0 rounded-xl", scannerTheme.iconBadge)}>
                     <Icon className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -172,7 +175,7 @@ export function ScannerChecklistAside({
         </ul>
       </div>
 
-      <div className="rounded-2xl border border-[#e5e7eb] bg-gradient-to-br from-[#eef6c4]/60 to-white px-4 py-4 shadow-sm">
+      <div className={cn(scannerTheme.inset, "rounded-2xl px-4 py-4")}>
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">Tips</p>
         <ul className="mt-2 space-y-1.5 text-sm leading-6 text-[#6b7280]">
           <li>Focus on home, PDP, and cart templates</li>

@@ -1,6 +1,7 @@
 import { FileBarChart, Link2, Loader } from "lucide-react";
 
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -37,22 +38,24 @@ export function ScannerHowItWorks({
       className={cn(
         embedded
           ? "border-b border-[#e5e7eb] bg-[#fafaf9] px-5 py-6 sm:px-8 sm:py-8"
-          : "app-lower-surface overflow-hidden px-5 py-6 sm:px-8 sm:py-8",
+          : cn(scannerTheme.shell, "overflow-hidden px-5 py-6 sm:px-8 sm:py-8"),
         className,
       )}
       aria-labelledby="scanner-how-heading"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-        {toHeadingCase("How it works")}
-      </p>
-      <h2 id="scanner-how-heading" className="mt-1 text-lg font-semibold text-[#111111]">
+      <p className={scannerTheme.eyebrow}>{toHeadingCase("How it works")}</p>
+      <h2 id="scanner-how-heading" className={cn("mt-1 text-lg", scannerTheme.title)}>
         {toHeadingCase("From URL to checklist report")}
       </h2>
       <ol className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-3">
         {steps.map(({ step, title, body, Icon }, index) => (
           <li
             key={step}
-            className="group relative rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]/60 p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#111111]/12 hover:bg-white hover:shadow-[0_16px_32px_rgba(17,17,17,0.06)]"
+            className={cn(
+              "group relative p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5",
+              scannerTheme.inset,
+              "hover:border-[#c4f542]/45 hover:bg-white hover:shadow-[0_16px_32px_rgba(17,17,17,0.06)]",
+            )}
           >
             {index < steps.length - 1 && (
               <span
@@ -61,7 +64,12 @@ export function ScannerHowItWorks({
               />
             )}
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542] transition-transform duration-300 group-hover:scale-105">
+              <span
+                className={cn(
+                  "h-10 w-10 transition-transform duration-300 group-hover:scale-105",
+                  scannerTheme.iconBadge,
+                )}
+              >
                 <Icon className="h-5 w-5" {...lucideDefaults} />
               </span>
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">

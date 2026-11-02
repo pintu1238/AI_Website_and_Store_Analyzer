@@ -21,7 +21,10 @@ import { CHECKLIST_TOTAL_POINTS, type ChecklistGroup } from "@/constants/shopify
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { ChecklistGroupMatrixCard } from "@/components/scanner/ChecklistGroupMatrixCard";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
+
+const sectionSurface = cn(scannerTheme.shell, "px-5 py-8 sm:px-8 sm:py-10");
 
 const reportDeliverables = [
   {
@@ -113,20 +116,15 @@ const GROUP_ORDER: ChecklistGroup[] = ["urgency", "trust", "pdp", "cart"];
 export function ScannerPageLowerSections() {
   return (
     <div className="mt-8 space-y-8 pb-4">
-      <section
-        className="app-lower-surface dash-in px-5 py-8 sm:px-8 sm:py-10"
-        aria-labelledby="scanner-report-heading"
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-          {toHeadingCase("Deliverables")}
-        </p>
+      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-report-heading">
+        <p className={scannerTheme.eyebrow}>{toHeadingCase("Deliverables")}</p>
         <h2
           id="scanner-report-heading"
-          className="mt-1 text-2xl font-semibold tracking-tight text-[#111111] sm:text-[1.65rem]"
+          className={cn("mt-1 text-2xl tracking-tight sm:text-[1.65rem]", scannerTheme.title)}
         >
           {toHeadingCase("What you get in every store report")}
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6b7280]">
+        <p className={cn("mt-3 max-w-2xl text-sm leading-6", scannerTheme.body)}>
           After progress completes, open the audit overview, drill into categories, or jump to
           individual checklist codes. Everything below is included in a standard scan.
         </p>
@@ -137,27 +135,22 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section
-        className="app-lower-surface dash-in px-5 py-8 sm:px-8 sm:py-10"
-        aria-labelledby="scanner-full-checklist-heading"
-      >
+      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-full-checklist-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-              {toHeadingCase("Full matrix")}
-            </p>
+            <p className={scannerTheme.eyebrow}>{toHeadingCase("Full matrix")}</p>
             <h2
               id="scanner-full-checklist-heading"
-              className="mt-1 text-2xl font-semibold tracking-tight text-[#111111]"
+              className={cn("mt-1 text-2xl tracking-tight", scannerTheme.title)}
             >
               {toHeadingCase(`All ${CHECKLIST_TOTAL_POINTS} checklist detectors`)}
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b7280]">
+            <p className={cn("mt-2 max-w-xl text-sm leading-6", scannerTheme.body)}>
               Equal marks per item — your score is the share of checks present on the crawled
               templates. Expand any group in the sidebar while you scan; the full list lives here too.
             </p>
           </div>
-          <ShoppingBag className="hidden h-10 w-10 text-[#111111]/15 sm:block" {...lucideDefaults} />
+          <ShoppingBag className="hidden h-10 w-10 text-[#637a1c]/25 sm:block" {...lucideDefaults} />
         </div>
         <div className="mt-8 grid auto-rows-fr gap-5 lg:grid-cols-2 lg:items-stretch">
           {GROUP_ORDER.map((groupKey) => {
@@ -169,14 +162,9 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section
-        className="app-lower-surface dash-in px-5 py-8 sm:px-8 sm:py-10"
-        aria-labelledby="scanner-vs-tools-heading"
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-          Compare
-        </p>
-        <h2 id="scanner-vs-tools-heading" className="mt-1 text-2xl font-semibold text-[#111111]">
+      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-vs-tools-heading">
+        <p className={scannerTheme.eyebrow}>Compare</p>
+        <h2 id="scanner-vs-tools-heading" className={cn("mt-1 text-2xl", scannerTheme.title)}>
           {toHeadingCase("Store scanner vs single-page tools")}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6b7280]">
@@ -186,13 +174,13 @@ export function ScannerPageLowerSections() {
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#e5e7eb] bg-[#f4f5f3]">
-                <th className="px-4 py-3 font-semibold text-[#111111]">{toHeadingCase("Capability")}</th>
-                <th className="px-4 py-3 font-semibold text-[#111111]">{toHeadingCase("Store scanner")}</th>
-                <th className="px-4 py-3 font-semibold text-[#111111]">{toHeadingCase("Marketing tools")}</th>
+              <tr className={cn("border-b border-[#c4f542]/20", scannerTheme.headerBar)}>
+                <th className={cn("px-4 py-3", scannerTheme.title)}>{toHeadingCase("Capability")}</th>
+                <th className={cn("px-4 py-3", scannerTheme.title)}>{toHeadingCase("Store scanner")}</th>
+                <th className={cn("px-4 py-3", scannerTheme.title)}>{toHeadingCase("Marketing tools")}</th>
               </tr>
             </thead>
-            <tbody className="text-[#6b7280]">
+            <tbody className={scannerTheme.body}>
               {[
                 ["Scope", "Multi-page storefront crawl", "One URL per run"],
                 ["Focus", "21 conversion checklist items", "Module-specific (SEO, CWV, etc.)"],
@@ -201,7 +189,7 @@ export function ScannerPageLowerSections() {
                 ["Workspace", "History & saved stores", "Same account, separate runs"],
               ].map(([cap, scanner, tools]) => (
                 <tr key={cap} className="border-b border-[#e5e7eb] last:border-0">
-                  <td className="px-4 py-3 font-medium text-[#111111]">{toHeadingCase(cap)}</td>
+                  <td className={cn("px-4 py-3 font-medium", scannerTheme.title)}>{toHeadingCase(cap)}</td>
                   <td className="px-4 py-3">{scanner}</td>
                   <td className="px-4 py-3">{tools}</td>
                 </tr>
@@ -211,17 +199,16 @@ export function ScannerPageLowerSections() {
         </div>
       </section>
 
-      <section
-        className="app-lower-surface app-lower-surface--dark dash-in px-5 py-8 sm:px-8 sm:py-10"
-        aria-labelledby="scanner-rescan-heading"
-      >
+      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-rescan-heading">
         <div className="flex items-start gap-3">
-          <CalendarClock className="h-6 w-6 shrink-0 text-[#c4f542]" {...lucideDefaults} />
+          <span className={cn("h-11 w-11 shrink-0", scannerTheme.iconBadge)}>
+            <CalendarClock className="h-5 w-5" {...lucideDefaults} />
+          </span>
           <div>
-            <h2 id="scanner-rescan-heading" className="text-xl font-semibold sm:text-2xl">
+            <h2 id="scanner-rescan-heading" className={cn("text-xl sm:text-2xl", scannerTheme.title)}>
               {toHeadingCase("When to run another scan")}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#c8d4b8]">
+            <p className={cn("mt-2 max-w-2xl text-sm leading-6", scannerTheme.body)}>
               Stores change constantly. Book these moments so scores reflect what shoppers actually see.
             </p>
           </div>
@@ -230,38 +217,38 @@ export function ScannerPageLowerSections() {
           {rescanMoments.map((item) => (
             <div
               key={item.title}
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-4 transition-colors hover:border-[#c4f542]/40 hover:bg-white/10"
+              className={cn(
+                "px-4 py-4 transition-colors hover:border-[#c4f542]/45 hover:bg-white",
+                scannerTheme.inset,
+              )}
             >
-              <h3 className="text-sm font-semibold text-white">{toHeadingCase(item.title)}</h3>
-              <p className="mt-2 text-sm leading-6 text-[#c8d4b8]">{item.body}</p>
+              <h3 className={cn("text-sm", scannerTheme.title)}>{toHeadingCase(item.title)}</h3>
+              <p className={cn("mt-2 text-sm leading-6", scannerTheme.body)}>{item.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section
-        className="app-lower-surface dash-in px-5 py-8 sm:px-8 sm:py-10"
-        aria-labelledby="scanner-faq-heading"
-      >
+      <section className={cn(sectionSurface, "dash-in")} aria-labelledby="scanner-faq-heading">
         <div className="mb-6 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-            Support
-          </p>
-          <h2 id="scanner-faq-heading" className="mt-1 text-2xl font-semibold text-[#111111]">
+          <p className={scannerTheme.eyebrow}>Support</p>
+          <h2 id="scanner-faq-heading" className={cn("mt-1 text-2xl", scannerTheme.title)}>
             {toHeadingCase("Scanner FAQ")}
           </h2>
-          <p className="mt-2 text-sm text-[#6b7280]">
+          <p className={cn("mt-2 text-sm", scannerTheme.body)}>
             Common questions about URLs, timing, and how this differs from the tools directory.
           </p>
         </div>
         <FaqAccordion items={scannerFaqs} id="scanner-faq" />
       </section>
 
-      <section className="app-lower-surface app-lower-surface--accent dash-in px-6 py-8 sm:px-10 sm:py-9">
-        <h2 className="text-lg font-semibold text-[#111111]">
+      <section
+        className={cn(scannerTheme.shell, scannerTheme.statAccent, "dash-in px-6 py-8 sm:px-10 sm:py-9")}
+      >
+        <h2 className={cn("text-lg", scannerTheme.title)}>
           {toHeadingCase("Keep momentum after the first scan")}
         </h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b7280]">
+        <p className={cn("mt-2 max-w-xl text-sm leading-6", scannerTheme.body)}>
           Pin frequent storefronts, compare runs in History, or spot-check a single landing page with
           marketing tools.
         </p>
@@ -293,16 +280,21 @@ function ReportCard({
   return (
     <article
       className={cn(
-        "group rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]/40 p-5",
-        "transition-[transform,box-shadow,border-color] duration-300",
+        "group p-5 transition-[transform,box-shadow,border-color] duration-300",
+        scannerTheme.inset,
         "hover:-translate-y-0.5 hover:border-[#c4f542]/50 hover:bg-white hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
       )}
     >
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] transition-transform duration-300 group-hover:scale-105">
+      <span
+        className={cn(
+          "h-10 w-10 transition-transform duration-300 group-hover:scale-105",
+          scannerTheme.iconBadge,
+        )}
+      >
         <Icon className="h-5 w-5" {...lucideDefaults} />
       </span>
-      <h3 className="mt-4 text-sm font-semibold text-[#111111]">{toHeadingCase(title)}</h3>
-      <p className="mt-2 text-sm leading-6 text-[#6b7280]">{body}</p>
+      <h3 className={cn("mt-4 text-sm", scannerTheme.title)}>{toHeadingCase(title)}</h3>
+      <p className={cn("mt-2 text-sm leading-6", scannerTheme.body)}>{body}</p>
     </article>
   );
 }

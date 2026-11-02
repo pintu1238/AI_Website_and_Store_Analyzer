@@ -37,7 +37,12 @@ from constants.crawl import (
 from constants.errors import HOMEPAGE_FATAL_CODES, format_error
 from modules.audits.models import Audit, AuditPage
 from modules.crawl.fetch import CrawlSession, FetchResult, fetch_url
-from modules.crawl.links import extract_same_host_links, is_disallowed, parse_robots_disallows
+from modules.crawl.links import (
+    extract_same_host_links,
+    is_disallowed,
+    parse_robots_disallows,
+    product_url_from_catalog_json,
+)
 from modules.crawl.page_types import (
     classify_page_type,
     prioritize_urls,
@@ -265,9 +270,8 @@ def _ensure_shopify_targets(
     disallows: list[str],
     preferred_product_url: str | None = None,
 ) -> int:
-    """Force-queue preferred PDP + cart right after homepage."""
+    """Force-queue preferred PDP + cart after homepage (PDP before cart)."""
     added = 0
-    # appendleft in reverse so first target ends up at front.
     targets = shopify_seed_targets(
         seed_url,
         preferred_product_url=preferred_product_url,
@@ -277,6 +281,9 @@ def _ensure_shopify_targets(
             normalized, _host = validate_public_url(raw, resolve_dns=False)
         except UrlSecurityError:
             continue
+        kind = classify_page_type(normalized)
+        # Cart last — Shopify often 429s /products if hit right after home + cart.
+        at_front = kind != PAGE_TYPE_CART
         if _push_url(
             url=normalized,
             depth=1,
@@ -284,7 +291,7 @@ def _ensure_shopify_targets(
             queue=queue,
             max_seen=max_seen,
             disallows=disallows,
-            front=True,
+            front=at_front,
         ):
             added += 1
     return added
@@ -488,14 +495,6 @@ def start_crawl(
                     cart_ok = True
                 if depth == 0 or page_kind == PAGE_TYPE_HOME:
                     homepage_ok = True
-                    _ensure_shopify_targets(
-                        seed_url=home_seed,
-                        seen=seen,
-                        queue=queue,
-                        max_seen=max_seen,
-                        disallows=disallows,
-                        preferred_product_url=preferred_product_url,
-                    )
             else:
                 failed += 1
                 if depth == 0 and result.error_code in HOMEPAGE_FATAL_CODES:
@@ -521,6 +520,34 @@ def start_crawl(
                 product_candidates=product_candidates,
                 max_product_candidates=max_product_candidates,
             )
+            if products_fetched < max_products and (depth == 0 or page_kind == PAGE_TYPE_HOME):
+                parsed = urlparse(page.normalized_url or page.url or url)
+                if parsed.scheme and parsed.netloc:
+                    origin = f"{parsed.scheme}://{parsed.netloc}"
+                    catalog_pdp = product_url_from_catalog_json(
+                        session,
+                        origin,
+                        seed_host=seed_host,
+                    )
+                    if catalog_pdp:
+                        _push_url(
+                            url=catalog_pdp,
+                            depth=1,
+                            seen=seen,
+                            queue=queue,
+                            max_seen=max_seen,
+                            disallows=disallows,
+                            front=True,
+                        )
+            if homepage_ok and (depth == 0 or page_kind == PAGE_TYPE_HOME):
+                _ensure_shopify_targets(
+                    seed_url=home_seed,
+                    seen=seen,
+                    queue=queue,
+                    max_seen=max_seen,
+                    disallows=disallows,
+                    preferred_product_url=preferred_product_url,
+                )
             if products_fetched >= max_products:
                 _drop_extra_product_urls()
             return page

@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     # How many successful product pages to fetch (candidates may be higher).
     crawl_max_product_pages: int = 1
     # Soft crawl: short gap between requests (long delays freeze UI at ~28%).
-    crawl_request_delay_seconds: float = 0.1
+    crawl_request_delay_seconds: float = 0.35
     # Hard wall-clock budget for the HTTP crawl loop (excludes engines).
     crawl_max_seconds: float = 24.0
 

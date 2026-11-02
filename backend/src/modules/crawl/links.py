@@ -2,13 +2,18 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections import deque
+from typing import TYPE_CHECKING
 from urllib.parse import urldefrag, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
 from utils.url_validation import UrlSecurityError, validate_public_url
+
+if TYPE_CHECKING:
+    from modules.crawl.fetch import CrawlSession
 
 # Shopify themes often embed product handles in JSON without <a href>.
 _PRODUCT_HANDLE = re.compile(
@@ -104,6 +109,36 @@ def extract_same_host_links(html: str, base_url: str, *, seed_host: str) -> list
         found.append(product_url)
 
     return found
+
+
+def product_url_from_catalog_json(
+    session: "CrawlSession",
+    origin: str,
+    *,
+    seed_host: str,
+) -> str | None:
+    """
+    Shopify /products.json — reliable when homepage PDP fetches hit 429.
+    """
+    catalog_url = f"{origin.rstrip('/')}/products.json?limit=1"
+    result = session.fetch(catalog_url)
+    if result.status_code != 200 or not result.html_body:
+        return None
+    try:
+        payload = json.loads(result.html_body)
+    except json.JSONDecodeError:
+        return None
+    products = payload.get("products")
+    if not isinstance(products, list) or not products:
+        return None
+    first = products[0]
+    if not isinstance(first, dict):
+        return None
+    handle = first.get("handle")
+    if not handle or not isinstance(handle, str):
+        return None
+    absolute = f"{origin.rstrip('/')}/products/{handle.strip().lower()}"
+    return _normalize_same_host(absolute, seed_host=seed_host)
 
 
 def parse_robots_disallows(robots_text: str) -> list[str]:

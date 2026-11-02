@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import type { ExampleCatalogEntry } from "@/data/exampleTemplates";
 import { EXAMPLE_STYLE_LABELS } from "@/data/exampleTemplates";
@@ -30,7 +31,9 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
     previouslyFocused.current = document.activeElement as HTMLElement | null;
     const t = window.setTimeout(() => closeRef.current?.focus(), 0);
     const prevOverflow = document.body.style.overflow;
+    const prevTouch = document.body.style.touchAction;
     document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -75,6 +78,7 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
       window.clearTimeout(t);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      document.body.style.touchAction = prevTouch;
       previouslyFocused.current?.focus?.();
     };
   }, [open, onClose, entry.templates, activeId]);
@@ -85,9 +89,9 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
     entry.templates.find((t) => t.id === activeId) ?? entry.templates[0];
   const Preview = active?.Preview;
 
-  return (
+  const modal = (
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center"
+      className="fixed inset-0 z-[210] flex items-end justify-center p-0 sm:items-center sm:p-4"
       role="presentation"
     >
       <button
@@ -101,7 +105,7 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-[81] flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-[var(--border)] bg-[var(--background)] shadow-2xl sm:rounded-2xl"
+        className="relative z-[211] flex h-[min(92dvh,100%)] max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-[var(--border)] bg-[var(--background)] shadow-2xl sm:h-auto sm:max-h-[min(88dvh,720px)] sm:rounded-2xl"
       >
         <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-4 sm:px-5">
           <div className="min-w-0">
@@ -145,33 +149,35 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
         {entry.templates.length > 0 ? (
           <>
             <div
-              className="flex gap-2 overflow-x-auto border-b border-[var(--border)] px-4 py-3 sm:px-5"
+              className="shrink-0 overflow-hidden border-b border-[var(--border)] px-4 py-3 sm:px-5"
               role="tablist"
               aria-label="Template styles"
             >
-              {entry.templates.map((t) => {
-                const selected = t.id === active?.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    title={t.title}
-                    onClick={() => setActiveId(t.id)}
-                    className={cn(
-                      "min-h-10 shrink-0 cursor-pointer rounded-full px-3.5 py-2 text-xs font-semibold transition",
-                      selected
-                        ? "bg-[#111111] text-[var(--lime)]"
-                        : "border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)]",
-                    )}
-                  >
-                    {EXAMPLE_STYLE_LABELS[t.style]}
-                  </button>
-                );
-              })}
+              <div className="flex flex-wrap gap-2">
+                {entry.templates.map((t) => {
+                  const selected = t.id === active?.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      title={t.title}
+                      onClick={() => setActiveId(t.id)}
+                      className={cn(
+                        "inline-flex min-h-10 cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-semibold transition",
+                        selected
+                          ? "bg-[#111111] text-[var(--lime)]"
+                          : "border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)]",
+                      )}
+                    >
+                      {EXAMPLE_STYLE_LABELS[t.style]}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
               <div className="mb-3 space-y-1">
                 <p className="text-sm font-medium text-[var(--foreground)]">
                   {active?.title}
@@ -207,4 +213,7 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(modal, document.body);
 }

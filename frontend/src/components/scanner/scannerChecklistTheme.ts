@@ -19,6 +19,6 @@ export const CHECKLIST_GROUP_THEME: Record<
   },
   cart: {
     bar: "bg-[#637a1c]",
-    chip: "bg-[#111111] text-[#c4f542] border-[#111111]",
+    chip: "bg-[#eef6c4] text-[#3f6212] border-[#637a1c]/35",
   },
 };
