@@ -10,6 +10,7 @@ import {
 } from "@/components/marketing/marketingCardStyles";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 
 const updated = "November 18, 2026";
 
@@ -169,8 +170,8 @@ export default function TermsPage() {
           <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-medium text-[#6b7280]">
             Legal · Terms of use
           </p>
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl">
-            Terms of use
+          <h1 className="home-title mx-auto max-w-3xl text-4xl sm:text-5xl">
+            {toHeadingCase("Terms of use")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280] sm:text-lg">
             The rules for using Analyzer, running audits, and keeping the platform fair for everyone.
@@ -187,7 +188,7 @@ export default function TermsPage() {
               At a glance
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
-              Four rules in plain English
+              {toHeadingCase("Four rules in plain English")}
             </h2>
             <p className="mt-3 text-[#6b7280]">
               The essentials before you read the full terms below.
@@ -201,7 +202,7 @@ export default function TermsPage() {
               >
                 <div className={cardGlowOrb} aria-hidden />
                 <div
-                  className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] transition-transform duration-500 group-hover:scale-110"
+                  className="icon-chip relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#0a0a0a] transition-transform duration-500 group-hover:scale-110"
                   aria-hidden
                 >
                   <GlanceIconGlyph name={item.icon} />
@@ -209,7 +210,9 @@ export default function TermsPage() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">
                   {item.kicker}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold text-[#111111]">{item.title}</h3>
+                <h3 className="mt-2 text-lg font-semibold text-[#111111]">
+                  {toHeadingCase(item.title)}
+                </h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{item.body}</p>
                 <div className={cardAccentLine} aria-hidden />
               </article>
@@ -221,7 +224,9 @@ export default function TermsPage() {
       <section className="section-y">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">Quick summary</h2>
+            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
+              {toHeadingCase("Quick summary")}
+            </h2>
             <p className="mt-3 text-[#6b7280]">
               By using Analyzer you agree to the full terms below. These are the headlines.
             </p>
@@ -257,7 +262,7 @@ export default function TermsPage() {
                     <SectionNumber n={index + 1} />
                     <div className="min-w-0 flex-1">
                       <h2 className="text-xl font-semibold tracking-tight text-[#111111]">
-                        {section.title}
+                        {toHeadingCase(section.title)}
                       </h2>
                       <div className="mt-4 space-y-4">
                         {section.body.map((paragraph) => (

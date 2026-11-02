@@ -93,10 +93,22 @@ const iconBySet: Record<
 };
 
 export const toolFactorStyles: Record<string, { box: string; icon: string }> = {
-  a: { box: "bg-[#c4f542] ring-1 ring-[#b0e030]", icon: "text-[#111111]" },
-  b: { box: "bg-[#f0f1ef] ring-1 ring-[#e5e7eb]", icon: "text-[#111111]" },
-  c: { box: "bg-white ring-1 ring-[#e5e7eb]", icon: "text-[#6b7280]" },
-  d: { box: "bg-[#eef6c4] ring-1 ring-[#c4f542]/35", icon: "text-[#111111]" },
+  a: {
+    box: "bg-[#c4f542] ring-1 ring-[#b0e030]",
+    icon: "text-[#0a0a0a]",
+  },
+  b: {
+    box: "bg-[#f0f1ef] ring-1 ring-[#e5e7eb] dark:!bg-[#243014] dark:!ring-[rgba(196,245,66,0.55)]",
+    icon: "text-[#1c1c1c] dark:!text-[#d8ff6a]",
+  },
+  c: {
+    box: "bg-[#ffffff] ring-1 ring-[#e5e7eb] dark:!bg-[#27272a] dark:!ring-[#a1a1aa]",
+    icon: "text-[#3f3f46] dark:!text-[#fafafa]",
+  },
+  d: {
+    box: "bg-[#eef6c4] ring-1 ring-[#c4f542]/40",
+    icon: "text-[#0a0a0a]",
+  },
 };
 
 const styleKeys = ["a", "b", "c", "d"] as const;

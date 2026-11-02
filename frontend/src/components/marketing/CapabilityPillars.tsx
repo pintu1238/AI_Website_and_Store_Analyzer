@@ -46,16 +46,16 @@ const pillars: Array<{
 ];
 
 const iconBox: Record<(typeof pillars)[number]["accent"], string> = {
-  lime: "bg-[#c4f542] text-[#111111] ring-[#b0e030]/60",
-  dark: "bg-[#111111] text-[#c4f542] ring-[#111111]/20",
-  soft: "bg-[#eef6c4] text-[#111111] ring-[#c4f542]/35 group-hover:bg-[#c4f542]",
+  lime: "icon-chip bg-[#c4f542] text-[#0a0a0a] ring-[#b0e030]/60",
+  dark: "icon-chip bg-[#c4f542] text-[#0a0a0a] ring-[#b0e030]/60",
+  soft: "icon-chip bg-[#c4f542] text-[#0a0a0a] ring-[#b0e030]/60",
 };
 
 export function CapabilityPillars() {
   return (
     <section className="relative overflow-hidden border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
       <div
-        className="pointer-events-none absolute left-1/2 top-0 h-48 w-[min(100%,36rem)] -translate-x-1/2 rounded-full bg-[#c4f542]/20 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 h-48 w-[min(100%,36rem)] -translate-x-1/2 rounded-full bg-[#c4f542]/20 blur-3xl dark:bg-[#c4f542]/06"
         aria-hidden
       />
       <Container className="relative">
@@ -79,25 +79,26 @@ export function CapabilityPillars() {
                   "hover:-translate-y-2 hover:border-[#c4f542]/55 hover:shadow-[0_24px_48px_rgba(17,17,17,0.08)]",
                 )}
               >
-                <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#c4f542]/0 transition-[background-color,transform] duration-500 group-hover:bg-[#c4f542]/15 group-hover:scale-110"
-                  aria-hidden
-                />
+                  <div
+                    className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#c4f542]/0 transition-[background-color,transform] duration-500 group-hover:bg-[#c4f542]/15 group-hover:scale-110 dark:group-hover:bg-[#c4f542]/08"
+                    aria-hidden
+                  />
                 <div className="relative flex items-start justify-between gap-3">
                   <MotionIcon
                     className={cn(
                       "capability-card__icon inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1",
-                      "transition-[transform,background-color,color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                      "group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-[0_12px_28px_rgba(196,245,66,0.35)]",
+                      "transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      "group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-[0_12px_28px_rgba(196,245,66,0.28)]",
+                      "dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
                       iconBox[item.accent],
                     )}
                   >
-                    <item.Icon className="h-6 w-6" strokeWidth={2} aria-hidden />
+                    <item.Icon className="h-6 w-6 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
                   </MotionIcon>
                   <span
                     className={cn(
                       "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-[#f4f5f3] text-[#6b7280]",
-                      "opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#c4f542]/40 group-hover:bg-[#c4f542] group-hover:text-[#111111]",
+                      "opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#c4f542]/40 group-hover:bg-[#c4f542] group-hover:text-[#0a0a0a]",
                     )}
                     aria-hidden
                   >
@@ -105,13 +106,13 @@ export function CapabilityPillars() {
                   </span>
                 </div>
 
-                <p className="relative mt-5 inline-flex w-fit rounded-full bg-[#f4f5f3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#6b7280] transition-colors duration-300 group-hover:bg-[#eef6c4] group-hover:text-[#111111]">
+                <p className="relative mt-5 inline-flex w-fit rounded-full bg-[#f4f5f3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#6b7280] transition-colors duration-300 group-hover:bg-[#eef6c4] group-hover:text-[#0a0a0a] dark:bg-[#27272a] dark:text-[#d4d4d8] dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]">
                   {item.kicker}
                 </p>
-                <h3 className="relative mt-3 text-lg font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover:text-[#111111]">
+                <h3 className="relative mt-3 text-lg font-semibold tracking-tight text-[#111111] transition-colors duration-300">
                   {toHeadingCase(item.title)}
                 </h3>
-                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] transition-colors duration-300 group-hover:text-[#4b5563]">
+                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] transition-colors duration-300 dark:text-[#d4d4d8]">
                   {item.body}
                 </p>
 

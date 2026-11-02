@@ -13,6 +13,7 @@ import { Container } from "@/components/layout/Container";
 import {
   cardAccentLine,
   cardGlowOrb,
+  iconChip,
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
@@ -71,24 +72,27 @@ export function HomeProblemSection() {
                 <div className="relative flex items-start justify-between gap-3">
                   <span
                     className={cn(
-                      "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-[#c4f542] ring-1 ring-[#111111]/15",
-                      "transition-[transform,background-color,color] duration-500 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#c4f542] group-hover:text-[#111111]",
+                      iconChip,
+                      "h-12 w-12 shrink-0",
+                      "transition-[transform,box-shadow] duration-500 group-hover:scale-110 group-hover:-rotate-3",
                     )}
                   >
-                    <item.Icon className="h-6 w-6" strokeWidth={2} aria-hidden />
+                    <item.Icon className="h-6 w-6 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
                   </span>
-                  <span className="rounded-full bg-[#f4f5f3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#6b7280] transition-colors duration-300 group-hover:bg-[#eef6c4] group-hover:text-[#111111]">
+                  <span className="rounded-full bg-[#f4f5f3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#6b7280] transition-colors duration-300 group-hover:bg-[#eef6c4] group-hover:text-[#0a0a0a] dark:bg-[#27272a] dark:text-[#d4d4d8]">
                     {item.tag}
                   </span>
                 </div>
                 <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
                   {toHeadingCase(item.title)}
                 </h3>
-                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{item.body}</p>
+                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                  {item.body}
+                </p>
                 <span
                   className={cn(
                     "relative mt-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280]",
-                    "opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#c4f542]/40 group-hover:bg-[#c4f542] group-hover:text-[#111111]",
+                    "opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#c4f542]/40 group-hover:bg-[#c4f542] group-hover:text-[#0a0a0a]",
                   )}
                   aria-hidden
                 >

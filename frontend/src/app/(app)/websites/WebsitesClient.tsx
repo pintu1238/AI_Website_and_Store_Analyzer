@@ -2,41 +2,41 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
+  Clock3,
   ExternalLink,
+  FileText,
+  Hourglass,
   MoreHorizontal,
-  Plus,
   RefreshCw,
   ScanLine,
   Search,
   Settings2,
+  Sparkles,
   Store,
+  Trophy,
   Trash2,
 } from "lucide-react";
 
 import { auditOpenPath, auditProgressPath, fetchAudits, startWebsiteAudit, type Audit } from "@/api/audits";
 import {
   archiveWebsite,
-  createWebsite,
   fetchWebsites,
   websiteDetailPath,
   type Website,
 } from "@/api/websites";
-import { IconWebsites } from "@/components/icons/NavIcons";
+import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
+import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { FilterSelect } from "@/components/ui/FilterSelect";
-import { ScoreRing } from "@/components/ui/ScoreRing";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
-import {
-  stripRedundantUrlSchemes,
-  validateWebsiteUrlInput,
-} from "@/utils/urlValidation";
 
 type SortKey = "added" | "name" | "lastScan" | "score";
 
@@ -69,12 +69,8 @@ export default function WebsitesClient() {
   const router = useRouter();
   const [items, setItems] = useState<Website[]>([]);
   const [audits, setAudits] = useState<Audit[]>([]);
-  const [url, setUrl] = useState("");
-  const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [fieldError, setFieldError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("lastScan");
   const [scanningId, setScanningId] = useState<string | null>(null);
@@ -109,8 +105,9 @@ export default function WebsitesClient() {
       .filter((s): s is number => typeof s === "number");
     const best = scores.length > 0 ? Math.max(...scores) : null;
     const stale = items.filter((w) => !latestBySite.has(w.id)).length;
-    return { saved: items.length, withScan, best, stale };
-  }, [items, latestBySite]);
+    const activeRuns = audits.filter((a) => ACTIVE.has(a.status)).length;
+    return { saved: items.length, withScan, best, stale, activeRuns };
+  }, [items, latestBySite, audits]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -147,31 +144,6 @@ export default function WebsitesClient() {
     return list;
   }, [items, search, sortKey, latestBySite]);
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setFieldError(null);
-    setError(null);
-    const validation = validateWebsiteUrlInput(url);
-    if (!validation.valid) {
-      setFieldError(validation.message);
-      return;
-    }
-    setSubmitting(true);
-    try {
-      await createWebsite({
-        url: validation.normalized,
-        display_name: displayName.trim() || undefined,
-      });
-      setUrl("");
-      setDisplayName("");
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to add store");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
   async function onQuickArchive(site: Website) {
     const confirmed = window.confirm(
       `Archive "${site.display_name ?? site.domain}"? You can add it again later.`,
@@ -199,107 +171,110 @@ export default function WebsitesClient() {
 
   return (
     <AppShell title="Reports" description="Tracked storefronts in your workspace">
+      <AppPageBanner
+        badge="Report"
+        BadgeIcon={FileText}
+        title={
+          <>
+            Download <BannerAccent>{toHeadingCase("detailed reports")}</BannerAccent>
+          </>
+        }
+        description="Save storefronts once, run the 21-point checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
+        imageSrc="/images/app-banners/reports.jpg"
+        darkImageSrc="/images/app-banners/reports-user-dark.jpg"
+        imageAlt="Website audit report preview with score and download"
+        primaryCta={{ href: ROUTES.scanner, label: "New scan" }}
+        secondaryCta={{ href: ROUTES.history, label: "View history" }}
+        className="app-page-banner--reports mb-4"
+      />
+
+      <aside className="app-lower-surface dash-in dash-d1 mb-4 flex flex-col justify-between gap-6 p-5 sm:flex-row sm:items-end sm:p-6">
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#505b3b]">
+            <Sparkles className="h-3.5 w-3.5 text-[#637a1c]" {...lucideDefaults} />
+            {toHeadingCase("Workspace snapshot")}
+          </p>
+          <ul className="mt-4 grid gap-3 text-sm leading-6 text-[#6b7280] sm:grid-cols-3">
+            <li className="flex gap-2">
+              <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+              <span>
+                <span className="font-semibold text-[#111111]">
+                  {loading ? "—" : stats.saved}
+                </span>{" "}
+                {toHeadingCase("saved storefront")}
+                {stats.saved === 1 ? "" : "s"} in this workspace.
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <ScanLine className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+              <span>
+                {loading ? (
+                  "Loading scan coverage…"
+                ) : stats.stale > 0 ? (
+                  <>
+                    <span className="font-semibold text-[#111111]">{stats.stale}</span>{" "}
+                    {toHeadingCase("still need a first checklist run")}.
+                  </>
+                ) : (
+                  toHeadingCase("Every saved store has at least one scan.")
+                )}
+              </span>
+            </li>
+            <li className="flex gap-2">
+              <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+              <span>
+                {loading ? (
+                  "Checking active runs…"
+                ) : stats.activeRuns > 0 ? (
+                  <>
+                    <span className="font-semibold text-[#111111]">{stats.activeRuns}</span>{" "}
+                    {toHeadingCase("scan runs in progress right now")}.
+                  </>
+                ) : (
+                  toHeadingCase("No scans running — queue one anytime.")
+                )}
+              </span>
+            </li>
+          </ul>
+        </div>
+        <Link
+          href={ROUTES.dashboard}
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-transparent py-2 text-center text-xs font-semibold text-[#6b7280] transition hover:text-[#111111]"
+        >
+          {toHeadingCase("Back to dashboard")}
+          <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
+        </Link>
+      </aside>
+
       <section
-        className="app-lower-surface dash-in relative overflow-hidden px-5 py-8 shadow-[0_22px_48px_rgba(17,17,17,0.06),0_12px_32px_rgba(196,245,66,0.14)] sm:px-8 sm:py-10 lg:px-10"
-        data-motion-manual
+        className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4"
+        aria-label="Store inventory stats"
       >
-        <div
-          className="pointer-events-none absolute -left-10 top-0 h-40 w-40 rounded-full bg-[#c4f542]/10 blur-3xl"
-          aria-hidden
+        <AppSummaryStat label="Saved" value={loading ? "—" : String(stats.saved)} icon={Store} />
+        <AppSummaryStat
+          label="Scanned"
+          value={loading ? "—" : String(stats.withScan)}
+          icon={ScanLine}
         />
-        <div className="relative flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
-              Workspace · Reports
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.35rem] sm:leading-[1.08]">
-              Tracked stores
-            </h1>
-            <p className="mt-3 text-sm leading-6 text-[#6b7280] sm:text-[15px]">
-              Save storefronts once, run the 21-point checklist anytime, and compare scores in History.
-            </p>
-          </div>
-          <div className="relative flex flex-wrap gap-2">
-            <Button href={ROUTES.scanner} size="md" className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]">
-              New scan
-            </Button>
-            <Button href={ROUTES.history} variant="secondary" size="md">
-              History
-            </Button>
-          </div>
-        </div>
-        <div className="relative mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <HeroStat label="Saved" value={loading ? "—" : String(stats.saved)} />
-          <HeroStat label="Scanned" value={loading ? "—" : String(stats.withScan)} />
-          <HeroStat label="Best score" value={loading || stats.best == null ? "—" : String(Math.round(stats.best))} />
-          <HeroStat label="Awaiting scan" value={loading ? "—" : String(stats.stale)} accent={stats.stale > 0} />
-        </div>
+        <AppSummaryStat
+          label="Best score"
+          value={loading || stats.best == null ? "—" : String(Math.round(stats.best))}
+          icon={Trophy}
+        />
+        <AppSummaryStat
+          label="Awaiting scan"
+          value={loading ? "—" : String(stats.stale)}
+          icon={Hourglass}
+          accent={stats.stale > 0}
+        />
       </section>
 
       <section className="app-workspace mt-6 dash-in dash-d1">
-        <div className="border-b border-[#e5e7eb] bg-[#fafaf9] px-5 py-6 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
-                <Plus className="h-4 w-4" {...lucideDefaults} />
-              </span>
-              <div>
-                <h2 className="text-base font-semibold text-[#111111]">Add storefront</h2>
-                <p className="text-xs text-[#6b7280]">Public URL · optional label</p>
-              </div>
-            </div>
+        {error ? (
+          <div className="border-b border-[#e5e7eb] bg-red-50 px-5 py-3 sm:px-8">
+            <p className="text-sm text-red-600">{error}</p>
           </div>
-          <form
-            onSubmit={onSubmit}
-            className="mt-5 grid gap-3 lg:grid-cols-[1fr_13rem_auto] lg:items-end"
-          >
-            <label className="block min-w-0 space-y-1.5">
-              <span className="text-xs font-medium text-[#6b7280]">Store URL</span>
-              <div className="flex items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-3 shadow-sm focus-within:border-[#c4f542] focus-within:ring-2 focus-within:ring-[#c4f542]/30">
-                <IconWebsites className="h-4 w-4 shrink-0 text-[#6b7280]" />
-                <input
-                  name="url"
-                  type="text"
-                  inputMode="url"
-                  required
-                  value={url}
-                  onChange={(e) => {
-                    setUrl(stripRedundantUrlSchemes(e.target.value));
-                    setFieldError(null);
-                  }}
-                  onPaste={(e) => {
-                    const pasted = e.clipboardData.getData("text");
-                    if (!pasted) return;
-                    e.preventDefault();
-                    setUrl(stripRedundantUrlSchemes(pasted));
-                    setFieldError(null);
-                  }}
-                  placeholder="your-store.myshopify.com"
-                  className="h-11 w-full min-w-0 bg-transparent text-sm text-[#111111] outline-none"
-                />
-              </div>
-            </label>
-            <label className="block min-w-0 space-y-1.5">
-              <span className="text-xs font-medium text-[#6b7280]">Label</span>
-              <input
-                name="display_name"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Optional"
-                className="h-11 w-full rounded-xl border border-[#e5e7eb] bg-white px-3 text-sm text-[#111111] shadow-sm outline-none focus:border-[#c4f542] focus:ring-2 focus:ring-[#c4f542]/30"
-              />
-            </label>
-            <Button type="submit" disabled={submitting} className="h-11 w-full lg:w-auto">
-              {submitting ? "Saving…" : "Save store"}
-            </Button>
-          </form>
-          {(fieldError || error) && (
-            <div className="mt-3 space-y-2">
-              {fieldError && <p className="text-sm text-red-600">{fieldError}</p>}
-              {error && <p className="text-sm text-red-600">{error}</p>}
-            </div>
-          )}
-        </div>
+        ) : null}
 
         <div className="border-b border-[#e5e7eb] px-5 py-4 sm:px-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -347,12 +322,12 @@ export default function WebsitesClient() {
           {loading ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="h-64 animate-pulse rounded-[1.35rem] bg-[#f4f5f3]" />
+                <div key={i} className="h-64 animate-pulse rounded-[10px] bg-[#f4f5f3]" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d1d5db] bg-[#fafaf9] px-6 py-16 text-center">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-[#e5e7eb]">
+            <div className="flex flex-col items-center justify-center rounded-[10px] border border-dashed border-[#d1d5db] bg-[#fafaf9] px-6 py-16 text-center">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-[10px] bg-white shadow-sm ring-1 ring-[#e5e7eb]">
                 <Store className="h-7 w-7 text-[#111111]" {...lucideDefaults} />
               </span>
               <p className="mt-4 text-lg font-semibold text-[#111111]">
@@ -360,7 +335,7 @@ export default function WebsitesClient() {
               </p>
               <p className="mt-2 max-w-sm text-sm text-[#6b7280]">
                 {items.length === 0
-                  ? "Add your first storefront above to pin it in your workspace."
+                  ? "Run a scan from Analyze to save a storefront in your workspace."
                   : "Try another search term."}
               </p>
               {items.length === 0 && (
@@ -370,13 +345,14 @@ export default function WebsitesClient() {
               )}
             </div>
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((site) => (
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filtered.map((site, index) => (
                 <StoreCard
                   key={site.id}
                   site={site}
                   latest={latestBySite.get(site.id)}
                   scanning={scanningId === site.id}
+                  index={index}
                   onScan={() => void onScanNow(site)}
                   onArchive={() => void onQuickArchive(site)}
                 />
@@ -389,115 +365,124 @@ export default function WebsitesClient() {
   );
 }
 
-function HeroStat({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "min-w-0 rounded-xl border border-[#e5e7eb] bg-[#f9faf8] px-4 py-[0.85rem]",
-        accent && "border-[#c4f542]/40 bg-[#eef6c4]/50",
-      )}
-    >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-[#111111]">{value}</p>
-    </div>
-  );
+function storeAccent(latest?: Audit) {
+  if (!latest) return { bar: "bg-[#f59e0b]", glow: "bg-[#fbbf24]/40" };
+  if (latest.status === "failed" || latest.status === "cancelled") {
+    return { bar: "bg-[#e11d48]", glow: "bg-[#fb7185]/35" };
+  }
+  if (latest.status === "completed") return { bar: "bg-[#84cc16]", glow: "bg-[#c4f542]/45" };
+  return { bar: "bg-[#c4f542]", glow: "bg-[#c4f542]/55" };
 }
 
 function StoreCard({
   site,
   latest,
   scanning,
+  index = 0,
   onScan,
   onArchive,
 }: {
   site: Website;
   latest?: Audit;
   scanning: boolean;
+  index?: number;
   onScan: () => void;
   onArchive: () => void;
 }) {
   const reportHref = latest ? auditOpenPath(latest) : null;
   const score =
     latest?.status === "completed" && typeof latest.overall_score === "number"
-      ? latest.overall_score
+      ? Math.round(latest.overall_score)
       : null;
+  const accent = storeAccent(latest);
+  const name = site.display_name ?? site.domain;
 
   return (
-    <li className="app-store-tile">
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-xs font-bold text-[#c4f542]">
-            {siteMark(site.domain)}
-          </span>
-          <div className="min-w-0">
-            <Link
-              href={websiteDetailPath(site.id)}
-              className="block truncate text-sm font-semibold text-[#111111] hover:underline"
-            >
-              {site.display_name ?? site.domain}
-            </Link>
-            <p className="truncate text-xs text-[#6b7280]">{site.domain}</p>
-          </div>
-        </div>
-        <StoreCardMenu site={site} onArchive={onArchive} />
-      </div>
-
-      <p className="mt-3 line-clamp-1 text-xs text-[#9ca3af]">{site.url}</p>
-
-      <p className="mt-4 flex flex-wrap items-center gap-2">
-        {latest ? (
-          <>
-            <StatusBadge status={latest.status} />
-            <span className="text-[11px] text-[#6b7280]">
-              {new Date(latest.created_at).toLocaleDateString()}
+    <li
+      className="checklist-card group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8ebe4] bg-white"
+      style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
+    >
+      <span
+        className={cn(
+          "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
+          accent.bar,
+        )}
+        aria-hidden
+      />
+      <div
+        className={cn(
+          "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
+          accent.glow,
+        )}
+        aria-hidden
+      />
+      <div className="relative flex h-full flex-col p-4 pt-5">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#111111] text-[11px] font-bold text-[#c4f542]">
+              {siteMark(site.domain)}
             </span>
-          </>
-        ) : (
-          <span className="text-[11px] font-medium text-[#9a3412]">Needs first scan</span>
-        )}
-      </p>
-
-      <div className="mt-4 flex flex-1 flex-col items-center justify-center py-2">
-        {score != null ? (
-          <ScoreRing size="sm" label="Checklist" value={score} max={100} caption="Last run" />
-        ) : (
-          <div className="text-center">
-            <p className="text-3xl font-semibold text-[#d1d5db]">—</p>
-            <p className="mt-1 text-[11px] uppercase tracking-wide text-[#9ca3af]">No score yet</p>
+            <div className="min-w-0">
+              <Link
+                href={websiteDetailPath(site.id)}
+                className="block truncate text-sm font-semibold text-[#111111] hover:underline"
+              >
+                {name}
+              </Link>
+              <p className="truncate text-xs text-[#6b7280]">
+                {site.display_name && site.display_name !== site.domain ? site.domain : site.url}
+              </p>
+            </div>
           </div>
-        )}
-      </div>
+          <StoreCardMenu site={site} onArchive={onArchive} />
+        </div>
 
-      <div className="mt-4 grid gap-2">
-        <button
-          type="button"
-          onClick={onScan}
-          disabled={scanning}
-          className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#111111] text-sm font-semibold text-white transition hover:bg-black disabled:opacity-60"
-        >
-          <ScanLine className="h-4 w-4" {...lucideDefaults} />
-          {scanning ? "Starting…" : "Run checklist scan"}
-        </button>
-        {reportHref && (
-          <Link
-            href={reportHref}
-            className="inline-flex h-10 w-full items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] text-sm font-medium text-[#111111] transition hover:bg-[#f4f5f3]"
+        <div className="mt-4 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            {latest ? (
+              <StatusBadge status={latest.status} />
+            ) : (
+              <span className="inline-flex rounded-full bg-[#fff7ed] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#c2410c]">
+                Needs scan
+              </span>
+            )}
+            <p className="mt-2 text-[11px] text-[#9ca3af]">
+              {latest
+                ? `Last run ${new Date(latest.created_at).toLocaleDateString()}`
+                : `Added ${formatAdded(site.created_at)}`}
+            </p>
+          </div>
+          <p className="text-right">
+            <span className="block text-2xl font-semibold tabular-nums leading-none text-[#111111]">
+              {score != null ? score : "—"}
+            </span>
+            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280]">
+              Score
+            </span>
+          </p>
+        </div>
+
+        <div className="mt-4 flex gap-2 border-t border-[#f0f1ef] pt-3">
+          <button
+            type="button"
+            onClick={onScan}
+            disabled={scanning}
+            className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-2 text-xs font-semibold text-[#f4f5f3] transition hover:bg-[#222] disabled:opacity-60"
           >
-            View last report
-            <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
-          </Link>
-        )}
+            <ScanLine className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+            {scanning ? "Starting…" : "Scan"}
+          </button>
+          {reportHref ? (
+            <Link
+              href={reportHref}
+              className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20"
+            >
+              Report
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+            </Link>
+          ) : null}
+        </div>
       </div>
-
-      <p className="mt-3 text-center text-[11px] text-[#9ca3af]">Added {formatAdded(site.created_at)}</p>
     </li>
   );
 }
@@ -514,7 +499,7 @@ function StoreCardMenu({
       <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-transparent text-[#6b7280] transition hover:border-[#e5e7eb] hover:bg-[#f4f5f3] [&::-webkit-details-marker]:hidden">
         <MoreHorizontal className="h-4 w-4" {...lucideDefaults} />
       </summary>
-      <div className="absolute right-0 z-20 mt-1 min-w-[10.5rem] overflow-hidden rounded-xl border border-[#e5e7eb] bg-white py-1 shadow-[0_16px_40px_rgba(17,17,17,0.12)]">
+      <div className="absolute right-0 z-20 mt-1 min-w-[10.5rem] overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white py-1 shadow-[0_16px_40px_rgba(17,17,17,0.12)]">
         <Link
           href={websiteDetailPath(site.id)}
           className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"

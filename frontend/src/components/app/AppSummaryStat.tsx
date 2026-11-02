@@ -1,0 +1,60 @@
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+
+import { toHeadingCase } from "@/lib/headingCase";
+import { cn } from "@/lib/utils";
+
+type AppSummaryStatProps = {
+  label: string;
+  value: ReactNode;
+  icon: LucideIcon;
+  accent?: boolean;
+  sub?: string;
+  className?: string;
+};
+
+export function AppSummaryStat({
+  label,
+  value,
+  icon: Icon,
+  accent,
+  sub,
+  className,
+}: AppSummaryStatProps) {
+  return (
+    <div
+      className={cn(
+        "relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white px-3.5 py-3 shadow-sm dark:border-[#333338] dark:bg-[#18181b] dark:shadow-none sm:px-4 sm:py-3.5",
+        accent && "border-[#c4f542]/45 bg-[#eef6c4]/55 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
+        className,
+      )}
+    >
+      <div
+        className="pointer-events-none absolute -right-6 -top-8 h-20 w-20 rounded-full bg-[#c4f542]/15 blur-2xl"
+        aria-hidden
+      />
+      <div className="relative min-w-0">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b7280] sm:text-[10px] sm:tracking-[0.14em]">
+          {toHeadingCase(label)}
+        </p>
+        <p className="mt-0.5 text-base font-semibold tabular-nums tracking-tight text-[#111111] sm:mt-1 sm:text-lg">
+          {value}
+        </p>
+        {sub ? (
+          <p className="mt-1 text-[10px] leading-snug text-red-600 sm:text-[11px]">{sub}</p>
+        ) : null}
+      </div>
+      <span
+        className={cn(
+          "relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] sm:h-10 sm:w-10",
+          accent
+            ? "bg-[#111111] text-[#c4f542] shadow-[0_6px_16px_rgba(17,17,17,0.18)]"
+            : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:!text-[#fafafa]",
+        )}
+        aria-hidden
+      >
+        <Icon className="h-4 w-4" strokeWidth={2} />
+      </span>
+    </div>
+  );
+}

@@ -116,7 +116,7 @@ export function ScannerPageLowerSections() {
     <div className="mt-8 space-y-8 pb-4">
       <section
         className={cn(
-          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-report-heading"
       >
@@ -140,7 +140,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-full-checklist-heading"
       >
@@ -172,7 +172,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-vs-tools-heading"
       >
@@ -184,7 +184,7 @@ export function ScannerPageLowerSections() {
           Use the scanner for holistic Shopify conversion readiness. Use marketing tools when you only
           need one URL diagnosed for search, speed, accessibility, or UX.
         </p>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[#c4f542]/40 bg-white">
+        <div className="mt-6 overflow-x-auto rounded-[10px] border-0 bg-[#fafaf9]">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[#c4f542]/35 bg-white">
@@ -214,7 +214,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-rescan-heading"
       >
@@ -235,7 +235,7 @@ export function ScannerPageLowerSections() {
           {rescanMoments.map((item) => (
             <div
               key={item.title}
-              className="rounded-xl border border-[#c4f542]/40 bg-white px-4 py-4 transition-colors hover:border-[#c4f542]/65"
+              className="rounded-[10px] border-0 bg-[#fafaf9] px-4 py-4 transition-colors hover:bg-[#eef6c4]/50"
             >
               <h3 className={cn("text-sm", scannerTheme.title)}>{toHeadingCase(item.title)}</h3>
               <p className={cn("mt-2 text-sm leading-6", scannerTheme.body)}>{item.body}</p>
@@ -246,7 +246,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-5 py-8 shadow-sm sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-faq-heading"
       >
@@ -259,12 +259,12 @@ export function ScannerPageLowerSections() {
             Common questions about URLs, timing, and how this differs from the tools directory.
           </p>
         </div>
-        <FaqAccordion items={scannerFaqs} id="scanner-faq" className="border-[#c4f542]/40" />
+        <FaqAccordion items={scannerFaqs} id="scanner-faq" className="border-0" />
       </section>
 
       <section
         className={cn(
-          "dash-in rounded-2xl border border-[#c4f542]/55 bg-white px-6 py-8 shadow-sm sm:px-10 sm:py-9",
+          "dash-in rounded-[10px] border-0 bg-white px-6 py-8 shadow-sm dark:bg-[#18181b] sm:px-10 sm:py-9",
         )}
       >
         <h2 className={cn("text-lg", scannerTheme.title)}>
@@ -302,8 +302,9 @@ function ReportCard({
   return (
     <article
       className={cn(
-        "group rounded-xl border border-[#c4f542]/40 bg-white p-5 transition-[transform,box-shadow,border-color] duration-300",
-        "hover:-translate-y-0.5 hover:border-[#c4f542]/65 hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
+        "group rounded-[10px] border-0 bg-[#fafaf9] p-5 transition-[transform,box-shadow,background-color] duration-300",
+        "hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_28px_rgba(17,17,17,0.06)]",
+        "dark:bg-[#141416] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)]",
       )}
     >
       <span

@@ -26,6 +26,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const updated = "November 18, 2026";
@@ -45,25 +46,21 @@ const categories = [
   {
     id: "essential",
     title: "Strictly necessary",
-    status: "active" as const,
-    body: "Required to sign in and use your workspace. Cannot be disabled while using the app.",
+    body: "Required to sign in and use your workspace. These stay on while you use the app.",
   },
   {
     id: "functional",
     title: "Functional",
-    status: "minimal" as const,
     body: "Remembers a URL you typed in this browser so you can rescan faster — stored locally only.",
   },
   {
     id: "analytics",
     title: "Analytics",
-    status: "off" as const,
     body: "We do not run third-party analytics cookies on Analyzer today.",
   },
   {
     id: "marketing",
     title: "Marketing",
-    status: "off" as const,
     body: "No ad networks, retargeting pixels, or cross-site profiling cookies.",
   },
 ];
@@ -135,10 +132,10 @@ export function CookiesPolicyPage() {
               <div>
                 <p className="inline-flex items-center gap-2 rounded-full border border-[#111111]/10 bg-white/95 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#111111]">
                   <Cookie className="h-3.5 w-3.5" {...lucideDefaults} />
-                  Cookie policy
+                  {toHeadingCase("Cookie policy")}
                 </p>
-                <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#111111] sm:text-[2.75rem] sm:leading-[1.08]">
-                  How we use cookies&nbsp;&amp; browser storage
+                <h1 className="home-title text-4xl sm:text-[2.75rem] sm:leading-[1.08]">
+                  {toHeadingCase("How we use cookies & browser storage")}
                 </h1>
                 <p className="mt-4 max-w-xl text-base leading-7 text-[#6b7280] sm:text-[17px]">
                   This page explains what Analyzer saves in your browser, what we deliberately do{" "}
@@ -159,7 +156,7 @@ export function CookiesPolicyPage() {
                         chip.tone,
                       )}
                     >
-                      {chip.label}
+                      {toHeadingCase(chip.label)}
                     </span>
                   ))}
                 </div>
@@ -176,30 +173,33 @@ export function CookiesPolicyPage() {
               >
                 <div className={cardGlowOrb} />
                 <div
-                  className="cookie-preference-mock__badge pointer-events-none absolute -right-4 -top-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#e5e7eb] bg-white shadow-md"
+                  className="cookie-preference-mock__badge pointer-events-none absolute -right-4 -top-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#e5e7eb] bg-white shadow-md dark:border-[#3f3f46] dark:bg-[#141414]"
                   aria-hidden
                 >
-                  <Cookie className="h-7 w-7 text-[#111111]" {...lucideDefaults} />
+                  <Cookie className="h-7 w-7 text-[#0a0a0a] dark:text-[#c4f542]" {...lucideDefaults} />
                 </div>
-                <div className="relative flex items-center gap-2 border-b border-[#e5e7eb] pb-4">
-                  <SlidersHorizontal className="h-5 w-5 text-[#111111]" {...lucideDefaults} />
-                  <p className="text-sm font-semibold text-[#111111]">Cookie preferences</p>
+                <div className="relative flex items-center gap-2 border-b border-[#e5e7eb] pb-4 dark:border-[#3f3f46]">
+                  <SlidersHorizontal className="h-5 w-5 text-[#111111] dark:text-[#f4f4f5]" {...lucideDefaults} />
+                  <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+                    {toHeadingCase("Cookie preferences")}
+                  </p>
                 </div>
-                <ul className="relative mt-5 space-y-4">
+                <ul className="relative mt-5 space-y-3">
                   {categories.map((row) => (
                     <li
                       key={row.id}
-                      className="flex items-start justify-between gap-3 rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-3 py-3 transition-colors duration-300 hover:border-[#111111]/15 hover:bg-white"
+                      className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-4 py-3.5 dark:border-[#3f3f46] dark:bg-[#141414]"
                     >
-                      <div>
-                        <p className="text-sm font-semibold text-[#111111]">{row.title}</p>
-                        <p className="mt-0.5 text-[12px] leading-snug text-[#6b7280]">{row.body}</p>
-                      </div>
-                      <PreferenceToggle status={row.status} />
+                      <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+                        {toHeadingCase(row.title)}
+                      </p>
+                      <p className="mt-1 text-[12px] leading-snug text-[#52525b] dark:text-[#d4d4d8]">
+                        {row.body}
+                      </p>
                     </li>
                   ))}
                 </ul>
-                <p className="relative mt-4 text-center text-[11px] text-[#6b7280]">
+                <p className="relative mt-4 text-center text-[11px] text-[#52525b] dark:text-[#a1a1aa]">
                   Illustration — Analyzer V1 has no cookie banner because we don&apos;t set marketing
                   cookies.
                 </p>
@@ -214,7 +214,7 @@ export function CookiesPolicyPage() {
         <Container>
           <Reveal className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b7280]">
-              At a glance
+              {toHeadingCase("At a glance")}
             </p>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -222,7 +222,7 @@ export function CookiesPolicyPage() {
               <Reveal key={item.label} delay={index * 70} className="h-full">
                 <article className={cn(interactiveCardStat, "px-4 py-5 sm:px-5")}>
                   <p className="text-2xl font-semibold tracking-tight text-[#111111]">{item.value}</p>
-                  <p className="mt-2 font-medium text-[#111111]">{item.label}</p>
+                  <p className="mt-2 font-medium text-[#111111]">{toHeadingCase(item.label)}</p>
                   <p className="mt-1 text-sm text-[#6b7280]">{item.hint}</p>
                   <div className={cn(cardAccentLine, "mx-auto mt-3 max-w-[3rem]")} aria-hidden />
                 </article>
@@ -244,7 +244,7 @@ export function CookiesPolicyPage() {
                 <section id="introduction" className="scroll-mt-28">
                   <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#111111]">
                     <Cookie className="h-6 w-6 shrink-0" {...lucideDefaults} />
-                    Introduction
+                    {toHeadingCase("Introduction")}
                   </h2>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                     AI Website Analyzer (&quot;Analyzer&quot;) uses a small amount of{" "}
@@ -262,7 +262,7 @@ export function CookiesPolicyPage() {
               <Reveal delay={60}>
                 <section id="what-are-cookies" className="mt-12 scroll-mt-28">
                   <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
-                    What are cookies?
+                    {toHeadingCase("What are cookies?")}
                   </h2>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                     Cookies are small text files websites store in your browser.{" "}
@@ -280,14 +280,14 @@ export function CookiesPolicyPage() {
               <Reveal delay={80}>
                 <section id="categories" className="mt-12 scroll-mt-28">
                   <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
-                    Cookie categories we recognize
+                    {toHeadingCase("Cookie categories we recognize")}
                   </h2>
                   <p className="mt-3 text-[15px] leading-7 text-[#6b7280]">
-                    Standard EU/UK-style buckets — so you know exactly what is on versus off.
+                    Standard EU/UK-style buckets — so you know what Analyzer uses today.
                   </p>
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {categories.map((cat) => (
-                      <CategoryCard key={cat.id} {...cat} />
+                      <CategoryCard key={cat.id} title={cat.title} body={cat.body} />
                     ))}
                   </div>
                 </section>
@@ -297,7 +297,7 @@ export function CookiesPolicyPage() {
                 <section id="inventory" className="mt-12 scroll-mt-28">
                   <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#111111]">
                     <HardDrive className="h-6 w-6 shrink-0" {...lucideDefaults} />
-                    Storage inventory
+                    {toHeadingCase("Storage inventory")}
                   </h2>
                   <p className="mt-3 text-[15px] leading-7 text-[#6b7280]">
                     Every key we set in your browser for Analyzer V1:
@@ -349,7 +349,7 @@ export function CookiesPolicyPage() {
                 <section id="not-used" className="mt-12 scroll-mt-28">
                   <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#111111]">
                     <Ban className="h-6 w-6 shrink-0" {...lucideDefaults} />
-                    What we don&apos;t use
+                    {toHeadingCase("What we don't use")}
                   </h2>
                   <p className="mt-3 text-[15px] leading-7 text-[#6b7280]">
                     Our pages are not wrapped in trackers you didn&apos;t ask for:
@@ -369,7 +369,7 @@ export function CookiesPolicyPage() {
                 <section id="manage" className="mt-12 scroll-mt-28">
                   <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#111111]">
                     <Trash2 className="h-6 w-6 shrink-0" {...lucideDefaults} />
-                    Manage &amp; clear storage
+                    {toHeadingCase("Manage & clear storage")}
                   </h2>
                   <p className="mt-3 text-[15px] leading-7 text-[#6b7280]">
                     You can remove Analyzer data without emailing support. Signing out clears active
@@ -382,7 +382,9 @@ export function CookiesPolicyPage() {
                         <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-sm font-semibold text-[#f4f5f3]">
                           {index + 1}
                         </span>
-                        <h3 className="relative mt-4 font-semibold text-[#111111]">{step.title}</h3>
+                        <h3 className="relative mt-4 font-semibold text-[#111111]">
+                          {toHeadingCase(step.title)}
+                        </h3>
                         <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{step.body}</p>
                         <div className={cardAccentLine} aria-hidden />
                       </li>
@@ -403,7 +405,9 @@ export function CookiesPolicyPage() {
 
               <Reveal delay={60}>
                 <section id="updates" className="mt-12 scroll-mt-28">
-                  <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Policy updates</h2>
+                  <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+                    {toHeadingCase("Policy updates")}
+                  </h2>
                   <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                     We change this page when our use of cookies or local storage changes. The &quot;Last
                     updated&quot; date at the top reflects the latest revision. Material changes that add
@@ -419,7 +423,7 @@ export function CookiesPolicyPage() {
                 >
                   <h2 className="flex items-center gap-2 text-xl font-semibold text-[#111111]">
                     <ShieldCheck className="h-5 w-5" {...lucideDefaults} />
-                    Related policies
+                    {toHeadingCase("Related policies")}
                   </h2>
                   <p className="mt-2 text-sm leading-6 text-[#6b7280]">
                     Cookies are one piece of how we handle data. Read the full picture below.
@@ -447,41 +451,15 @@ export function CookiesPolicyPage() {
   );
 }
 
-function PreferenceToggle({ status }: { status: "active" | "minimal" | "off" }) {
-  if (status === "active") {
-    return (
-      <span className="shrink-0 rounded-full bg-[#111111] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#f4f5f3]">
-        Always on
-      </span>
-    );
-  }
-  if (status === "minimal") {
-    return (
-      <span
-        className="relative h-6 w-11 shrink-0 rounded-full bg-[#c4f542] shadow-inner"
-        title="Functional storage"
-      >
-        <span className="absolute right-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm" />
-      </span>
-    );
-  }
-  return (
-    <span
-      className="relative h-6 w-11 shrink-0 rounded-full bg-[#e5e7eb]"
-      title="Not used"
-    >
-      <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm" />
-    </span>
-  );
-}
-
 function TypeBadge({ type }: { type: string }) {
   const essential = type === "Essential";
   return (
     <span
       className={cn(
         "inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide",
-        essential ? "bg-[#111111] text-[#f4f5f3]" : "border border-[#e5e7eb] bg-white text-[#111111]",
+        essential
+          ? "bg-[#111111] text-[#f4f5f3] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+          : "border border-[#e5e7eb] bg-white text-[#111111] dark:border-[#3f3f46] dark:bg-[#141414] dark:text-[#f4f4f5]",
       )}
     >
       {type}
@@ -489,29 +467,18 @@ function TypeBadge({ type }: { type: string }) {
   );
 }
 
-function CategoryCard({
-  title,
-  status,
-  body,
-}: {
-  id: string;
-  title: string;
-  status: "active" | "minimal" | "off";
-  body: string;
-}) {
+function CategoryCard({ title, body }: { title: string; body: string }) {
   return (
     <div
       className={cn(
         interactiveCard,
         "p-4 transition-[border-color,transform] duration-300 hover:-translate-y-0.5",
-        status === "off" && "opacity-90",
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-[#111111]">{title}</p>
-        <PreferenceToggle status={status} />
-      </div>
-      <p className="mt-2 text-sm leading-6 text-[#6b7280]">{body}</p>
+      <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+        {toHeadingCase(title)}
+      </p>
+      <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">{body}</p>
     </div>
   );
 }

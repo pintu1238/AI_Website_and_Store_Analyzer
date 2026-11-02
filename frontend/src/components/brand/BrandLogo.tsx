@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 import { SignalCartLogo } from "@/components/brand/SignalCartLogo";
@@ -14,14 +16,18 @@ type BrandLogoProps = {
   inverted?: boolean;
   tagline?: boolean;
   size?: "header" | "footer" | "compact";
+  tone?: "dark" | "light";
 };
 
 export function BrandLogo({
   href = ROUTES.home,
   compact = false,
+  inverted,
   size,
+  tone,
 }: BrandLogoProps) {
   const resolved = size ?? (compact ? "compact" : "header");
+  const logoTone = tone ?? (inverted ? "light" : "dark");
 
   const sizeClass = {
     header: "h-[38px] sm:h-[44px]",
@@ -43,7 +49,12 @@ export function BrandLogo({
       )}
     >
       <span className={cn("flex items-center", sizeClass)}>
-        <SignalCartLogo variant={variant} className="h-full max-h-full w-auto" title={APP_NAME} />
+        <SignalCartLogo
+          variant={variant}
+          tone={logoTone}
+          className="h-full max-h-full w-auto"
+          title={APP_NAME}
+        />
       </span>
       <span className="sr-only">{APP_NAME}</span>
     </Link>

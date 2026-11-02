@@ -8,6 +8,7 @@ import {
   cardAccentLine,
   cardGlowOrb,
   cardHoverArrow,
+  iconChip,
   interactiveCardTilt,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
@@ -60,11 +61,12 @@ export function HomeEnginesSection() {
                 <div className="relative flex items-start justify-between">
                   <span
                     className={cn(
-                      "inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]",
-                      "transition-[transform,background-color] duration-500 group-hover:scale-110 group-hover:bg-[#c4f542] group-hover:text-[#111111]",
+                      iconChip,
+                      "h-11 w-11 rounded-xl",
+                      "transition-[transform,box-shadow] duration-500 group-hover:scale-110",
                     )}
                   >
-                    <item.Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
+                    <item.Icon className="h-5 w-5 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
                   </span>
                   <span className={cardHoverArrow} aria-hidden>
                     <ArrowUpRight className="h-4 w-4" />
@@ -73,7 +75,9 @@ export function HomeEnginesSection() {
                 <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">
                   {toHeadingCase(item.title)}
                 </h3>
-                <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
+                <p className="relative mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                  {item.body}
+                </p>
                 <div className={cardAccentLine} aria-hidden />
               </article>
             </Reveal>

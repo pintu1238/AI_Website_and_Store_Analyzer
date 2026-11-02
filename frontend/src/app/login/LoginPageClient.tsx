@@ -41,6 +41,7 @@ export default function LoginPageClient() {
           label="Email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -49,6 +50,7 @@ export default function LoginPageClient() {
           type="password"
           minLength={8}
           required
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
@@ -56,22 +58,22 @@ export default function LoginPageClient() {
         <div className="text-right">
           <Link
             href={ROUTES.forgotPassword}
-            className="text-sm font-medium text-[#111111] hover:underline"
+            className="text-sm font-medium text-[#111111] hover:underline dark:text-[#f4f4f5]"
           >
             {toHeadingCase("Forgot password?")}
           </Link>
         </div>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
         <Button type="submit" disabled={loading} className="w-full">
           {loading ? toHeadingCase("Signing in...") : toHeadingCase("Sign in")}
         </Button>
       </form>
 
-      <p className="mt-4 text-sm text-[var(--muted)]">
+      <p className="mt-4 text-sm text-[#6b7280] dark:text-[#d4d4d8]">
         New here?{" "}
-        <Link href={ROUTES.signup} className="font-medium text-[#111111]">
+        <Link href={ROUTES.signup} className="font-medium text-[#111111] dark:text-[#fafafa]">
           {toHeadingCase("Create account")}
         </Link>
       </p>

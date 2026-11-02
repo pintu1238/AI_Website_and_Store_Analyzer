@@ -6,15 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 
 import { fetchAudits, type Audit } from "@/api/audits";
 import { fetchWebsites, type Website } from "@/api/websites";
+import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { DashboardHealthInsightsSection } from "@/components/dashboard/DashboardHealthInsightsSection";
 import {
   DashboardExplainerSection,
   DashboardInsightsSection,
   DashboardOnboardingSection,
-  scoreDeltaForLatest,
 } from "@/components/dashboard/DashboardPremiumSections";
 import { CountUp } from "@/components/dashboard/CountUp";
-import { DashboardHeroSnapshot } from "@/components/dashboard/DashboardHeroSnapshot";
 import {
   IconHistory,
   IconProfile,
@@ -29,18 +28,19 @@ import { useAuth } from "@/hooks/useAuth";
 import { firstName, greetingForHour } from "@/lib/time";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
+import {
+  AlertTriangle,
+  Gauge,
+  Globe2,
+  LayoutDashboard,
+  type LucideIcon,
+  ScanSearch,
+} from "lucide-react";
 
 function score100(value: number | null | undefined): number | null {
   if (value == null || Number.isNaN(Number(value))) return null;
   const n = Number(value);
   return n <= 10 ? Math.round(n * 10) : Math.round(n);
-}
-
-function scoreTone(value: number | null) {
-  if (value == null) return "bg-[#f4f5f3] text-[#6b7280]";
-  if (value >= 80) return "bg-[#c4f542] text-[#111111]";
-  if (value >= 50) return "bg-[#fff7ed] text-[#9a3412]";
-  return "bg-[#fef2f2] text-[#b91c1c]";
 }
 
 const QUICK_ACTIONS = [
@@ -105,8 +105,6 @@ export function DashboardView() {
     () => audits.find((item) => item.status === "completed") ?? latest,
     [audits, latest],
   );
-  const latestScore = score100(latest?.overall_score);
-  const scoreDelta = useMemo(() => scoreDeltaForLatest(audits), [audits]);
   const scored = audits.filter((item) => item.overall_score != null);
   const avgScore =
     scored.length > 0
@@ -124,83 +122,102 @@ export function DashboardView() {
   const greeting = greetingForHour(new Date().getHours());
   const name = firstName(user.full_name);
 
-  const stats = [
-    { label: "Websites", hint: "Tracked in workspace", value: websiteCount },
-    { label: "Audits", hint: "Completed reports", value: audits.length },
-    { label: "Issues", hint: "Across all scans", value: issueTotal },
-    { label: "Avg. score", hint: "Workspace health", value: avgScore ?? 0 },
+  const stats: {
+    label: string;
+    hint: string;
+    value: number;
+    icon: LucideIcon;
+    accent?: boolean;
+  }[] = [
+    { label: "Websites", hint: "Tracked in workspace", value: websiteCount, icon: Globe2 },
+    { label: "Audits", hint: "Completed reports", value: audits.length, icon: ScanSearch, accent: true },
+    { label: "Issues", hint: "Across all scans", value: issueTotal, icon: AlertTriangle },
+    { label: "Avg. score", hint: "Workspace health", value: avgScore ?? 0, icon: Gauge, accent: true },
   ];
 
   return (
     <AppShell title="Dashboard" description={toHeadingCase("Workspace overview")}>
+      <div className="dash-sharp">
       {highlighted && (
         <p className="dash-in mb-4 rounded-full border border-[#c4f542]/20 bg-[#c4f542] px-4 py-2 text-sm font-medium text-[#111111]">
           Latest audit is saved in your workspace.
         </p>
       )}
 
-      <section className="dash-in relative overflow-hidden rounded-[2rem] border border-[#e5e7eb] bg-white px-6 py-7 shadow-[0_22px_48px_rgba(17,17,17,0.06)] sm:px-8">
-        <div
-          className="pointer-events-none absolute -right-24 top-0 h-56 w-56 rounded-full bg-[#c4f542]/12 blur-3xl"
-          aria-hidden
-        />
-        <div className="relative grid gap-10 lg:grid-cols-[1.15fr_minmax(17rem,26rem)] lg:items-center lg:gap-12">
-          <div>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
-              {greeting}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
-              {toHeadingCase("Welcome back")}, {name}
-            </h2>
-            <p className="mt-2 max-w-lg text-sm leading-6 text-[#6b7280]">
-              Paste a public Shopify or D2C storefront to run the {CHECKLIST_TOTAL_POINTS}-point
-              conversion checklist. Scores, missing features, and next steps land here as soon as
-              the scan finishes.
-            </p>
-            <div className="mt-6 max-w-xl">
-              <HeroScanForm compact />
-            </div>
-          </div>
-          <div className="hidden w-full justify-center pt-4 md:flex lg:justify-end lg:pt-0">
-            <DashboardHeroSnapshot
-              ready={ready}
-              latest={latest}
-              latestScore={latestScore}
-              scoreDelta={scoreDelta}
-            />
-          </div>
+      <AppPageBanner
+        badge="Dashboard"
+        BadgeIcon={LayoutDashboard}
+        title={
+          <>
+            {greeting}, {name} — your{" "}
+            <BannerAccent>{toHeadingCase("analytics dashboard")}</BannerAccent>
+          </>
+        }
+        description={`Get a complete overview of your storefront performance with powerful insights, live checklist scores, and the next fix to ship. Paste a URL to run the ${CHECKLIST_TOTAL_POINTS}-point conversion audit.`}
+        imageSrc="/images/app-banners/dashboard.jpg"
+        darkImageSrc="/images/app-banners/dashboard-dark.jpg"
+        imageAlt="Analytics dashboard preview with health score and growth chart"
+      >
+        <div className="max-w-xl">
+          <HeroScanForm compact />
+          <p className="mt-3 text-xs leading-5 text-[#5f6b62] dark:!text-[#d4d4d8]">
+            Scores, missing features, and the next fix land in this workspace as soon as the scan finishes.
+          </p>
         </div>
-      </section>
+      </AppPageBanner>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((stat, index) => (
-          <article
-            key={stat.label}
-            className={cn(
-              "dash-in dash-card rounded-[1.5rem] border border-[#e5e7eb] bg-white p-5",
-              `dash-d${index + 1}`,
-            )}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-                {toHeadingCase(stat.label)}
-              </p>
-              <span className="h-2 w-2 rounded-full bg-[#c4f542]" />
-            </div>
-            <p className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
-              {ready ? (
-                stat.label === "Avg. score" && avgScore == null ? (
-                  "—"
-                ) : (
-                  <CountUp value={stat.value} />
-                )
-              ) : (
-                <span className="inline-block h-8 w-16 rounded-lg bg-[#f4f5f3] dash-shimmer" />
+        {stats.map((stat, index) => {
+          const Icon = stat.icon;
+          return (
+            <article
+              key={stat.label}
+              className={cn(
+                "dash-in dash-card relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#18181b]",
+                stat.accent &&
+                  "border-[#c4f542]/40 bg-[#eef6c4]/35 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
+                `dash-d${index + 1}`,
               )}
-            </p>
-            <p className="mt-1 text-xs text-[#6b7280]">{toHeadingCase(stat.hint)}</p>
-          </article>
-        ))}
+            >
+              <div
+                className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-[#c4f542]/20 blur-2xl dark:bg-[#c4f542]/08"
+                aria-hidden
+              />
+              <div className="relative flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
+                    {toHeadingCase(stat.label)}
+                  </p>
+                  <p className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
+                    {ready ? (
+                      stat.label === "Avg. score" && avgScore == null ? (
+                        "—"
+                      ) : (
+                        <CountUp value={stat.value} />
+                      )
+                    ) : (
+                      <span className="inline-block h-8 w-16 rounded-lg bg-[#f4f5f3] dash-shimmer dark:bg-[#27272a]" />
+                    )}
+                  </p>
+                  <p className="mt-1 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                    {toHeadingCase(stat.hint)}
+                  </p>
+                </div>
+                <span
+                  className={cn(
+                    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px]",
+                    stat.accent
+                      ? "bg-[#111111] text-[#c4f542] shadow-[0_6px_16px_rgba(17,17,17,0.18)] dark:bg-[#0a0a0a]"
+                      : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5]",
+                  )}
+                  aria-hidden
+                >
+                  <Icon className="h-5 w-5" strokeWidth={2} />
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </section>
 
       <DashboardOnboardingSection
@@ -229,16 +246,18 @@ export function DashboardView() {
             key={item.href}
             href={item.href}
             className={cn(
-              "dash-in dash-card group rounded-[1.5rem] border border-[#e5e7eb] bg-white p-5",
+              "dash-in dash-card group rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#18181b]",
               `dash-d${index + 3}`,
             )}
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] transition group-hover:bg-[#111111] group-hover:text-[#c4f542]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a] transition group-hover:bg-[#111111] group-hover:text-[#c4f542] dark:text-[#0a0a0a] dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]">
               {item.icon}
             </span>
-            <h3 className="mt-4 font-semibold text-[#111111]">{toHeadingCase(item.title)}</h3>
-            <p className="mt-1 text-sm leading-6 text-[#6b7280]">{item.description}</p>
-            <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5">
+            <h3 className="mt-4 font-semibold text-[#111111] dark:text-[#fafafa]">
+              {toHeadingCase(item.title)}
+            </h3>
+            <p className="mt-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">{item.description}</p>
+            <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5 dark:text-[#e4e4e7]">
               {toHeadingCase("Open")} →
             </span>
           </Link>
@@ -246,6 +265,7 @@ export function DashboardView() {
       </section>
 
       <DashboardExplainerSection tipIndex={tipIndex} />
+      </div>
     </AppShell>
   );
 }

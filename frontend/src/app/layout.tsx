@@ -24,15 +24,24 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem("signalcart-theme");if(t!=="dark"&&t!=="light")t="dark";var r=document.documentElement;r.classList.toggle("dark",t==="dark");r.classList.toggle("light",t==="light");r.style.colorScheme=t;r.dataset.theme=t;}catch(e){var r=document.documentElement;r.classList.add("dark");r.classList.remove("light");r.style.colorScheme="dark";r.dataset.theme="dark";}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased light`}
-      style={{ colorScheme: "light" }}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased dark`}
+      style={{ colorScheme: "dark" }}
+      suppressHydrationWarning
     >
-      <body className={`${inter.className} flex min-h-full flex-col bg-white`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body
+        className={`${inter.className} flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]`}
+        suppressHydrationWarning
+      >
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

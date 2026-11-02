@@ -6,12 +6,19 @@ import { cn } from "@/lib/utils";
 
 function groupBadgeClass(key: string) {
   const map: Record<string, string> = {
-    urgency: "border-[#fbbf24]/50 bg-[#fffbeb] text-[#b45309]",
-    trust: "border-[#111111]/12 bg-[#f4f5f3] text-[#111111]",
-    pdp: "border-[#c4f542]/50 bg-[#eef6c4] text-[#3f6212]",
-    cart: "border-[#f59e0b]/35 bg-[#fff7ed] text-[#c2410c]",
+    urgency:
+      "border-[#fbbf24]/50 bg-[#fffbeb] text-[#b45309] dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200",
+    trust:
+      "border-[#111111]/12 bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:text-[#f4f4f5]",
+    pdp:
+      "border-[#c4f542]/50 bg-[#eef6c4] text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#d9f99d]",
+    cart:
+      "border-[#f59e0b]/35 bg-[#fff7ed] text-[#c2410c] dark:border-orange-400/35 dark:bg-orange-400/10 dark:text-orange-200",
   };
-  return map[key] ?? "border-[#e5e7eb] bg-white text-[#6b7280]";
+  return (
+    map[key] ??
+    "border-[#e5e7eb] bg-white text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#1c1c1f] dark:text-[#d4d4d8]"
+  );
 }
 
 export function ChecklistGroupBadge({

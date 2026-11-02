@@ -9,7 +9,9 @@ import { createPortal } from "react-dom";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { ROUTES, TOOL_LINKS } from "@/constants/routes";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { NAV_TOOL_LINKS, ROUTES } from "@/constants/routes";
+import { useTheme } from "@/context/ThemeContext";
 import { useAuth } from "@/hooks/useAuth";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
@@ -48,17 +50,21 @@ function DropdownPanel({
       role="menu"
       aria-label="Tools directory"
     >
-      <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white py-2 shadow-xl shadow-[#111111]/8">
+      <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white py-2 shadow-xl shadow-[#111111]/8 dark:border-[#333338] dark:bg-[#18181b] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
         {items.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             role="menuitem"
-            className="block px-4 py-2.5 hover:bg-[#f4f5f3]"
+            className="block px-4 py-2.5 transition-colors hover:bg-[#f4f5f3] dark:hover:bg-[#27272a]"
           >
-            <span className="block text-sm font-medium text-[#111111]">{item.label}</span>
+            <span className="block text-sm font-medium text-[#111111] dark:text-[#fafafa]">
+              {item.label}
+            </span>
             {item.hint && (
-              <span className="mt-0.5 block text-xs text-[#6b7280]">{item.hint}</span>
+              <span className="mt-0.5 block text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                {item.hint}
+              </span>
             )}
           </Link>
         ))}
@@ -70,6 +76,8 @@ function DropdownPanel({
 export function Navbar({ variant = "marketing" }: NavbarProps) {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
+  const { theme } = useTheme();
+  const logoTone = theme === "dark" ? "light" : "dark";
   const [open, setOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<"tools" | null>(null);
   const [desktopDropdown, setDesktopDropdown] = useState<NavDropdownId | null>(null);
@@ -107,13 +115,13 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
+        "sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 dark:border-[#2a2a2a] dark:bg-[#0f0f0f]/94",
         open && "max-lg:invisible",
       )}
       aria-hidden={open ? true : undefined}
     >
       <Container className="flex min-h-[4.25rem] items-center justify-between gap-4 py-2.5" size="wide">
-        <BrandLogo size="header" />
+        <BrandLogo size="header" tone={logoTone} />
 
         {variant === "marketing" ? (
           <>
@@ -128,8 +136,8 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                 className={cn(
                   "rounded-full px-3 py-2 text-sm font-bold",
                   pathname === ROUTES.home
-                    ? "text-[#111111]"
-                    : "text-[#6b7280] hover:text-[#111111]",
+                    ? "text-[#111111] dark:text-[#f3f4f0]"
+                    : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
                 )}
               >
                 Home
@@ -147,13 +155,13 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   className={cn(
                     "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold",
                     desktopDropdown === "tools" || pathname.startsWith("/tools")
-                      ? "text-[#111111]"
-                      : "text-[#6b7280] hover:text-[#111111]",
+                      ? "text-[#111111] dark:text-[#f3f4f0]"
+                      : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
                   )}
                 >
                   Tools <Chevron open={desktopDropdown === "tools"} />
                 </Link>
-                <DropdownPanel id="tools" items={TOOL_LINKS} open={desktopDropdown === "tools"} />
+                <DropdownPanel id="tools" items={NAV_TOOL_LINKS} open={desktopDropdown === "tools"} />
               </div>
 
               <Link
@@ -162,8 +170,8 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                 className={cn(
                   "rounded-full px-3 py-2 text-sm font-bold",
                   pathname.startsWith("/compare")
-                    ? "text-[#111111]"
-                    : "text-[#6b7280] hover:text-[#111111]",
+                    ? "text-[#111111] dark:text-[#f3f4f0]"
+                    : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
                 )}
               >
                 Compare
@@ -171,13 +179,14 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               <Link
                 href="/#pricing"
                 onMouseEnter={() => setDesktopDropdown(null)}
-                className="rounded-full px-3 py-2 text-sm font-bold text-[#6b7280] hover:text-[#111111]"
+                className="rounded-full px-3 py-2 text-sm font-bold text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]"
               >
                 Pricing
               </Link>
             </nav>
 
             <div className="hidden items-center gap-2 lg:flex">
+              <ThemeToggle />
               {isAuthenticated ? (
                 <Button href={ROUTES.dashboard} size="sm">
                   Dashboard
@@ -194,30 +203,36 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               )}
             </div>
 
-            <button
-              type="button"
-              className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full border text-[#111111] transition-colors lg:hidden",
-                open
-                  ? "border-[#c4f542]/50 bg-[#eef6c4]/80 shadow-[0_0_0_3px_rgba(196,245,66,0.18)]"
-                  : "border-[#e5e7eb] bg-white",
-              )}
-              aria-expanded={open}
-              aria-controls={mobileMenuId}
-              aria-label="Toggle navigation"
-              onClick={() => setOpen((value) => !value)}
-            >
-              {open ? (
-                <X className="h-5 w-5" strokeWidth={2} aria-hidden />
-              ) : (
-                <Menu className="h-5 w-5" strokeWidth={2} aria-hidden />
-              )}
-            </button>
+            <div className="flex items-center gap-2 lg:hidden">
+              <ThemeToggle />
+              <button
+                type="button"
+                className={cn(
+                  "inline-flex h-10 w-10 items-center justify-center rounded-full border text-[#111111] transition-colors dark:text-[#f3f4f0]",
+                  open
+                    ? "border-[#c4f542]/50 bg-[#eef6c4]/80 shadow-[0_0_0_3px_rgba(196,245,66,0.18)] dark:bg-[#2a3218]"
+                    : "border-[#e5e7eb] bg-white dark:border-[#2f342c] dark:bg-[#1a1c17]",
+                )}
+                aria-expanded={open}
+                aria-controls={mobileMenuId}
+                aria-label="Toggle navigation"
+                onClick={() => setOpen((value) => !value)}
+              >
+                {open ? (
+                  <X className="h-5 w-5" strokeWidth={2} aria-hidden />
+                ) : (
+                  <Menu className="h-5 w-5" strokeWidth={2} aria-hidden />
+                )}
+              </button>
+            </div>
           </>
         ) : (
-          <Button href={ROUTES.login} variant="secondary" size="sm">
-            {toHeadingCase("Sign in")}
-          </Button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button href={ROUTES.login} variant="secondary" size="sm">
+              {toHeadingCase("Sign in")}
+            </Button>
+          </div>
         )}
       </Container>
 
@@ -228,21 +243,24 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
-              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] lg:hidden"
+              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#12140f] lg:hidden"
             >
-              <div className="relative flex items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+              <div className="relative flex items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-[#2f342c] dark:bg-[#1a1c17]">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#c4f542]" aria-hidden />
                 <div className="min-w-0 flex-1 pr-2">
-                  <BrandLogo size="header" />
+                  <BrandLogo size="header" tone={logoTone} />
                 </div>
-                <button
-                  type="button"
-                  aria-label="Close navigation menu"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#111111]/10 bg-[#f4f5f3] text-[#111111] transition hover:bg-[#eef6c4]"
-                >
-                  <X className="h-5 w-5" strokeWidth={2} aria-hidden />
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  <ThemeToggle />
+                  <button
+                    type="button"
+                    aria-label="Close navigation menu"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/10 bg-[#f4f5f3] text-[#111111] transition hover:bg-[#eef6c4] dark:border-[#2f342c] dark:bg-[#24271f] dark:text-[#f3f4f0] dark:hover:bg-[#2a3218]"
+                  >
+                    <X className="h-5 w-5" strokeWidth={2} aria-hidden />
+                  </button>
+                </div>
               </div>
 
               <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4">
@@ -267,7 +285,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   </button>
                   {mobileSection === "tools" ? (
                     <ul className="mb-1 space-y-1 rounded-2xl border border-[#e8ebe4] bg-white p-2">
-                      {TOOL_LINKS.map((item) => (
+                      {NAV_TOOL_LINKS.map((item) => (
                         <li key={item.href}>
                           <Link
                             href={item.href}

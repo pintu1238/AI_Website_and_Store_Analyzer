@@ -1,32 +1,21 @@
 "use client";
 
 import { Suspense } from "react";
-import { Sparkles } from "lucide-react";
+import { Activity, Clock3, Layers3, ListChecks, ScanSearch } from "lucide-react";
 
-import { IconScanner } from "@/components/icons/NavIcons";
-import { lucideDefaults } from "@/components/icons/lucideDefaults";
+import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
+import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { AppShell } from "@/components/layout/AppShell";
 import { ScannerChecklistAside } from "@/components/scanner/ScannerChecklistAside";
 import { ScannerHowItWorks } from "@/components/scanner/ScannerHowItWorks";
 import { ScannerPanel } from "@/components/scanner/ScannerPanel";
 import { ScannerPageLowerSections } from "@/components/scanner/ScannerPageLowerSections";
 import { ScannerRecentActivity } from "@/components/scanner/ScannerRecentActivity";
-import { ScannerWorkflowPreview } from "@/components/scanner/ScannerWorkflowPreview";
 import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { scannerTheme } from "@/components/scanner/scannerTheme";
+import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
-
-function HeroStat({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
-  return (
-    <div className={cn("min-w-0", scannerTheme.outlineStat, accent && scannerTheme.outlineStatAccent)}>
-      <p className={cn("text-[9px] sm:text-[10px]", scannerTheme.eyebrow)}>{label}</p>
-      <p className={cn("mt-0.5 text-xl tabular-nums tracking-tight sm:mt-1 sm:text-2xl", scannerTheme.title)}>
-        {value}
-      </p>
-    </div>
-  );
-}
 
 export default function ScannerPageClient() {
   return (
@@ -34,72 +23,41 @@ export default function ScannerPageClient() {
       title="Store scanner"
       description="Submit a public Shopify store URL for a conversion checklist audit"
     >
-      <section
-        className={cn(scannerTheme.outlineSection, "dash-in px-5 py-6 sm:px-6 sm:py-8 md:py-10")}
-        data-motion-manual
+      <AppPageBanner
+        badge="Analyze"
+        BadgeIcon={ScanSearch}
+        title={
+          <>
+            <BannerAccent>{toHeadingCase("Analyze your")}</BannerAccent> website
+          </>
+        }
+        description={`Enter your storefront URL and let AI run the ${CHECKLIST_TOTAL_POINTS}-point conversion checklist — urgency, trust, product page, and cart — with ranked recommendations.`}
+        imageSrc="/images/app-banners/scanner.jpg"
+        darkImageSrc="/images/app-banners/scanner-user-dark.jpg"
+        imageAlt="Website analysis preview with URL bar and magnifying glass"
+        primaryCta={{ href: "#scanner-panel", label: "Start analysis" }}
+        secondaryCta={{ href: ROUTES.history, label: "View history" }}
       >
-        <div className="relative grid items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_auto] lg:gap-10">
-          <div className="min-w-0">
-            <div className="flex items-start gap-3 sm:gap-4">
-              <span
-                className={cn(
-                  "h-11 w-11 shrink-0 rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl",
-                  scannerTheme.iconBadge,
-                )}
-              >
-                <IconScanner className="h-6 w-6 sm:h-7 sm:w-7" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="inline-flex max-w-full flex-wrap items-center gap-1.5 sm:text-[11px]">
-                  <Sparkles className="h-3 w-3 shrink-0 text-[#637a1c] sm:h-3.5 sm:w-3.5" {...lucideDefaults} />
-                  <span className={scannerTheme.eyebrow}>{toHeadingCase("Conversion checklist")}</span>
-                </p>
-                <h1
-                  className={cn(
-                    "mt-1.5 text-[1.6rem] leading-[1.12] tracking-tight sm:mt-2 sm:text-3xl sm:leading-[1.1] md:text-[2.35rem]",
-                    scannerTheme.title,
-                  )}
-                >
-                  {toHeadingCase("Scan a storefront")}
-                </h1>
-              </div>
-            </div>
+        <ul className="flex flex-wrap gap-2">
+          {["Fast analysis", "AI-powered insights", "Detailed report"].map((chip) => (
+            <li
+              key={chip}
+              className="rounded-full border border-[#c4f542]/45 bg-white/80 px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.1)] dark:text-[#d9f99d]"
+            >
+              {toHeadingCase(chip)}
+            </li>
+          ))}
+        </ul>
+      </AppPageBanner>
 
-            <p className="mt-4 max-w-xl text-[13px] leading-[1.55] sm:mt-3 sm:text-sm sm:leading-6 md:text-[15px]">
-              <span className={scannerTheme.body}>
-                {CHECKLIST_TOTAL_POINTS} weighted detectors across urgency, trust, product page, and cart.
-                Run a full-store pass, track progress live, and share scores with your merchandising team.
-              </span>
-            </p>
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 lg:grid-cols-4">
+        <AppSummaryStat label="Checklist" value={String(CHECKLIST_TOTAL_POINTS)} icon={ListChecks} accent />
+        <AppSummaryStat label="Groups" value="4" icon={Layers3} />
+        <AppSummaryStat label="Typical run" value="2–5m" icon={Clock3} />
+        <AppSummaryStat label="Progress" value="Live" icon={Activity} accent />
+      </div>
 
-            <ul className="mt-4 grid gap-2 sm:flex sm:flex-wrap sm:gap-2">
-              {[
-                "Essential storefront templates",
-                "Pass / fail per checklist item",
-                "Saved to History",
-              ].map((chip) => (
-                <li key={chip}>
-                  <span className={cn("flex w-full sm:inline-flex sm:w-auto", scannerTheme.outlineChip)}>
-                    {toHeadingCase(chip)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="relative mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-3 lg:grid-cols-4">
-              <HeroStat label="Checklist" value={String(CHECKLIST_TOTAL_POINTS)} accent />
-              <HeroStat label="Groups" value="4" />
-              <HeroStat label="Typical run" value="2–5m" />
-              <HeroStat label="Progress" value="Live" accent />
-            </div>
-          </div>
-          <div className="app-scanner-preview hidden shrink-0 justify-center py-2 md:flex lg:justify-end lg:self-center">
-            <ScannerWorkflowPreview />
-          </div>
-        </div>
-      </section>
-
-      <div className="mt-8 space-y-8">
+      <div id="scanner-panel" className="mt-8 scroll-mt-28 space-y-8">
         <ScannerHowItWorks className="dash-in dash-d1" />
 
         <div

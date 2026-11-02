@@ -10,6 +10,8 @@ import { Container } from "@/components/layout/Container";
 import {
   cardAccentLine,
   cardGlowOrb,
+  cardHoverArrow,
+  iconChip,
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
@@ -49,12 +51,6 @@ const modules: Array<{ title: string; body: string; icon: AuditModuleIconKey }> 
   },
 ];
 
-const iconVariants = [
-  "bg-[#c4f542] text-[#111111] group-hover:shadow-[0_12px_28px_rgba(196,245,66,0.35)]",
-  "bg-[#111111] text-[#c4f542] group-hover:bg-[#c4f542] group-hover:text-[#111111]",
-  "bg-[#eef6c4] text-[#111111] ring-1 ring-[#c4f542]/30 group-hover:bg-[#c4f542]",
-] as const;
-
 export function HomeAuditModulesSection() {
   return (
     <section id="features" className="section-y">
@@ -77,22 +73,18 @@ export function HomeAuditModulesSection() {
             <Reveal key={item.title} delay={index * 70} className="h-full">
               <article className={interactiveCard}>
                 <div className={cardGlowOrb} aria-hidden />
-                <div className="relative flex items-start justify-between">
-                  <MotionModuleIcon index={index} moduleIcon={item.icon} />
-                  <span
-                    className={cn(
-                      "inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280]",
-                      "opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#c4f542]/40 group-hover:bg-[#c4f542] group-hover:text-[#111111]",
-                    )}
-                    aria-hidden
-                  >
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                <div className="relative z-10 flex items-start justify-between">
+                  <MotionModuleIcon moduleIcon={item.icon} />
+                  <span className={cardHoverArrow} aria-hidden>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.25} />
                   </span>
                 </div>
                 <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
                   {toHeadingCase(item.title)}
                 </h3>
-                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{item.body}</p>
+                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                  {item.body}
+                </p>
                 <div className={cardAccentLine} aria-hidden />
               </article>
             </Reveal>
@@ -103,24 +95,18 @@ export function HomeAuditModulesSection() {
   );
 }
 
-function MotionModuleIcon({
-  index,
-  moduleIcon,
-}: {
-  index: number;
-  moduleIcon: AuditModuleIconKey;
-}) {
-  const variant = iconVariants[index % iconVariants.length];
+function MotionModuleIcon({ moduleIcon }: { moduleIcon: AuditModuleIconKey }) {
   return (
     <div
       className={cn(
-        "inline-flex h-12 w-12 items-center justify-center rounded-2xl",
-        "transition-[transform,background-color,color,box-shadow] duration-500 group-hover:scale-110 group-hover:-rotate-3",
-        variant,
+        iconChip,
+        "h-12 w-12",
+        "transition-[transform,box-shadow] duration-500 group-hover:scale-110 group-hover:-rotate-3",
+        "group-hover:shadow-[0_12px_28px_rgba(196,245,66,0.28)] dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
       )}
       aria-hidden
     >
-      <AuditModuleIcon name={moduleIcon} className="h-7 w-7" />
+      <AuditModuleIcon name={moduleIcon} className="h-7 w-7 text-[#0a0a0a]" />
     </div>
   );
 }

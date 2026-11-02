@@ -48,7 +48,7 @@ export default function ExampleTemplatesGalleryPage() {
       </div>
 
       {!stats.complete && stats.incomplete.length > 0 ? (
-        <p className="mb-4 rounded-xl border border-amber-300/50 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p className="mb-4 rounded-[10px] border border-amber-300/50 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Incomplete: {stats.incomplete.join(", ")}
         </p>
       ) : null}
@@ -67,7 +67,7 @@ export default function ExampleTemplatesGalleryPage() {
               {entries.map((entry) => (
                 <li
                   key={entry.code}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3"
+                  className="rounded-[10px] border border-[var(--border)] bg-[var(--background)] px-4 py-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">

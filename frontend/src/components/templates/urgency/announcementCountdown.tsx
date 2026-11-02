@@ -1,10 +1,13 @@
 "use client";
 
+import { Zap } from "lucide-react";
+
 import {
   FakeNav,
   StoreFrame,
   TemplateChrome,
 } from "@/components/templates/TemplateChrome";
+import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { useLiveCountdown } from "./useLiveCountdown";
 
 /** Bold — COREPULSE dark urgency bar */
@@ -17,19 +20,20 @@ export function AnnouncementCountdownBold() {
       blurb="Dark top bar — limited stock + lime timer + Shop now (COREPULSE)."
     >
       <StoreFrame>
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111111] px-4 py-2.5">
-          <p className="text-[11px] font-semibold text-white">
-            ⚡ COREPULSE Creatine — Limited stock
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0a0a0a] px-4 py-2.5">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white">
+            <Zap className="h-3.5 w-3.5 shrink-0 text-[#c4f542]" {...lucideDefaults} />
+            COREPULSE Creatine — Limited stock
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] uppercase tracking-wide text-white/45">
+            <span className="text-[10px] uppercase tracking-wide text-white/70">
               Sale ends in
             </span>
             <div className="flex gap-1">
               {units.map((u) => (
                 <span
                   key={u.label}
-                  className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[var(--lime)]"
+                  className="rounded bg-[#c4f542] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#0a0a0a]"
                 >
                   {u.value}
                 </span>
@@ -37,14 +41,14 @@ export function AnnouncementCountdownBold() {
             </div>
             <button
               type="button"
-              className="rounded-full bg-[var(--lime)] px-3 py-1 text-[10px] font-bold text-[#111]"
+              className="rounded-full bg-[#c4f542] px-3 py-1 text-[10px] font-bold text-[#0a0a0a]"
             >
               Shop now
             </button>
           </div>
         </div>
         <FakeNav />
-        <div className="min-h-[90px] bg-[var(--surface)]" />
+        <div className="min-h-[90px] bg-[#f4f5f3] dark:bg-[#141416]" />
       </StoreFrame>
     </TemplateChrome>
   );

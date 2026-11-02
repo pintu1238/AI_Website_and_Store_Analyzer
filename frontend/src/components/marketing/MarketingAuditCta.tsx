@@ -45,7 +45,7 @@ export function MarketingAuditCta({
   if (embedded) return card;
 
   return (
-    <section className={cn("section-y section-y-stack !pt-0 bg-white", sectionClassName)}>
+    <section className={cn("section-y bg-white dark:bg-[#0f0f0f]", sectionClassName)}>
       <Container>{card}</Container>
     </section>
   );

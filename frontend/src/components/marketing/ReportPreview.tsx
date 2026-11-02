@@ -12,7 +12,7 @@ export function ReportPreview() {
             {toHeadingCase("Report preview")}
           </p>
           <h2 className="mt-2 text-2xl font-semibold text-[var(--foreground)] sm:text-3xl">
-            Audit dashboard layout inspired by leading website analyzers
+            {toHeadingCase("Audit dashboard layout inspired by leading website analyzers")}
           </h2>
           <p className="mt-2 text-sm text-[var(--muted)] sm:text-base">
             Placeholder scores and bars for UI only — real measurements appear after audits run.

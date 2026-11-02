@@ -64,27 +64,40 @@ function ReportPreviewMock() {
   return (
     <div className={toolReportPreviewCard}>
       <div className={cardGlowOrb} aria-hidden />
-      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
         {toHeadingCase("Sample report")}
       </p>
       <div className={toolReportPreviewScoreRow}>
         <div>
-          <p className="text-sm font-medium text-[#6b7280]">{toHeadingCase("Search visibility")}</p>
-          <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02] sm:text-4xl">
+          <p className="text-sm font-medium text-[#6b7280] dark:text-[#d4d4d8]">
+            {toHeadingCase("Search visibility")}
+          </p>
+          <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02] dark:text-[#fafafa] sm:text-4xl">
             72
-            <span className="text-base font-medium text-[#6b7280] sm:text-lg">/100</span>
+            <span className="text-base font-medium text-[#6b7280] dark:text-[#a1a1aa] sm:text-lg">
+              /100
+            </span>
           </p>
         </div>
         <span className={toolReportPreviewBadgeChip}>Live HTML</span>
       </div>
-      <div className="relative mt-5 h-2 overflow-hidden rounded-full bg-[#eef6c4]">
+      <div className="relative mt-5 h-2 overflow-hidden rounded-full bg-[#e5e7eb] dark:bg-[#27272a]">
         <div className="h-full w-[72%] rounded-full bg-[#c4f542] transition-[width] duration-700 ease-out group-hover:w-[78%]" />
       </div>
       <ul className="relative mt-5 space-y-2.5 text-sm">
         {[
-          { tone: "border-[#fed7aa] bg-[#fff7ed] text-[#9a3412]", text: "Meta description short on PDP" },
-          { tone: "border-[#fecaca] bg-[#fef2f2] text-[#b91c1c]", text: "Duplicate title on /collections" },
-          { tone: "border-[#c4f542]/40 bg-[#eef6c4] text-[#111111]", text: "Canonical present on homepage" },
+          {
+            tone: "border-[#fed7aa] bg-[#fff7ed] text-[#9a3412] dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200",
+            text: "Meta description short on PDP",
+          },
+          {
+            tone: "border-[#fecaca] bg-[#fef2f2] text-[#b91c1c] dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-200",
+            text: "Duplicate title on /collections",
+          },
+          {
+            tone: "border-[#c4f542]/40 bg-[#eef6c4] text-[#111111] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#d9f99d]",
+            text: "Canonical present on homepage",
+          },
         ].map((item) => (
           <li
             key={item.text}
@@ -98,7 +111,9 @@ function ReportPreviewMock() {
           </li>
         ))}
       </ul>
-      <p className="relative mt-4 text-[11px] text-[#6b7280]">Preview only — your scan uses real findings.</p>
+      <p className="relative mt-4 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
+        Preview only — your scan uses real findings.
+      </p>
       <div className={cardAccentLine} aria-hidden />
     </div>
   );
@@ -108,7 +123,7 @@ export function SearchVisibilityToolPage() {
   const content = SEO_CHECKER_LANDING;
   return (
     <>
-      <div className="bg-[#f4f5f3]">
+      <div className="bg-[#f4f5f3] dark:bg-[#0f0f0f]">
         <ToolLandingHero
           breadcrumb={content.breadcrumb}
           badge={content.badge}
@@ -122,15 +137,16 @@ export function SearchVisibilityToolPage() {
           stats={STATS}
         />
 
-        <section className="border-y border-[#e5e7eb]/60 bg-white section-y">
+        <section className="border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#141416]">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
               <Reveal>
                 <aside
                   className={cn(
                     "group relative overflow-hidden rounded-[1.5rem] bg-[#111111] px-6 py-8 text-[#f4f5f3]",
+                    "dark:border dark:border-[#333338] dark:bg-[#0a0a0a]",
                     "transition-[transform,box-shadow] duration-500 hover:-translate-y-1",
-                    "hover:shadow-[0_28px_56px_rgba(17,17,17,0.22)]",
+                    "hover:shadow-[0_28px_56px_rgba(17,17,17,0.22)] dark:hover:shadow-[0_28px_56px_rgba(0,0,0,0.5)]",
                   )}
                 >
                   <div
@@ -148,14 +164,18 @@ export function SearchVisibilityToolPage() {
               </Reveal>
               <Reveal delay={100}>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
                     Context
                   </p>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+                  <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-3xl">
                     {toHeadingCase(content.whyTitle)}
                   </h2>
-                  <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">{content.whyParagraphs[0]}</p>
-                  <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">{content.whyParagraphs[1]}</p>
+                  <p className="mt-4 text-[15px] leading-7 text-[#6b7280] dark:text-[#d4d4d8]">
+                    {content.whyParagraphs[0]}
+                  </p>
+                  <p className="mt-4 text-[15px] leading-7 text-[#6b7280] dark:text-[#d4d4d8]">
+                    {content.whyParagraphs[1]}
+                  </p>
                 </div>
               </Reveal>
             </div>
@@ -165,13 +185,13 @@ export function SearchVisibilityToolPage() {
         <section className="section-y">
           <Container>
             <Reveal className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
                 Score inputs
               </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111]">
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
                 {toHeadingCase(content.factorsTitle)}
               </h2>
-              <p className="mt-3 text-sm text-[#6b7280]">
+              <p className="mt-3 text-sm text-[#6b7280] dark:text-[#d4d4d8]">
                 Four crawl-facing checks on the URL you submit — mapped to your search visibility score.
               </p>
             </Reveal>
@@ -186,10 +206,12 @@ export function SearchVisibilityToolPage() {
                   >
                     <div className={cardGlowOrb} aria-hidden />
                     <ToolFactorIcon set={content.factorSet} factor={factor.key} styleIndex={index} />
-                    <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
+                    <h3 className="relative mt-5 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
                       {toHeadingCase(factor.title)}
                     </h3>
-                    <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{factor.body}</p>
+                    <p className="relative mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                      {factor.body}
+                    </p>
                     <div className={cardAccentLine} aria-hidden />
                   </article>
                 </Reveal>
@@ -198,16 +220,18 @@ export function SearchVisibilityToolPage() {
           </Container>
         </section>
 
-        <section className="border-t border-[#e5e7eb]/60 bg-[#f4f5f3] section-y">
+        <section className="border-t border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#141416]">
           <Container className="max-w-5xl">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
                 Playbook
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-3xl">
                 {toHeadingCase(content.interpretTitle)}
               </h2>
-              <p className="mt-3 max-w-2xl text-sm text-[#6b7280]">{content.interpretParagraphs[0]}</p>
+              <p className="mt-3 max-w-2xl text-sm text-[#6b7280] dark:text-[#d4d4d8]">
+                {content.interpretParagraphs[0]}
+              </p>
             </Reveal>
             <ol className="mt-10 grid list-none gap-4 p-0 md:grid-cols-3">
               {WORKFLOW.map((item, index) => (
@@ -215,24 +239,26 @@ export function SearchVisibilityToolPage() {
                   <li className={interactiveCardSoft}>
                     <div className={cardGlowOrb} aria-hidden />
                     <div className="relative flex items-center justify-between gap-2">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
+                      <span className="icon-chip inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#c4f542] text-[#0a0a0a] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
                         <item.Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
                       </span>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
                         Step {item.step}
                       </span>
                     </div>
-                    <h3 className="relative mt-4 font-semibold text-[#111111]">
+                    <h3 className="relative mt-4 font-semibold text-[#111111] dark:text-[#fafafa]">
                       {toHeadingCase(item.title)}
                     </h3>
-                    <p className="relative mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
+                    <p className="relative mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                      {item.body}
+                    </p>
                     <div className={cardAccentLine} aria-hidden />
                   </li>
                 </Reveal>
               ))}
             </ol>
             <Reveal delay={120}>
-              <p className="mt-8 max-w-2xl text-sm leading-7 text-[#6b7280]">
+              <p className="mt-8 max-w-2xl text-sm leading-7 text-[#6b7280] dark:text-[#d4d4d8]">
                 {content.interpretParagraphs[1]}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -250,22 +276,26 @@ export function SearchVisibilityToolPage() {
         <section className="section-y" aria-labelledby="search-tool-faq">
           <Container className="max-w-3xl">
             <Reveal className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Support</p>
-              <h2 id="search-tool-faq" className="mt-2 text-2xl font-semibold text-[#111111]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
+                Support
+              </p>
+              <h2
+                id="search-tool-faq"
+                className="mt-2 text-2xl font-semibold text-[#111111] dark:text-[#fafafa]"
+              >
                 {toHeadingCase(content.faqTitle)}
               </h2>
-              <p className="mt-2 text-sm text-[#6b7280]">
+              <p className="mt-2 text-sm text-[#6b7280] dark:text-[#d4d4d8]">
                 {toHeadingCase("Search visibility")}, staging URLs, and rescans.
               </p>
             </Reveal>
             <Reveal delay={80}>
-              <div className="group mt-8 rounded-3xl border border-[#e5e7eb] bg-white p-1 transition-[border-color,box-shadow] duration-500 hover:border-[#c4f542]/45 hover:shadow-[0_20px_44px_rgba(17,17,17,0.07)]">
+              <div className="group mt-8 rounded-3xl border border-[#e5e7eb] bg-white p-1 transition-[border-color,box-shadow] duration-500 hover:border-[#c4f542]/45 hover:shadow-[0_20px_44px_rgba(17,17,17,0.07)] dark:border-[#333338] dark:bg-[#18181b] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.45)]">
                 <FaqAccordion items={content.faqs} />
               </div>
             </Reveal>
           </Container>
         </section>
-
       </div>
 
       <MarketingAuditCta title={content.ctaTitle} description={content.ctaBody} />

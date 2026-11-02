@@ -65,7 +65,7 @@ export default function UrgencyFirstTwoPreviewPage() {
                 return (
                   <div
                     key={t.id}
-                    className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]"
+                    className="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--background)]"
                   >
                     <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface)] px-3 py-2">
                       <div>

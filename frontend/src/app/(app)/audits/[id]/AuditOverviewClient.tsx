@@ -5,13 +5,18 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
+  Check,
+  ClipboardList,
   ExternalLink,
+  FileSearch,
   FileText,
+  Globe2,
   Layers,
+  Minus,
   RotateCw,
+  ShieldCheck,
   Sparkles,
-  ThumbsDown,
-  ThumbsUp,
+  TriangleAlert,
 } from "lucide-react";
 
 import {
@@ -31,6 +36,8 @@ import {
 import { websiteDetailPath } from "@/api/websites";
 import { ImpactLevelBadge } from "@/components/audit/FindingMetaBadges";
 import { AnnotatedScreenshot } from "@/components/audit/AnnotatedScreenshot";
+import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
+import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { HealthRing } from "@/components/dashboard/HealthRing";
 import { FindingActions } from "@/components/examples/FindingActions";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
@@ -42,7 +49,7 @@ import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { categoryBarTone } from "@/lib/categoryBarTone";
-import { impactRowSurface, recommendationRowSurface } from "@/lib/impactLevelStyles";
+import { impactAccent } from "@/lib/impactLevelStyles";
 import { toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { cn } from "@/lib/utils";
@@ -59,6 +66,32 @@ function checklistCodeFromFinding(finding: AuditFinding): string | null {
   if (code.startsWith("missing_")) return code.slice("missing_".length);
   return code;
 }
+
+const GROUP_FACE: Record<string, { rail: string; score: string; chip: string }> = {
+  urgency: {
+    rail: "bg-[#e11d48]",
+    score: "text-[#be123c] dark:text-[#fb7185]",
+    chip: "bg-[#fff1f2] text-[#9f1239] dark:bg-[#3f1220] dark:text-[#fecdd3]",
+  },
+  trust: {
+    rail: "bg-[#2563eb]",
+    score: "text-[#1d4ed8] dark:text-[#93c5fd]",
+    chip: "bg-[#eff6ff] text-[#1e3a8a] dark:bg-[#172554] dark:text-[#bfdbfe]",
+  },
+  pdp: {
+    rail: "bg-[#84cc16]",
+    score: "text-[#3f6212] dark:text-[#c4f542]",
+    chip: "bg-[#f7fee7] text-[#365314] dark:bg-[#1c2a10] dark:text-[#d9f99d]",
+  },
+  cart: {
+    rail: "bg-[#4d7c0f]",
+    score: "text-[#3f6212] dark:text-[#bef264]",
+    chip: "bg-[#ecfccb] text-[#365314] dark:bg-[#1a2612] dark:text-[#d9f99d]",
+  },
+};
+
+const auditCard =
+  "rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#18181b]";
 
 const TOP_FINDINGS_LIMIT = 5;
 
@@ -84,23 +117,28 @@ function formatWhen(iso: string) {
   });
 }
 
-function HeroStat({
-  label,
-  value,
-  accent,
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-}) {
-  return (
-    <div className={cn("app-hero-stat", accent && "border-[#c4f542]/40 bg-[#c4f542]/10")}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">
-        {toHeadingCase(label)}
-      </p>
-      <p className="mt-1 text-xl font-semibold tabular-nums tracking-tight sm:text-2xl">{value}</p>
-    </div>
-  );
+function bannerBlurb(
+  summary: string | null | undefined,
+  overall: number | null,
+  isCompleted: boolean,
+  isFailed: boolean,
+) {
+  if (!isCompleted) {
+    return isFailed
+      ? "This run stopped before scores were saved."
+      : "Scores appear when the crawl finishes.";
+  }
+  const raw = summary ?? "";
+  const missing: string[] = [];
+  if (/no product page/i.test(raw)) missing.push("product page");
+  if (/no cart page/i.test(raw)) missing.push("cart");
+  const lead = `${overall == null ? "Scored" : `${overall}/100`} across urgency, trust, product page, and cart.`;
+  if (missing.length === 0) return lead;
+  const tail =
+    missing.length === 2
+      ? "Product page and cart were not crawled."
+      : `${missing[0] === "cart" ? "Cart" : "Product page"} was not crawled.`;
+  return `${lead} ${tail}`;
 }
 
 export default function AuditOverviewClient() {
@@ -116,8 +154,6 @@ export default function AuditOverviewClient() {
   const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
   const [recommendations, setRecommendations] =
     useState<RecommendationsResponse | null>(null);
-  const [openFindings, setOpenFindings] = useState<Record<string, boolean>>({});
-  const [openRecommendations, setOpenRecommendations] = useState<Record<string, boolean>>({});
   const [auditFindings, setAuditFindings] = useState<AuditFinding[]>([]);
 
   const findingsTotalCount = useMemo(() => {
@@ -251,13 +287,13 @@ export default function AuditOverviewClient() {
   if (loading) {
     return (
       <AppShell title="Audit report" description="Loading checklist results">
-        <div className="mb-6 h-44 animate-pulse rounded-[2rem] bg-[#111111]/10" />
+        <div className="mb-6 h-44 animate-pulse rounded-[10px] bg-[#111111]/10" />
         <h4 className="mb-4 h-4 w-48 animate-pulse rounded bg-[#e5e7eb]" />
         <div className="grid gap-4 sm:grid-cols-2">
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="h-36 animate-pulse rounded-[1.35rem] bg-[#f4f5f3]"
+              className="h-36 animate-pulse rounded-[10px] bg-[#f4f5f3]"
             />
           ))}
         </div>
@@ -268,7 +304,7 @@ export default function AuditOverviewClient() {
   if (!audit) {
     return (
       <AppShell title="Audit report" description="Report unavailable">
-        <div className="rounded-2xl border border-red-200 bg-red-50 py-4 text-sm text-red-700">
+        <div className="rounded-[10px] border border-red-200 bg-red-50 py-4 text-sm text-red-700">
           {error ?? "Audit not found"}
         </div>
         <Button href={ROUTES.history} variant="secondary" className="mt-4">
@@ -294,114 +330,189 @@ export default function AuditOverviewClient() {
       description={domain}
     >
       <div className="space-y-6">
-        <section
-          className="app-hero-dark dash-in overflow-hidden px-5 py-8 sm:px-6 sm:py-10 lg:px-8"
-          data-motion-manual
+        <AppPageBanner
+          className="app-page-banner--audit"
+          badge="Audit report"
+          BadgeIcon={FileText}
+          title={
+            <>
+              {displayName} — your{" "}
+              <BannerAccent>{toHeadingCase("checklist report")}</BannerAccent>
+            </>
+          }
+          description={bannerBlurb(audit.summary, overall, isCompleted, isFailed)}
+          imageSrc="/images/app-banners/audit-v3.jpg"
+          darkImageSrc="/images/app-banners/audit-user-dark.jpg"
+          imageAlt="Floating audit report paper with score gauge and checklist groups"
+          primaryCta={{ href: auditPagesPath(audit.id), label: "Crawled pages" }}
+          secondaryCta={{ href: ROUTES.history, label: "History" }}
         >
-          <div className="app-hero-dark__orb -left-12 top-0 h-48 w-48 bg-[#c4f542]/18" aria-hidden />
-          <div className="app-hero-dark__orb -right-8 bottom-0 h-40 w-40 bg-white/10" aria-hidden />
-          <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="min-w-0">
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8d4b8]">
-                <Sparkles className="h-3.5 w-3.5 text-[#c4f542]" {...lucideDefaults} />
-                {toHeadingCase("Conversion checklist")}
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{displayName}</h1>
-                <StatusBadge status={audit.status} />
-              </div>
-              {audit.website?.url ? (
+          <ul className="flex flex-wrap gap-2">
+            <li>
+              <StatusBadge status={audit.status} />
+            </li>
+            {audit.website?.url ? (
+              <li>
                 <a
                   href={audit.website.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex max-w-full items-center gap-1.5 truncate text-sm text-[#c4f542] hover:underline"
+                  className="inline-flex max-w-[16rem] items-center gap-1.5 truncate rounded-full border border-[#c4f542]/45 bg-white/80 px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.1)] dark:text-[#d9f99d]"
                 >
-                  {audit.website.url}
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+                  <Globe2 className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+                  <span className="truncate">{domain}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" {...lucideDefaults} />
                 </a>
-              ) : null}
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#c8d4b8]">
-                {audit.summary ??
-                  (isCompleted
-                    ? `Full-store pass across ${CHECKLIST_TOTAL_POINTS} checklist points in four Shopify groups.`
-                    : isFailed
-                      ? "This run stopped before scores were saved."
-                      : "Scores appear when the crawl finishes.")}
-              </p>
-              <p className="mt-2 text-xs text-[#9ca3af]">
-                {audit.started_at
-                  ? `Started ${formatWhen(audit.started_at)}`
-                  : `Created ${formatWhen(audit.created_at)}`}
-                {audit.finished_at ? ` · Finished ${formatWhen(audit.finished_at)}` : null}
-                {audit.formula_version ? ` · ${audit.formula_version}` : null}
-              </p>
-            </div>
-            <div className="flex justify-center lg:justify-end">
-              <HealthRing
-                value={overall}
-                size={148}
-                label="Score"
-                onDark
-              />
-            </div>
-          </div>
-
-          <div className="relative mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <HeroStat
-              label="Checklist"
-              value={`${CHECKLIST_TOTAL_POINTS} pts`}
-              accent
-            />
-            <HeroStat
-              label="Pages crawled"
-              value={String(audit.pages_fetched ?? audit.pages_count ?? 0)}
-            />
-            <HeroStat
-              label="Findings"
-              value={String(findingsTotalCount)}
-            />
-            <HeroStat
-              label="Groups scored"
-              value={`${Object.keys(categoryScores).length}/4`}
-              accent={isCompleted}
-            />
-          </div>
-
-          <div className="relative mt-6 flex flex-wrap gap-2">
-            <Button
-              type="button"
-              disabled={rescanning}
-              onClick={() => void onRescan()}
-              className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]"
-            >
-              <RotateCw className={cn("mr-1.5 h-4 w-4", rescanning && "animate-spin")} {...lucideDefaults} />
-              {rescanning ? "Starting…" : toHeadingCase("Run new scan")}
-            </Button>
-            <Button href={auditPagesPath(audit.id)} variant="secondary" size="md" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
-              {toHeadingCase("Crawled pages")}
-            </Button>
-            <Button href={auditProgressPath(audit.id)} variant="secondary" size="md" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
-              {toHeadingCase("Progress")}
-            </Button>
-            {audit.website_id ? (
-              <Button
-                href={websiteDetailPath(audit.website_id)}
-                variant="secondary"
-                size="md"
-                className="border-white/20 bg-white/10 text-white hover:bg-white/15"
-              >
-                {toHeadingCase("Store profile")}
-              </Button>
+              </li>
             ) : null}
-            <Button href={ROUTES.history} variant="secondary" size="md" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
-              {toHeadingCase("History")}
-            </Button>
+          </ul>
+        </AppPageBanner>
+
+        <section className="relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#18181b] dark:shadow-none">
+          <div className="h-1 w-full bg-[#c4f542]" aria-hidden />
+          <div className="relative grid gap-5 p-4 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(12rem,15rem)] lg:items-center lg:gap-6">
+            <div className="mx-auto flex w-fit flex-col items-center rounded-[10px] border border-[#c4f542]/40 bg-[#eef6c4]/50 px-4 py-3 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] sm:mx-0">
+              <HealthRing value={overall} size={108} label="Score" />
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#3f6212]">
+                {toHeadingCase("Overall")}
+              </p>
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge status={audit.status} />
+                <p className="text-xs text-[#6b7280]">
+                  {audit.started_at
+                    ? `Started ${formatWhen(audit.started_at)}`
+                    : `Created ${formatWhen(audit.created_at)}`}
+                  {audit.finished_at ? ` · Finished ${formatWhen(audit.finished_at)}` : null}
+                </p>
+              </div>
+              <p className="mt-2 text-sm font-semibold text-[#111111]">
+                {overall == null
+                  ? toHeadingCase("Score pending")
+                  : `${overall}/100 · ${findingsTotalCount} findings · ${Object.keys(categoryScores).length}/4 groups`}
+              </p>
+              <div className="mt-3 flex items-center gap-3">
+                <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
+                  <div
+                    className="h-full rounded-full bg-[#c4f542] transition-[width] duration-700"
+                    style={{ width: `${Math.min(overall ?? 0, 100)}%` }}
+                  />
+                </div>
+                <span className="shrink-0 text-sm font-bold tabular-nums text-[#3f6212]">
+                  {overall == null ? "—" : `${overall}%`}
+                </span>
+              </div>
+              <div className="mt-3.5 flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  disabled={rescanning}
+                  onClick={() => void onRescan()}
+                  size="md"
+                >
+                  <RotateCw
+                    className={cn("mr-1.5 h-4 w-4", rescanning && "animate-spin")}
+                    {...lucideDefaults}
+                  />
+                  {rescanning ? "Starting…" : toHeadingCase("Run new scan")}
+                </Button>
+                <Button href={auditProgressPath(audit.id)} variant="secondary" size="md">
+                  {toHeadingCase("Progress")}
+                </Button>
+                {audit.website_id ? (
+                  <Button
+                    href={websiteDetailPath(audit.website_id)}
+                    variant="secondary"
+                    size="md"
+                  >
+                    {toHeadingCase("Store profile")}
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+
+            <ul className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+              <li className="flex items-center gap-2.5 rounded-[10px] border border-[#c4f542]/35 bg-[#eef6c4]/55 px-3 py-2.5 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
+                  <ClipboardList className="h-4 w-4" {...lucideDefaults} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                    Checklist
+                  </p>
+                  <p className="flex items-baseline gap-1.5 text-base font-semibold tabular-nums text-[#111111]">
+                    {CHECKLIST_TOTAL_POINTS}
+                    <span className="inline-flex items-center rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#c4f542]">
+                      POINT
+                    </span>
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:text-[#fafafa]">
+                  <FileSearch className="h-4 w-4" {...lucideDefaults} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                    Findings
+                  </p>
+                  <p className="text-base font-semibold tabular-nums text-[#111111]">
+                    {findingsTotalCount}
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:text-[#fafafa]">
+                  <Layers className="h-4 w-4" {...lucideDefaults} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                    Groups
+                  </p>
+                  <p className="text-base font-semibold tabular-nums text-[#111111]">
+                    {Object.keys(categoryScores).length}/4
+                  </p>
+                </div>
+              </li>
+            </ul>
           </div>
         </section>
 
+        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <AppSummaryStat
+            label="Checklist"
+            value={
+              <span className="inline-flex items-baseline gap-1.5">
+                {CHECKLIST_TOTAL_POINTS}
+                <span className="inline-flex items-center rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#c4f542]">
+                  POINT
+                </span>
+              </span>
+            }
+            icon={ClipboardList}
+            accent
+          />
+          <AppSummaryStat
+            label="Pages crawled"
+            value={String(audit.pages_fetched ?? audit.pages_count ?? 0)}
+            icon={Globe2}
+          />
+          <AppSummaryStat
+            label="Findings"
+            value={String(findingsTotalCount)}
+            icon={FileSearch}
+          />
+          <AppSummaryStat
+            label="Groups scored"
+            value={`${Object.keys(categoryScores).length}/4`}
+            icon={Layers}
+            accent
+          />
+        </section>
+
         {isFailed && (
-          <section className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800 sm:px-6">
+          <section className="rounded-[10px] border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800 dark:border-red-500/30 dark:bg-[#2a1212] dark:text-red-100 sm:px-6">
             {audit.error_code ? (
               <span className="font-semibold">{audit.error_code}: </span>
             ) : null}
@@ -410,14 +521,21 @@ export default function AuditOverviewClient() {
         )}
 
         {isCompleted && audit.error_message?.startsWith("completed_with_warnings") ? (
-          <section className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900 sm:px-6">
-            {audit.error_message.includes("low_shopify_confidence")
-              ? "This URL may not be a Shopify store — checklist results can be weaker. "
-              : null}
-            {audit.error_message.includes("no_product_page")
-              ? "No product page was crawled — PDP checklist points may show as missing. "
-              : null}
-            <span className="text-amber-800/90">{audit.error_message}</span>
+          <section className="flex gap-3 rounded-[10px] border border-amber-200 bg-white px-4 py-3.5 shadow-[0_10px_28px_rgba(245,158,11,0.08)] dark:border-amber-500/30 dark:bg-[#1c140c] dark:shadow-none sm:px-5">
+            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-700 dark:bg-[#3a2416] dark:text-[#fdba74]">
+              <TriangleAlert className="h-4 w-4" {...lucideDefaults} />
+            </span>
+            <div className="min-w-0 text-sm leading-6 text-amber-950 dark:text-[#f6e6d6]">
+              {audit.error_message.includes("low_shopify_confidence")
+                ? "This URL may not be a Shopify store — checklist results can be weaker. "
+                : null}
+              {audit.error_message.includes("no_product_page")
+                ? "No product page was crawled — PDP checklist points may show as missing. "
+                : null}
+              <p className="mt-1 break-words font-mono text-[11px] leading-5 text-amber-800/80">
+                {audit.error_message}
+              </p>
+            </div>
           </section>
         ) : null}
 
@@ -437,7 +555,7 @@ export default function AuditOverviewClient() {
         <section className="app-lower-surface dash-in p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542]">
                 <Layers className="h-4 w-4" {...lucideDefaults} />
               </span>
               <div>
@@ -451,113 +569,138 @@ export default function AuditOverviewClient() {
             </div>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {AUDIT_CATEGORIES.map((category) => {
+            {AUDIT_CATEGORIES.map((category, index) => {
               const score = categoryScores[category.key];
               const hasScore = typeof score === "number";
               const preview = AUDIT_CATEGORY_PREVIEWS.find(
                 (item) => item.key === category.key,
               );
               const barValue = hasScore ? Math.min(Math.round(score), 100) : 0;
+              const face = GROUP_FACE[category.key] ?? GROUP_FACE.pdp;
               return (
                 <article
                   key={category.key}
-                  className="dash-card rounded-[1.25rem] border border-[#e5e7eb] bg-white p-4 sm:p-5"
+                  className={cn("checklist-card group relative flex h-full flex-col overflow-hidden", auditCard)}
+                  style={{ animationDelay: `${index * 70}ms` }}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-sm font-semibold text-[#111111]">
-                        {toHeadingCase(category.label)}
-                      </p>
-                      {preview ? (
-                        <p className="mt-1 text-xs leading-5 text-[#6b7280]">
-                          {preview.description}
+                  <span className={cn("absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5", face.rail)} aria-hidden />
+                  <div className="flex h-full flex-col p-4 pt-5 sm:p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#111111]">
+                          {toHeadingCase(category.label)}
                         </p>
-                      ) : null}
+                        {preview ? (
+                          <p className="mt-1 text-xs leading-5 text-[#6b7280]">
+                            {preview.description}
+                          </p>
+                        ) : null}
+                      </div>
+                      <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold", face.chip)}>
+                        {preview?.weight ?? "—"}
+                      </span>
                     </div>
-                    <span className="shrink-0 rounded-full bg-[#f4f5f3] px-2.5 py-0.5 text-[10px] font-semibold text-[#6b7280]">
-                      {preview?.weight ?? "—"}
-                    </span>
+                    <div className="mt-4 flex items-end justify-between gap-3">
+                      <p className={cn("text-4xl font-semibold tabular-nums tracking-tight", face.score)}>
+                        {hasScore ? Math.round(score) : "—"}
+                      </p>
+                      <span className="text-xs font-medium text-[#6b7280]">
+                        {hasScore ? toHeadingCase("Scored") : toHeadingCase("Pending")}
+                      </span>
+                    </div>
+                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
+                      <div
+                        className={cn(
+                          "h-full rounded-full transition-[width] duration-700",
+                          categoryBarTone(category.key, barValue),
+                        )}
+                        style={{ width: hasScore ? `${barValue}%` : "0%" }}
+                      />
+                    </div>
+                    {hasScore ? (
+                      <Link
+                        href={auditCategoryPath(audit.id, category.key)}
+                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] transition-[gap] duration-300 group-hover:gap-2.5"
+                      >
+                        {toHeadingCase(`Open ${category.label}`)}
+                        <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
+                      </Link>
+                    ) : (
+                      <span className="mt-4 text-xs font-medium text-[#9ca3af]">
+                        {toHeadingCase("Checklist pending")}
+                      </span>
+                    )}
                   </div>
-                  <div className="mt-4 flex items-end justify-between gap-3">
-                    <p className="text-3xl font-semibold tabular-nums text-[#111111]">
-                      {hasScore ? Math.round(score) : "—"}
-                    </p>
-                    <span className="text-xs text-[#6b7280]">
-                      {hasScore ? toHeadingCase("Scored") : toHeadingCase("Pending")}
-                    </span>
-                  </div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#eef6c4]">
-                    <div
-                      className={cn(
-                        "h-full rounded-full transition-[width] duration-700",
-                        categoryBarTone(category.key, barValue),
-                      )}
-                      style={{ width: hasScore ? `${barValue}%` : "0%" }}
-                    />
-                  </div>
-                  {hasScore ? (
-                    <Link
-                      href={auditCategoryPath(audit.id, category.key)}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#111111] px-3 py-2 text-xs font-semibold text-[#f4f5f3] transition-opacity hover:opacity-90"
-                    >
-                      {toHeadingCase(`Open ${category.label}`)}
-                      <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
-                    </Link>
-                  ) : (
-                    <span className="mt-4 inline-flex w-full items-center justify-center rounded-lg border border-dashed border-[#e5e7eb] px-3 py-2 text-xs font-medium text-[#6b7280]">
-                      {toHeadingCase("Checklist pending")}
-                    </span>
-                  )}
                 </article>
               );
             })}
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-2">
-          <article className="app-lower-surface dash-in p-5 sm:p-6">
-            <div className="flex items-center gap-2">
-              <ThumbsUp className="h-4 w-4 text-[#c4f542]" {...lucideDefaults} />
-              <h3 className="text-sm font-semibold text-[#111111]">
-                {toHeadingCase("Strengths")}
-              </h3>
+        <section className="grid items-stretch gap-4 md:grid-cols-2">
+          <article className="app-lower-surface dash-in flex min-h-0 flex-col overflow-hidden p-0">
+            <div className="flex items-center gap-3 border-b border-[#e8ebe4] px-5 py-4 dark:border-[#333338] sm:px-6">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#ecfccb] text-[#3f6212] dark:bg-[#243014] dark:text-[#c4f542]">
+                <ShieldCheck className="h-4 w-4" {...lucideDefaults} />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-[#111111]">
+                  {toHeadingCase("Strengths")}
+                </h3>
+                <p className="text-xs text-[#6b7280]">
+                  {strengths.length === 0
+                    ? toHeadingCase("Waiting on scored modules")
+                    : `${strengths.length} present signals`}
+                </p>
+              </div>
             </div>
             {strengths.length === 0 ? (
-              <p className="mt-3 text-sm text-[#6b7280]">
-                Strengths populate when checklist modules finish scoring.
+              <p className="flex-1 px-5 py-6 text-sm leading-6 text-[#6b7280] sm:px-6 sm:py-8">
+                {toHeadingCase("Strengths populate when checklist modules finish scoring.")}
               </p>
             ) : (
-              <ul className="mt-3 space-y-2">
+              <ul className="flex-1 space-y-2 p-4 sm:p-5">
                 {strengths.map((item) => (
                   <li
                     key={item}
-                    className="rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/60 px-3 py-2.5 text-sm text-[#111111]"
+                    className="flex items-start gap-2.5 rounded-[10px] border border-[#d9f99d] bg-[#f7fee7]/70 px-3 py-2.5 text-sm text-[#111111] dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#e7f5c8]"
                   >
-                    {item}
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#65a30d]" {...lucideDefaults} />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             )}
           </article>
-          <article className="app-lower-surface dash-in p-5 sm:p-6">
-            <div className="flex items-center gap-2">
-              <ThumbsDown className="h-4 w-4 text-[#f59e0b]" {...lucideDefaults} />
-              <h3 className="text-sm font-semibold text-[#111111]">
-                {toHeadingCase("Gaps to fix")}
-              </h3>
+          <article className="app-lower-surface dash-in flex min-h-0 flex-col overflow-hidden p-0">
+            <div className="flex items-center gap-3 border-b border-[#e8ebe4] px-5 py-4 dark:border-[#333338] sm:px-6">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#fff7ed] text-[#c2410c] dark:bg-[#3a2416] dark:text-[#fdba74]">
+                <TriangleAlert className="h-4 w-4" {...lucideDefaults} />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-[#111111]">
+                  {toHeadingCase("Gaps to fix")}
+                </h3>
+                <p className="text-xs text-[#6b7280]">
+                  {weaknesses.length === 0
+                    ? toHeadingCase("No missing points yet")
+                    : `${weaknesses.length} open gaps`}
+                </p>
+              </div>
             </div>
             {weaknesses.length === 0 ? (
-              <p className="mt-3 text-sm text-[#6b7280]">
-                Weaknesses populate from missing checklist points.
+              <p className="flex-1 px-5 py-6 text-sm leading-6 text-[#6b7280] sm:px-6 sm:py-8">
+                {toHeadingCase("Weaknesses populate from missing checklist points.")}
               </p>
             ) : (
-              <ul className="mt-3 space-y-2">
+              <ul className="flex-1 space-y-2 p-4 sm:p-5">
                 {weaknesses.map((item) => (
                   <li
                     key={item}
-                    className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-sm text-[#111111]"
+                    className="flex items-start gap-2.5 rounded-[10px] border border-[#fed7aa] bg-[#fff7ed]/70 px-3 py-2.5 text-sm text-[#111111] dark:border-[#5c3a22] dark:bg-[#2a1c14] dark:text-[#f6e6d6]"
                   >
-                    {item}
+                    <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#ea580c]" {...lucideDefaults} />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -578,73 +721,58 @@ export default function AuditOverviewClient() {
             </p>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-[#6b7280]">
-            What the engines recorded as missing on this audit. Titles use checklist wording; expand
-            for detail and Example mocks.
+            What the engines recorded as missing on this audit. Titles use checklist wording.
           </p>
           {topFindingsRows.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280]">No findings recorded for this audit.</p>
           ) : (
-            <ul className="mt-4 space-y-2.5">
-              {topFindingsRows.map((finding) => {
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {topFindingsRows.map((finding, index) => {
                 const checklistCode = checklistCodeFromFinding(finding);
-                const open = Boolean(openFindings[finding.id]);
+                const accent = impactAccent(finding.severity);
                 return (
                   <li
                     key={finding.id}
-                    className={cn(
-                      "rounded-2xl px-4 py-3.5 shadow-sm shadow-[#111111]/[0.04] sm:px-5",
-                      impactRowSurface(finding.severity),
-                    )}
+                    className={cn("checklist-card group relative flex h-full flex-col overflow-hidden", auditCard)}
+                    style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
                   >
-                    <button
-                      type="button"
-                      aria-expanded={open}
-                      onClick={() =>
-                        setOpenFindings((prev) => ({
-                          ...prev,
-                          [finding.id]: !prev[finding.id],
-                        }))
-                      }
-                      className="flex w-full cursor-pointer items-center gap-3 text-left"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="mb-2 flex flex-wrap items-center gap-2">
-                          <ImpactLevelBadge label={finding.severity} surface="tinted" />
-                          {checklistCode ? (
-                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] shadow-sm">
-                              {checklistCode}
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className="text-[15px] font-semibold leading-snug text-[#111111]">
-                          {finding.title}
+                    <span
+                      className={cn(
+                        "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
+                        accent.bar,
+                      )}
+                      aria-hidden
+                    />
+                    <div
+                      className={cn(
+                        "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
+                        accent.glow,
+                      )}
+                      aria-hidden
+                    />
+                    <div className="relative flex h-full flex-col p-4 pt-5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <ImpactLevelBadge label={finding.severity} surface="tinted" />
+                        {checklistCode ? (
+                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#d4d4d8]">
+                            {checklistCode}
+                          </span>
+                        ) : null}
+                      </div>
+                      <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
+                        {finding.title}
+                      </h4>
+                      {finding.detail ? (
+                        <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
+                          {finding.detail}
                         </p>
+                      ) : (
+                        <span className="mt-2 flex-1" aria-hidden />
+                      )}
+                      <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#2a2a2a]">
+                        <FindingActions code={checklistCode ?? finding.code} />
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#111111]/10 bg-white text-lg leading-none text-[#6b7280] shadow-sm transition-transform",
-                          open && "rotate-90",
-                        )}
-                      >
-                        ›
-                      </span>
-                    </button>
-                    {open ? (
-                      <div className="mt-3 flex items-start gap-3 border-t border-[#111111]/10 pt-3">
-                        {finding.detail ? (
-                          <p className="min-w-0 flex-1 text-[15px] font-normal leading-7 text-[#6b7280]">
-                            {finding.detail}
-                          </p>
-                        ) : (
-                          <span className="min-w-0 flex-1" aria-hidden />
-                        )}
-                        <FindingActions
-                          code={checklistCode ?? finding.code}
-                          className="shrink-0"
-                        />
-                      </div>
-                    ) : null}
+                    </div>
                   </li>
                 );
               })}
@@ -671,72 +799,58 @@ export default function AuditOverviewClient() {
           {recommendationRows.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280]">
               {recommendations?.items?.length
-                ? "Every guided tip matches a code already in Top findings — expand those rows for Examples, or open checklist groups above."
+                ? "Every guided tip matches a code already in Top findings. Open those cards for Examples, or open checklist groups above."
                 : "No recommendations yet for this audit."}
             </p>
           ) : (
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {recommendationRows.map((item, index) => {
                 const rowKey = `${item.checklist_code ?? "tip"}-${index}`;
                 const impact = item.priority ?? "medium";
-                const open = Boolean(openRecommendations[rowKey]);
+                const accent = impactAccent(impact);
                 return (
                   <li
                     key={rowKey}
-                    className={cn(
-                      "rounded-2xl px-4 py-3.5 shadow-sm shadow-[#111111]/[0.04] sm:px-5",
-                      recommendationRowSurface(),
-                    )}
+                    className={cn("checklist-card group relative flex h-full flex-col overflow-hidden", auditCard)}
+                    style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
                   >
-                    <button
-                      type="button"
-                      aria-expanded={open}
-                      onClick={() =>
-                        setOpenRecommendations((prev) => ({
-                          ...prev,
-                          [rowKey]: !prev[rowKey],
-                        }))
-                      }
-                      className="flex w-full cursor-pointer items-center gap-3 text-left"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <div className="mb-2 flex flex-wrap items-center gap-2">
-                          <ImpactLevelBadge label={impact} surface="tinted" />
-                          {item.checklist_code ? (
-                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-white/90 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] shadow-sm">
-                              {item.checklist_code}
-                            </span>
-                          ) : null}
-                        </div>
-                        <p className="text-[15px] font-semibold leading-snug text-[#111111]">
-                          {item.title}
+                    <span
+                      className={cn(
+                        "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
+                        accent.bar,
+                      )}
+                      aria-hidden
+                    />
+                    <div
+                      className={cn(
+                        "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
+                        accent.glow,
+                      )}
+                      aria-hidden
+                    />
+                    <div className="relative flex h-full flex-col p-4 pt-5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <ImpactLevelBadge label={impact} surface="tinted" />
+                        {item.checklist_code ? (
+                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#d4d4d8]">
+                            {item.checklist_code}
+                          </span>
+                        ) : null}
+                      </div>
+                      <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
+                        {item.title}
+                      </h4>
+                      {item.detail ? (
+                        <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
+                          {item.detail}
                         </p>
+                      ) : (
+                        <span className="mt-2 flex-1" aria-hidden />
+                      )}
+                      <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#2a2a2a]">
+                        <FindingActions code={item.checklist_code} />
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#111111]/10 bg-white text-lg leading-none text-[#6b7280] shadow-sm transition-transform",
-                          open && "rotate-90",
-                        )}
-                      >
-                        ›
-                      </span>
-                    </button>
-                    {open ? (
-                      <div className="mt-3 flex items-start gap-3 border-t border-[#111111]/10 pt-3">
-                        {item.detail ? (
-                          <p className="min-w-0 flex-1 text-[15px] font-normal leading-7 text-[#6b7280]">
-                            {item.detail}
-                          </p>
-                        ) : (
-                          <span className="min-w-0 flex-1" aria-hidden />
-                        )}
-                        <FindingActions
-                          code={item.checklist_code}
-                          className="shrink-0"
-                        />
-                      </div>
-                    ) : null}
+                    </div>
                   </li>
                 );
               })}

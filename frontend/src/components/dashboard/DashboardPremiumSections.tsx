@@ -1,4 +1,13 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  CheckCircle2,
+  History,
+  RefreshCw,
+  ScanSearch,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
 
 import { auditOpenPath, type Audit, type AuditFinding } from "@/api/audits";
 import type { Website } from "@/api/websites";
@@ -9,6 +18,42 @@ import { ROUTES } from "@/constants/routes";
 import { relativeTime } from "@/lib/time";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
+
+const NEXT_STEP_VISUAL: Record<
+  string,
+  { icon: LucideIcon; chips: string[]; before: string; after: string }
+> = {
+  store: {
+    icon: Sparkles,
+    chips: ["Save URL", "Workspace", "Ready"],
+    before: "0",
+    after: "1",
+  },
+  scan: {
+    icon: ScanSearch,
+    chips: ["23 pts", "4 groups", "Live"],
+    before: "—",
+    after: "Run",
+  },
+  report: {
+    icon: History,
+    chips: ["Score", "Findings", "Groups"],
+    before: "Scan",
+    after: "Report",
+  },
+  fix: {
+    icon: CheckCircle2,
+    chips: ["Trust", "Urgency", "Cart"],
+    before: "Gaps",
+    after: "Ship",
+  },
+  rescan: {
+    icon: RefreshCw,
+    chips: ["Compare", "History", "Lift"],
+    before: "62",
+    after: "78",
+  },
+};
 
 const DASHBOARD_TIPS = [
   "Scan homepage, a product page, and cart for the fullest 21-point checklist coverage.",
@@ -36,9 +81,13 @@ type OnboardingStep = {
 
 function severityTone(severity: string) {
   const s = severity.toLowerCase();
-  if (s === "critical" || s === "high") return "border-red-200 bg-red-50 text-red-900";
-  if (s === "medium") return "border-amber-200 bg-amber-50 text-amber-950";
-  return "border-[#e5e7eb] bg-[#f4f5f3] text-[#111111]";
+  if (s === "critical" || s === "high") {
+    return "border-red-200 bg-red-50 text-red-900 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-100";
+  }
+  if (s === "medium") {
+    return "border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-500/30 dark:bg-amber-950/35 dark:text-amber-100";
+  }
+  return "border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#333338] dark:bg-[#141416] dark:text-[#f4f4f5]";
 }
 
 function activityDot(kind: ActivityItem["kind"]) {
@@ -180,10 +229,12 @@ export function DashboardOnboardingSection({
   const steps = buildOnboardingSteps(websiteCount, audits, latest);
   const completedSteps = steps.filter((s) => s.done).length;
   const nextStep = steps.find((s) => !s.done) ?? steps[steps.length - 1];
+  const nextVisual = NEXT_STEP_VISUAL[nextStep.id] ?? NEXT_STEP_VISUAL.rescan;
+  const NextIcon = nextVisual.icon;
 
   return (
       <section className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <article className="dash-in dash-d5 overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-7">
+        <article className="dash-in dash-d5 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#18181b]">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
@@ -197,14 +248,14 @@ export function DashboardOnboardingSection({
                 rescan when you ship fixes.
               </p>
             </div>
-            <span className="rounded-full border border-[#c4f542]/40 bg-[#c4f542]/25 px-3 py-1 text-xs font-bold tabular-nums text-[#111111]">
+            <span className="rounded-full border border-[#c4f542]/40 bg-[#c4f542] px-3 py-1 text-xs font-bold tabular-nums text-[#0a0a0a] dark:border-transparent">
               {completedSteps}/{steps.length}
             </span>
           </div>
 
           <ol className="relative mt-6 space-y-0">
             <span
-              className="absolute bottom-3 left-[15px] top-3 w-px bg-[#e5e7eb]"
+              className="pointer-events-none absolute left-[15px] top-4 bottom-8 z-0 w-px bg-[#e5e7eb] dark:bg-[#3f3f46]"
               aria-hidden
             />
             {steps.map((step, index) => (
@@ -217,10 +268,10 @@ export function DashboardOnboardingSection({
               >
                 <span
                   className={cn(
-                    "relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+                    "relative z-[2] flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
                     step.done
-                      ? "bg-[#c4f542] text-[#111111] ring-2 ring-[#c4f542]/40"
-                      : "border border-[#e5e7eb] bg-white text-[#6b7280]",
+                      ? "bg-[#c4f542] text-[#0a0a0a] ring-2 ring-[#c4f542]/40 dark:text-[#0a0a0a]"
+                      : "border border-[#e5e7eb] bg-white text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#a1a1aa]",
                   )}
                 >
                   {step.done ? "✓" : index + 1}
@@ -229,12 +280,16 @@ export function DashboardOnboardingSection({
                   <p
                     className={cn(
                       "text-sm font-semibold",
-                      step.done ? "text-[#6b7280] line-through decoration-[#c4f542]/60" : "text-[#111111]",
+                      step.done
+                        ? "text-[#6b7280] dark:text-[#a1a1aa]"
+                        : "text-[#111111] dark:text-[#fafafa]",
                     )}
                   >
                     {toHeadingCase(step.title)}
                   </p>
-                  <p className="mt-0.5 text-xs leading-5 text-[#6b7280]">{step.description}</p>
+                  <p className="mt-0.5 text-xs leading-5 text-[#6b7280] dark:text-[#d4d4d8]">
+                    {step.description}
+                  </p>
                   {!step.done && (
                     <Link
                       href={step.href}
@@ -249,21 +304,64 @@ export function DashboardOnboardingSection({
           </ol>
         </article>
 
-        <article className="dash-in dash-d6 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#c4f542]/55 bg-white p-6 shadow-sm sm:p-7">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-              {toHeadingCase("Suggested next step")}
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111]">
-              {toHeadingCase(nextStep.title)}
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-[#6b7280]">{nextStep.description}</p>
+        <article className="dash-in dash-d6 relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#c4f542]/55 bg-white p-6 shadow-sm dark:border-[rgba(196,245,66,0.28)] dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-7">
+          <div className="relative">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#d4d4d8]">
+                  {toHeadingCase("Suggested next step")}
+                </p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
+                  {toHeadingCase(nextStep.title)}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                  {nextStep.description}
+                </p>
+              </div>
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-[#111111] text-[#c4f542] shadow-[0_10px_24px_rgba(17,17,17,0.2)] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a] dark:text-[#c4f542] dark:shadow-none">
+                <NextIcon className="h-5 w-5" strokeWidth={2.25} aria-hidden />
+              </span>
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-[10px] border border-[#c4f542]/35 bg-gradient-to-br from-[#eef6c4]/90 via-white to-[#f4f5f3] p-3.5 dark:border-[rgba(196,245,66,0.22)] dark:bg-[#141416] dark:bg-none">
+              <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 flex-col items-center rounded-[8px] border border-[#e5e7eb] bg-white/90 px-2.5 py-2.5 shadow-sm dark:border-[#333338] dark:bg-[#1c1c1f] dark:shadow-none">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b7280] dark:text-[#a1a1aa]">
+                    Before
+                  </p>
+                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#6b7280] dark:text-[#d4d4d8]">
+                    {nextVisual.before}
+                  </p>
+                </div>
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c4f542] text-[#0a0a0a] shadow-sm dark:text-[#0a0a0a]">
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col items-center rounded-[8px] border border-[#c4f542]/50 bg-[#111111] px-2.5 py-2.5 shadow-sm dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a]">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#c4f542]/80]">
+                    After
+                  </p>
+                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#c4f542]">
+                    {nextVisual.after}
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {nextVisual.chips.map((chip) => (
+                  <li
+                    key={chip}
+                    className="rounded-full border border-[#c4f542]/40 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#3f6212] dark:border-[rgba(196,245,66,0.25)] dark:bg-[#1c1c1f] dark:text-[#d9f99d]"
+                  >
+                    {toHeadingCase(chip)}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="mt-6 space-y-3">
-            <Button href={nextStep.href} className="w-full" size="md">
+          <div className="relative mt-5 space-y-3">
+            <Button href={nextStep.href} className="w-full font-semibold text-[#0a0a0a]" size="md">
               {toHeadingCase(nextStep.cta)}
             </Button>
-            <p className="text-center text-[11px] leading-relaxed text-[#6b7280]">
+            <p className="text-center text-[11px] leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
               Tip: {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
             </p>
           </div>
@@ -288,10 +386,10 @@ export function DashboardInsightsSection({
 
   return (
       <section className="mt-6 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-        <article className="dash-in rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-7">
+        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold text-[#111111]">
+              <h3 className="text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
                 {toHeadingCase("Top missing features")}
               </h3>
               <p className="mt-0.5 text-xs text-[#6b7280]">
@@ -311,12 +409,12 @@ export function DashboardInsightsSection({
           {!ready ? (
             <div className="mt-6 space-y-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-16 animate-pulse rounded-2xl bg-[#f4f5f3]" />
+                <div key={i} className="h-16 animate-pulse rounded-[10px] bg-[#f4f5f3]" />
               ))}
             </div>
           ) : topFindings.length === 0 ? (
-            <div className="mt-6 rounded-2xl border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/80 px-5 py-8 text-center">
-              <p className="text-sm font-medium text-[#111111]">
+            <div className="mt-6 rounded-[10px] border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/80 px-5 py-8 text-center dark:border-[#3f3f46] dark:bg-[#141416]">
+              <p className="text-sm font-medium text-[#111111] dark:text-[#fafafa]">
                 {toHeadingCase(
                   latest?.status === "completed"
                     ? "No missing features flagged"
@@ -350,12 +448,12 @@ export function DashboardInsightsSection({
                 <li
                   key={finding.id}
                   className={cn(
-                    "rounded-2xl border px-4 py-3.5 transition hover:shadow-sm",
+                    "rounded-[10px] border px-4 py-3.5 transition hover:shadow-sm",
                     severityTone(finding.severity),
                   )}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/80 text-xs font-bold text-[#111111]">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-white/80 text-xs font-bold text-[#111111] dark:bg-[#0a0a0a] dark:text-[#c4f542]">
                       {index + 1}
                     </span>
                     <div className="min-w-0">
@@ -374,10 +472,12 @@ export function DashboardInsightsSection({
           )}
         </article>
 
-        <article className="dash-in rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-7">
+        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold text-[#111111]">{toHeadingCase("Recent activity")}</h3>
+              <h3 className="text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
+                {toHeadingCase("Recent activity")}
+              </h3>
               <p className="mt-0.5 text-xs text-[#6b7280]">
                 Stores saved and scans across your workspace
               </p>
@@ -387,7 +487,7 @@ export function DashboardInsightsSection({
           {!ready ? (
             <div className="mt-6 space-y-3">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-12 animate-pulse rounded-xl bg-[#f4f5f3]" />
+                <div key={i} className="h-12 animate-pulse rounded-[10px] bg-[#f4f5f3]" />
               ))}
             </div>
           ) : activity.length === 0 ? (
@@ -399,14 +499,16 @@ export function DashboardInsightsSection({
               {activity.map((event) => (
                 <li
                   key={event.id}
-                  className="flex items-start gap-3 rounded-xl px-2 py-2.5 transition hover:bg-[#f4f5f3]"
+                  className="flex items-start gap-3 rounded-[10px] px-2 py-2.5 transition hover:bg-[#f4f5f3] dark:hover:bg-[#1c1c1f]"
                 >
                   <span
                     className={cn("mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full", activityDot(event.kind))}
                     aria-hidden
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#111111]">{toHeadingCase(event.label)}</p>
+                    <p className="text-sm font-medium text-[#111111] dark:text-[#fafafa]">
+                      {toHeadingCase(event.label)}
+                    </p>
                     <p className="truncate text-xs text-[#6b7280]">{event.detail}</p>
                   </div>
                   <time className="shrink-0 text-[10px] tabular-nums text-[#6b7280]">
@@ -431,15 +533,15 @@ export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
   return (
     <>
       <section className="mt-6">
-        <article className="dash-in overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-8">
+        <article className="dash-in overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-8">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#d4d4d8]">
               {toHeadingCase("Conversion checklist")}
             </p>
-            <h3 className="mt-1 text-xl font-semibold text-[#111111]">
+            <h3 className="mt-1 text-xl font-semibold text-[#111111] dark:text-[#fafafa]">
               {toHeadingCase(`What the ${CHECKLIST_TOTAL_POINTS}-point scan covers`)}
             </h3>
-            <p className="mt-2 text-sm leading-6 text-[#6b7280]">
+            <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
               Four weighted groups on every storefront crawl — urgency, trust, product page, and cart.
             </p>
           </div>
@@ -448,33 +550,34 @@ export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
               <div
                 key={group.key}
                 className={cn(
-                  "rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]/60 p-4 transition hover:border-[#c4f542]/50 hover:bg-white hover:shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+                  "rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/60 p-4 transition hover:border-[#c4f542]/50 hover:bg-white hover:shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+                  "dark:border-[#333338] dark:bg-[#141416] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_10px_28px_rgba(0,0,0,0.35)]",
                   `dash-d${index + 1}`,
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#111111]">{group.label}</p>
-                  <span className="rounded-full bg-[#c4f542] px-2 py-0.5 text-[10px] font-bold text-[#111111]">
+                  <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">{group.label}</p>
+                  <span className="rounded-full bg-[#c4f542] px-2 py-0.5 text-[10px] font-bold text-[#0a0a0a] dark:text-[#0a0a0a]">
                     {group.weight}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-[#6b7280]">{group.description}</p>
+                <p className="mt-2 text-xs leading-5 text-[#6b7280] dark:text-[#d4d4d8]">{group.description}</p>
               </div>
             ))}
           </div>
         </article>
       </section>
 
-      <section className="dash-in mt-6 overflow-hidden rounded-[1.25rem] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
-        <p className="text-sm font-semibold text-[#111111]">
-          <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4f542]">
+      <section className="dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#18181b] dark:bg-none sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+        <p className="text-sm font-semibold text-[#111111] dark:text-[#f4f4f5]">
+          <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">
             {toHeadingCase("Pro tip")}
           </span>
           {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
         </p>
         <Link
           href={ROUTES.scanner}
-          className="mt-3 inline-flex shrink-0 text-sm font-bold text-[#111111] underline decoration-[#111111] underline-offset-4 sm:mt-0 hover:decoration-2"
+          className="mt-3 inline-flex shrink-0 text-sm font-bold text-[#111111] underline decoration-[#111111] underline-offset-4 hover:decoration-2 dark:text-[#c4f542] dark:decoration-[#c4f542]/60 sm:mt-0"
         >
           {toHeadingCase("Run scan now")} →
         </Link>

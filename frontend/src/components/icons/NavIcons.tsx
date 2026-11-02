@@ -11,11 +11,17 @@ import {
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { cn } from "@/lib/utils";
 
-type IconProps = { className?: string };
+type IconProps = { className?: string; strokeWidth?: number };
 
 function createNavIcon(Icon: LucideIcon) {
-  return function NavIcon({ className }: IconProps) {
-    return <Icon className={cn("h-4 w-4 shrink-0", className)} {...lucideDefaults} />;
+  return function NavIcon({ className, strokeWidth }: IconProps) {
+    return (
+      <Icon
+        className={cn("h-4 w-4 shrink-0", className)}
+        {...lucideDefaults}
+        strokeWidth={strokeWidth ?? lucideDefaults.strokeWidth}
+      />
+    );
   };
 }
 

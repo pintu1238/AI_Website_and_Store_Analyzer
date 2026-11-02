@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { OnThisPageNav } from "@/components/marketing/OnThisPageNav";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
+import { toHeadingCase } from "@/lib/headingCase";
 
 const updated = "November 18, 2026";
 
@@ -74,8 +75,8 @@ export default function PrivacyPage() {
             <p className="inline-flex items-center rounded-full bg-[#c4f542] px-3.5 py-1.5 text-xs font-semibold text-[#111111]">
               Legal
             </p>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl">
-              Privacy Policy
+            <h1 className="home-title text-4xl sm:text-5xl">
+              {toHeadingCase("Privacy policy")}
             </h1>
             <p className="mt-3 text-sm text-[#6b7280]">Last updated {updated}</p>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280]">
@@ -90,7 +91,9 @@ export default function PrivacyPage() {
                 key={item.title}
                 className="rounded-[1.5rem] border border-[#e5e7eb] bg-white/90 p-5 text-left shadow-[0_1px_0_rgba(17,17,17,0.03)]"
               >
-                <p className="text-base font-semibold tracking-tight text-[#111111]">{item.title}</p>
+                <p className="text-base font-semibold tracking-tight text-[#111111]">
+                  {toHeadingCase(item.title)}
+                </p>
                 <p className="mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
               </article>
             ))}
@@ -105,7 +108,9 @@ export default function PrivacyPage() {
 
             <article className="min-w-0 max-w-3xl">
               <section id="overview" className="scroll-mt-28">
-                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Overview</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+                  {toHeadingCase("Overview")}
+                </h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                   AI Website Analyzer (“Analyzer”) scores publicly reachable pages for search visibility,
                   performance, accessibility, UI/UX, code quality, and security. When you paste a
@@ -121,7 +126,7 @@ export default function PrivacyPage() {
 
               <section id="collect" className="mt-12 scroll-mt-28">
                 <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
-                  What we collect
+                  {toHeadingCase("What we collect")}
                 </h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                   The details below are the only personal or account-linked data Analyzer stores
@@ -152,7 +157,9 @@ export default function PrivacyPage() {
               </section>
 
               <section id="use" className="mt-12 scroll-mt-28">
-                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">How we use it</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+                  {toHeadingCase("How we use it")}
+                </h2>
                 <ul className="mt-5 space-y-3">
                   {[
                     "Run the audit you requested and show scores, issues, and next steps.",
@@ -170,7 +177,7 @@ export default function PrivacyPage() {
 
               <section id="not-collected" className="mt-12 scroll-mt-28">
                 <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
-                  What we do not collect
+                  {toHeadingCase("What we do not collect")}
                 </h2>
                 <div className="mt-5 rounded-[1.5rem] bg-[#eef6c4] px-6 py-6">
                   <ul className="space-y-3 text-[15px] leading-7 text-[#111111]">
@@ -198,7 +205,7 @@ export default function PrivacyPage() {
 
               <section id="storage" className="mt-12 scroll-mt-28">
                 <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
-                  Storage and retention
+                  {toHeadingCase("Storage and retention")}
                 </h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                   Account details and saved reports stay in your workspace until you delete the
@@ -214,7 +221,9 @@ export default function PrivacyPage() {
               </section>
 
               <section id="sharing" className="mt-12 scroll-mt-28">
-                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Sharing</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+                  {toHeadingCase("Sharing")}
+                </h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                   We do not sell, rent, or trade personal information or audit reports. Data is
                   processed only to operate Analyzer: run the scan you started, store the result
@@ -227,7 +236,9 @@ export default function PrivacyPage() {
               </section>
 
               <section id="choices" className="mt-12 scroll-mt-28">
-                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Your choices</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+                  {toHeadingCase("Your choices")}
+                </h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                   You can sign out at any time, which drops the session tokens from the current
                   browser. You can delete individual reports from history in the dashboard. You
@@ -238,17 +249,19 @@ export default function PrivacyPage() {
               </section>
 
               <section id="contact" className="mt-12 scroll-mt-28">
-                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Contact</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
+                  {toHeadingCase("Contact")}
+                </h2>
                 <p className="mt-4 text-[15px] leading-7 text-[#6b7280]">
                   For privacy questions, data access, or deletion requests, contact us from the
                   email address on your Analyzer account so we can match the request to the right
                   workspace. Related policies live on{" "}
                   <Link href={ROUTES.terms} className="font-medium text-[#111111] underline decoration-[#c4f542] underline-offset-4">
-                    Terms of use
+                    {toHeadingCase("Terms of use")}
                   </Link>{" "}
                   and{" "}
                   <Link href={ROUTES.cookies} className="font-medium text-[#111111] underline decoration-[#c4f542] underline-offset-4">
-                    Cookies
+                    {toHeadingCase("Cookies")}
                   </Link>
                   .
                 </p>
@@ -262,7 +275,7 @@ export default function PrivacyPage() {
         <Container>
           <div className="mx-auto max-w-3xl rounded-[1.75rem] bg-white px-6 py-10 text-center sm:px-10">
             <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
-              Audit a public page without handing over a login
+              {toHeadingCase("Audit a public page without handing over a login")}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#6b7280]">
               Paste a URL you are allowed to inspect. Analyzer reads the public homepage, scores

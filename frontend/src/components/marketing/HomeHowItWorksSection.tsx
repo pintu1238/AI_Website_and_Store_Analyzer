@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/Container";
 import {
   cardAccentLine,
   cardGlowOrb,
+  iconChip,
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
 import { Reveal } from "@/components/motion/Reveal";
@@ -62,24 +63,27 @@ export function HomeHowItWorksSection() {
             <Reveal key={step.title} delay={index * 100} className="h-full">
               <li className={cn(interactiveCard, "list-none")}>
                 <div className={cardGlowOrb} aria-hidden />
-                <MotionStepNumber index={index} />
-                <div className="relative mt-4 flex items-center gap-3">
+                <div className="relative flex items-center gap-3">
                   <span
                     className={cn(
-                      "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] ring-1 ring-[#b0e030]/50",
-                      "transition-[transform,box-shadow] duration-500 group-hover:scale-110 group-hover:shadow-[0_10px_24px_rgba(196,245,66,0.4)]",
+                      iconChip,
+                      "h-11 w-11 shrink-0 rounded-xl",
+                      "transition-[transform,box-shadow] duration-500 group-hover:scale-110",
+                      "group-hover:shadow-[0_10px_24px_rgba(196,245,66,0.35)] dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
                     )}
                   >
-                    <step.Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
+                    <step.Icon className="h-5 w-5 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280] transition-colors group-hover:text-[#111111]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280] transition-colors group-hover:text-[#111111] dark:text-[#d4d4d8] dark:group-hover:text-[#fafafa]">
                     Step {index + 1}
                   </span>
                 </div>
                 <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">
                   {toHeadingCase(step.title)}
                 </h3>
-                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{step.body}</p>
+                <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                  {step.body}
+                </p>
                 <div className={cardAccentLine} aria-hidden />
               </li>
             </Reveal>
@@ -87,19 +91,5 @@ export function HomeHowItWorksSection() {
         </ol>
       </Container>
     </section>
-  );
-}
-
-function MotionStepNumber({ index }: { index: number }) {
-  return (
-    <span
-      className={cn(
-        "pointer-events-none absolute -left-1 -top-2 text-[4.5rem] font-bold leading-none text-[#c4f542]/15",
-        "transition-[color,transform] duration-500 group-hover:text-[#c4f542]/28 group-hover:scale-105",
-      )}
-      aria-hidden
-    >
-      {index + 1}
-    </span>
   );
 }

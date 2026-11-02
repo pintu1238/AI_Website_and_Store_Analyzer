@@ -137,7 +137,7 @@ export function ScannerPanel({
       </div>
 
       <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-7">
-        <div className={cn("rounded-xl border border-[#e5e7eb] bg-white p-4")}>
+        <div className={cn("rounded-[10px] border border-[#e5e7eb] bg-white p-4")}>
           <Input
             label="Shopify store URL"
             name="url"

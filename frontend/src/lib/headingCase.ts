@@ -13,28 +13,36 @@ const ACRONYMS = new Set([
   "HTML",
   "HTTP",
   "HTTPS",
+  "SSR",
   "V1",
   "V2",
 ]);
 
-function capitalizeSegment(segment: string): string {
-  const upper = segment.toUpperCase();
-  if (ACRONYMS.has(upper) || ACRONYMS.has(segment)) {
+function capitalizeWord(word: string): string {
+  const upper = word.toUpperCase();
+  if (ACRONYMS.has(upper) || ACRONYMS.has(word)) {
     return upper;
   }
-  if (/^[A-Z0-9]{2,}$/.test(segment)) {
-    return segment;
+  if (/^[A-Z0-9]{2,}$/.test(word)) {
+    return word;
   }
-  if (!segment) return segment;
-  return segment.charAt(0).toUpperCase() + segment.slice(1).toLowerCase();
+  if (!word) return word;
+  return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+}
+
+function capitalizeSegment(segment: string): string {
+  // Keep trailing punctuation: "cookies?" → "Cookies?"
+  const match = segment.match(/^([A-Za-z0-9'’]+)([^A-Za-z0-9'’]*)$/);
+  if (!match) return capitalizeWord(segment);
+  return capitalizeWord(match[1]) + match[2];
 }
 
 function capitalizeToken(token: string): string {
   if (token === "&") return token;
   if (/^vs\.?$/i.test(token)) return "Vs.";
   return token
-    .split(/([-/])/)
-    .map((part) => (part === "-" || part === "/" ? part : capitalizeSegment(part)))
+    .split(/([-/&])/)
+    .map((part) => (part === "-" || part === "/" || part === "&" ? part : capitalizeSegment(part)))
     .join("");
 }
 

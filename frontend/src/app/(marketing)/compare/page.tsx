@@ -13,10 +13,10 @@ export default function ComparePage() {
         </div>
         <Container className="relative z-10">
           <div className="mx-auto max-w-2xl text-center">
-            <h1 className="text-4xl font-semibold tracking-tight text-[#111111]">
+            <h1 className="home-title !mt-0 text-4xl sm:text-5xl">
               {toHeadingCase("Audit tool comparisons")}
             </h1>
-            <p className="mt-4 text-[#6b7280]">
+            <p className="home-lede">
               Evidence-based feature comparisons to help teams choose the right auditing workflow.
             </p>
           </div>

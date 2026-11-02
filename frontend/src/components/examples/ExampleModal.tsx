@@ -105,16 +105,16 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-[211] flex h-[min(92dvh,100%)] max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-[var(--border)] bg-[var(--background)] shadow-2xl sm:h-auto sm:max-h-[min(88dvh,720px)] sm:rounded-2xl"
+        className="relative z-[211] flex h-[min(92dvh,100%)] max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-[var(--border)] bg-[var(--background)] shadow-2xl dark:border-[#333338] dark:bg-[#141416] dark:shadow-[0_24px_64px_rgba(0,0,0,0.65)] sm:h-auto sm:max-h-[min(88dvh,720px)] sm:rounded-2xl"
       >
-        <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-4 sm:px-5">
+        <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-4 dark:border-[#333338] sm:px-5">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)] dark:text-[#d4d4d8]">
               Example · {entry.group}
             </p>
             <h2
               id={titleId}
-              className="mt-1 text-lg font-semibold text-[var(--foreground)]"
+              className="mt-1 text-lg font-semibold text-[var(--foreground)] dark:text-[#fafafa]"
             >
               {entry.label}
             </h2>
@@ -123,23 +123,23 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-lg text-[var(--foreground)] hover:bg-[var(--surface)]"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] text-lg text-[var(--foreground)] hover:bg-[var(--surface)] dark:border-[#3f3f46] dark:text-[#fafafa] dark:hover:bg-[#1c1c1f] dark:hover:border-[#c4f542]/40"
             aria-label="Close"
           >
             ×
           </button>
         </header>
 
-        <div className="space-y-2 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 sm:px-5">
-          <p className="text-xs leading-relaxed text-[var(--muted)]">
-            <span className="font-semibold text-[var(--foreground)]">Where: </span>
+        <div className="space-y-2 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 dark:border-[#333338] dark:bg-[#1c1c1f] sm:px-5">
+          <p className="text-xs leading-relaxed text-[var(--muted)] dark:text-[#d4d4d8]">
+            <span className="font-semibold text-[var(--foreground)] dark:text-[#fafafa]">Where: </span>
             {entry.placement.summary}
           </p>
-          <p className="text-xs leading-relaxed text-[var(--muted)]">
+          <p className="text-xs leading-relaxed text-[var(--muted)] dark:text-[#a1a1aa]">
             {entry.placement.detail}
           </p>
-          <p className="text-xs leading-relaxed text-[var(--muted)]">
-            <span className="font-semibold text-[var(--foreground)]">
+          <p className="text-xs leading-relaxed text-[var(--muted)] dark:text-[#a1a1aa]">
+            <span className="font-semibold text-[var(--foreground)] dark:text-[#fafafa]">
               Why it converts:{" "}
             </span>
             {entry.placement.why}
@@ -167,8 +167,8 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
                       className={cn(
                         "inline-flex min-h-10 cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-semibold transition",
                         selected
-                          ? "bg-[#111111] text-[var(--lime)]"
-                          : "border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)]",
+                          ? "bg-[#111111] text-[var(--lime)] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+                          : "border border-[var(--border)] bg-[var(--background)] text-[var(--muted)] hover:text-[var(--foreground)] dark:border-[#3f3f46] dark:bg-[#1c1c1f] dark:text-[#d4d4d8] dark:hover:border-[#c4f542]/40 dark:hover:text-[#fafafa]",
                       )}
                     >
                       {EXAMPLE_STYLE_LABELS[t.style]}
@@ -177,14 +177,14 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
                 })}
               </div>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] dark:bg-[#141416] sm:p-5">
               <div className="mb-3 space-y-1">
-                <p className="text-sm font-medium text-[var(--foreground)]">
+                <p className="text-sm font-medium text-[var(--foreground)] dark:text-[#fafafa]">
                   {active?.title}
                 </p>
                 {active?.pitch ? (
-                  <p className="text-sm text-[var(--muted)]">
-                    <span className="font-medium text-[var(--foreground)]">
+                  <p className="text-sm text-[var(--muted)] dark:text-[#a1a1aa]">
+                    <span className="font-medium text-[var(--foreground)] dark:text-[#e4e4e7]">
                       What you see:{" "}
                     </span>
                     {active.pitch}

@@ -37,14 +37,20 @@ const FAQS = [
 
 export function FaqList() {
   return (
-    <div className="divide-y divide-[#e5e7eb] overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white">
+    <div className="divide-y divide-[#e5e7eb] overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white dark:divide-[#3f3f46] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
       {FAQS.map((item) => (
         <details key={item.q} className="faq-details group px-5 py-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-[#111111]">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
             {item.q}
-            <ChevronDown className="faq-chevron h-4 w-4 shrink-0 text-[#6b7280]" strokeWidth={2} aria-hidden />
+            <ChevronDown
+              className="faq-chevron h-4 w-4 shrink-0 text-[#6b7280] dark:text-[#a1a1aa]"
+              strokeWidth={2}
+              aria-hidden
+            />
           </summary>
-          <p className="faq-answer mt-3 max-w-3xl text-sm leading-6 text-[#6b7280]">{item.a}</p>
+          <p className="faq-answer mt-3 max-w-3xl text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+            {item.a}
+          </p>
         </details>
       ))}
     </div>

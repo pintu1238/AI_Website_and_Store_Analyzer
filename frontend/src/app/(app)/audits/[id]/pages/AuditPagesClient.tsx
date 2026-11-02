@@ -76,7 +76,7 @@ function StatChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium",
+        "inline-flex items-center gap-2 rounded-[10px] border px-3 py-1.5 text-xs font-medium",
         accent
           ? "border-[#c4f542]/50 bg-[#eef6c4]/80 text-[#111111]"
           : "border-[#e5e7eb] bg-white text-[#6b7280]",
@@ -156,7 +156,7 @@ export default function AuditPagesClient() {
               {toHeadingCase("Back to report")}
             </Link>
             <div className="mt-4 flex items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542]">
                 <FileStack className="h-4 w-4" {...lucideDefaults} />
               </span>
               <div>
@@ -177,7 +177,7 @@ export default function AuditPagesClient() {
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#e5e7eb] bg-white px-3 text-xs font-semibold text-[#111111] transition-colors hover:bg-[#f4f5f3] disabled:opacity-60"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white px-3 text-xs font-semibold text-[#111111] transition-colors hover:bg-[#f4f5f3] disabled:opacity-60"
             >
               <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} {...lucideDefaults} />
               {toHeadingCase("Refresh")}
@@ -190,17 +190,17 @@ export default function AuditPagesClient() {
             <div className="space-y-3">
               <div className="flex flex-wrap gap-2">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-8 w-24 animate-pulse rounded-xl bg-[#e5e7eb]" />
+                  <div key={i} className="h-8 w-24 animate-pulse rounded-[10px] bg-[#e5e7eb]" />
                 ))}
               </div>
-              <div className="h-64 animate-pulse rounded-2xl bg-[#f4f5f3]" />
+              <div className="h-64 animate-pulse rounded-[10px] bg-[#f4f5f3]" />
             </div>
           ) : error ? (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div className="rounded-[10px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           ) : pages.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/50 px-4 py-10 text-center text-sm text-[#6b7280]">
+            <p className="rounded-[10px] border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/50 px-4 py-10 text-center text-sm text-[#6b7280]">
               No pages recorded for this audit.
             </p>
           ) : (
@@ -212,7 +212,7 @@ export default function AuditPagesClient() {
                 <StatChip label="Other" count={typeCounts.other} />
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-[0_8px_24px_rgba(17,17,17,0.04)]">
+              <div className="overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_8px_24px_rgba(17,17,17,0.04)]">
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-left text-sm">
                     <thead className="border-b border-[#e5e7eb] bg-[#f4f5f3]/80 text-[10px] font-bold uppercase tracking-[0.12em] text-[#6b7280]">

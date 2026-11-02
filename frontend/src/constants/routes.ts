@@ -40,6 +40,7 @@ export const HOME_LINKS = [
   { label: "FAQ", href: "/#faq-heading", hint: "Common questions" },
 ] as const;
 
+/** Full tools directory — used by footer / tools page. Do not remove entries. */
 export const TOOL_LINKS = [
   { label: "All Tools", href: "/tools", hint: "Full audit tools directory" },
   { label: "Search Visibility", href: "/tools/seo-checker", hint: "On-page metadata & crawl checks" },
@@ -48,4 +49,12 @@ export const TOOL_LINKS = [
   { label: "UI/UX Review", href: "/tools/ui-ux-review", hint: "AI-powered design feedback" },
   { label: "Pre-Launch Search Check", href: "/tools/pre-deployment-seo-check", hint: "Pre-launch release gate" },
   { label: "JavaScript Crawl Audit", href: "/tools/javascript-seo-audit", hint: "SSR & hydration crawlability" },
+] as const;
+
+/** Marketing header Tools dropdown — short list only. */
+export const NAV_TOOL_LINKS = [
+  { label: "All Tools", href: "/tools", hint: "Full audit tools directory" },
+  { label: "UI/UX Review", href: "/tools/ui-ux-review", hint: "AI-powered design feedback" },
+  { label: "Performance Checker", href: "/tools/performance-checker", hint: "Speed & Core Web Vitals" },
+  { label: "Search Visibility", href: "/tools/seo-checker", hint: "On-page metadata & crawl checks" },
 ] as const;

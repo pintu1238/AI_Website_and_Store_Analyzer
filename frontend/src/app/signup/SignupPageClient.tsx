@@ -47,6 +47,7 @@ function SignupForm() {
         <Input
           label="Full name"
           required
+          autoComplete="name"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
         />
@@ -54,6 +55,7 @@ function SignupForm() {
           label="Email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
@@ -62,23 +64,24 @@ function SignupForm() {
           type="password"
           minLength={8}
           required
+          autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <p className="text-xs text-[var(--muted)]">
+        <p className="text-xs text-[#6b7280] dark:text-[#a1a1aa]">
           Password must include at least one letter and one number.
         </p>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
         <Button type="submit" disabled={loading} className="w-full">
           {loading ? toHeadingCase("Creating account...") : toHeadingCase("Get started")}
         </Button>
       </form>
 
-      <p className="mt-4 text-sm text-[var(--muted)]">
+      <p className="mt-4 text-sm text-[#6b7280] dark:text-[#d4d4d8]">
         Already have an account?{" "}
-        <Link href={ROUTES.login} className="font-medium text-[#111111]">
+        <Link href={ROUTES.login} className="font-medium text-[#111111] dark:text-[#fafafa]">
           {toHeadingCase("Sign in")}
         </Link>
       </p>

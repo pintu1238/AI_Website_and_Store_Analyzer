@@ -28,10 +28,10 @@ function score100(value: number | null | undefined): number | null {
 }
 
 function overallHealthLabel(score: number | null) {
-  if (score == null) return { text: "No score yet", tone: "text-[#6b7280]" };
-  if (score >= 80) return { text: "Good", tone: "text-[#3f6212]" };
-  if (score >= 50) return { text: "Fair", tone: "text-amber-800" };
-  return { text: "Needs work", tone: "text-red-800" };
+  if (score == null) return { text: "No score yet", tone: "text-[#6b7280] dark:text-[#a1a1aa]" };
+  if (score >= 80) return { text: "Good", tone: "text-[#3f6212] dark:text-[#c4f542]" };
+  if (score >= 50) return { text: "Fair", tone: "text-amber-800 dark:text-amber-300" };
+  return { text: "Needs work", tone: "text-red-800 dark:text-red-300" };
 }
 
 type CategoryRow = { key: string; label: string; value: number };
@@ -150,7 +150,7 @@ function ScoreTrendChart({
 
   if (points.length === 0) {
     return (
-      <div className="flex h-[240px] w-[90%] max-w-full items-center justify-center self-center rounded-2xl border border-dashed border-[#c4f542]/35 bg-[#fafaf9]/80 text-sm text-[#6b7280]">
+      <div className="flex h-[240px] w-[90%] max-w-full items-center justify-center self-center rounded-[10px] border border-dashed border-[#c4f542]/35 bg-[#fafaf9]/80 text-sm text-[#6b7280] dark:border-[rgba(196,245,66,0.25)] dark:bg-[#141416] dark:text-[#a1a1aa]">
         Run more completed scans to see your trend line.
       </div>
     );
@@ -192,14 +192,15 @@ function ScoreTrendChart({
                 x2={w - pad.r}
                 y1={y}
                 y2={y}
-                stroke="#e5e7eb"
+                stroke="currentColor"
                 strokeWidth="1"
+                className="text-[#e5e7eb] dark:text-[#3f3f46]"
               />
               <text
                 x={pad.l - 4}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-[#9ca3af] text-[10px]"
+                className="fill-[#9ca3af] text-[10px] dark:fill-[#71717a]"
               >
                 {tick}
               </text>
@@ -211,7 +212,7 @@ function ScoreTrendChart({
           <path
             d={line(points.map((p) => p.urgency ?? 0))}
             fill="none"
-            stroke="#c4f542"
+            stroke="#f59e0b"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -233,7 +234,7 @@ function ScoreTrendChart({
         <path
           d={line(points.map((p) => p.overall))}
           fill="none"
-          stroke="#3f6212"
+          stroke="#c4f542"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -241,13 +242,12 @@ function ScoreTrendChart({
         />
         {points.map((p, i) => (
           <g key={`${p.label}-${i}`} className="dash-in" style={{ animationDelay: `${0.1 + i * 0.05}s` }}>
-            <circle cx={xs[i]} cy={yFor(p.overall)} r="5" fill="#3f6212" />
-            <circle cx={xs[i]} cy={yFor(p.overall)} r="9" fill="#c4f542" fillOpacity="0.22" className="dash-glow" />
+            <circle cx={xs[i]} cy={yFor(p.overall)} r="4.5" fill="#c4f542" />
             <text
               x={xs[i]}
               y={h - 6}
               textAnchor="middle"
-              className="fill-[#6b7280] text-[10px] font-medium"
+              className="fill-[#6b7280] text-[10px] font-medium dark:fill-[#a1a1aa]"
             >
               {p.label}
             </text>
@@ -265,9 +265,11 @@ type DashboardHealthInsightsSectionProps = {
 };
 
 const CARD_SHELL = cn(
-  "dash-card group relative overflow-hidden rounded-[1.5rem] border p-5 shadow-[0_16px_40px_rgba(17,17,17,0.06)] sm:p-6",
+  "dash-card group relative overflow-hidden rounded-[10px] border p-5 shadow-[0_16px_40px_rgba(17,17,17,0.06)] sm:p-6",
   "transition-[transform,box-shadow,border-color] duration-300",
   "hover:border-[#c4f542]/45 hover:shadow-[0_22px_48px_rgba(17,17,17,0.08)]",
+  "dark:border-[#333338] dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+  "dark:hover:border-[rgba(196,245,66,0.32)] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.5)]",
 );
 
 export function DashboardHealthInsightsSection({
@@ -298,17 +300,18 @@ export function DashboardHealthInsightsSection({
           className={cn(
             CARD_SHELL,
             "dash-in dash-d2 border-[#c4f542]/28 bg-gradient-to-br from-[#eef6c4] via-[#f8faf3] to-white",
+            "dark:border-[rgba(196,245,66,0.22)] dark:bg-[#18181b] dark:bg-none",
           )}
         >
           <div
-            className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#c4f542]/25 blur-3xl transition-opacity duration-500 group-hover:opacity-90"
+            className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#c4f542]/25 blur-3xl transition-opacity duration-500 group-hover:opacity-90 dark:hidden"
             aria-hidden
           />
           <header className="relative flex items-center gap-2.5">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#c4f542]/35 bg-[#637a1c] text-[#eef6c4] shadow-[0_6px_16px_rgba(99,122,28,0.25)] transition group-hover:scale-105">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#c4f542]/35 bg-[#637a1c] text-[#eef6c4] shadow-[0_6px_16px_rgba(99,122,28,0.25)] transition group-hover:scale-105 dark:border-[rgba(196,245,66,0.3)] dark:bg-[#c4f542] dark:text-[#0a0a0a] dark:shadow-none">
               <Layers3 className="h-[18px] w-[18px]" {...lucideDefaults} />
             </span>
-            <h3 className="text-base font-semibold text-[#111111]">
+            <h3 className="text-base font-semibold text-[#111111] dark:text-[#fafafa]">
               {toHeadingCase("Website health breakdown")}
             </h3>
           </header>
@@ -319,36 +322,36 @@ export function DashboardHealthInsightsSection({
                 {ready ? (
                   <CategoryBreakdownDonut rows={categoryRows} />
                 ) : (
-                  <div className="h-full w-full animate-pulse rounded-full bg-[#e5e7eb]" />
+                  <div className="h-full w-full animate-pulse rounded-full bg-[#e5e7eb] dark:bg-[#27272a]" />
                 )}
-                <div className="pointer-events-none absolute inset-[22%] flex flex-col items-center justify-center bg-transparent">
-                  <span className="text-4xl font-semibold tabular-nums tracking-tight text-[#111111]">
+                <div className="pointer-events-none absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-[#f8faf3]/90 dark:bg-[#18181b]/92">
+                  <span className="text-4xl font-semibold tabular-nums tracking-tight text-[#111111] dark:text-[#fafafa]">
                     {ready && overallScore != null ? overallScore : "—"}
                   </span>
-                  <span className="text-xs font-medium text-[#6b7280]">/100</span>
+                  <span className="text-xs font-medium text-[#6b7280] dark:text-[#a1a1aa]">/100</span>
                 </div>
               </div>
             </div>
 
-            <ul className="space-y-2 rounded-2xl border border-[#c4f542]/20 bg-white/90 p-3.5 shadow-sm backdrop-blur-sm">
+            <ul className="space-y-2 rounded-[10px] border border-[#c4f542]/20 bg-white/90 p-3.5 shadow-sm backdrop-blur-sm dark:border-[#333338] dark:bg-[#141416] dark:shadow-none">
               {categoryRows.map((row, index) => (
                 <li
                   key={row.key}
                   className={cn(
-                    "flex items-center justify-between gap-3 rounded-xl px-2.5 py-2 transition-colors duration-200",
-                    "hover:bg-[#eef6c4]/60",
+                    "flex items-center justify-between gap-3 rounded-[10px] px-2.5 py-2 transition-colors duration-200",
+                    "hover:bg-[#eef6c4]/60 dark:hover:bg-[#1c1c1f]",
                     "dash-in",
                     `dash-d${Math.min(index + 1, 6)}`,
                   )}
                 >
-                  <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-[#111111]">
+                  <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-[#111111] dark:text-[#f4f4f5]">
                     <span
                       className={cn("h-2.5 w-2.5 shrink-0 rounded-full", categoryBarTone(row.key))}
                       aria-hidden
                     />
                     {toHeadingCase(row.label)}
                   </span>
-                  <span className="text-sm font-semibold tabular-nums text-[#111111]">
+                  <span className="text-sm font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                     {ready && latestCompleted ? `${row.value}%` : "—"}
                   </span>
                 </li>
@@ -356,9 +359,9 @@ export function DashboardHealthInsightsSection({
             </ul>
           </div>
 
-          <div className="relative mt-5 flex items-center gap-2 rounded-xl border border-[#c4f542]/30 bg-white/75 px-3 py-2.5 backdrop-blur-sm transition group-hover:bg-white/90">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#637a1c]" {...lucideDefaults} />
-            <p className="text-sm text-[#111111]">
+          <div className="relative mt-5 flex items-center gap-2 rounded-[10px] border border-[#c4f542]/30 bg-white/75 px-3 py-2.5 backdrop-blur-sm transition group-hover:bg-white/90 dark:border-[#333338] dark:bg-[#141416] dark:group-hover:bg-[#1c1c1f]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#637a1c] dark:text-[#c4f542]" {...lucideDefaults} />
+            <p className="text-sm text-[#111111] dark:text-[#e4e4e7]">
               {toHeadingCase("Overall health")}:{" "}
               <span className={cn("font-semibold", health.tone)}>{health.text}</span>
             </p>
@@ -369,23 +372,24 @@ export function DashboardHealthInsightsSection({
           className={cn(
             CARD_SHELL,
             "dash-in dash-d3 border-[#e5e7eb] bg-gradient-to-b from-white to-[#f8faf3]",
+            "dark:border-[#333338] dark:bg-[#18181b] dark:bg-none",
           )}
         >
           <div
-            className="pointer-events-none absolute -left-12 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-[#c4f542]/15 blur-3xl"
+            className="pointer-events-none absolute -left-12 top-1/2 h-32 w-32 -translate-y-1/2 rounded-full bg-[#c4f542]/15 blur-3xl dark:hidden"
             aria-hidden
           />
           <header className="relative flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#c4f542]/30 bg-[#eef6c4] text-[#3f6212] transition group-hover:scale-105">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#c4f542]/30 bg-[#eef6c4] text-[#3f6212] transition group-hover:scale-105 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#c4f542]">
                 <BarChart3 className="h-[18px] w-[18px]" {...lucideDefaults} />
               </span>
-              <h3 className="text-base font-semibold text-[#111111]">
+              <h3 className="text-base font-semibold text-[#111111] dark:text-[#fafafa]">
                 {toHeadingCase("Website performance overview")}
               </h3>
             </div>
             <div
-              className="inline-flex rounded-full border border-[#e5e7eb] bg-[#f4f5f3]/90 p-0.5 shadow-sm"
+              className="inline-flex rounded-full border border-[#e5e7eb] bg-[#f4f5f3]/90 p-0.5 shadow-sm dark:border-[#333338] dark:bg-[#141416] dark:shadow-none"
               role="tablist"
               aria-label="Trend range"
             >
@@ -399,8 +403,8 @@ export function DashboardHealthInsightsSection({
                   className={cn(
                     "min-w-[2.65rem] rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition-all duration-200",
                     range === key
-                      ? "bg-[#111111] text-[#c4f542] shadow-md scale-[1.02]"
-                      : "text-[#6b7280] hover:bg-white hover:text-[#111111] hover:shadow-sm",
+                      ? "bg-[#111111] text-[#c4f542] shadow-md scale-[1.02] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+                      : "text-[#6b7280] hover:bg-white hover:text-[#111111] hover:shadow-sm dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
                   )}
                 >
                   {key}
@@ -409,12 +413,12 @@ export function DashboardHealthInsightsSection({
             </div>
           </header>
 
-          <div className="relative mt-4 flex flex-wrap items-center gap-4 text-xs text-[#6b7280]">
+          <div className="relative mt-4 flex flex-wrap items-center gap-4 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#3f6212]" /> Score
+              <span className="h-2 w-2 rounded-full bg-[#c4f542]" /> Score
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#c4f542]" /> Urgency
+              <span className="h-2 w-2 rounded-full bg-[#f59e0b]" /> Urgency
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-[#2563eb]" /> Trust
@@ -425,7 +429,7 @@ export function DashboardHealthInsightsSection({
             {ready ? (
               <ScoreTrendChart points={trendPoints} gradientId={gradientId} />
             ) : (
-              <div className="mx-auto h-[240px] w-[90%] max-w-full animate-pulse rounded-2xl bg-[#f4f5f3] dash-shimmer" />
+              <div className="mx-auto h-[240px] w-[90%] max-w-full animate-pulse rounded-[10px] bg-[#f4f5f3] dash-shimmer dark:bg-[#141416]" />
             )}
           </div>
         </article>

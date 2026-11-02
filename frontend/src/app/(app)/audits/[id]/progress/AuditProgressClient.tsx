@@ -180,13 +180,16 @@ export default function AuditProgressClient() {
   if (loading && !audit) {
     return (
       <AppShell title="Scan progress" description="">
-        <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden p-6 sm:p-8">
-          <div className="h-6 w-40 animate-pulse rounded bg-[#e5e7eb]" />
-          <div className="mt-4 h-10 w-3/4 animate-pulse rounded bg-[#f4f5f3]" />
-          <div className="mt-6 h-3 animate-pulse rounded-full bg-[#e5e7eb]" />
+        <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-8">
+          <div className="h-6 w-40 animate-pulse rounded bg-[#e5e7eb] dark:bg-[#27272a]" />
+          <div className="mt-4 h-10 w-3/4 animate-pulse rounded bg-[#f4f5f3] dark:bg-[#1c1c1f]" />
+          <div className="mt-6 h-3 animate-pulse rounded-full bg-[#e5e7eb] dark:bg-[#27272a]" />
           <div className="mt-8 space-y-3">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="h-10 animate-pulse rounded-xl bg-[#f4f5f3]" />
+              <div
+                key={i}
+                className="h-10 animate-pulse rounded-[10px] bg-[#f4f5f3] dark:bg-[#1c1c1f]"
+              />
             ))}
           </div>
         </section>
@@ -197,8 +200,8 @@ export default function AuditProgressClient() {
   if (!audit) {
     return (
       <AppShell title="Scan progress" description="">
-        <section className="app-lower-surface dash-in max-w-2xl p-6">
-          <p className="text-sm text-red-600">{error ?? "Audit not found"}</p>
+        <section className="app-lower-surface dash-in max-w-2xl p-6 dark:border-[#333338] dark:bg-[#18181b]">
+          <p className="text-sm text-red-600 dark:text-red-300">{error ?? "Audit not found"}</p>
           <Button href={ROUTES.history} variant="secondary" className="mt-4">
             {toHeadingCase("Back to history")}
           </Button>
@@ -222,11 +225,11 @@ export default function AuditProgressClient() {
 
   return (
     <AppShell title="Scan progress" description="">
-      <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden">
-        <div className="border-b border-[#e5e7eb] px-5 py-5 sm:px-8">
+      <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden dark:border-[#333338] dark:bg-[#18181b]">
+        <div className="border-b border-[#e5e7eb] px-5 py-5 dark:border-[#333338] sm:px-8">
           <Link
             href={auditDetailPath(audit.id)}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6b7280] transition-colors hover:text-[#111111]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6b7280] transition-colors hover:text-[#111111] dark:text-[#d4d4d8] dark:hover:text-[#fafafa]"
           >
             <ArrowLeft className="h-4 w-4" {...lucideDefaults} />
             {toHeadingCase("Back to report")}
@@ -234,27 +237,33 @@ export default function AuditProgressClient() {
           <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-semibold tracking-tight text-[#111111] sm:text-2xl">
+                <h1 className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-2xl">
                   {toHeadingCase("Scan progress")}
                 </h1>
                 <StatusBadge status={audit.status} />
               </div>
-              <p className="mt-1 text-sm font-medium text-[#111111]">{domain}</p>
+              <p className="mt-1 text-sm font-medium text-[#111111] dark:text-[#e4e4e7]">
+                {domain}
+              </p>
               {audit.website?.url ? (
-                <p className="mt-0.5 truncate text-xs text-[#6b7280]">{audit.website.url}</p>
+                <p className="mt-0.5 truncate text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                  {audit.website.url}
+                </p>
               ) : null}
             </div>
             <div className="text-right">
               <p
                 className={cn(
                   "text-4xl font-semibold tabular-nums tracking-tight",
-                  isFailed ? "text-red-600" : "text-[#111111]",
+                  isFailed
+                    ? "text-red-600 dark:text-red-400"
+                    : "text-[#111111] dark:text-[#fafafa]",
                 )}
               >
                 {progress}%
               </p>
               {isLive ? (
-                <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-[#3f6212]">
+                <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-[#3f6212] dark:text-[#c4f542]">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c4f542] opacity-50" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c4f542]" />
@@ -268,44 +277,46 @@ export default function AuditProgressClient() {
 
         <div className="px-5 py-6 sm:px-8 sm:py-8">
           {queueStuck ? (
-            <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            <p className="mb-4 rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-100">
               Scan is still queued. Restart the API server, then use{" "}
               <strong>Retry scan</strong> below — local dev now runs scans in-process (no Celery worker
               required).
             </p>
           ) : null}
-          <div className="rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]/50 p-4 sm:p-5">
+          <div className="scan-progress-live rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/50 p-4 dark:border-[#333338] dark:bg-[#141416] sm:p-5">
             <div className="flex items-start gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">
                 {isLive ? (
                   <Radio className="h-5 w-5 animate-pulse" {...lucideDefaults} />
                 ) : isDone ? (
                   <CheckCircle2 className="h-5 w-5" {...lucideDefaults} />
                 ) : (
-                  <XCircle className="h-5 w-5 text-red-400" {...lucideDefaults} />
+                  <XCircle className="h-5 w-5 text-red-400 dark:text-red-300" {...lucideDefaults} />
                 )}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#d4d4d8]">
                   {toHeadingCase("Now checking")}
                 </p>
                 <h2
                   key={`${theater.headline}-${theaterTick}`}
-                  className="mt-1 text-lg font-semibold leading-snug text-[#111111] transition-opacity duration-300 sm:text-xl"
+                  className="mt-1 text-lg font-semibold leading-snug text-[#111111] transition-opacity duration-300 dark:text-[#fafafa] sm:text-xl"
                 >
-                  {theater.headline}
+                  {toHeadingCase(theater.headline)}
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#6b7280]">{theater.detail}</p>
+                <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#a1a1aa]">
+                  {toHeadingCase(theater.detail)}
+                </p>
               </div>
             </div>
 
-            <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-[#e5e7eb]">
+            <div className="scan-progress-track mt-5 h-2.5 overflow-hidden rounded-full bg-[#e5e7eb] dark:bg-[#27272a]">
               <div
                 className={cn(
-                  "h-full rounded-full transition-[width] duration-500",
+                  "scan-progress-fill h-full rounded-full transition-[width] duration-500",
                   isFailed ? "bg-red-500" : "bg-[#c4f542]",
                 )}
-                style={{ width: `${progress}%` }}
+                style={{ width: `${Math.max(progress, isLive && progress === 0 ? 6 : 0)}%` }}
               />
             </div>
           </div>
@@ -323,7 +334,7 @@ export default function AuditProgressClient() {
                     <span
                       className={cn(
                         "absolute left-[15px] top-8 w-px",
-                        reached ? "bg-[#c4f542]" : "bg-[#e5e7eb]",
+                        reached ? "bg-[#c4f542]" : "bg-[#d4d4d8] dark:bg-[#3f3f46]",
                       )}
                       style={{ height: "calc(100% - 1.25rem)" }}
                       aria-hidden
@@ -333,17 +344,18 @@ export default function AuditProgressClient() {
                     className={cn(
                       "relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2",
                       current &&
-                        "border-[#c4f542] bg-[#eef6c4] text-[#111111]",
-                      reached && !current &&
-                        "border-[#c4f542] bg-[#c4f542] text-[#111111]",
+                        "scan-progress-step-current border-[#c4f542] bg-[#c4f542] text-[#0a0a0a]",
+                      reached &&
+                        !current &&
+                        "border-[#c4f542] bg-[#c4f542] text-[#0a0a0a]",
                       !reached &&
-                        "border-[#e5e7eb] bg-white text-[#9ca3af]",
+                        "border-[#d4d4d8] bg-[#fafafa] text-[#9ca3af] dark:border-[#3f3f46] dark:bg-[#1c1c1f] dark:text-[#a1a1aa]",
                     )}
                   >
                     {current ? (
-                      <Loader2 className="h-4 w-4 animate-spin" {...lucideDefaults} />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#0a0a0a]" {...lucideDefaults} />
                     ) : reached ? (
-                      <CheckCircle2 className="h-4 w-4" {...lucideDefaults} />
+                      <CheckCircle2 className="h-4 w-4 text-[#0a0a0a]" {...lucideDefaults} />
                     ) : (
                       <Circle className="h-3.5 w-3.5" {...lucideDefaults} />
                     )}
@@ -352,15 +364,15 @@ export default function AuditProgressClient() {
                     <p
                       className={cn(
                         "text-sm",
-                        current && "font-semibold text-[#111111]",
-                        reached && !current && "font-medium text-[#111111]",
-                        !reached && "text-[#9ca3af]",
+                        current && "font-semibold text-[#111111] dark:text-[#c4f542]",
+                        reached && !current && "font-medium text-[#111111] dark:text-[#fafafa]",
+                        !reached && "text-[#9ca3af] dark:text-[#a1a1aa]",
                       )}
                     >
-                      {stage.label}
+                      {toHeadingCase(stage.label)}
                       {current ? (
-                        <span className="ml-1 text-xs font-semibold text-[#3f6212]">
-                          — in progress
+                        <span className="ml-1 text-xs font-semibold text-[#3f6212] dark:text-[#d9f99d]">
+                          — {toHeadingCase("In progress")}
                         </span>
                       ) : null}
                     </p>
@@ -371,28 +383,31 @@ export default function AuditProgressClient() {
           </ol>
 
           {isFailed && (
-            <div className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            <div className="mt-6 rounded-[10px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-400/30 dark:bg-red-400/10 dark:text-red-200">
               {audit.error_message ??
                 "This scan stopped before finishing. You can retry from this page."}
             </div>
           )}
 
           {isDone && (
-            <p className="mt-6 rounded-xl border border-[#c4f542]/40 bg-[#eef6c4]/60 px-4 py-3 text-sm font-medium text-[#111111]">
+            <p className="mt-6 rounded-[10px] border border-[#c4f542]/40 bg-[#f4f5f3] px-4 py-3 text-sm font-medium text-[#111111] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#1c1c1f] dark:text-[#fafafa]">
               {toHeadingCase("Opening overview")}…
             </p>
           )}
 
           {isLive && (
-            <p className="mt-6 text-xs leading-5 text-[#6b7280]">
-              Live checklist pass · updates every few seconds. Progress follows
-              real crawl and scoring work.
+            <p className="mt-6 text-xs leading-5 text-[#6b7280] dark:text-[#a1a1aa]">
+              {toHeadingCase("Live checklist pass")} ·{" "}
+              {toHeadingCase("Updates every few seconds")}.{" "}
+              {toHeadingCase("Progress follows real crawl and scoring work")}.
             </p>
           )}
 
-          {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+          {error ? (
+            <p className="mt-3 text-sm text-red-600 dark:text-red-300">{error}</p>
+          ) : null}
 
-          <div className="mt-8 flex flex-wrap gap-2 border-t border-[#e5e7eb] pt-6">
+          <div className="mt-8 flex flex-wrap gap-2 border-t border-[#e5e7eb] pt-6 dark:border-[#333338]">
             {isDone && (
               <Button
                 href={auditDetailPath(audit.id)}

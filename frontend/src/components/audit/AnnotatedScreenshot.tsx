@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ScanSearch } from "lucide-react";
+
+import { lucideDefaults } from "@/components/icons/lucideDefaults";
 
 import {
   buildScreenshotAnnotations,
@@ -20,22 +23,22 @@ type AnnotatedScreenshotProps = {
 
 function StorefrontMock({ storeLabel }: { storeLabel?: string }) {
   return (
-    <div className="absolute inset-0 bg-gradient-to-b from-[#e8eee0] via-[#f7f9f4] to-[#dfe6d4]">
-      <div className="absolute inset-x-0 top-0 h-[8%] bg-[#1b2118]/90" />
-      <div className="absolute left-[6%] top-[12%] h-[10%] w-[22%] rounded-lg bg-white/70" />
-      <div className="absolute right-[6%] top-[12%] h-[56%] w-[36%] rounded-2xl border border-[#1b211814] bg-white/85 p-3 shadow-sm">
-        <div className="h-3 w-2/3 rounded bg-[#1b2118]/15" />
-        <div className="mt-2 h-2 w-1/3 rounded bg-[#1b2118]/10" />
-        <div className="mt-6 h-10 rounded-full bg-[#505b3b]/85" />
+    <div className="absolute inset-0 bg-gradient-to-b from-[#e8eee0] via-[#f7f9f4] to-[#dfe6d4] dark:from-[#1c1e1a] dark:via-[#141614] dark:to-[#101210]">
+      <div className="absolute inset-x-0 top-0 h-[8%] bg-[#1b2118]/90 dark:bg-[#0a0a0a]" />
+      <div className="absolute left-[6%] top-[12%] h-[10%] w-[22%] rounded-lg bg-white/70 dark:bg-white/10" />
+      <div className="absolute right-[6%] top-[12%] h-[56%] w-[36%] rounded-2xl border border-[#1b211814] bg-white/85 p-3 shadow-sm dark:border-white/10 dark:bg-[#1c1c1c] dark:shadow-none">
+        <div className="h-3 w-2/3 rounded bg-[#1b2118]/15 dark:bg-white/15" />
+        <div className="mt-2 h-2 w-1/3 rounded bg-[#1b2118]/10 dark:bg-white/10" />
+        <div className="mt-6 h-10 rounded-full bg-[#505b3b]/85 dark:bg-[#c4f542]/80" />
         <div className="mt-3 flex gap-1">
-          <span className="h-4 w-8 rounded bg-[#1b2118]/10" />
-          <span className="h-4 w-8 rounded bg-[#1b2118]/10" />
-          <span className="h-4 w-8 rounded bg-[#1b2118]/10" />
+          <span className="h-4 w-8 rounded bg-[#1b2118]/10 dark:bg-white/10" />
+          <span className="h-4 w-8 rounded bg-[#1b2118]/10 dark:bg-white/10" />
+          <span className="h-4 w-8 rounded bg-[#1b2118]/10 dark:bg-white/10" />
         </div>
       </div>
-      <div className="absolute left-[6%] top-[26%] h-[38%] w-[48%] rounded-2xl bg-[#1b2118]/08" />
-      <div className="absolute inset-x-[6%] bottom-[8%] h-[12%] rounded-xl bg-white/60" />
-      <p className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-medium uppercase tracking-wide text-[#687064]">
+      <div className="absolute left-[6%] top-[26%] h-[38%] w-[48%] rounded-2xl bg-[#1b2118]/08 dark:bg-white/5" />
+      <div className="absolute inset-x-[6%] bottom-[8%] h-[12%] rounded-xl bg-white/60 dark:bg-white/10" />
+      <p className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-medium uppercase tracking-wide text-[#687064] dark:text-[#a1a1aa]">
         {storeLabel ?? "Homepage frame"}
       </p>
     </div>
@@ -59,7 +62,7 @@ function MarkerPin({ marker, index }: { marker: AnnotationMarker; index: number 
       </span>
       <div
         className={cn(
-          "absolute top-8 w-44 rounded-xl border border-[#1b211820] bg-white/95 px-2.5 py-2 text-left text-[11px] font-medium leading-snug text-[#1b2118] shadow-lg backdrop-blur sm:w-52",
+          "absolute top-8 w-44 rounded-xl border border-[#e5e7eb] bg-[#ffffff] px-2.5 py-2 text-left text-[11px] font-medium leading-snug text-[#1c1c1c] shadow-lg sm:w-52 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5]",
           alignLeft ? "right-0" : "left-0",
         )}
       >
@@ -91,23 +94,28 @@ export function AnnotatedScreenshot({
         className,
       )}
     >
-      <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#e5e7eb] px-5 py-4 sm:px-6">
-        <div>
-          <h3 className="text-sm font-semibold text-[#111111]">{title}</h3>
-          <p className="mt-1 text-sm text-[#6b7280]">
-            Sticky markers on missing conversion cues
-            {showPhoto ? " · live capture" : " · teardown frame"}
-            {markers.length === 0 ? " · nothing critical flagged" : null}
-          </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8ebe4] px-5 py-4 dark:border-[#333338] sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542]">
+            <ScanSearch className="h-4 w-4" {...lucideDefaults} />
+          </span>
+          <div>
+            <h3 className="text-sm font-semibold text-[#111111]">{title}</h3>
+            <p className="mt-0.5 text-xs text-[#6b7280]">
+              Sticky markers on missing conversion cues
+              {showPhoto ? " · live capture" : " · teardown frame"}
+            </p>
+          </div>
         </div>
         {markers.length > 0 ? (
-          <p className="text-xs font-medium text-[#6b7280]">
+          <p className="rounded-full bg-[#f4f5f3] px-3 py-1 text-xs font-semibold tabular-nums text-[#1c1c1c] dark:bg-[#27272a] dark:text-[#f4f4f5]">
             {markers.length} callout{markers.length === 1 ? "" : "s"}
           </p>
         ) : null}
       </div>
 
-      <div className="relative mx-auto hidden aspect-[16/10] w-full max-w-4xl bg-[#f4f5f3] md:block">
+      <div className="hidden px-3 py-3 sm:px-4 md:block">
+        <div className="relative aspect-[21/9] w-full overflow-hidden rounded-2xl border border-[#e8ebe4] bg-[#f4f5f3] shadow-[inset_0_0_0_1px_rgba(17,17,17,0.03)] dark:border-[#333338] dark:bg-[#101210] dark:shadow-none">
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -128,24 +136,25 @@ export function AnnotatedScreenshot({
             No major above-the-fold gaps flagged
           </p>
         ) : null}
+        </div>
       </div>
 
       {markers.length > 0 ? (
-        <ol className="grid gap-2 border-t border-[#e5e7eb] px-5 py-4 sm:grid-cols-2 sm:px-6">
+        <ol className="grid gap-2 border-t border-[#e8ebe4] px-4 py-4 dark:border-[#333338] sm:grid-cols-2 sm:px-6">
           {markers.map((marker, index) => (
             <li
               key={marker.id}
-              className="flex items-start gap-2 text-sm text-[#111111]"
+              className="flex items-center gap-2.5 rounded-xl border border-[#e8ebe4] bg-[#fafaf8] px-3 py-2.5 text-sm text-[#1c1c1c] transition duration-300 hover:-translate-y-0.5 hover:border-[#d4d4d0] hover:bg-white hover:shadow-[0_8px_20px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[#3f3f46] dark:hover:bg-[#1c1c1f] dark:hover:shadow-none"
             >
               <span
                 className={cn(
-                  "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
+                  "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
                   TONE_CLASS[marker.tone],
                 )}
               >
                 {index + 1}
               </span>
-              <span>{marker.label}</span>
+              <span className="leading-snug">{marker.label}</span>
             </li>
           ))}
         </ol>

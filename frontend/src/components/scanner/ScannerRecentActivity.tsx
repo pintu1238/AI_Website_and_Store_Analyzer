@@ -77,7 +77,7 @@ export function ScannerRecentActivity({
     >
       <div
         className={cn(
-          "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#c4f542]/35 bg-white px-4 py-3 sm:px-5 sm:py-4 md:px-6",
+          "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#eef6c4] bg-white px-4 py-3 sm:px-5 sm:py-4 md:px-6",
         )}
       >
         <div className="flex items-center gap-2">
@@ -106,7 +106,7 @@ export function ScannerRecentActivity({
             {Array.from({ length: RECENT_AUDIT_LIMIT }, (_, i) => i + 1).map((row) => (
               <div
                 key={row}
-                className="h-[4.75rem] shrink-0 animate-pulse rounded-2xl border border-[#e5e7eb] bg-white/80 sm:h-14 sm:rounded-xl"
+                className="h-[4.75rem] shrink-0 animate-pulse rounded-[10px] border border-[#e5e7eb] bg-white/80 sm:h-14 sm:rounded-[10px]"
               />
             ))}
           </div>
@@ -160,7 +160,7 @@ export function ScannerRecentActivity({
                       <li
                         key={audit.id}
                         className={cn(
-                          "group shrink-0 p-3.5 sm:rounded-xl sm:p-0 sm:px-4 sm:py-3.5 md:py-4",
+                          "group shrink-0 p-3.5 sm:rounded-[10px] sm:p-0 sm:px-4 sm:py-3.5 md:py-4",
                           scannerTheme.listRow,
                         )}
                       >
@@ -181,13 +181,13 @@ export function ScannerRecentActivity({
                           <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
                             <Link
                               href={href}
-                              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-xl border border-[#e5e7eb] bg-[#f4f5f3] px-3 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/15 hover:bg-white sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1"
+                              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3] px-3 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/15 hover:bg-white sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1"
                             >
                               {toHeadingCase("Open")}
                             </Link>
                             <Link
                               href={rescanUrl}
-                              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-xl bg-[#c4f542] px-3 text-xs font-semibold text-[#111111] shadow-sm transition-opacity hover:opacity-90 sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1"
+                              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] bg-[#c4f542] px-3 text-xs font-semibold text-[#111111] shadow-sm transition-opacity hover:opacity-90 sm:min-h-0 sm:rounded-lg sm:px-2.5 sm:py-1"
                             >
                               <RotateCw className="h-3.5 w-3.5 sm:h-3 sm:w-3" {...lucideDefaults} />
                               {toHeadingCase("Rescan")}
@@ -222,7 +222,7 @@ export function ScannerRecentActivity({
                     <li key={site.id} className="min-w-0">
                       <Link
                         href={`${ROUTES.scanner}?url=${encodeURIComponent(site.url)}`}
-                        className="flex min-h-[2.85rem] items-center rounded-xl border border-[#e5e7eb] bg-white/90 px-3.5 py-2.5 text-[13px] font-medium text-[#111111] transition-all hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/60 sm:min-h-[2.75rem] sm:px-3 sm:py-2 sm:text-xs"
+                        className="flex min-h-[2.85rem] items-center rounded-[10px] border border-[#e5e7eb] bg-white/90 px-3.5 py-2.5 text-[13px] font-medium text-[#111111] transition-all hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/60 sm:min-h-[2.75rem] sm:px-3 sm:py-2 sm:text-xs"
                       >
                         <span className="truncate">{site.display_name ?? site.domain}</span>
                       </Link>

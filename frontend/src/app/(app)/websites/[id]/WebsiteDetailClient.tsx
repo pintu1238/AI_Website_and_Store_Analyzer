@@ -167,7 +167,7 @@ export default function WebsiteDetailClient() {
   if (loading) {
     return (
       <AppShell title="Store" description="">
-        <section className="app-lower-surface dash-in h-72 animate-pulse rounded-[1.5rem] bg-[#f4f5f3]" />
+        <section className="app-lower-surface dash-in h-72 animate-pulse rounded-[10px] bg-[#f4f5f3]" />
       </AppShell>
     );
   }
@@ -209,7 +209,7 @@ export default function WebsiteDetailClient() {
               {toHeadingCase("Back to websites")}
             </Link>
             <div className="mt-4 flex flex-wrap items-start gap-4">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#c4f542] text-lg font-semibold text-[#111111] shadow-sm">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-[10px] bg-[#c4f542] text-lg font-semibold text-[#111111] shadow-sm">
                 {siteMark(website.domain)}
               </span>
               <div className="min-w-0 flex-1">
@@ -258,7 +258,7 @@ export default function WebsiteDetailClient() {
 
             <form
               onSubmit={onSave}
-              className="mt-6 space-y-4 rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]/40 p-4 sm:p-5"
+              className="mt-6 space-y-4 rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/40 p-4 sm:p-5"
             >
               <p className="text-sm font-semibold text-[#111111]">
                 {toHeadingCase("Workspace label")}
@@ -339,7 +339,7 @@ export default function WebsiteDetailClient() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-red-200 bg-red-50/80 p-5 sm:p-6">
+          <section className="rounded-[10px] border border-red-200 bg-red-50/80 p-5 sm:p-6">
             <div className="flex items-center gap-2 text-red-900">
               <Trash2 className="h-4 w-4" {...lucideDefaults} />
               <h2 className="text-sm font-semibold">{toHeadingCase("Archive store")}</h2>
@@ -352,7 +352,7 @@ export default function WebsiteDetailClient() {
               disabled={removing}
               onClick={() => void onArchive()}
               className={cn(
-                "mt-4 inline-flex h-10 w-full items-center justify-center rounded-xl border border-red-300 bg-white px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-60",
+                "mt-4 inline-flex h-10 w-full items-center justify-center rounded-[10px] border border-red-300 bg-white px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-60",
               )}
             >
               {removing ? "Archiving…" : toHeadingCase("Archive website")}

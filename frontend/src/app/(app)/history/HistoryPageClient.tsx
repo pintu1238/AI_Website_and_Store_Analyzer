@@ -6,16 +6,22 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import {
   ArrowUpRight,
+  CheckCircle2,
+  Gauge,
   History,
+  LayoutGrid,
+  LayoutList,
+  Loader2,
   RefreshCw,
   RotateCw,
   Search,
-  Sparkles,
   Store,
 } from "lucide-react";
 
 import { auditOpenPath, fetchAudits, type Audit } from "@/api/audits";
 import { websiteDetailPath } from "@/api/websites";
+import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
+import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AppShell } from "@/components/layout/AppShell";
 import { Reveal } from "@/components/motion/Reveal";
@@ -30,6 +36,7 @@ import { cn } from "@/lib/utils";
 
 type StatusFilter = "all" | "completed" | "active" | "failed";
 type SortKey = "newest" | "oldest" | "scoreHigh" | "scoreLow";
+type HistoryView = "cards" | "list";
 
 const ACTIVE = new Set(["pending", "queued", "running"]);
 
@@ -64,6 +71,7 @@ export default function HistoryPageClient() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("newest");
+  const [view, setView] = useState<HistoryView>("cards");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -154,79 +162,60 @@ export default function HistoryPageClient() {
   return (
     <AppShell title="History" description="Previous audit runs and scores">
       <div className="history-motion contents">
-      <section
-        className="app-lower-surface dash-in relative overflow-hidden px-5 py-6 sm:px-6 sm:py-8 lg:px-8"
-        data-motion-manual
-      >
-        <div
-          className="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-[#c4f542]/12 blur-3xl"
-          aria-hidden
+      <AppPageBanner
+        className="app-page-banner--history"
+        badge="History"
+        BadgeIcon={History}
+        title={
+          <>
+            Track your <BannerAccent>{toHeadingCase("analysis history")}</BannerAccent>
+          </>
+        }
+        description="View your past scans, compare results, and keep track of storefront improvements after theme and merchandising updates."
+        imageSrc="/images/app-banners/history.jpg"
+        darkImageSrc="/images/app-banners/history-user-dark.jpg"
+        imageAlt="Recent scans list with scores, clock, and calendar"
+        primaryCta={{ href: ROUTES.scanner, label: "New store scan" }}
+        secondaryCta={{ href: ROUTES.websites, label: "Saved stores" }}
+      />
+
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 lg:grid-cols-4">
+        <AppSummaryStat
+          label="Total audits"
+          value={loading ? "—" : String(stats.total)}
+          icon={History}
+          accent
         />
-        <div className="relative">
-          <div className="flex items-start gap-3 sm:gap-4">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] shadow-[0_10px_24px_rgba(17,17,17,0.08)] sm:h-14 sm:w-14 sm:rounded-2xl">
-              <History className="h-6 w-6 sm:h-7 sm:w-7" {...lucideDefaults} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="inline-flex max-w-full flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6b7280] sm:text-[11px] sm:tracking-[0.2em]">
-                <Sparkles className="h-3 w-3 shrink-0 text-[#505b3b] sm:h-3.5 sm:w-3.5" {...lucideDefaults} />
-                {toHeadingCase("Audit log")}
-              </p>
-              <h1 className="mt-1.5 text-[1.6rem] font-semibold leading-[1.12] tracking-tight text-[#111111] sm:mt-2 sm:text-3xl md:text-[2.35rem] md:leading-[1.08]">
-                {toHeadingCase("Your scan history")}
-              </h1>
-            </div>
-          </div>
-
-          <p className="relative mt-4 max-w-2xl text-[13px] leading-[1.55] text-[#6b7280] sm:mt-3 sm:text-sm sm:leading-6 md:text-[15px]">
-            Every storefront checklist run lives here — reopen reports, track in-progress audits, or
-            rescan after theme and merchandising updates.
-          </p>
-
-          <div className="relative mt-4 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:mt-5 md:flex md:flex-wrap md:gap-2">
-            <Button
-              href={ROUTES.scanner}
-              size="md"
-              className="h-12 w-full justify-center text-sm font-semibold sm:h-11 md:w-auto md:font-medium bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]"
-            >
-              {toHeadingCase("New store scan")}
-            </Button>
-            <Button href={ROUTES.websites} variant="secondary" size="md" className="h-12 w-full sm:h-11 md:w-auto">
-              {toHeadingCase("Saved stores")}
-            </Button>
-          </div>
-        </div>
-        <div className="relative mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-3 lg:grid-cols-4">
-          <HeroStat label="Total audits" value={loading ? "—" : String(stats.total)} accent />
-          <HeroStat label="Completed" value={loading ? "—" : String(stats.completed)} />
-          <HeroStat
-            label="Average score"
-            value={loading || stats.avgScore == null ? "—" : String(stats.avgScore)}
-          />
-          <HeroStat
-            label="In progress"
-            value={loading ? "—" : String(stats.active)}
-            accent={stats.active > 0}
-            sub={
-              !loading && stats.failed > 0
-                ? `${stats.failed} failed`
-                : undefined
-            }
-          />
-        </div>
-      </section>
+        <AppSummaryStat
+          label="Completed"
+          value={loading ? "—" : String(stats.completed)}
+          icon={CheckCircle2}
+        />
+        <AppSummaryStat
+          label="Average score"
+          value={loading || stats.avgScore == null ? "—" : String(stats.avgScore)}
+          icon={Gauge}
+        />
+        <AppSummaryStat
+          label="In progress"
+          value={loading ? "—" : String(stats.active)}
+          icon={Loader2}
+          accent={stats.active > 0}
+          sub={!loading && stats.failed > 0 ? `${stats.failed} failed` : undefined}
+        />
+      </div>
 
       <Reveal delay={60} variant="fade" className="mt-6 block">
-      <section className="app-lower-surface dash-in p-3.5 sm:p-5 md:p-6 lg:p-6">
-        <div className="flex items-start gap-3 border-b border-[#e5e7eb] pb-3.5 sm:flex-wrap sm:items-center sm:pb-4 md:gap-2">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#111111] text-[#c4f542] sm:h-9 sm:w-9">
+      <section className="app-lower-surface dash-in p-3.5 dark:border dark:border-[#333338] sm:p-5 md:p-6 lg:p-6">
+        <div className="flex items-start gap-3 border-b border-[#e5e7eb] pb-3.5 dark:border-[#333338] sm:flex-wrap sm:items-center sm:pb-4 md:gap-2">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a] sm:h-9 sm:w-9">
             <Search className="h-4 w-4" {...lucideDefaults} />
           </span>
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold text-[#111111] sm:text-base">
+            <h2 className="text-[15px] font-semibold text-[#111111] dark:text-[#fafafa] sm:text-base">
               {toHeadingCase("Find an audit")}
             </h2>
-            <p className="mt-0.5 text-xs leading-snug text-[#6b7280] md:mt-0">
+            <p className="mt-0.5 text-xs leading-snug text-[#6b7280] dark:text-[#d4d4d8] md:mt-0">
               Search, filter, and sort your runs
             </p>
           </div>
@@ -234,7 +223,7 @@ export default function HistoryPageClient() {
         <div className="mt-4 flex flex-col gap-3 sm:mt-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative min-w-0 w-full flex-1 lg:w-auto">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280] md:left-3"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280] dark:text-[#a1a1aa] md:left-3"
               {...lucideDefaults}
             />
             <input
@@ -242,7 +231,7 @@ export default function HistoryPageClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search domain or URL…"
-              className="h-12 w-full rounded-xl border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-base text-[#111111] outline-none transition-[border-color,box-shadow] focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)] sm:h-11 md:h-11 md:text-sm"
+              className="h-12 w-full rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-base text-[#111111] outline-none transition-[border-color,box-shadow] focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)] dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:bg-[#1c1c1f] sm:h-11 md:h-11 md:text-sm"
             />
           </div>
           <div className="grid w-full grid-cols-2 gap-2 lg:flex lg:w-auto lg:flex-wrap lg:gap-2">
@@ -276,11 +265,45 @@ export default function HistoryPageClient() {
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="col-span-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] shadow-sm transition-colors hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/40 disabled:opacity-60 max-lg:col-span-2 lg:col-auto lg:h-11 lg:w-auto lg:font-medium lg:shadow-none lg:hover:bg-[#f4f5f3]"
+              className="col-span-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] shadow-sm transition-colors hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/40 disabled:opacity-60 max-lg:col-span-2 dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] lg:col-auto lg:h-11 lg:w-auto lg:font-medium lg:shadow-none lg:hover:bg-[#f4f5f3] lg:dark:hover:bg-[#1c1c1f]"
             >
               <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
               {toHeadingCase("Refresh")}
             </button>
+            <div
+              role="group"
+              aria-label="Audit layout"
+              className="col-span-2 inline-flex h-12 w-full items-center rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/70 p-1 dark:border-[#333338] dark:bg-[#141416] lg:col-auto lg:h-11 lg:w-auto"
+            >
+              <button
+                type="button"
+                aria-pressed={view === "cards"}
+                onClick={() => setView("cards")}
+                className={cn(
+                  "inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition lg:flex-none",
+                  view === "cards"
+                    ? "bg-[#c4f542] text-[#0a0a0a] shadow-sm"
+                    : "text-[#6b7280] hover:bg-white hover:text-[#111111] dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
+                )}
+              >
+                <LayoutGrid className="h-4 w-4" {...lucideDefaults} />
+                Cards
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === "list"}
+                onClick={() => setView("list")}
+                className={cn(
+                  "inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition lg:flex-none",
+                  view === "list"
+                    ? "bg-[#c4f542] text-[#0a0a0a] shadow-sm"
+                    : "text-[#6b7280] hover:bg-white hover:text-[#111111] dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
+                )}
+              >
+                <LayoutList className="h-4 w-4" {...lucideDefaults} />
+                List
+              </button>
+            </div>
           </div>
         </div>
         <p className="mt-3 text-center text-xs text-[#6b7280] md:text-left">
@@ -293,15 +316,27 @@ export default function HistoryPageClient() {
 
       {loading ? (
         <Reveal className="mt-6 block">
-        <div className="space-y-3">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 animate-pulse rounded-2xl border border-[#e5e7eb] bg-[#f4f5f3]" />
+        <div
+          className={cn(
+            view === "cards"
+              ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              : "space-y-3",
+          )}
+        >
+          {(view === "cards" ? [1, 2, 3, 4, 5, 6, 7, 8] : [1, 2, 3, 4]).map((i) => (
+            <div
+              key={i}
+              className={cn(
+                "animate-pulse rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3] dark:border-[#333338] dark:bg-[#18181b]",
+                view === "cards" ? "h-56" : "h-28",
+              )}
+            />
           ))}
         </div>
         </Reveal>
       ) : error ? (
         <Reveal className="mt-6 block">
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+        <div className="rounded-[10px] border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-200">
           {error}
           <button
             type="button"
@@ -333,14 +368,23 @@ export default function HistoryPageClient() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c4f542] opacity-40" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c4f542]" />
                   </span>
-                  <h2 id="history-active-heading" className="text-sm font-semibold text-[#111111]">
+                  <h2
+                    id="history-active-heading"
+                    className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]"
+                  >
                     {toHeadingCase("In progress")}
                   </h2>
                 </div>
               </Reveal>
-              <ul className="mt-4 list-none space-y-3 p-0">
-                {activeFiltered.map((audit) => (
-                  <AuditCard key={audit.id} audit={audit} variant="active" />
+              <ul className={auditListClass(view, "mt-4")}>
+                {activeFiltered.map((audit, index) => (
+                  <AuditCard
+                    key={audit.id}
+                    audit={audit}
+                    variant="active"
+                    layout={view}
+                    index={index}
+                  />
                 ))}
               </ul>
             </section>
@@ -360,12 +404,14 @@ export default function HistoryPageClient() {
                 </p>
               </Reveal>
             ) : mainList.length === 0 ? null : (
-              <ul className="mt-3 list-none space-y-3 p-0">
-                {mainList.map((audit) => (
+              <ul className={auditListClass(view, "mt-3")}>
+                {mainList.map((audit, index) => (
                   <AuditCard
                     key={audit.id}
                     audit={audit}
                     variant={ACTIVE.has(audit.status) ? "active" : "default"}
+                    layout={view}
+                    index={index}
                   />
                 ))}
               </ul>
@@ -399,41 +445,35 @@ export default function HistoryPageClient() {
   );
 }
 
-function HeroStat({
-  label,
-  value,
-  accent,
-  sub,
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-  sub?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "min-w-0 rounded-xl border border-[#e5e7eb] bg-[#f9faf8] px-3 py-3 sm:px-4 sm:py-[0.85rem]",
-        accent && "border-[#c4f542]/40 bg-[#eef6c4]/50",
-      )}
-    >
-      <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b7280] sm:text-[10px] sm:tracking-[0.14em]">
-        {toHeadingCase(label)}
-      </p>
-      <p className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight text-[#111111] sm:mt-1 sm:text-2xl">
-        {value}
-      </p>
-      {sub ? <p className="mt-1 text-[10px] leading-snug text-red-600 sm:text-[11px]">{sub}</p> : null}
-    </div>
+function auditListClass(view: HistoryView, margin: string) {
+  return cn(
+    "list-none p-0",
+    margin,
+    view === "cards"
+      ? "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      : "space-y-3",
   );
+}
+
+function statusAccent(status: string) {
+  if (status === "completed") return { bar: "bg-[#84cc16]", glow: "bg-[#c4f542]/45" };
+  if (ACTIVE.has(status)) return { bar: "bg-[#c4f542]", glow: "bg-[#c4f542]/55" };
+  if (status === "failed" || status === "cancelled") {
+    return { bar: "bg-[#e11d48]", glow: "bg-[#fb7185]/35" };
+  }
+  return { bar: "bg-[#9ca3af]", glow: "bg-[#e5e7eb]" };
 }
 
 function AuditCard({
   audit,
   variant,
+  layout,
+  index = 0,
 }: {
   audit: Audit;
   variant: "active" | "default";
+  layout: HistoryView;
+  index?: number;
 }) {
   const href = auditOpenPath(audit);
   const domain = audit.website?.display_name ?? audit.website?.domain ?? "Website";
@@ -453,13 +493,105 @@ function AuditCard({
     !isActive && audit.overall_score == null ? `${audit.progress}%` : null,
   ].filter(Boolean);
 
+  if (layout === "cards") {
+    const accent = statusAccent(audit.status);
+    return (
+      <li
+        className={cn(
+          "checklist-card group relative flex h-full flex-col overflow-hidden rounded-[10px] border bg-white shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+          "dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+          variant === "active"
+            ? "border-[#c4f542]/55 dark:border-[rgba(196,245,66,0.35)]"
+            : "border-[#e8ebe4] dark:border-[#333338]",
+        )}
+        style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
+      >
+        <span
+          className={cn(
+            "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
+            accent.bar,
+          )}
+          aria-hidden
+        />
+        <div
+          className={cn(
+            "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:group-hover:opacity-40",
+            accent.glow,
+          )}
+          aria-hidden
+        />
+        <div className="relative flex h-full flex-col p-4 pt-5">
+          <div className="flex items-start justify-between gap-2">
+            <StatusBadge status={audit.status} />
+            {showScore ? (
+              <p className="text-right">
+                <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] dark:text-[#fafafa]">
+                  {Math.round(audit.overall_score!)}
+                </span>
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+                  Score
+                </span>
+              </p>
+            ) : isActive ? (
+              <p className="text-right">
+                <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] dark:text-[#fafafa]">
+                  {audit.progress}%
+                </span>
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+                  Progress
+                </span>
+              </p>
+            ) : null}
+          </div>
+          <p className="mt-3 truncate text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+            {domain}
+          </p>
+          {url ? (
+            <p className="mt-1 truncate text-xs text-[#6b7280] dark:text-[#d4d4d8]">{url}</p>
+          ) : null}
+          <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+            {metaParts.join(" · ")}
+          </p>
+          {audit.status === "failed" && audit.error_message ? (
+            <p className="mt-2 line-clamp-3 rounded-lg border border-red-300 bg-white px-2.5 py-2 text-xs leading-relaxed text-red-800 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-200">
+              {audit.error_message}
+            </p>
+          ) : null}
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
+            <Link
+              href={href}
+              className="col-span-2 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-3 text-xs font-semibold text-white transition hover:bg-[#222] dark:bg-[#0a0a0a] dark:text-white dark:hover:bg-[#1c1c1f]"
+            >
+              {openLabel(audit.status)}
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+            </Link>
+            <Link
+              href={rescanHref}
+              className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f]"
+            >
+              <RotateCw className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              {toHeadingCase("Rescan")}
+            </Link>
+            <Link
+              href={storeHref}
+              className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f]"
+            >
+              <Store className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              {toHeadingCase("Store")}
+            </Link>
+          </div>
+        </div>
+      </li>
+    );
+  }
+
   return (
     <li
       className={cn(
-        "dash-card overflow-hidden rounded-2xl border bg-white p-3.5 shadow-sm sm:p-4 lg:p-5",
+        "dash-card overflow-hidden rounded-[10px] border bg-white p-3.5 shadow-sm dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-4 lg:p-5",
         variant === "active"
-          ? "border-[#c4f542]/35 bg-white ring-1 ring-[#c4f542]/20"
-          : "border-[#e5e7eb] bg-white",
+          ? "border-[#c4f542]/35 bg-white ring-1 ring-[#c4f542]/20 dark:border-[rgba(196,245,66,0.35)] dark:ring-[rgba(196,245,66,0.15)]"
+          : "border-[#e5e7eb] bg-white dark:border-[#333338]",
       )}
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
@@ -467,26 +599,28 @@ function AuditCard({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="max-w-full truncate text-[15px] font-semibold leading-snug text-[#111111] sm:text-base">
+                <p className="max-w-full truncate text-[15px] font-semibold leading-snug text-[#111111] dark:text-[#fafafa] sm:text-base">
                   {domain}
                 </p>
                 <StatusBadge status={audit.status} />
               </div>
             </div>
             {isActive ? (
-              <div className="shrink-0 rounded-xl border border-[#c4f542]/35 bg-white/80 px-3 py-2 text-center shadow-sm lg:hidden">
-                <p className="text-xl font-semibold tabular-nums text-[#111111]">{audit.progress}%</p>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280]">
+              <div className="shrink-0 rounded-[10px] border border-[#c4f542]/35 bg-white/80 px-3 py-2 text-center shadow-sm dark:border-[rgba(196,245,66,0.28)] dark:bg-[#141416] lg:hidden">
+                <p className="text-xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+                  {audit.progress}%
+                </p>
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
                   {toHeadingCase("Progress")}
                 </p>
               </div>
             ) : null}
             {showScore ? (
-              <div className="shrink-0 rounded-xl border border-[#c4f542]/40 bg-[#eef6c4]/70 px-3 py-2 text-center shadow-sm lg:hidden">
-                <p className="text-xl font-semibold tabular-nums text-[#111111]">
+              <div className="shrink-0 rounded-[10px] border border-[#c4f542]/40 bg-[#eef6c4]/70 px-3 py-2 text-center shadow-sm dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.1)] lg:hidden">
+                <p className="text-xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                   {Math.round(audit.overall_score!)}
                 </p>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280]">
+                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
                   {toHeadingCase("Score")}
                 </p>
               </div>
@@ -494,13 +628,15 @@ function AuditCard({
           </div>
 
           {url ? (
-            <p className="truncate text-[13px] text-[#6b7280] sm:text-sm">{url}</p>
+            <p className="truncate text-[13px] text-[#6b7280] dark:text-[#d4d4d8] sm:text-sm">{url}</p>
           ) : null}
 
-          <p className="text-xs leading-relaxed text-[#6b7280]">{metaParts.join(" · ")}</p>
+          <p className="text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+            {metaParts.join(" · ")}
+          </p>
 
           {audit.status === "failed" && audit.error_message ? (
-            <p className="w-fit max-w-full rounded-lg border border-red-300 bg-white px-2.5 py-2 text-xs leading-relaxed text-red-800">
+            <p className="w-fit max-w-full rounded-lg border border-red-300 bg-white px-2.5 py-2 text-xs leading-relaxed text-red-800 dark:border-red-500/30 dark:bg-red-950/40 dark:text-red-200">
               {audit.error_message}
             </p>
           ) : null}
@@ -520,8 +656,10 @@ function AuditCard({
           ) : null}
           {isActive ? (
             <div className="hidden text-right lg:block">
-              <p className="text-3xl font-semibold tabular-nums text-[#111111]">{audit.progress}%</p>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280]">
+              <p className="text-3xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+                {audit.progress}%
+              </p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
                 {toHeadingCase("Progress")}
               </p>
             </div>
@@ -530,21 +668,21 @@ function AuditCard({
           <div className="grid w-full grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:justify-end">
             <Link
               href={href}
-              className="col-span-2 inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-xl bg-[#111111] px-3 py-2 text-xs font-semibold text-[#f4f5f3] shadow-sm transition-opacity hover:opacity-90 sm:min-h-[2.5rem] lg:col-span-1 lg:inline-flex lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
+              className="col-span-2 inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#222] dark:bg-[#0a0a0a] dark:text-white dark:hover:bg-[#1c1c1f] sm:min-h-[2.5rem] lg:col-span-1 lg:inline-flex lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
               {openLabel(audit.status)}
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
             </Link>
             <Link
               href={rescanHref}
-              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
+              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
               <RotateCw className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
               {toHeadingCase("Rescan")}
             </Link>
             <Link
               href={storeHref}
-              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
+              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
               <Store className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
               {toHeadingCase("Store")}

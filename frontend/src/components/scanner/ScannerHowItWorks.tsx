@@ -52,14 +52,17 @@ export function ScannerHowItWorks({
           <li
             key={step}
             className={cn(
-              "group relative p-4 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5",
-              scannerTheme.outlineInset,
-              "hover:border-[#c4f542]/65 hover:shadow-[0_16px_32px_rgba(17,17,17,0.06)]",
+              "group relative rounded-[10px] border border-[#e5e7eb] bg-[#fafaf9] p-5",
+              "shadow-[0_4px_14px_rgba(17,17,17,0.04)]",
+              "transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5",
+              "hover:border-[#c4f542]/45 hover:bg-white hover:shadow-[0_16px_32px_rgba(17,17,17,0.08)]",
+              "dark:border-[#333338] dark:bg-[#141416] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]",
+              "dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.45)]",
             )}
           >
             {index < steps.length - 1 && (
               <span
-                className="pointer-events-none absolute -right-2 top-1/2 hidden h-px w-4 translate-x-full bg-gradient-to-r from-[#c4f542] to-transparent sm:block"
+                className="pointer-events-none absolute -right-2 top-1/2 z-10 hidden h-px w-4 translate-x-full bg-gradient-to-r from-[#c4f542] to-transparent sm:block"
                 aria-hidden
               />
             )}
@@ -72,12 +75,14 @@ export function ScannerHowItWorks({
               >
                 <Icon className="h-5 w-5" {...lucideDefaults} />
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">
+              <span className="rounded-full bg-[#eef6c4]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3f6212] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#c4f542]">
                 Step {step}
               </span>
             </div>
-            <h3 className="mt-4 text-sm font-semibold text-[#111111]">{toHeadingCase(title)}</h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#6b7280]">{body}</p>
+            <h3 className="mt-4 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+              {toHeadingCase(title)}
+            </h3>
+            <p className="mt-1.5 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">{body}</p>
           </li>
         ))}
       </ol>

@@ -26,7 +26,8 @@ export function HealthRing({ value, size = 168, label = "Health", onDark = false
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={onDark ? "rgba(255,255,255,0.12)" : "#f0f1ef"}
+          stroke={onDark ? "rgba(255,255,255,0.12)" : undefined}
+          className={onDark ? undefined : "stroke-[#f0f1ef] dark:stroke-[rgba(255,255,255,0.12)]"}
           strokeWidth={stroke}
         />
         <circle
@@ -55,10 +56,10 @@ export function HealthRing({ value, size = 168, label = "Health", onDark = false
             value == null
               ? onDark
                 ? "text-[#9ca3af]"
-                : "text-[#6b7280]"
+                : "text-[#6b7280] dark:text-[#a1a1aa]"
               : onDark
                 ? "text-white"
-                : "text-[#111111]",
+                : "text-[#111111] dark:text-[#fafafa]",
           )}
         >
           {value == null ? "—" : Math.round(value)}
@@ -66,7 +67,7 @@ export function HealthRing({ value, size = 168, label = "Health", onDark = false
         <span
           className={cn(
             "mt-0.5 text-[11px] font-medium uppercase tracking-[0.16em]",
-            onDark ? "text-[#9ca3af]" : "text-[#6b7280]",
+            onDark ? "text-[#9ca3af]" : "text-[#6b7280] dark:text-[#a1a1aa]",
           )}
         >
           {label}

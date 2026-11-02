@@ -23,26 +23,26 @@ export function ComparisonBold() {
       <StoreFrame>
         <FakeNav />
         <div className="overflow-hidden bg-[#0f0f0f] px-3 py-5">
-          <p className="px-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--lime)]">
+          <p className="px-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#c4f542]">
             Why us
           </p>
-          <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
-            <div className="grid grid-cols-3 bg-[var(--lime-muted)] px-2.5 py-2.5 text-[10px] font-bold text-[#111]">
+          <div className="mt-3 overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-[0_8px_32px_rgba(0,0,0,0.2)] dark:border-[#3f3f46] dark:bg-[#1c1c1f] dark:shadow-none">
+            <div className="grid grid-cols-3 bg-[#eef6c4] px-2.5 py-2.5 text-[10px] font-bold text-[#0a0a0a] dark:bg-[#27272a] dark:text-[#fafafa]">
               <span>Feature</span>
               <span className="text-center">Ours</span>
-              <span className="text-center text-[var(--muted)]">Typical</span>
+              <span className="text-center text-[#6b7280] dark:text-[#a1a1aa]">Typical</span>
             </div>
             {ROWS.map((r) => (
               <div
                 key={r.feature}
-                className="grid grid-cols-3 border-t border-[var(--border)] px-2.5 py-2 text-[10px]"
+                className="grid grid-cols-3 border-t border-[#e5e7eb] px-2.5 py-2 text-[10px] dark:border-[#333338]"
               >
-                <span className="text-[var(--muted)]">{r.feature}</span>
-                <span className="text-center font-semibold text-[#111]">
-                  <span className="text-[var(--lime-deep)]">✓ </span>
+                <span className="text-[#6b7280] dark:text-[#d4d4d8]">{r.feature}</span>
+                <span className="text-center font-semibold text-[#111111] dark:text-[#fafafa]">
+                  <span className="text-[#84cc16] dark:text-[#c4f542]">✓ </span>
                   {r.us}
                 </span>
-                <span className="text-center text-[var(--muted)]">{r.them}</span>
+                <span className="text-center text-[#6b7280] dark:text-[#a1a1aa]">{r.them}</span>
               </div>
             ))}
           </div>
@@ -61,18 +61,20 @@ export function ComparisonMinimal() {
     >
       <StoreFrame>
         <FakeNav />
-        <div className="space-y-0 bg-[var(--surface)] px-4 py-5">
+        <div className="space-y-0 bg-[#f4f5f3] px-4 py-5 dark:bg-[#141416]">
           {ROWS.map((r, i) => (
             <div
               key={r.feature}
               className={`flex items-center justify-between py-2.5 text-xs ${
-                i > 0 ? "border-t border-[var(--border)]" : ""
+                i > 0 ? "border-t border-[#e5e7eb] dark:border-[#333338]" : ""
               }`}
             >
-              <span className="text-[var(--muted)]">{r.feature}</span>
-              <span className="text-right font-medium text-[#111]">
+              <span className="text-[#6b7280] dark:text-[#d4d4d8]">{r.feature}</span>
+              <span className="text-right font-medium text-[#111111] dark:text-[#fafafa]">
                 {r.us}{" "}
-                <span className="font-normal text-[var(--muted)]">vs {r.them}</span>
+                <span className="font-normal text-[#6b7280] dark:text-[#a1a1aa]">
+                  vs {r.them}
+                </span>
               </span>
             </div>
           ))}
@@ -126,17 +128,21 @@ export function ComparisonMobile() {
       blurb="Card per feature on phones."
     >
       <StoreFrame className="mx-auto max-w-[320px]">
-        <div className="space-y-2 p-3">
+        <div className="space-y-2 bg-[#f4f5f3] p-3 dark:bg-[#0a0a0a]">
           {ROWS.map((r) => (
             <div
               key={r.feature}
-              className="rounded-xl border border-[var(--border)] bg-white px-3 py-2.5 shadow-sm"
+              className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 shadow-sm dark:border-[#3f3f46] dark:bg-[#1c1c1f] dark:shadow-none"
             >
-              <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+              <p className="text-[10px] font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
                 {r.feature}
               </p>
-              <p className="mt-1 text-xs font-semibold text-[#111]">Us: {r.us}</p>
-              <p className="text-[10px] text-[var(--muted)]">Others: {r.them}</p>
+              <p className="mt-1 text-xs font-semibold text-[#111111] dark:text-[#fafafa]">
+                Us: {r.us}
+              </p>
+              <p className="text-[10px] text-[#6b7280] dark:text-[#a1a1aa]">
+                Others: {r.them}
+              </p>
             </div>
           ))}
         </div>
@@ -154,24 +160,26 @@ export function ComparisonApp() {
     >
       <StoreFrame>
         <FakeNav />
-        <div className="bg-[var(--surface)] p-4">
-          <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+        <div className="bg-[#f4f5f3] p-4 dark:bg-[#141416]">
+          <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-sm dark:border-[#3f3f46] dark:bg-[#1c1c1f] dark:shadow-none">
             <div className="grid grid-cols-2 bg-[#111] text-center text-[10px] font-bold">
-              <span className="py-2.5 text-[var(--lime)]">Ours</span>
+              <span className="py-2.5 text-[#c4f542]">Ours</span>
               <span className="py-2.5 text-white/45">Typical</span>
             </div>
             {ROWS.map((r) => (
               <div
                 key={r.feature}
-                className="grid grid-cols-2 border-t border-[var(--border)] text-center text-[10px]"
+                className="grid grid-cols-2 border-t border-[#e5e7eb] text-center text-[10px] dark:border-[#333338]"
               >
-                <div className="bg-[var(--lime-muted)]/30 px-2 py-2.5">
-                  <p className="text-[8px] text-[var(--muted)]">{r.feature}</p>
-                  <p className="mt-0.5 font-semibold text-[#111]">{r.us}</p>
+                <div className="bg-[#eef6c4]/50 px-2 py-2.5 dark:bg-[rgba(196,245,66,0.12)]">
+                  <p className="text-[8px] text-[#6b7280] dark:text-[#a1a1aa]">{r.feature}</p>
+                  <p className="mt-0.5 font-semibold text-[#111111] dark:text-[#fafafa]">
+                    {r.us}
+                  </p>
                 </div>
-                <div className="bg-[var(--surface)] px-2 py-2.5">
-                  <p className="text-[8px] text-[var(--muted)]">{r.feature}</p>
-                  <p className="text-[var(--muted)]">{r.them}</p>
+                <div className="bg-[#f4f5f3] px-2 py-2.5 dark:bg-[#141416]">
+                  <p className="text-[8px] text-[#6b7280] dark:text-[#a1a1aa]">{r.feature}</p>
+                  <p className="text-[#6b7280] dark:text-[#d4d4d8]">{r.them}</p>
                 </div>
               </div>
             ))}

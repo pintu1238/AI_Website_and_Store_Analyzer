@@ -58,15 +58,17 @@ function PerformanceReportPreview() {
   return (
     <div className={toolReportPreviewCard}>
       <div className={cardGlowOrb} aria-hidden />
-      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
         {toHeadingCase("Sample report")}
       </p>
       <div className={toolReportPreviewScoreRow}>
         <div>
-          <p className="text-sm font-medium text-[#6b7280]">Performance</p>
-          <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02] sm:text-4xl">
+          <p className="text-sm font-medium text-[#6b7280] dark:text-[#d4d4d8]">Performance</p>
+          <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02] dark:text-[#fafafa] sm:text-4xl">
             85
-            <span className="text-base font-medium text-[#6b7280] sm:text-lg">/100</span>
+            <span className="text-base font-medium text-[#6b7280] dark:text-[#a1a1aa] sm:text-lg">
+              /100
+            </span>
           </p>
         </div>
         <span className={toolReportPreviewBadgeChip}>Core Web Vitals</span>
@@ -78,11 +80,11 @@ function PerformanceReportPreview() {
           { label: "INP", value: "280ms", width: "62%", warn: true },
         ].map((row) => (
           <li key={row.label}>
-            <div className="mb-1 flex justify-between text-[12px] text-[#6b7280]">
+            <div className="mb-1 flex justify-between text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
               <span>{row.label}</span>
-              <span className="font-medium text-[#111111]">{row.value}</span>
+              <span className="font-medium text-[#111111] dark:text-[#fafafa]">{row.value}</span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-[#eef6c4]">
+            <div className="h-1.5 overflow-hidden rounded-full bg-[#e5e7eb] dark:bg-[#27272a]">
               <div
                 className={cn(
                   "h-full rounded-full transition-[width] duration-700 ease-out",
@@ -94,7 +96,9 @@ function PerformanceReportPreview() {
           </li>
         ))}
       </ul>
-      <p className="relative mt-4 text-[11px] text-[#6b7280]">Lab snapshot — rescan after deploy to compare.</p>
+      <p className="relative mt-4 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
+        Lab snapshot — rescan after deploy to compare.
+      </p>
       <div className={cardAccentLine} aria-hidden />
     </div>
   );
@@ -221,7 +225,7 @@ function UiUxReportPreview() {
   return (
     <div className={toolReportPreviewCard}>
       <div className={cardGlowOrb} aria-hidden />
-      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
         {toHeadingCase("Sample report")}
       </p>
       <div className="relative mt-4 grid grid-cols-2 gap-2 text-center text-[11px] sm:text-[12px]">
@@ -233,14 +237,16 @@ function UiUxReportPreview() {
         ].map((cell) => (
           <div
             key={cell.label}
-            className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-2 py-3 transition-colors group-hover:border-[#c4f542]/40 group-hover:bg-white"
+            className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-2 py-3 transition-colors group-hover:border-[#c4f542]/40 group-hover:bg-white dark:border-[#3f3f46] dark:bg-[#141416] dark:group-hover:border-[rgba(196,245,66,0.35)] dark:group-hover:bg-[#1c1c1f]"
           >
-            <p className="text-[#6b7280]">{cell.label}</p>
-            <p className="mt-0.5 text-lg font-semibold text-[#111111]">{cell.score}</p>
+            <p className="text-[#6b7280] dark:text-[#a1a1aa]">{cell.label}</p>
+            <p className="mt-0.5 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
+              {cell.score}
+            </p>
           </div>
         ))}
       </div>
-      <p className="relative mt-4 text-[13px] leading-snug text-[#6b7280]">
+      <p className="relative mt-4 text-[13px] leading-snug text-[#6b7280] dark:text-[#d4d4d8]">
         Primary CTA competes with secondary promos — tighten hero spacing.
       </p>
       <div className={cardAccentLine} aria-hidden />

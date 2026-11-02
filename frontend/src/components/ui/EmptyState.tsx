@@ -23,12 +23,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center",
+        "rounded-[10px] border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center",
         className,
       )}
     >
       {icon && (
-        <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111]">
+        <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#111111]">
           {icon}
         </div>
       )}

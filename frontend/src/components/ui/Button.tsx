@@ -12,10 +12,11 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClass: Record<ButtonVariant, string> = {
   primary:
-    "rounded-full bg-[var(--brand)] text-[var(--on-brand)] hover:bg-[var(--brand-hover)]",
+    "rounded-full bg-[var(--brand)] text-[var(--on-brand)] shadow-[0_8px_18px_rgba(196,245,66,0.32)] hover:-translate-y-0.5 hover:bg-[var(--brand-hover)] hover:shadow-[0_14px_28px_rgba(196,245,66,0.5)] active:translate-y-0 dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.5)]",
   secondary:
-    "rounded-full border border-[#e5e7eb] bg-white text-[#111111] hover:bg-[#f4f5f3]",
-  ghost: "rounded-full text-[#111111] hover:bg-[#f4f5f3]",
+    "rounded-full border border-[#e5e7eb] bg-white text-[#111111] hover:-translate-y-0.5 hover:border-[#c4f542] hover:bg-[#f7fcec] hover:shadow-[0_10px_24px_rgba(17,17,17,0.06)] active:translate-y-0 dark:border-[#2a2a2a] dark:bg-[#171717] dark:text-[#f4f4f5] dark:hover:border-[#c4f542]/50 dark:hover:bg-[#1f1f1f] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.4)]",
+  ghost:
+    "rounded-full text-[#111111] hover:-translate-y-0.5 hover:bg-[#f4f5f3] active:translate-y-0 dark:text-[#f4f4f5] dark:hover:bg-[#1f1f1f]",
 };
 
 const sizeClass: Record<ButtonSize, string> = {
@@ -49,7 +50,7 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
   } = props;
 
   const classes = cn(
-    "inline-flex cursor-pointer items-center justify-center font-medium transition disabled:cursor-not-allowed disabled:opacity-60",
+    "inline-flex cursor-pointer items-center justify-center font-medium transition-[transform,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0",
     variantClass[variant],
     sizeClass[size],
     className,

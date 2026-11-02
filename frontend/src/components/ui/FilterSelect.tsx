@@ -170,7 +170,7 @@ export function FilterSelect<T extends string>({
         aria-controls={open ? listId : undefined}
         onClick={handleTriggerClick}
         className={cn(
-          "inline-flex h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#e5e7eb] bg-white pl-3.5 pr-2.5 text-sm font-medium text-[#111111] sm:min-w-[10.5rem]",
+          "inline-flex h-11 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[10px] border border-[#e5e7eb] bg-white pl-3.5 pr-2.5 text-sm font-medium text-[#111111] sm:min-w-[10.5rem]",
           "transition-[border-color,box-shadow,background-color] duration-200 ease-out",
           "hover:border-[#111111]/12 hover:bg-[#fafaf9]",
           open &&
@@ -212,7 +212,7 @@ export function FilterSelect<T extends string>({
                     }
               }
               className={cn(
-                "filter-select-panel max-h-[min(20rem,calc(100vh-2rem))] overflow-y-auto rounded-xl border border-[#e5e7eb] bg-white py-1.5 shadow-[0_22px_48px_rgba(17,17,17,0.14)]",
+                "filter-select-panel max-h-[min(20rem,calc(100vh-2rem))] overflow-y-auto rounded-[10px] border border-[#e5e7eb] bg-white py-1.5 shadow-[0_22px_48px_rgba(17,17,17,0.14)]",
                 menuReady && "filter-select-panel--open",
               )}
             >

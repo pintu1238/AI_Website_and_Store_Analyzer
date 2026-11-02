@@ -47,7 +47,7 @@ export function MarketingCompareGrid() {
         <Reveal key={item.title} delay={index * 90} className="h-full">
           <article className={interactiveCardInset}>
             <div className={cardGlowOrb} aria-hidden />
-            <span className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] transition-transform duration-500 group-hover:scale-110">
+            <span className="icon-chip relative inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#c4f542] text-[#0a0a0a] transition-transform duration-500 group-hover:scale-110">
               <Scale className="h-5 w-5" strokeWidth={2} aria-hidden />
             </span>
             <h2 className="relative mt-4 text-lg font-semibold text-[#111111]">

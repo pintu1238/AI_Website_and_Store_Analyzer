@@ -16,6 +16,7 @@ import {
   SAMPLE_TOTAL_POINTS,
   sampleChecklistRows,
 } from "@/data/sampleReport";
+import { toHeadingCase } from "@/lib/headingCase";
 
 const SAMPLE_MISSING_CODES = CHECKLIST_POINTS.filter(
   (point) =>
@@ -32,7 +33,7 @@ export function SampleReportView() {
               Live sample teardown · no login
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[#1b2118]">
-              See what a real report looks like
+              {toHeadingCase("See what a real report looks like")}
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#687064]">
               Static demo of the 23-point Shopify conversion checklist — same
@@ -157,7 +158,7 @@ export function SampleReportView() {
 
         <section className="mt-6 grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border border-[#1b211814] bg-white p-6">
-            <h3 className="text-sm font-semibold text-[#1b2118]">Strengths</h3>
+            <h3 className="text-sm font-semibold text-[#1b2118]">{toHeadingCase("Strengths")}</h3>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[#1b2118]">
               {SAMPLE_REPORT.strengths.map((item) => (
                 <li key={item}>{item}</li>
@@ -165,7 +166,7 @@ export function SampleReportView() {
             </ul>
           </div>
           <div className="rounded-2xl border border-[#1b211814] bg-white p-6">
-            <h3 className="text-sm font-semibold text-[#1b2118]">Weaknesses</h3>
+            <h3 className="text-sm font-semibold text-[#1b2118]">{toHeadingCase("Weaknesses")}</h3>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[#1b2118]">
               {SAMPLE_REPORT.weaknesses.map((item) => (
                 <li key={item}>{item}</li>

@@ -62,7 +62,7 @@ export function ScannerChecklistAside({
     <aside
       className={cn(
         "flex h-full min-h-0 flex-col gap-5 p-5 sm:p-6 lg:sticky lg:top-24 lg:self-stretch",
-        embedded ? "border-0" : "rounded-[1.35rem] border border-[#c4f542]/40 bg-white",
+        embedded ? "border-0" : "rounded-[10px] border-0 bg-white shadow-sm",
         className,
       )}
     >
@@ -128,7 +128,7 @@ export function ScannerChecklistAside({
               <li
                 key={group.key}
                 className={cn(
-                  "overflow-hidden rounded-[1.1rem] border bg-white transition-[box-shadow,border-color] duration-300",
+                  "overflow-hidden rounded-[10px] border bg-white transition-[box-shadow,border-color] duration-300",
                   isOpen
                     ? "border-[#111111]/12 shadow-[0_12px_28px_rgba(17,17,17,0.06)]"
                     : "border-[#e5e7eb] shadow-sm hover:border-[#111111]/10",
@@ -140,7 +140,7 @@ export function ScannerChecklistAside({
                   onClick={() => setOpenGroup(isOpen ? null : g)}
                   aria-expanded={isOpen}
                 >
-                  <span className={cn("h-10 w-10 shrink-0 rounded-xl", scannerTheme.iconBadge)}>
+                  <span className={cn("h-10 w-10 shrink-0 rounded-[10px]", scannerTheme.iconBadge)}>
                     <Icon className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -175,7 +175,7 @@ export function ScannerChecklistAside({
         </ul>
       </div>
 
-      <div className={cn(scannerTheme.outlineInset, "rounded-2xl px-4 py-4")}>
+      <div className={cn(scannerTheme.outlineInset, "rounded-[10px] px-4 py-4")}>
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">Tips</p>
         <ul className="mt-2 space-y-1.5 text-sm leading-6 text-[#6b7280]">
           <li>Focus on home, PDP, and cart templates</li>
