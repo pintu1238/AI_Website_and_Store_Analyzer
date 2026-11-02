@@ -10,7 +10,6 @@ const productLinks = [
   { label: "All tools", href: ROUTES.tools },
   { label: "Compare", href: ROUTES.compare },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Blog", href: ROUTES.blog },
 ];
 
 const accountLinks = [

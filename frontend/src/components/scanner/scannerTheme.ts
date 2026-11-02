@@ -11,7 +11,8 @@ export const scannerTheme = {
   outlineSection: cn(
     "relative overflow-hidden rounded-2xl border border-[#c4f542]/55 bg-white shadow-sm",
   ),
-  outlineInset: "rounded-xl border border-[#c4f542]/40 bg-white",
+  outlineInset: "rounded-xl border border-[#e5e7eb] bg-white",
+  outlineInsetMuted: "rounded-xl border border-[#e5e7eb] bg-[#fafaf9]",
   outlineChip:
     "rounded-full border border-[#c4f542]/45 bg-white px-3 py-1 text-xs font-medium text-[#505b3b]",
   outlineStat: cn(

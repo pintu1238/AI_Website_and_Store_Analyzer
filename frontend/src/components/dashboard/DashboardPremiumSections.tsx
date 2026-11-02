@@ -249,21 +249,21 @@ export function DashboardOnboardingSection({
           </ol>
         </article>
 
-        <article className="dash-in dash-d6 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#111111] bg-[#111111] p-6 text-[#f4f5f3] sm:p-7">
+        <article className="dash-in dash-d6 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-[#c4f542]/55 bg-white p-6 shadow-sm sm:p-7">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c4f542]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
               {toHeadingCase("Suggested next step")}
             </p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-tight">
+            <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111]">
               {toHeadingCase(nextStep.title)}
             </h3>
-            <p className="mt-2 text-sm leading-6 text-white/70">{nextStep.description}</p>
+            <p className="mt-2 text-sm leading-6 text-[#6b7280]">{nextStep.description}</p>
           </div>
           <div className="mt-6 space-y-3">
             <Button href={nextStep.href} className="w-full" size="md">
               {toHeadingCase(nextStep.cta)}
             </Button>
-            <p className="text-center text-[11px] text-white/45">
+            <p className="text-center text-[11px] leading-relaxed text-[#6b7280]">
               Tip: {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
             </p>
           </div>

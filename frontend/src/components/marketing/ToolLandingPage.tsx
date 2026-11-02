@@ -1,16 +1,12 @@
-import Link from "next/link";
-
 import { ToolFactorIcon, type ToolFactorSet } from "@/components/icons/ToolFactorIcons";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { BLOG_POSTS, blogPostHref } from "@/data/blogPosts";
 import { ROUTES } from "@/constants/routes";
 
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import {
   cardAccentLine,
   cardGlowOrb,
-  interactiveCardLink,
   interactiveCardSlide,
 } from "@/components/marketing/marketingCardStyles";
 import { toHeadingCase } from "@/lib/headingCase";
@@ -49,10 +45,6 @@ export type ToolLandingContent = {
 };
 
 export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
-  const related = content.relatedSlugs
-    .map((slug) => BLOG_POSTS.find((post) => post.slug === slug))
-    .filter((post): post is (typeof BLOG_POSTS)[number] => Boolean(post));
-
   return (
     <div>
       <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-14 pt-12 sm:pb-16 sm:pt-16">
@@ -136,30 +128,6 @@ export function ToolLandingPage({ content }: { content: ToolLandingContent }) {
           </h2>
           <div className="mt-8">
             <FaqAccordion items={content.faqs} />
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white section-y">
-        <Container>
-          <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111111]">
-            {toHeadingCase(content.relatedTitle)}
-          </h2>
-          <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
-            {related.map((post) => (
-              <Link
-                key={post.slug}
-                href={blogPostHref(post.slug)}
-                className={interactiveCardLink}
-              >
-                <div className={cardGlowOrb} aria-hidden />
-                <p className="text-xs font-medium uppercase tracking-wide text-[#6b7280]">{post.category}</p>
-                <h3 className="mt-2 text-lg font-semibold text-[#111111]">{toHeadingCase(post.title)}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
-                <span className="mt-4 inline-flex text-sm font-semibold text-[#111111]">Read guide →</span>
-                <div className={cardAccentLine} aria-hidden />
-              </Link>
-            ))}
           </div>
         </Container>
       </section>

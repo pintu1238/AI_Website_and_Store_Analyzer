@@ -113,10 +113,8 @@ export function AppShell({ children, title, description }: AppShellProps) {
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-[13px] font-bold tracking-tight text-[#111111] transition sm:h-10 sm:px-4 sm:text-sm",
-          active
-            ? "bg-[#111111] text-white shadow-sm"
-            : "hover:bg-[#c4f542] hover:text-[#111111]",
+          "app-workspace-nav-link inline-flex h-9 shrink-0 items-center px-3.5 text-[13px] font-bold tracking-tight transition-colors duration-300 sm:h-10 sm:px-4 sm:text-sm",
+          active ? "app-workspace-nav-link--active text-[#111111]" : "text-[#6b7280] hover:text-[#111111]",
         )}
       >
         {item.label}
@@ -273,10 +271,10 @@ export function AppShell({ children, title, description }: AppShellProps) {
                           aria-current={active ? "page" : undefined}
                           onClick={() => setMobileNavOpen(false)}
                           className={cn(
-                            "flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition-colors",
+                            "flex items-center gap-3 rounded-2xl border bg-white px-3 py-2.5 transition-[border-color,box-shadow] duration-300",
                             active
-                              ? "border-[#c4f542] bg-white shadow-[0_10px_28px_rgba(17,17,17,0.08)]"
-                              : "border-[#e8ebe4] bg-white hover:border-[#d4d8cc]",
+                              ? "border-[#e8ebe4] border-l-[3px] border-l-[#111111] shadow-sm"
+                              : "border-[#e8ebe4] hover:border-[#d4d8cc]",
                           )}
                         >
                           <span

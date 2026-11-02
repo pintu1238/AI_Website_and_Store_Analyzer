@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight, ClipboardList, FileSearch, Globe, Layers, Link2, RefreshCw, Store } from "lucide-react";
+import { ClipboardList, FileSearch, Globe, Layers, Link2, RefreshCw, Store } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { ToolFactorIcon } from "@/components/icons/ToolFactorIcons";
@@ -11,7 +10,6 @@ import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import {
   cardAccentLine,
   cardGlowOrb,
-  interactiveCardLink,
   interactiveCardSlide,
   interactiveCardSoft,
 } from "@/components/marketing/marketingCardStyles";
@@ -23,7 +21,6 @@ import {
 } from "@/components/marketing/toolReportPreviewStyles";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { BLOG_POSTS, blogPostHref } from "@/data/blogPosts";
 import { SEO_CHECKER_LANDING } from "@/data/toolLandings";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
@@ -109,10 +106,6 @@ function ReportPreviewMock() {
 
 export function SearchVisibilityToolPage() {
   const content = SEO_CHECKER_LANDING;
-  const related = content.relatedSlugs
-    .map((slug) => BLOG_POSTS.find((post) => post.slug === slug))
-    .filter((post): post is (typeof BLOG_POSTS)[number] => Boolean(post));
-
   return (
     <>
       <div className="bg-[#f4f5f3]">
@@ -273,44 +266,6 @@ export function SearchVisibilityToolPage() {
           </Container>
         </section>
 
-        <section className="border-t border-[#e5e7eb]/60 bg-white section-y">
-          <Container>
-            <Reveal className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">Read next</p>
-              <h2 className="mt-2 text-2xl font-semibold text-[#111111]">
-                {toHeadingCase(content.relatedTitle)}
-              </h2>
-            </Reveal>
-            <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
-              {related.map((post, index) => (
-                <Reveal key={post.slug} delay={index * 80} className="h-full">
-                  <li className="h-full">
-                    <Link href={blogPostHref(post.slug)} className={interactiveCardLink}>
-                      <div className={cardGlowOrb} aria-hidden />
-                      <p className="relative text-xs font-medium uppercase tracking-wide text-[#6b7280]">
-                        {post.category}
-                      </p>
-                      <h3 className="relative mt-2 text-lg font-semibold text-[#111111]">
-                        {toHeadingCase(post.title)}
-                      </h3>
-                      <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280]">{post.excerpt}</p>
-                      <span className="relative mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#111111]">
-                        Read guide
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                      </span>
-                      <div className={cardAccentLine} aria-hidden />
-                    </Link>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-            <div className="mt-10 text-center">
-              <Button href={ROUTES.tools} variant="secondary" size="md">
-                All audit tools
-              </Button>
-            </div>
-          </Container>
-        </section>
       </div>
 
       <MarketingAuditCta title={content.ctaTitle} description={content.ctaBody} />

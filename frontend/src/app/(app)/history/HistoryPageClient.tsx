@@ -155,28 +155,30 @@ export default function HistoryPageClient() {
     <AppShell title="History" description="Previous audit runs and scores">
       <div className="history-motion contents">
       <section
-        className="app-hero-dark dash-in px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-10"
+        className="app-lower-surface dash-in relative overflow-hidden px-5 py-6 sm:px-6 sm:py-8 lg:px-8"
         data-motion-manual
       >
-        <div className="app-hero-dark__orb -left-12 top-0 h-40 w-40 bg-[#c4f542]/16 sm:h-52 sm:w-52" aria-hidden />
-        <div className="app-hero-dark__orb -right-10 bottom-0 h-36 w-36 bg-white/10 sm:h-44 sm:w-44" aria-hidden />
+        <div
+          className="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-[#c4f542]/12 blur-3xl"
+          aria-hidden
+        />
         <div className="relative">
           <div className="flex items-start gap-3 sm:gap-4">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:h-14 sm:w-14 sm:rounded-2xl">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#111111] shadow-[0_10px_24px_rgba(17,17,17,0.08)] sm:h-14 sm:w-14 sm:rounded-2xl">
               <History className="h-6 w-6 sm:h-7 sm:w-7" {...lucideDefaults} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="inline-flex max-w-full flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c8d4b8] sm:text-[11px] sm:tracking-[0.2em]">
-                <Sparkles className="h-3 w-3 shrink-0 text-[#c4f542] sm:h-3.5 sm:w-3.5" {...lucideDefaults} />
+              <p className="inline-flex max-w-full flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6b7280] sm:text-[11px] sm:tracking-[0.2em]">
+                <Sparkles className="h-3 w-3 shrink-0 text-[#505b3b] sm:h-3.5 sm:w-3.5" {...lucideDefaults} />
                 {toHeadingCase("Audit log")}
               </p>
-              <h1 className="mt-1.5 text-[1.6rem] font-semibold leading-[1.12] tracking-tight sm:mt-2 sm:text-3xl md:text-[2.35rem] md:leading-[1.08]">
+              <h1 className="mt-1.5 text-[1.6rem] font-semibold leading-[1.12] tracking-tight text-[#111111] sm:mt-2 sm:text-3xl md:text-[2.35rem] md:leading-[1.08]">
                 {toHeadingCase("Your scan history")}
               </h1>
             </div>
           </div>
 
-          <p className="relative mt-4 max-w-2xl text-[13px] leading-[1.55] text-[#c8d4b8] sm:mt-3 sm:text-sm sm:leading-6 md:text-[15px]">
+          <p className="relative mt-4 max-w-2xl text-[13px] leading-[1.55] text-[#6b7280] sm:mt-3 sm:text-sm sm:leading-6 md:text-[15px]">
             Every storefront checklist run lives here — reopen reports, track in-progress audits, or
             rescan after theme and merchandising updates.
           </p>
@@ -189,12 +191,7 @@ export default function HistoryPageClient() {
             >
               {toHeadingCase("New store scan")}
             </Button>
-            <Button
-              href={ROUTES.websites}
-              variant="secondary"
-              size="md"
-              className="h-12 w-full justify-center border-white/20 bg-white/10 text-sm font-semibold text-white hover:bg-white/15 sm:h-11 md:w-auto md:font-medium"
-            >
+            <Button href={ROUTES.websites} variant="secondary" size="md" className="h-12 w-full sm:h-11 md:w-auto">
               {toHeadingCase("Saved stores")}
             </Button>
           </div>
@@ -416,17 +413,17 @@ function HeroStat({
   return (
     <div
       className={cn(
-        "app-hero-stat min-w-0 px-3 py-3 sm:px-4 sm:py-[0.85rem]",
-        accent && "border-[#c4f542]/40 bg-[#c4f542]/10",
+        "min-w-0 rounded-xl border border-[#e5e7eb] bg-[#f9faf8] px-3 py-3 sm:px-4 sm:py-[0.85rem]",
+        accent && "border-[#c4f542]/40 bg-[#eef6c4]/50",
       )}
     >
-      <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#9ca3af] sm:text-[10px] sm:tracking-[0.14em]">
+      <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b7280] sm:text-[10px] sm:tracking-[0.14em]">
         {toHeadingCase(label)}
       </p>
-      <p className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight sm:mt-1 sm:text-2xl">
+      <p className="mt-0.5 text-xl font-semibold tabular-nums tracking-tight text-[#111111] sm:mt-1 sm:text-2xl">
         {value}
       </p>
-      {sub ? <p className="mt-1 text-[10px] leading-snug text-[#c8d4b8] sm:text-[11px]">{sub}</p> : null}
+      {sub ? <p className="mt-1 text-[10px] leading-snug text-red-600 sm:text-[11px]">{sub}</p> : null}
     </div>
   );
 }
@@ -461,8 +458,8 @@ function AuditCard({
       className={cn(
         "dash-card overflow-hidden rounded-2xl border bg-white p-3.5 shadow-sm sm:p-4 lg:p-5",
         variant === "active"
-          ? "border-[#c4f542]/45 bg-gradient-to-br from-[#eef6c4]/70 via-[#fafdf3] to-white"
-          : "border-[#e5e7eb]",
+          ? "border-[#c4f542]/35 bg-white ring-1 ring-[#c4f542]/20"
+          : "border-[#e5e7eb] bg-white",
       )}
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
@@ -503,7 +500,7 @@ function AuditCard({
           <p className="text-xs leading-relaxed text-[#6b7280]">{metaParts.join(" · ")}</p>
 
           {audit.status === "failed" && audit.error_message ? (
-            <p className="rounded-lg border border-red-100 bg-red-50/80 px-2.5 py-2 text-xs leading-relaxed text-red-700">
+            <p className="w-fit max-w-full rounded-lg border border-red-300 bg-white px-2.5 py-2 text-xs leading-relaxed text-red-800">
               {audit.error_message}
             </p>
           ) : null}

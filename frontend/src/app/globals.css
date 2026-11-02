@@ -668,7 +668,7 @@ select:disabled,
 .app-scanner-inner {
   overflow: hidden;
   border-radius: 1.25rem;
-  border: 1px solid rgba(196, 245, 66, 0.55);
+  border: 1px solid #e5e7eb;
   background: #ffffff;
   box-shadow: 0 4px 16px rgba(17, 17, 17, 0.04);
 }
@@ -854,6 +854,50 @@ select:disabled,
 .footer-nav-link:focus-visible {
   box-shadow: 0 0 0 2px #f4f5f3, 0 0 0 4px #111111;
   border-radius: 4px;
+}
+
+.app-workspace-nav-link {
+  position: relative;
+}
+
+.app-workspace-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: #111111;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-workspace-nav-link:hover::after,
+.app-workspace-nav-link--active::after {
+  transform: scaleX(1);
+}
+
+.app-workspace-nav-link--active {
+  color: #111111;
+}
+
+.app-workspace-nav-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #f4f5f3, 0 0 0 4px rgba(17, 17, 17, 0.25);
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-workspace-nav-link::after {
+    transition: none;
+  }
+
+  .app-workspace-nav-link--active::after,
+  .app-workspace-nav-link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .cookie-policy-hero__chips {

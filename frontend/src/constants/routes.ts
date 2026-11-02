@@ -14,7 +14,6 @@ export const ROUTES = {
   sampleReport: "/sample-report",
   tools: "/tools",
   compare: "/compare",
-  blog: "/blog",
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",

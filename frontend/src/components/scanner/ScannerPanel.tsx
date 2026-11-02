@@ -88,8 +88,7 @@ export function ScannerPanel({
         className,
       )}
     >
-      <div className="relative border-b border-[#c4f542]/35 bg-white px-6 py-6">
-        <div className={cn(scannerTheme.glowOrb, "-right-8 -top-8 h-32 w-32")} aria-hidden />
+      <div className="relative border-b border-[#e5e7eb] bg-white px-6 py-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-[#111111]">
@@ -121,11 +120,13 @@ export function ScannerPanel({
         </div>
       )}
 
-      <div className={cn("mx-6 mb-4 mt-2 px-4 py-4 sm:mx-7 sm:px-5", scannerTheme.outlineInset)}>
+      <div className={cn("mx-6 mb-4 mt-4 px-4 py-4 sm:mx-7 sm:px-5", scannerTheme.outlineInsetMuted)}>
         <div className="flex items-start gap-2.5">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#637a1c]" {...lucideDefaults} />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#6b7280]" {...lucideDefaults} />
           <div>
-            <p className={scannerTheme.eyebrow}>{toHeadingCase("Before you scan")}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
+              {toHeadingCase("Before you scan")}
+            </p>
             <ul className={cn("mt-2 space-y-1 text-sm leading-6", scannerTheme.body)}>
               {eligibility.map((line) => (
                 <li key={line}>{line}</li>
@@ -136,7 +137,7 @@ export function ScannerPanel({
       </div>
 
       <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-7">
-        <div className={cn("p-4", scannerTheme.outlineInset)}>
+        <div className={cn("rounded-xl border border-[#e5e7eb] bg-white p-4")}>
           <Input
             label="Shopify store URL"
             name="url"
@@ -148,7 +149,7 @@ export function ScannerPanel({
           />
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" size="md" className="min-w-[10.5rem] shadow-[0_8px_24px_rgba(196,245,66,0.35)]" disabled={loading}>
+          <Button type="submit" size="md" className="min-w-[10.5rem]" disabled={loading}>
             {loading ? "Starting scan…" : "Start store scan"}
           </Button>
           <Button href={ROUTES.websites} variant="secondary" size="md">
@@ -166,7 +167,7 @@ export function ScannerPanel({
       </form>
 
       {message && (
-        <div className="border-t border-[#e5e7eb] bg-[#eef6c4] px-6 py-4 text-sm text-[#111111]">
+        <div className="border-t border-[#e5e7eb] bg-[#fafaf9] px-6 py-4 text-sm text-[#111111]">
           {message}
         </div>
       )}

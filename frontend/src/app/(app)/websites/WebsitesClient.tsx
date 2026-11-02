@@ -199,18 +199,23 @@ export default function WebsitesClient() {
 
   return (
     <AppShell title="Reports" description="Tracked storefronts in your workspace">
-      <section className="app-hero-dark dash-in px-6 py-8 sm:px-10 sm:py-10" data-motion-manual>
-        <div className="app-hero-dark__orb -left-16 top-0 h-52 w-52 bg-[#c4f542]/25" aria-hidden />
-        <div className="app-hero-dark__orb -right-10 bottom-0 h-44 w-44 bg-white/10" aria-hidden />
+      <section
+        className="app-lower-surface dash-in relative overflow-hidden px-5 py-8 shadow-[0_22px_48px_rgba(17,17,17,0.06),0_12px_32px_rgba(196,245,66,0.14)] sm:px-8 sm:py-10 lg:px-10"
+        data-motion-manual
+      >
+        <div
+          className="pointer-events-none absolute -left-10 top-0 h-40 w-40 rounded-full bg-[#c4f542]/10 blur-3xl"
+          aria-hidden
+        />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c8d4b8]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
               Workspace · Reports
             </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.35rem] sm:leading-[1.08]">
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.35rem] sm:leading-[1.08]">
               Tracked stores
             </h1>
-            <p className="mt-3 text-sm leading-6 text-[#c8d4b8] sm:text-[15px]">
+            <p className="mt-3 text-sm leading-6 text-[#6b7280] sm:text-[15px]">
               Save storefronts once, run the 21-point checklist anytime, and compare scores in History.
             </p>
           </div>
@@ -218,7 +223,7 @@ export default function WebsitesClient() {
             <Button href={ROUTES.scanner} size="md" className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]">
               New scan
             </Button>
-            <Button href={ROUTES.history} variant="secondary" size="md" className="border-white/20 bg-white/10 text-white hover:bg-white/15">
+            <Button href={ROUTES.history} variant="secondary" size="md">
               History
             </Button>
           </div>
@@ -394,9 +399,14 @@ function HeroStat({
   accent?: boolean;
 }) {
   return (
-    <div className={cn("app-hero-stat", accent && "border-[#c4f542]/40 bg-[#c4f542]/10")}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
+    <div
+      className={cn(
+        "min-w-0 rounded-xl border border-[#e5e7eb] bg-[#f9faf8] px-4 py-[0.85rem]",
+        accent && "border-[#c4f542]/40 bg-[#eef6c4]/50",
+      )}
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">{label}</p>
+      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-[#111111]">{value}</p>
     </div>
   );
 }
