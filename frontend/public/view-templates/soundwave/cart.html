@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart · AURAFLOW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../_shared/base.css" />
+  <link rel="stylesheet" href="../_shared/sections.css" />
+  <link rel="stylesheet" href="./soundwave.css" />
+</head>
+<body class="vs-body" data-vs-template="soundwave" data-vs-page="cart">
+  <div class="vs-announce vs-section sw-announce" id="vs-announcement_countdown" data-sw-announce>
+    <div class="sw-announce__track" data-sw-announce-track>
+      <div class="sw-announce__slide">
+        <p class="sw-announce__title">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v2a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M17 10h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6z"/><path d="M7 10V9a5 5 0 0 1 10 0v1"/><path d="M7 16v1a2 2 0 0 0 2 2h1"/><path d="M17 16v1a2 2 0 0 1-2 2h-1"/></svg>
+          Premium audio
+        </p>
+        <div class="sw-announce__row">
+          <span class="sw-announce__label">Sales Ends in</span>
+          <div class="vs-announce__timer" data-vs-countdown data-hours="14" aria-label="Sale countdown">
+            <span class="vs-announce__unit" data-d data-suffix="d">0d</span>
+            <span class="vs-announce__unit" data-h data-suffix="h">00h</span>
+            <span class="vs-announce__unit" data-m data-suffix="m">00m</span>
+            <span class="vs-announce__unit" data-s data-suffix="s">00s</span>
+          </div>
+        </div>
+        <a href="./offers.html" class="sw-announce__offer">Offer extended — shop now</a>
+      </div>
+      <div class="sw-announce__slide">
+        <p class="sw-announce__title">Free express shipping</p>
+        <div class="sw-announce__row">
+          <span class="sw-announce__label">On orders over ₹999</span>
+        </div>
+        <a href="./shop.html" class="sw-announce__offer">Shop all products — shop now</a>
+      </div>
+      <div class="sw-announce__slide">
+        <p class="sw-announce__title">New drop · Pro Wireless</p>
+        <div class="sw-announce__row">
+          <span class="sw-announce__label">From ₹2,499 this week</span>
+        </div>
+        <a href="./new-arrivals.html" class="sw-announce__offer">See new arrivals — shop now</a>
+      </div>
+    </div>
+  </div>
+
+<header class="vs-header sw-header">
+    <div class="vs-wrap vs-header__bar">
+      <a class="vs-brand sw-brand" href="./index.html">AURAFLOW</a>
+      <nav class="vs-nav sw-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">All Products</a>
+        <a href="./best-sellers.html">Best Seller</a>
+        <a href="./new-arrivals.html">New Arrivals</a>
+        <a href="./contact.html">Contact Us</a>
+      </nav>
+      <div class="sw-header__actions">
+        <a class="vs-nav__cart sw-nav__cart" href="./cart.html" aria-current="page" aria-label="Cart">Cart</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="vs-section" id="vs-cart_layout">
+    <div class="vs-wrap vs-cart-page">
+      <p class="vs-section__label">Cart</p>
+      <h1 class="vs-section__title">Your cart</h1>
+      <div class="vs-cart-page__grid">
+        <div class="vs-cart">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="vs-cart__line">
+                    <span class="vs-cart__thumb sw-cart__thumb"><img src="./assets/hero-wireless.jpg" alt="" width="52" height="52" loading="lazy" /></span>
+                    <span>
+                      Pro Wireless Earbuds<br />
+                      <span style="color:var(--vs-muted);font-size:.75rem">Graphite · Fit M · ANC on</span>
+                    </span>
+                  </div>
+                </td>
+                <td>1</td>
+                <td>₹2,499</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>Subtotal</strong></td>
+                <td><strong>₹2,499</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="vs-cart-aside">
+          <button type="button" class="vs-btn" style="width:100%">Checkout</button>
+          <div class="vs-section" id="vs-express_pay" style="padding:0.85rem 0 0">
+            <p class="vs-bag__express-label" style="margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase">Express pay</p>
+            <div class="vs-express" role="group" aria-label="Express payment options" style="display:flex;flex-wrap:wrap;gap:.5rem">
+              <button type="button" class="vs-express__btn">Shop Pay</button>
+              <button type="button" class="vs-express__btn">GPay</button>
+              <button type="button" class="vs-express__btn">Apple Pay</button>
+            </div>
+          </div>
+          <div class="vs-footer__pay" style="margin-top:1.25rem" aria-label="Accepted payment methods">
+            <img src="./payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+            <img src="./payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+            <img src="./payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+            <img src="./payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+            <img src="./payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+            <img src="./payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+          </div>
+          <p class="vs-stub-note" style="margin-top:1rem"><a href="./shop.html">Continue shopping</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="vs-footer sw-footer">
+    <div class="vs-wrap">
+      <div class="vs-footer__top sw-footer__top">
+        <div class="sw-footer__brand">
+          <a class="sw-footer__logo" href="./index.html">
+            <span class="sw-footer__mark" aria-hidden="true"></span>
+            AURAFLOW
+          </a>
+          <p class="sw-footer__eyebrow">Premium audio</p>
+          <p class="sw-footer__about">Earbuds, headphones, and open-ear picks curated for everyday listening — clear sound, comfortable fit, and fast delivery across India.</p>
+        </div>
+        <nav class="vs-footer__col" aria-label="Shop collections">
+          <h3 class="vs-footer__heading">Shop collections</h3>
+          <ul class="vs-footer__list">
+            <li><a href="./shop.html">All products</a></li>
+            <li><a href="./shop.html">Wireless earbuds</a></li>
+            <li><a href="./shop.html">Headphones</a></li>
+            <li><a href="./best-sellers.html">Best sellers</a></li>
+            <li><a href="./new-arrivals.html">New arrivals</a></li>
+          </ul>
+        </nav>
+        <nav class="vs-footer__col" aria-label="Quick links">
+          <h3 class="vs-footer__heading">Quick links</h3>
+          <ul class="vs-footer__list">
+            <li><a href="./shop.html">Search</a></li>
+            <li><a href="./shop.html">Shop all</a></li>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./contact.html">Track Order</a></li>
+          </ul>
+        </nav>
+        <div class="vs-footer__col vs-footer__col--subscribe">
+          <h3 class="vs-footer__heading">Subscribe to our emails</h3>
+          <p class="sw-footer__subcopy">Early access to new audio drops, restocks, and private offers. No spam, ever.</p>
+          <form class="vs-footer__form sw-footer__form" onsubmit="return false">
+            <label class="vs-footer__field">
+              <span class="vs-visually-hidden">Email</span>
+              <input type="email" name="email" placeholder="Email" autocomplete="email" />
+            </label>
+            <button type="submit" class="vs-footer__signup sw-footer__signup">Sign up</button>
+          </form>
+        </div>
+      </div>
+      <div class="vs-footer__pay vs-section" id="vs-payment_logos" aria-label="Accepted payment methods">
+        <img src="./payments/amazon.svg" alt="Amazon" width="38" height="24" loading="lazy" />
+        <img src="./payments/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" />
+        <img src="./payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+        <img src="./payments/diners-club.svg" alt="Diners Club" width="38" height="24" loading="lazy" />
+        <img src="./payments/discover.svg" alt="Discover" width="38" height="24" loading="lazy" />
+        <img src="./payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+        <img src="./payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+        <img src="./payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+        <img src="./payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+        <img src="./payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+      </div>
+      <p class="vs-footer__copy">© 2026, AURAFLOW · Demo template for View Store</p>
+    </div>
+  </footer>
+
+  <script src="../_shared/scroll.js"></script>
+  <script src="./site.js"></script>
+</body>
+</html>

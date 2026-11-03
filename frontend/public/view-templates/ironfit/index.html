@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IronFit · View Store demo</title>
+  <link rel="stylesheet" href="../_shared/base.css" />
+  <link rel="stylesheet" href="../_shared/sections.css" />
+</head>
+<body class="vs-body" data-vs-template="ironfit">
+  <header class="vs-header">
+    <div class="vs-wrap" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem">
+      <div class="vs-brand">IronFit</div>
+      <nav class="vs-nav" aria-label="Demo">
+        <span>Gym apparel demo</span>
+        <span>Day 1 stub</span>
+      </nav>
+    </div>
+  </header>
+<div class="vs-announce vs-section" id="vs-announcement_countdown">
+  <span>Flash sale ends in</span>
+  <div class="vs-announce__timer" data-vs-countdown data-hours="11">
+    <span class="vs-announce__unit" data-h>11</span>:
+    <span class="vs-announce__unit" data-m>00</span>:
+    <span class="vs-announce__unit" data-s>00</span>
+  </div>
+  <span>Shop now</span>
+</div>
+<section class="vs-section" id="vs-low_stock">
+  <div class="vs-wrap">
+    <p class="vs-section__label">low_stock</p>
+    <h2 class="vs-section__title">Low-Stock Notification</h2>
+    <p class="vs-low-stock">Only 4 left — selling fast</p>
+  </div>
+</section>
+<section class="vs-section" id="vs-qty_discount">
+  <div class="vs-wrap">
+    <p class="vs-section__label">qty_discount</p>
+    <h2 class="vs-section__title">Quantity-Based Discounts</h2>
+    <div class="vs-qty">
+  <label><input type="radio" name="qty" checked> 1 pack — ₹649</label>
+  <label><input type="radio" name="qty"> 2 packs — save 12%</label>
+  <label><input type="radio" name="qty"> 3 packs — save 18%</label>
+</div>
+  </div>
+</section>
+<section class="vs-section" id="vs-payment_logos">
+  <div class="vs-wrap">
+    <p class="vs-section__label">payment_logos</p>
+    <h2 class="vs-section__title">Payment Method Logos</h2>
+    <div class="vs-pay-row"><span>Visa</span><span>Mastercard</span><span>UPI</span><span>Shop Pay</span><span>GPay</span></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-reviews_section">
+  <div class="vs-wrap">
+    <p class="vs-section__label">reviews_section</p>
+    <h2 class="vs-section__title">Customer Reviews Section</h2>
+    <div class="vs-reviews"><article class="vs-review"><strong>★★★★★</strong> Verified buyer — mixes clean, great value.</article></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-photo_reviews">
+  <div class="vs-wrap">
+    <p class="vs-section__label">photo_reviews</p>
+    <h2 class="vs-section__title">Photo Reviews</h2>
+    <div class="vs-photos"><div></div><div></div><div></div><div></div></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-rating_above_title">
+  <div class="vs-wrap">
+    <p class="vs-section__label">rating_above_title</p>
+    <h2 class="vs-section__title">Rating Above Product Title</h2>
+    <p class="vs-stub-note">★★★★★ 4.9 · 2,000+ sold</p><p class="vs-card__price">₹649 <s style="color:var(--vs-muted);font-weight:500">₹1,499</s></p><ul><li>Benefit one</li><li>Benefit two</li><li>Benefit three</li></ul>
+  </div>
+</section>
+<section class="vs-section" id="vs-pdp_basics">
+  <div class="vs-wrap">
+    <p class="vs-section__label">pdp_basics</p>
+    <h2 class="vs-section__title">Product Page Basics</h2>
+    <p class="vs-stub-note">★★★★★ 4.9 · 2,000+ sold</p><p class="vs-card__price">₹649 <s style="color:var(--vs-muted);font-weight:500">₹1,499</s></p><ul><li>Benefit one</li><li>Benefit two</li><li>Benefit three</li></ul>
+  </div>
+</section>
+<section class="vs-section" id="vs-benefit_bullets">
+  <div class="vs-wrap">
+    <p class="vs-section__label">benefit_bullets</p>
+    <h2 class="vs-section__title">Product Benefit Bullets</h2>
+    <p class="vs-stub-note">★★★★★ 4.9 · 2,000+ sold</p><p class="vs-card__price">₹649 <s style="color:var(--vs-muted);font-weight:500">₹1,499</s></p><ul><li>Benefit one</li><li>Benefit two</li><li>Benefit three</li></ul>
+  </div>
+</section>
+<section class="vs-section" id="vs-color_size">
+  <div class="vs-wrap">
+    <p class="vs-section__label">color_size</p>
+    <h2 class="vs-section__title">Color and Size Selectors</h2>
+    <div class="vs-swatches" aria-label="Colors"><button type="button" class="vs-swatch" style="background:#111"></button><button type="button" class="vs-swatch" style="background:#c45c26"></button><button type="button" class="vs-swatch" style="background:#2f5d50"></button></div>
+<div class="vs-sizes" style="margin-top:.5rem"><button type="button" class="vs-size">S</button><button type="button" class="vs-size">M</button><button type="button" class="vs-size">L</button></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-how_to_use">
+  <div class="vs-wrap">
+    <p class="vs-section__label">how_to_use</p>
+    <h2 class="vs-section__title">How-to-Use Steps</h2>
+    <ol class="vs-steps"><li>Open the pack</li><li>Follow the serving guide</li><li>Use daily for best results</li></ol>
+  </div>
+</section>
+<section class="vs-section" id="vs-cart_layout">
+  <div class="vs-wrap">
+    <p class="vs-section__label">cart_layout</p>
+    <h2 class="vs-section__title">Cart Layout</h2>
+    <div class="vs-cart"><table><thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+<tbody><tr><td>Demo product</td><td>1</td><td>₹649</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-wishlist">
+  <div class="vs-wrap">
+    <p class="vs-section__label">wishlist</p>
+    <h2 class="vs-section__title">Wishlist</h2>
+    <button type="button" class="vs-btn vs-btn--ghost" aria-label="Add to wishlist">♡ Wishlist</button>
+  </div>
+</section>
+<div class="vs-sticky-atc vs-section" id="vs-sticky_atc">
+  <div><strong>Sticky Add to Cart</strong><div class="vs-stub-note">Stays visible while scrolling</div></div>
+  <button type="button" class="vs-btn">Add to cart</button>
+</div>
+  <footer class="vs-footer">
+    <div class="vs-wrap">Demo template for View Store — not a live Shopify storefront.</div>
+  </footer>
+  <script src="../_shared/scroll.js"></script>
+  
+<script>
+(function(){
+  document.querySelectorAll("[data-vs-countdown]").forEach(function(root){
+    var total = (parseInt(root.getAttribute("data-hours")||"8",10)||8)*3600;
+    function tick(){
+      if(total<0) total=0;
+      var h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60;
+      var eh=root.querySelector("[data-h]"), em=root.querySelector("[data-m]"), es=root.querySelector("[data-s]");
+      if(eh) eh.textContent=String(h).padStart(2,"0");
+      if(em) em.textContent=String(m).padStart(2,"0");
+      if(es) es.textContent=String(s).padStart(2,"0");
+      total -= 1;
+    }
+    tick(); setInterval(tick,1000);
+  });
+})();
+</script>
+
+</body>
+</html>

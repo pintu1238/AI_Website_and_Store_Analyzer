@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "assert:view-store": "node scripts/assert-view-store-coverage.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.75.0",

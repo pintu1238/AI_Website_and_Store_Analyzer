@@ -70,6 +70,7 @@ def get_crawl_limits() -> dict[str, int | float]:
         "html_max_bytes": settings.crawl_html_max_bytes,
         "excerpt_max_chars": settings.crawl_excerpt_max_chars,
         "max_seconds": settings.crawl_max_seconds,
+        "coverage_seconds": getattr(settings, "crawl_coverage_seconds", 45.0),
     }
 
 
@@ -454,8 +455,9 @@ def start_crawl(
         products_fetched = 0
         stored_files = 0
         timed_out = False
+        coverage_extended = False
         max_seen = int(limits["max_pages"]) + 4
-        crawl_deadline = time.monotonic() + float(limits.get("max_seconds", 45.0))
+        crawl_deadline = time.monotonic() + float(limits.get("max_seconds", 75.0))
 
         def _drop_extra_product_urls() -> None:
             """Only after successful PDP(s) — never on 429 alone."""
@@ -473,9 +475,27 @@ def start_crawl(
         def _coverage_ready() -> bool:
             return homepage_ok and cart_ok and products_fetched >= 1
 
+        def _ensure_coverage_window() -> None:
+            """After home, keep enough wall time for ≥1 PDP + cart (Shopify home is slow)."""
+            nonlocal crawl_deadline
+            if _coverage_ready():
+                return
+            reserve = float(limits.get("coverage_seconds", 45.0))
+            crawl_deadline = max(crawl_deadline, time.monotonic() + reserve)
+
+        def _emergency_extend_once() -> bool:
+            """One extra window if the deadline hits with PDP/cart still queued."""
+            nonlocal crawl_deadline, coverage_extended
+            if coverage_extended or _coverage_ready():
+                return False
+            coverage_extended = True
+            reserve = float(limits.get("coverage_seconds", 45.0))
+            crawl_deadline = time.monotonic() + reserve
+            return True
+
         def _process_result(url: str, depth: int, result: FetchResult) -> AuditPage:
             nonlocal fetched, failed, homepage_ok, cart_ok, stored_files, products_fetched
-            nonlocal product_candidates
+            nonlocal product_candidates, preferred_product_url
             page = _apply_fetch_to_page(
                 db,
                 audit_id=audit.id,
@@ -495,6 +515,7 @@ def start_crawl(
                     cart_ok = True
                 if depth == 0 or page_kind == PAGE_TYPE_HOME:
                     homepage_ok = True
+                    _ensure_coverage_window()
             else:
                 failed += 1
                 if depth == 0 and result.error_code in HOMEPAGE_FATAL_CODES:
@@ -530,6 +551,7 @@ def start_crawl(
                         seed_host=seed_host,
                     )
                     if catalog_pdp:
+                        preferred_product_url = preferred_product_url or catalog_pdp
                         _push_url(
                             url=catalog_pdp,
                             depth=1,
@@ -557,7 +579,10 @@ def start_crawl(
             # Checklist crawl: home + cart + ≥1 product is enough — stop early.
             if _coverage_ready():
                 break
+            # Never abandon a queued PDP/cart solely because home was slow.
             if time.monotonic() >= crawl_deadline:
+                if homepage_ok and not _coverage_ready() and queue and _emergency_extend_once():
+                    continue
                 timed_out = True
                 break
 

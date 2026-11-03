@@ -14,6 +14,7 @@ export type User = {
   id: string;
   email: string;
   full_name: string;
+  role?: "user" | "admin" | string;
   is_active: boolean;
   is_verified: boolean;
   created_at: string;

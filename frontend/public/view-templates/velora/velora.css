@@ -1,0 +1,1552 @@
+/* Velora — women's western wear (scoped vl-) */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
+
+body.vs-body[data-vs-template="velora"] {
+  --vs-bg: #ffffff;
+  --vs-surface: #ffffff;
+  --vs-ink: #25364b;
+  --vs-muted: #6b7d92;
+  --vs-line: #e8e4dc;
+  --vs-accent: #c9a227;
+  --vs-accent-soft: #f5ecd4;
+  --vs-gold: #c9a227;
+  --vs-gold-dark: #a8861e;
+  --vs-header-bg: #0d0d0d;
+  --vs-font: "Outfit", system-ui, -apple-system, sans-serif;
+  --vs-display: "Outfit", system-ui, sans-serif;
+  --vs-radius: 10px;
+  --vs-max: 1240px;
+  --vs-pad: clamp(1rem, 3vw, 1.75rem);
+  background: var(--vs-bg);
+  color: var(--vs-ink);
+  font-family: var(--vs-font);
+}
+
+body.vs-body[data-vs-template="velora"]::before {
+  display: none;
+}
+
+/* ——— Announcement + gold countdown ——— */
+body.vs-body[data-vs-template="velora"] .vl-announce {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 0;
+  overflow: hidden;
+  touch-action: pan-x pan-y;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__track::-webkit-scrollbar {
+  display: none;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+  padding: 0.45rem 1rem;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--vs-gold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce .vs-announce__timer {
+  display: inline-flex;
+  gap: 0.28rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce .vs-announce__unit {
+  background: var(--vs-gold);
+  color: #1a1205;
+  border-radius: 4px;
+  min-width: 1.85rem;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__link {
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ——— Grey marquee ——— */
+body.vs-body[data-vs-template="velora"] .vl-marquee {
+  background: #ebe9e4;
+  border-block: 1px solid var(--vs-line);
+  padding: 0.65rem 0;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: vl-marquee 32s linear infinite;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5a6470;
+}
+
+@keyframes vl-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ——— Sticky black header ——— */
+body.vs-body[data-vs-template="velora"] .vl-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--vs-header-bg);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+  padding: 0.55rem 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-header .vs-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: #fff;
+  min-width: 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-brand span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__slide--single {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-announce__track:has(.vl-announce__slide--single:only-child) {
+  justify-content: center;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-nav a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-nav a:hover,
+body.vs-body[data-vs-template="velora"] .vl-nav a[aria-current="page"] {
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-bag {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-bag:hover {
+  background: var(--vs-gold);
+  color: #1a1205;
+}
+
+@media (max-width: 720px) {
+  body.vs-body[data-vs-template="velora"] .vl-nav {
+    display: none;
+  }
+}
+
+/* ——— Buttons ——— */
+body.vs-body[data-vs-template="velora"] .vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--vs-ink);
+  color: #fff;
+  transition: background 0.15s, transform 0.12s;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-btn:hover {
+  background: #1a2a3d;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-btn--gold {
+  background: var(--vs-gold);
+  color: #1a1205;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-btn--gold:hover {
+  background: var(--vs-gold-dark);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-btn--outline {
+  background: transparent;
+  border: 1px solid var(--vs-ink);
+  color: var(--vs-ink);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-btn--light {
+  background: #fff;
+  color: var(--vs-ink);
+}
+
+/* ——— Section heads ——— */
+body.vs-body[data-vs-template="velora"] .vl-section-head {
+  margin-bottom: 1.15rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-section-head--center {
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--vs-muted);
+  max-width: 42ch;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-section-head--center .vl-sub {
+  margin-inline: auto;
+}
+
+/* ——— Hero slider ——— */
+body.vs-body[data-vs-template="velora"] .vl-hero {
+  position: relative;
+  background: #111;
+  min-height: min(78vh, 640px);
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__slides {
+  position: relative;
+  height: min(78vh, 640px);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  background-size: cover;
+  background-position: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(13, 13, 13, 0.72) 0%, rgba(13, 13, 13, 0.25) 55%, rgba(13, 13, 13, 0.45) 100%);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 520px;
+  padding: 2.5rem var(--vs-pad);
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__copy {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__nav--prev { left: 0.75rem; }
+body.vs-body[data-vs-template="velora"] .vl-hero__nav--next { right: 0.75rem; }
+
+body.vs-body[data-vs-template="velora"] .vl-hero__dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+  z-index: 5;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-hero__dots button.is-active {
+  background: var(--vs-gold);
+  width: 22px;
+  border-radius: 999px;
+}
+
+/* ——— Carousel tracks ——— */
+body.vs-body[data-vs-template="velora"] .vl-carousel__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-carousel__nav {
+  display: flex;
+  gap: 0.35rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-carousel__nav button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--vs-line);
+  background: var(--vs-surface);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--vs-ink);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-carousel__track {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 0.35rem;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-carousel__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ——— Category cards ——— */
+body.vs-body[data-vs-template="velora"] .vl-cat {
+  flex: 0 0 clamp(140px, 28vw, 200px);
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cat__img {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--vs-radius);
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cat__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(37, 54, 75, 0.65), transparent 55%);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cat__label {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ——— Duo cards (live: centered title + underlined SHOP NOW) ——— */
+body.vs-body[data-vs-template="velora"] .vl-duo {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-duo__card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  min-height: 320px;
+  border-radius: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.5rem 1rem 1.75rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-duo__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+body.vs-body[data-vs-template="velora"] .vl-duo__copy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-duo__copy h3 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-duo__copy p {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 640px) {
+  body.vs-body[data-vs-template="velora"] .vl-duo {
+    grid-template-columns: 1fr;
+  }
+
+  body.vs-body[data-vs-template="velora"] .vl-duo__card {
+    aspect-ratio: 5 / 4;
+    min-height: 240px;
+  }
+}
+
+/* ——— Product cards ——— */
+body.vs-body[data-vs-template="velora"] .vl-pcard {
+  flex: 0 0 clamp(160px, 42vw, 220px);
+  scroll-snap-align: start;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-size: cover;
+  background-position: center top;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: var(--vs-gold);
+  color: #1a1205;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__body {
+  padding: 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__name {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__name a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__price {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__price s {
+  color: var(--vs-muted);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__stars {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--vs-gold, #c9a227);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__save {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b42318;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__btn {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  padding: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: #0d0d0d;
+  color: #fff;
+  border-radius: 6px;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pcard__btn:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+/* ——— Flash sale (live beige block) ——— */
+body.vs-body[data-vs-template="velora"] .vl-flash {
+  border-radius: 18px;
+  padding: 1.35rem 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash--sale {
+  background: #eed9b9;
+  color: #111;
+  border: none;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__intro {
+  text-align: left;
+  margin-bottom: 1.1rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__title {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__sub {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__looks {
+  margin-bottom: 1.15rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__looks-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-look {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: #111;
+  min-width: 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-look__img {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center top;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-look__name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.25rem 0 1.1rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__ends {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a7b1a;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-timer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-timer__box {
+  min-width: 4.25rem;
+  padding: 0.65rem 0.55rem 0.5rem;
+  background: #fff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-timer__box strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash-timer__box span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__progress {
+  width: min(100%, 22rem);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #b8860b;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__cta {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.95rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111;
+  background: #c9a227;
+  border-radius: 10px;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-flash__cta:hover {
+  background: #b8921f;
+  color: #111;
+}
+
+@media (max-width: 640px) {
+  body.vs-body[data-vs-template="velora"] .vl-flash__looks-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.65rem;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.vs-body[data-vs-template="velora"] .vl-flash-look {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+  }
+}
+
+/* ——— Colour image cards ——— */
+body.vs-body[data-vs-template="velora"] .vl-colour-rail {
+  position: relative;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-rail__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(13, 13, 13, 0.55);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-rail__btn:hover {
+  background: rgba(13, 13, 13, 0.78);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-rail__btn--prev {
+  left: 0.55rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-rail__btn--next {
+  right: 0.55rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card {
+  flex: 0 0 clamp(200px, 55vw, 260px);
+  scroll-snap-align: start;
+  min-height: 320px;
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  position: relative;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(13, 13, 13, 0.78), rgba(13, 13, 13, 0.15) 55%);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card__count {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0.15rem 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card span:not(.vl-colour-card__count) {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-colour-card em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-top: 0.45rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-carousel__nav--center {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ——— Full sale banner ——— */
+body.vs-body[data-vs-template="velora"] .vl-sale-banner-full {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: min(52vw, 320px);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  padding: 2rem;
+  position: relative;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner-full::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 13, 13, 0.55), transparent 60%);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner-full > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner-full__sale {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner-full__mid {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: lowercase;
+  opacity: 0.95;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner-full__off {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ——— Love / review cards ——— */
+body.vs-body[data-vs-template="velora"] .vl-love-card {
+  flex: 0 0 clamp(260px, 70vw, 300px);
+  scroll-snap-align: start;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-love-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-love-card p {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-love-card--quote-only {
+  display: flex;
+  align-items: center;
+  min-height: 200px;
+  background: var(--vs-accent-soft);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-love-card--quote-only p {
+  font-size: 0.9rem;
+}
+
+/* ——— FAQ split ——— */
+body.vs-body[data-vs-template="velora"] .vl-faq-split {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  body.vs-body[data-vs-template="velora"] .vl-faq-split {
+    grid-template-columns: 1fr;
+  }
+
+  body.vs-body[data-vs-template="velora"] .vl-faq-split__img {
+    display: none;
+  }
+}
+
+body.vs-body[data-vs-template="velora"] .vl-faq-split__img {
+  min-height: 280px;
+  border-radius: var(--vs-radius);
+  background-size: cover;
+  background-position: center top;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-trust a.vl-trust__item {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ——— Colour / style swatches (legacy) ——— */
+body.vs-body[data-vs-template="velora"] .vl-swatch-card {
+  flex: 0 0 120px;
+  scroll-snap-align: start;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-swatch-card__dot {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 0.45rem;
+  border: 2px solid var(--vs-line);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-style-card {
+  flex: 0 0 clamp(200px, 55vw, 280px);
+  scroll-snap-align: start;
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  min-height: 220px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  position: relative;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-style-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent 50%);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-style-card span {
+  position: relative;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ——— Sale banner ——— */
+body.vs-body[data-vs-template="velora"] .vl-sale-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  border: 1px solid var(--vs-line);
+  min-height: 240px;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner__copy {
+  padding: 1.75rem;
+  background: var(--vs-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sale-banner__img {
+  background-size: cover;
+  background-position: center top;
+  min-height: 200px;
+}
+
+@media (max-width: 640px) {
+  body.vs-body[data-vs-template="velora"] .vl-sale-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— Testimonials ——— */
+body.vs-body[data-vs-template="velora"] .vl-testimonials {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+body.vs-body[data-vs-template="velora"] .vl-testimonial {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  padding: 1.1rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-testimonial__stars {
+  color: var(--vs-gold);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+/* ——— FAQ ——— */
+body.vs-body[data-vs-template="velora"] .vl-faq details {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-faq summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ——— Trust / confidence ——— */
+body.vs-body[data-vs-template="velora"] .vl-trust {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+body.vs-body[data-vs-template="velora"] .vl-trust__item {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  padding: 1rem;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-trust__item strong {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-trust__item span {
+  font-size: 0.78rem;
+  color: var(--vs-muted);
+}
+
+/* ——— Footer ——— */
+body.vs-body[data-vs-template="velora"] .vl-footer {
+  margin-top: 3rem;
+  background: var(--vs-header-bg);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2.5rem 0 1.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-footer a:hover {
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-footer__grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-footer__brand {
+  color: var(--vs-gold);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-pay span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ——— Collection layout ——— */
+body.vs-body[data-vs-template="velora"] .vl-collection {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 240px 1fr;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  body.vs-body[data-vs-template="velora"] .vl-collection {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.vs-body[data-vs-template="velora"] .vl-filters {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  padding: 1rem;
+  position: sticky;
+  top: 4.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-filters h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-filters label,
+body.vs-body[data-vs-template="velora"] .vl-filters fieldset {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+  border: none;
+  padding: 0;
+  margin-inline: 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-filters select {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--vs-line);
+  font-family: inherit;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-filters legend {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+/* ——— PDP overrides ——— */
+body.vs-body[data-vs-template="velora"] .vl-why {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin: 1rem 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-why__card {
+  background: var(--vs-accent-soft);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-say-card {
+  flex: 0 0 clamp(260px, 70vw, 320px);
+  scroll-snap-align: start;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-say-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-say-card__body {
+  padding: 0.85rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-look-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+body.vs-body[data-vs-template="velora"] .vl-look-card {
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  border: 1px solid var(--vs-line);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-look-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sticky-atc {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem var(--vs-pad);
+  background: var(--vs-surface);
+  border-top: 1px solid var(--vs-line);
+  box-shadow: 0 -8px 24px rgba(37, 54, 75, 0.12);
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-sticky-atc.is-visible {
+  transform: translateY(0);
+}
+
+body.vs-body[data-vs-template="velora"] .vs-badge {
+  background: var(--vs-accent-soft);
+  color: var(--vs-gold-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-express {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-express button {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--vs-line);
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+  background: #fff;
+}
+
+/* ——— Cart ——— */
+body.vs-body[data-vs-template="velora"] .vl-cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cart-table th,
+body.vs-body[data-vs-template="velora"] .vl-cart-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--vs-line);
+  text-align: left;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cart-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cart-line img {
+  width: 56px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-cart-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr minmax(220px, 320px);
+}
+
+@media (max-width: 720px) {
+  body.vs-body[data-vs-template="velora"] .vl-cart-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— Contact ——— */
+body.vs-body[data-vs-template="velora"] .vl-contact label {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-contact input,
+body.vs-body[data-vs-template="velora"] .vl-contact textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--vs-line);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-page-hero {
+  padding: 2rem 0 1rem;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-page-hero h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-media-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center top;
+}
+
+body.vs-body[data-vs-template="velora"][data-vs-page="product"] .vs-pdp__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  body.vs-body[data-vs-template="velora"][data-vs-page="product"] .vs-pdp__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.vs-body[data-vs-template="velora"] .vs-gallery__stage {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--vs-radius);
+  border: 1px solid var(--vs-line);
+  overflow: hidden;
+  background: var(--vs-surface);
+}
+
+body.vs-body[data-vs-template="velora"] .vs-gallery__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="velora"] .vs-gallery__track {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  touch-action: pan-x pan-y;
+}
+
+body.vs-body[data-vs-template="velora"] .vs-gallery__thumb {
+  flex: 0 0 72px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vs-gallery__thumb.is-active {
+  border-color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="velora"] .vs-pdp-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="velora"] .vs-pdp__buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}

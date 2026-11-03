@@ -1,6 +1,7 @@
 export {
   VIEW_STORE_MAX,
   embedSrcForLink,
+  getAllPlacements,
   getViewStoreEntry,
   hasViewStoreLinks,
   normalizeViewStoreCode,
@@ -8,9 +9,12 @@ export {
   viewStoreUnavailable,
 } from "./catalog";
 export {
-  LIVE_STORES,
-  LIVE_STORE_LIST,
-  isViewStoreId,
-  storeEmbedPath,
-} from "./stores";
-export type { ViewStoreEntry, ViewStoreId, ViewStoreLink } from "./types";
+  VIEW_TEMPLATES,
+  VIEW_TEMPLATE_LIST,
+  isViewTemplateId,
+} from "./templates";
+export type {
+  ViewStoreEntry,
+  ViewStoreLink,
+  ViewTemplateId,
+} from "./types";

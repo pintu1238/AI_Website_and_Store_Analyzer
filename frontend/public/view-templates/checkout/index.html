@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout Lab · View Store demo</title>
+  <link rel="stylesheet" href="../_shared/base.css" />
+  <link rel="stylesheet" href="../_shared/sections.css" />
+</head>
+<body class="vs-body" data-vs-template="checkout">
+  <header class="vs-header">
+    <div class="vs-wrap" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem">
+      <div class="vs-brand">Checkout Lab</div>
+      <nav class="vs-nav" aria-label="Demo">
+        <span>Cart + conversion demo</span>
+        <span>Day 1 stub</span>
+      </nav>
+    </div>
+  </header>
+<section class="vs-section" id="vs-low_stock">
+  <div class="vs-wrap">
+    <p class="vs-section__label">low_stock</p>
+    <h2 class="vs-section__title">Low-Stock Notification</h2>
+    <p class="vs-low-stock">Only 4 left — selling fast</p>
+  </div>
+</section>
+<section class="vs-section" id="vs-qty_discount">
+  <div class="vs-wrap">
+    <p class="vs-section__label">qty_discount</p>
+    <h2 class="vs-section__title">Quantity-Based Discounts</h2>
+    <div class="vs-qty">
+  <label><input type="radio" name="qty" checked> 1 pack — ₹649</label>
+  <label><input type="radio" name="qty"> 2 packs — save 12%</label>
+  <label><input type="radio" name="qty"> 3 packs — save 18%</label>
+</div>
+  </div>
+</section>
+<section class="vs-section" id="vs-payment_logos">
+  <div class="vs-wrap">
+    <p class="vs-section__label">payment_logos</p>
+    <h2 class="vs-section__title">Payment Method Logos</h2>
+    <div class="vs-pay-row"><span>Visa</span><span>Mastercard</span><span>UPI</span><span>Shop Pay</span><span>GPay</span></div>
+  </div>
+</section>
+<section class="vs-section vs-marquee" id="vs-brand_marquee">
+  <div class="vs-marquee__track" aria-hidden="true">
+    <span>Sony</span><span>boAt</span><span>JBL</span><span>Apple</span><span>Noise</span><span>Samsung</span>
+    <span>Sony</span><span>boAt</span><span>JBL</span><span>Apple</span><span>Noise</span><span>Samsung</span>
+  </div>
+</section>
+<section class="vs-section" id="vs-cart_layout">
+  <div class="vs-wrap">
+    <p class="vs-section__label">cart_layout</p>
+    <h2 class="vs-section__title">Cart Layout</h2>
+    <div class="vs-cart"><table><thead><tr><th>Item</th><th>Qty</th><th>Total</th></tr></thead>
+<tbody><tr><td>Demo product</td><td>1</td><td>₹649</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-related_products">
+  <div class="vs-wrap">
+    <p class="vs-section__label">related_products</p>
+    <h2 class="vs-section__title">Related Products</h2>
+    <div class="vs-grid">
+  <article class="vs-card"><div class="vs-card__img"></div><h3 class="vs-card__title">Product A</h3><p class="vs-card__price">₹799</p></article>
+  <article class="vs-card"><div class="vs-card__img"></div><h3 class="vs-card__title">Product B</h3><p class="vs-card__price">₹999</p></article>
+  <article class="vs-card"><div class="vs-card__img"></div><h3 class="vs-card__title">Product C</h3><p class="vs-card__price">₹1,199</p></article>
+</div>
+  </div>
+</section>
+<section class="vs-section" id="vs-express_pay">
+  <div class="vs-wrap">
+    <p class="vs-section__label">express_pay</p>
+    <h2 class="vs-section__title">Express Pay Wallets</h2>
+    <div class="vs-pay-row"><span>Visa</span><span>Mastercard</span><span>UPI</span><span>Shop Pay</span><span>GPay</span></div>
+  </div>
+</section>
+  <footer class="vs-footer">
+    <div class="vs-wrap">Demo template for View Store — not a live Shopify storefront.</div>
+  </footer>
+  <script src="../_shared/scroll.js"></script>
+  
+<script>
+(function(){
+  document.querySelectorAll("[data-vs-countdown]").forEach(function(root){
+    var total = (parseInt(root.getAttribute("data-hours")||"8",10)||8)*3600;
+    function tick(){
+      if(total<0) total=0;
+      var h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60;
+      var eh=root.querySelector("[data-h]"), em=root.querySelector("[data-m]"), es=root.querySelector("[data-s]");
+      if(eh) eh.textContent=String(h).padStart(2,"0");
+      if(em) em.textContent=String(m).padStart(2,"0");
+      if(es) es.textContent=String(s).padStart(2,"0");
+      total -= 1;
+    }
+    tick(); setInterval(tick,1000);
+  });
+})();
+</script>
+
+</body>
+</html>

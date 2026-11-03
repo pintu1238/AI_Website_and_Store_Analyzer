@@ -3,10 +3,12 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 
 from config.settings import get_settings
+from modules.admin import models as admin_models  # noqa: F401
 from modules.audits import models as audit_models  # noqa: F401
 from modules.websites import models as website_models  # noqa: F401
 from middlewares.cors import add_cors_middleware
 from middlewares.login_rate_limit import LoginRateLimitMiddleware
+from modules.admin.router import router as admin_router
 from modules.audits.router import router as audits_router
 from modules.auth.router import router as auth_router
 from modules.health.router import router as health_router
@@ -42,6 +44,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(websites_router)
     app.include_router(audits_router)
+    app.include_router(admin_router)
 
     @app.get("/")
     def root() -> dict:

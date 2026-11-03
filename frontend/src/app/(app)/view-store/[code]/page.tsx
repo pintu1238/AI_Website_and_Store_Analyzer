@@ -1,14 +1,13 @@
 import { ViewStoreClient } from "./ViewStoreClient";
 
-export const instant = false;
-
 type PageProps = {
   params: Promise<{ code: string }>;
-  searchParams: Promise<{ store?: string }>;
+  searchParams: Promise<{ template?: string; store?: string }>;
 };
 
 export default async function ViewStorePage({ params, searchParams }: PageProps) {
   const { code } = await params;
-  const { store } = await searchParams;
-  return <ViewStoreClient code={code} initialStore={store} />;
+  const sp = await searchParams;
+  const initialTemplate = sp.template ?? sp.store;
+  return <ViewStoreClient code={code} initialTemplate={initialTemplate} />;
 }

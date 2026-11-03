@@ -21,3 +21,12 @@ cd C:\Users\pintu\Desktop\AI-website-analyzer\frontend
 npm run dev
 → http://localhost:3000
 
+5) Admin dashboard (ops console)
+
+URL: http://localhost:3000/admin
+Email: admin@signalcart.app
+Password: Admin@Analyzer2026!
+
+Login pehle /login se karo, phir /admin open hoga.
+Normal users ko /admin pe redirect dashboard pe milta hai.
+

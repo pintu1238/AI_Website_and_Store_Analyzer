@@ -1,17 +1,21 @@
-export type ViewStoreId = "corepulse" | "auraflow";
+export type ViewTemplateId =
+  | "pulse"
+  | "soundwave"
+  | "velora"
+  | "ironfit"
+  | "aura"
+  | "checkout";
 
-/** Live Shopify deep-link shown in View Store (max 2 per checklist point). */
+/** Local HTML demo template link (max 2 per checklist point: Pulse + Auraflow). */
 export type ViewStoreLink = {
   id: string;
-  storeId: ViewStoreId;
-  /** Store brand label */
-  storeName: string;
-  /** Where the feature appears on that page */
+  templateId: ViewTemplateId;
+  templateName: string;
   where: string;
-  /** Storefront path e.g. /products/foo or /pages/faq */
+  /** Public path e.g. /view-templates/pulse/index.html */
   path: string;
-  /** Section hash including # — iframe scrolls here on load */
-  hash?: string;
+  /** Always `#vs-{code}` */
+  hash: `#vs-${string}`;
 };
 
 export type ViewStoreEntry = {
@@ -19,3 +23,6 @@ export type ViewStoreEntry = {
   label: string;
   links: ViewStoreLink[];
 };
+
+/** @deprecated Use ViewTemplateId — kept only if any leftover imports exist */
+export type ViewStoreId = ViewTemplateId;

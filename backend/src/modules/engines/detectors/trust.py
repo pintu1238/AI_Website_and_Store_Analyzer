@@ -16,7 +16,9 @@ from modules.engines.detectors.common import (
 
 _REVIEW_VIDEO = re.compile(
     r"review\s+video|video\s+review|customer\s+video|ugc[-_ ]?video|"
-    r"youtube\.com/embed|player\.vimeo|loox|fera|video-reviews",
+    r"youtube\.com/embed|player\.vimeo|loox|fera|video-reviews|"
+    r"in\s+action|see\s+(?:our|it)\s+in\s+action|watch\s+(?:&|and)\s+shop|"
+    r"customer\s+review\s+videos?|ugc[-_ ]?reels?|shoppable\s+video",
     re.I,
 )
 _PAYMENT = re.compile(

@@ -15,7 +15,7 @@ type ViewStoreButtonProps = {
   stopPropagation?: boolean;
 };
 
-/** Opens the in-app View Store route (embedded stores — no new browser tab). */
+/** Opens in-app View Store with local HTML demo templates (scrolls to section). */
 export function ViewStoreButton({
   code,
   className,
@@ -37,7 +37,7 @@ export function ViewStoreButton({
           e.stopPropagation();
           e.preventDefault();
         }
-        router.push(viewStoreHref(entry.code, entry.links[0]?.storeId));
+        router.push(viewStoreHref(entry.code, entry.links[0]?.templateId));
       }}
       className={cn(
         "inline-flex min-h-8 cursor-pointer items-center rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] transition hover:border-[#111111] hover:bg-[#111111] hover:text-[var(--lime)]",

@@ -38,3 +38,12 @@ def get_current_user(
             detail="User not found or inactive",
         )
     return user
+
+
+def require_admin(user: User = Depends(get_current_user)) -> User:
+    if getattr(user, "role", "user") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin access required",
+        )
+    return user

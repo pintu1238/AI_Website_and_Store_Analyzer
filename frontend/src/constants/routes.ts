@@ -18,6 +18,11 @@ export const ROUTES = {
   terms: "/terms",
   cookies: "/cookies",
   logoConcepts: "/logo-concepts",
+  admin: "/admin",
+  adminUsers: "/admin/users",
+  adminAudits: "/admin/audits",
+  adminSystem: "/admin/system",
+  adminLogs: "/admin/logs",
 } as const;
 
 export const PROTECTED_ROUTE_PREFIXES = [
@@ -29,6 +34,7 @@ export const PROTECTED_ROUTE_PREFIXES = [
   "/settings",
   "/audits",
   "/view-store",
+  "/admin",
 ] as const;
 
 export const HOME_LINKS = [

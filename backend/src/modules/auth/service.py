@@ -30,6 +30,7 @@ def register_user(db: Session, payload: RegisterRequest) -> User:
         email=payload.email.lower(),
         full_name=payload.full_name.strip(),
         password_hash=hash_password(payload.password),
+        role="user",
         is_active=True,
         is_verified=False,
     )

@@ -70,9 +70,13 @@ class Settings(BaseSettings):
     # How many successful product pages to fetch (candidates may be higher).
     crawl_max_product_pages: int = 1
     # Soft crawl: short gap between requests (long delays freeze UI at ~28%).
-    crawl_request_delay_seconds: float = 0.35
+    crawl_request_delay_seconds: float = 0.25
     # Hard wall-clock budget for the HTTP crawl loop (excludes engines).
-    crawl_max_seconds: float = 24.0
+    # Shopify storefronts often need 15–25s for homepage alone — keep headroom
+    # for ≥1 PDP + cart after home (see coverage extension in crawl service).
+    crawl_max_seconds: float = 75.0
+    # Extra seconds reserved for PDP + cart after homepage succeeds.
+    crawl_coverage_seconds: float = 45.0
 
     # Day 16 Playwright screenshots — slow on cold start; off by default for faster scans.
     crawl_screenshots_enabled: bool = False

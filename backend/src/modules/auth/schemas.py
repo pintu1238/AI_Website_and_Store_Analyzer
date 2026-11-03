@@ -39,6 +39,7 @@ class UserResponse(BaseModel):
     id: UUID
     email: EmailStr
     full_name: str
+    role: str = "user"
     is_active: bool
     is_verified: bool
     created_at: datetime

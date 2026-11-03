@@ -1,13 +1,16 @@
-import type { ViewStoreId } from "./types";
+/**
+ * Legacy live Shopify targets for /store-embed (removed Day 9).
+ * Kept so the proxy route still typechecks until cutover.
+ */
+export type LegacyShopifyStoreId = "corepulse" | "auraflow";
 
 export type LiveStoreMeta = {
-  id: ViewStoreId;
+  id: LegacyShopifyStoreId;
   name: string;
-  /** Public myshopify origin (proxy target only — never open in a new tab from UI) */
   origin: string;
 };
 
-export const LIVE_STORES: Record<ViewStoreId, LiveStoreMeta> = {
+export const LIVE_STORES: Record<LegacyShopifyStoreId, LiveStoreMeta> = {
   corepulse: {
     id: "corepulse",
     name: "COREPULSE",
@@ -22,13 +25,12 @@ export const LIVE_STORES: Record<ViewStoreId, LiveStoreMeta> = {
 
 export const LIVE_STORE_LIST = Object.values(LIVE_STORES);
 
-export function isViewStoreId(raw: string): raw is ViewStoreId {
+export function isViewStoreId(raw: string): raw is LegacyShopifyStoreId {
   return raw === "corepulse" || raw === "auraflow";
 }
 
-/** Same-origin embed URL so the store renders inside our app (Shopify blocks direct iframes). */
 export function storeEmbedPath(
-  storeId: ViewStoreId,
+  storeId: LegacyShopifyStoreId,
   path = "/",
   hash?: string,
 ): string {

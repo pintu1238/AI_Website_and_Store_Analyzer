@@ -1,0 +1,143 @@
+/* View Store shared shell — tokens + page chrome */
+:root {
+  --vs-bg: #f6f4ef;
+  --vs-surface: #ffffff;
+  --vs-ink: #141414;
+  --vs-muted: #5c5c5c;
+  --vs-line: #e4e0d8;
+  --vs-accent: #1a5c3a;
+  --vs-accent-soft: #d8efe3;
+  --vs-warn: #b45309;
+  --vs-warn-soft: #ffedd5;
+  --vs-lime: #c8f04d;
+  --vs-font: "Segoe UI", system-ui, sans-serif;
+  --vs-display: Georgia, "Times New Roman", serif;
+  --vs-radius: 12px;
+  --vs-max: 1100px;
+  --vs-pad: clamp(1rem, 3vw, 1.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.vs-body {
+  margin: 0;
+  font-family: var(--vs-font);
+  color: var(--vs-ink);
+  background: var(--vs-bg);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.vs-wrap {
+  width: min(100% - 2 * var(--vs-pad), var(--vs-max));
+  margin-inline: auto;
+}
+
+.vs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--vs-line);
+  background: var(--vs-surface);
+}
+
+.vs-brand {
+  font-family: var(--vs-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.vs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--vs-muted);
+}
+
+.vs-footer {
+  margin-top: 3rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--vs-line);
+  background: var(--vs-surface);
+  color: var(--vs-muted);
+  font-size: 0.8125rem;
+}
+
+.vs-section {
+  scroll-margin-top: 1.25rem;
+  padding: 1.5rem 0;
+  border-radius: var(--vs-radius);
+  transition:
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.vs-section.is-target {
+  background: color-mix(in srgb, var(--vs-lime) 28%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vs-accent) 55%, transparent);
+}
+
+.vs-section__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vs-muted);
+}
+
+.vs-section__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--vs-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.vs-stub-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--vs-muted);
+}
+
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--vs-ink);
+  color: var(--vs-lime);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vs-btn--ghost {
+  background: transparent;
+  color: var(--vs-ink);
+  border: 1px solid var(--vs-line);
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bag · Pulse Nutrition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../_shared/base.css" />
+  <link rel="stylesheet" href="../_shared/sections.css" />
+  <link rel="stylesheet" href="./pulse.css" />
+</head>
+<body class="vs-body" data-vs-template="pulse" data-vs-page="cart">
+  <div class="vs-announce">
+    <span>Private sale • up to 56% off</span>
+    <div class="vs-announce__timer" data-vs-countdown data-hours="14" aria-label="Sale countdown">
+      <span class="vs-announce__unit" data-h>14</span>
+      <span class="vs-announce__unit" data-m>00</span>
+      <span class="vs-announce__unit" data-s>00</span>
+    </div>
+    <span>Members only →</span>
+  </div>
+
+  <header class="vs-header">
+    <div class="vs-wrap vs-header__bar">
+      <a class="vs-brand" href="./index.html">Pulse</a>
+      <nav class="vs-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./shop.html">Shop All</a>
+        <a href="./best-sellers.html">Best Sellers</a>
+        <a href="./offers.html">Offers</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+      <a class="vs-nav__cart" href="./cart.html" aria-current="page">Bag</a>
+    </div>
+  </header>
+
+  <section class="vs-section vs-bag-page" id="vs-cart_layout" aria-label="Your bag">
+    <div class="vs-wrap vs-bag-page__inner">
+      <aside class="vs-bag" aria-label="Shopping bag">
+        <header class="vs-bag__head">
+          <h1 class="vs-bag__title">Your bag <span class="vs-bag__count">10</span></h1>
+          <a class="vs-bag__close" href="./shop.html" aria-label="Close bag">×</a>
+        </header>
+
+        <div class="vs-bag__shipping">
+          <p>You unlocked free shipping</p>
+          <div class="vs-bag__bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+            <span style="width:100%"></span>
+          </div>
+        </div>
+
+        <div class="vs-bag__body">
+          <article class="vs-bag__item">
+            <img class="vs-bag__thumb" src="./media/product-main.jpg" alt="" width="88" height="88" />
+            <div class="vs-bag__info">
+              <div class="vs-bag__row">
+                <h2 class="vs-bag__name">Pulse Super Micronized Creatine Monohydrate 249g</h2>
+                <button type="button" class="vs-bag__remove" aria-label="Remove item">🗑</button>
+              </div>
+              <div class="vs-bag__row vs-bag__row--meta">
+                <div class="vs-bag__qty" role="group" aria-label="Quantity">
+                  <button type="button" aria-label="Decrease">−</button>
+                  <span>10</span>
+                  <button type="button" aria-label="Increase">+</button>
+                </div>
+                <strong class="vs-bag__price">Rs. 6,490.00</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="vs-bag__foot">
+          <div class="vs-bag__subtotal">
+            <span>Subtotal</span>
+            <strong>Rs. 6,490.00</strong>
+          </div>
+          <button type="button" class="vs-bag__checkout">Checkout</button>
+
+          <div class="vs-section" id="vs-express_pay" style="padding:0.85rem 0 0">
+            <p class="vs-bag__express-label">Express pay</p>
+            <div class="vs-express" role="group" aria-label="Express payment options">
+              <button type="button" class="vs-express__btn vs-express__btn--shop">Shop Pay</button>
+              <button type="button" class="vs-express__btn vs-express__btn--gpay">GPay</button>
+              <button type="button" class="vs-express__btn vs-express__btn--apple">Apple Pay</button>
+            </div>
+          </div>
+          <p class="vs-bag__continue"><a href="./shop.html">Continue shopping</a></p>
+        </footer>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="vs-footer">
+    <div class="vs-wrap">
+      <div class="vs-footer__top">
+        <nav class="vs-footer__col" aria-label="Quick links">
+          <h3 class="vs-footer__heading">Quick links</h3>
+          <ul class="vs-footer__list">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop All</a></li>
+            <li><a href="./best-sellers.html">Best Sellers</a></li>
+            <li><a href="./offers.html">Offers</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./cart.html">Bag</a></li>
+          </ul>
+        </nav>
+        <div class="vs-footer__col vs-footer__col--subscribe">
+          <h3 class="vs-footer__heading">Subscribe to our emails</h3>
+          <form class="vs-footer__form" onsubmit="return false">
+            <label class="vs-footer__field">
+              <span class="vs-visually-hidden">Email</span>
+              <input type="email" name="email" placeholder="Email" autocomplete="email" />
+            </label>
+            <button type="submit" class="vs-footer__signup">Sign up</button>
+          </form>
+        </div>
+      </div>
+      <div class="vs-footer__pay" aria-label="Accepted payment methods">
+        <img src="./payments/amazon.svg" alt="Amazon" width="38" height="24" loading="lazy" />
+        <img src="./payments/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" />
+        <img src="./payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+        <img src="./payments/diners-club.svg" alt="Diners Club" width="38" height="24" loading="lazy" />
+        <img src="./payments/discover.svg" alt="Discover" width="38" height="24" loading="lazy" />
+        <img src="./payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+        <img src="./payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+        <img src="./payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+        <img src="./payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+        <img src="./payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+      </div>
+      <p class="vs-footer__copy">© 2026 Pulse Nutrition · Demo template for View Store</p>
+    </div>
+  </footer>
+
+  <script src="../_shared/scroll.js"></script>
+  <script src="./site.js"></script>
+</body>
+</html>

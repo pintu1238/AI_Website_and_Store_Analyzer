@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aura Home · View Store demo</title>
+  <link rel="stylesheet" href="../_shared/base.css" />
+  <link rel="stylesheet" href="../_shared/sections.css" />
+</head>
+<body class="vs-body" data-vs-template="aura">
+  <header class="vs-header">
+    <div class="vs-wrap" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:1rem">
+      <div class="vs-brand">Aura Home</div>
+      <nav class="vs-nav" aria-label="Demo">
+        <span>Lifestyle homepage demo</span>
+        <span>Day 1 stub</span>
+      </nav>
+    </div>
+  </header>
+<div class="vs-announce vs-section" id="vs-announcement_countdown">
+  <span>Flash sale ends in</span>
+  <div class="vs-announce__timer" data-vs-countdown data-hours="11">
+    <span class="vs-announce__unit" data-h>11</span>:
+    <span class="vs-announce__unit" data-m>00</span>:
+    <span class="vs-announce__unit" data-s>00</span>
+  </div>
+  <span>Shop now</span>
+</div>
+<section class="vs-section" id="vs-limited_time_offer">
+  <div class="vs-wrap">
+    <p class="vs-section__label">limited_time_offer</p>
+    <h2 class="vs-section__title">Limited-Time Offer Section</h2>
+    <div class="vs-grid">
+  <article class="vs-card"><div class="vs-card__img"></div><h3 class="vs-card__title">Product A</h3><p class="vs-card__price">₹799</p></article>
+  <article class="vs-card"><div class="vs-card__img"></div><h3 class="vs-card__title">Product B</h3><p class="vs-card__price">₹999</p></article>
+  <article class="vs-card"><div class="vs-card__img"></div><h3 class="vs-card__title">Product C</h3><p class="vs-card__price">₹1,199</p></article>
+</div>
+  </div>
+</section>
+<section class="vs-section" id="vs-review_videos">
+  <div class="vs-wrap">
+    <p class="vs-section__label">review_videos</p>
+    <h2 class="vs-section__title">Customer Review Videos</h2>
+    <div class="vs-videos"><div class="vs-video">Reel 1</div><div class="vs-video">Reel 2</div><div class="vs-video">Reel 3</div></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-photo_reviews">
+  <div class="vs-wrap">
+    <p class="vs-section__label">photo_reviews</p>
+    <h2 class="vs-section__title">Photo Reviews</h2>
+    <div class="vs-photos"><div></div><div></div><div></div><div></div></div>
+  </div>
+</section>
+<section class="vs-section vs-marquee" id="vs-brand_marquee">
+  <div class="vs-marquee__track" aria-hidden="true">
+    <span>Sony</span><span>boAt</span><span>JBL</span><span>Apple</span><span>Noise</span><span>Samsung</span>
+    <span>Sony</span><span>boAt</span><span>JBL</span><span>Apple</span><span>Noise</span><span>Samsung</span>
+  </div>
+</section>
+<section class="vs-section" id="vs-trust_benefits">
+  <div class="vs-wrap">
+    <p class="vs-section__label">trust_benefits</p>
+    <h2 class="vs-section__title">Trust Benefits Section</h2>
+    <div class="vs-trust"><div class="vs-trust__item">Free shipping</div><div class="vs-trust__item">Secure pay</div><div class="vs-trust__item">Easy returns</div><div class="vs-trust__item">Support 7d</div></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-product_faq">
+  <div class="vs-wrap">
+    <p class="vs-section__label">product_faq</p>
+    <h2 class="vs-section__title">Product Page FAQ</h2>
+    <div class="vs-faq">
+  <details open><summary>How long is delivery?</summary><p>Usually 3–7 business days pan-India.</p></details>
+  <details><summary>Can I return it?</summary><p>Yes — 7-day easy returns on unused items.</p></details>
+</div>
+  </div>
+</section>
+<section class="vs-section" id="vs-color_size">
+  <div class="vs-wrap">
+    <p class="vs-section__label">color_size</p>
+    <h2 class="vs-section__title">Color and Size Selectors</h2>
+    <div class="vs-swatches" aria-label="Colors"><button type="button" class="vs-swatch" style="background:#111"></button><button type="button" class="vs-swatch" style="background:#c45c26"></button><button type="button" class="vs-swatch" style="background:#2f5d50"></button></div>
+<div class="vs-sizes" style="margin-top:.5rem"><button type="button" class="vs-size">S</button><button type="button" class="vs-size">M</button><button type="button" class="vs-size">L</button></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-comparison">
+  <div class="vs-wrap">
+    <p class="vs-section__label">comparison</p>
+    <h2 class="vs-section__title">Comparison Section</h2>
+    <div class="vs-compare"><div class="vs-card"><p class="vs-card__title">Ours</p><p class="vs-stub-note">Lab tested · clear label</p></div><div class="vs-card"><p class="vs-card__title">Typical</p><p class="vs-stub-note">Unknown fillers</p></div></div>
+  </div>
+</section>
+<section class="vs-section" id="vs-how_to_use">
+  <div class="vs-wrap">
+    <p class="vs-section__label">how_to_use</p>
+    <h2 class="vs-section__title">How-to-Use Steps</h2>
+    <ol class="vs-steps"><li>Open the pack</li><li>Follow the serving guide</li><li>Use daily for best results</li></ol>
+  </div>
+</section>
+<section class="vs-section" id="vs-footer_faq">
+  <div class="vs-wrap">
+    <p class="vs-section__label">footer_faq</p>
+    <h2 class="vs-section__title">FAQ Above Footer</h2>
+    <div class="vs-faq">
+  <details open><summary>How long is delivery?</summary><p>Usually 3–7 business days pan-India.</p></details>
+  <details><summary>Can I return it?</summary><p>Yes — 7-day easy returns on unused items.</p></details>
+</div>
+  </div>
+</section>
+<section class="vs-section" id="vs-wishlist">
+  <div class="vs-wrap">
+    <p class="vs-section__label">wishlist</p>
+    <h2 class="vs-section__title">Wishlist</h2>
+    <button type="button" class="vs-btn vs-btn--ghost" aria-label="Add to wishlist">♡ Wishlist</button>
+  </div>
+</section>
+<section class="vs-section" id="vs-express_pay">
+  <div class="vs-wrap">
+    <p class="vs-section__label">express_pay</p>
+    <h2 class="vs-section__title">Express Pay Wallets</h2>
+    <div class="vs-pay-row"><span>Visa</span><span>Mastercard</span><span>UPI</span><span>Shop Pay</span><span>GPay</span></div>
+  </div>
+</section>
+  <footer class="vs-footer">
+    <div class="vs-wrap">Demo template for View Store — not a live Shopify storefront.</div>
+  </footer>
+  <script src="../_shared/scroll.js"></script>
+  
+<script>
+(function(){
+  document.querySelectorAll("[data-vs-countdown]").forEach(function(root){
+    var total = (parseInt(root.getAttribute("data-hours")||"8",10)||8)*3600;
+    function tick(){
+      if(total<0) total=0;
+      var h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60;
+      var eh=root.querySelector("[data-h]"), em=root.querySelector("[data-m]"), es=root.querySelector("[data-s]");
+      if(eh) eh.textContent=String(h).padStart(2,"0");
+      if(em) em.textContent=String(m).padStart(2,"0");
+      if(es) es.textContent=String(s).padStart(2,"0");
+      total -= 1;
+    }
+    tick(); setInterval(tick,1000);
+  });
+})();
+</script>
+
+</body>
+</html>
