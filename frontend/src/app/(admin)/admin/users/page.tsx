@@ -7,8 +7,6 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { fetchAdminUsers, type AdminUserListItem } from "@/api/admin";
 import { ROUTES } from "@/constants/routes";
 
-export const instant = false;
-
 export default function AdminUsersPage() {
   const [q, setQ] = useState("");
   const [items, setItems] = useState<AdminUserListItem[]>([]);

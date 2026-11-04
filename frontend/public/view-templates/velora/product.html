@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tailored Blazer · Velora</title>
+  <title>Zip Hoodie · Velora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../_shared/base.css" />
   <link rel="stylesheet" href="../_shared/sections.css" />
   <link rel="stylesheet" href="./velora.css" />
+  <link rel="stylesheet" href="./velora-pdp.css" />
 </head>
 <body class="vs-body" data-vs-template="velora" data-vs-page="product">
   <div class="vs-announce vs-section vl-announce" id="vs-announcement_countdown">
@@ -15,7 +18,7 @@
         <p class="vl-announce__title">⚡ WESTERN WEAR SALE — LIMITED STOCK</p>
         <span class="vl-announce__label">SALE ENDS IN</span>
         <div class="vs-announce__timer" data-vs-countdown data-hours="528" aria-label="Sale countdown">
-          <span class="vs-announce__unit" data-d data-suffix=" D">22 D</span>
+          <span class="vs-announce__unit" data-d data-suffix=" D">21 D</span>
           <span class="vs-announce__unit" data-h data-suffix=" H">00 H</span>
           <span class="vs-announce__unit" data-m data-suffix=" M">00 M</span>
           <span class="vs-announce__unit" data-s data-suffix=" S">00 S</span>
@@ -36,7 +39,7 @@
         <a href="./shop.html">Shop All</a>
         <a href="./best-sellers.html">Best Seller</a>
         <a href="./new-arrivals.html">New</a>
-        <a href="./contact.html">About Us</a>
+        <a href="./about.html">About Us</a>
         <a href="./contact.html">Contact Us</a>
       </nav>
       <a class="vl-bag" href="./cart.html">Bag</a>
@@ -45,193 +48,891 @@
 
   <section class="vs-section vs-pdp" id="vs-pdp_basics">
     <div class="vs-wrap vs-pdp__grid">
+
+      <!-- LEFT: sticky gallery — thumbs span full left width -->
       <aside class="vs-pdp__media" data-vs-gallery>
         <div class="vs-gallery__stage vs-gallery__stage--photos" data-vs-gallery-stage data-view="0">
-          <img class="vs-gallery__photo" data-vs-gallery-photo src="./media/blazer-1.jpg" alt="Tailored Blazer" width="720" height="900" />
-          <span class="vs-buybox__caption" data-vs-gallery-caption>Tailored blazer — as photographed</span>
+          <img class="vs-gallery__photo" data-vs-gallery-photo src="./media/hoodie-1.jpg" alt="Zip Hoodie" width="720" height="720" />
+          <button type="button" class="vl-pdp-zoom" aria-label="Enlarge image">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M16.2 16.2 20 20"/><path d="M11 8.5v5M8.5 11h5"/></svg>
+          </button>
         </div>
-        <div class="vs-gallery__thumbs" aria-label="Product images">
-          <button type="button" class="vs-gallery__nav" data-vs-gallery-prev aria-label="Previous">‹</button>
-          <div class="vs-gallery__track">
-            <button type="button" class="vs-gallery__thumb is-active" data-vs-gallery-thumb data-index="0" data-src="./media/blazer-1.jpg" data-caption="Tailored blazer — as photographed" aria-label="Image 1"><img src="./media/blazer-1.jpg" alt="" width="72" height="72" loading="lazy" /></button>
-            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="1" data-src="./media/blazer-2.jpg" data-caption="Shoulder detail" aria-label="Image 2"><img src="./media/blazer-2.jpg" alt="" width="72" height="72" loading="lazy" /></button>
-            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="2" data-src="./media/blazer-3.jpg" data-caption="Clean lapel line" aria-label="Image 3"><img src="./media/blazer-3.jpg" alt="" width="72" height="72" loading="lazy" /></button>
-            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="3" data-src="./media/blazer-4.jpg" data-caption="Evening layer" aria-label="Image 4"><img src="./media/blazer-4.jpg" alt="" width="72" height="72" loading="lazy" /></button>
-            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="4" data-src="./media/look-1.jpg" data-caption="Desk to dinner styling" aria-label="Image 5"><img src="./media/look-1.jpg" alt="" width="72" height="72" loading="lazy" /></button>
+
+        <div class="vs-gallery__thumbs" aria-label="Product images" data-vs-gallery-thumbs>
+          <button type="button" class="vs-gallery__nav vs-gallery__nav--prev" data-vs-gallery-prev aria-label="Previous image">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="vs-gallery__track" data-vs-gallery-track>
+            <button type="button" class="vs-gallery__thumb is-active" data-vs-gallery-thumb data-index="0" data-src="./media/hoodie-1.jpg" data-caption="Zip Hoodie — view 1" aria-label="Image 1">
+              <img src="./media/hoodie-1.jpg" alt="" width="72" height="72" draggable="false" />
+            </button>
+            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="1" data-src="./media/hoodie-2.jpg" data-caption="Zip Hoodie — view 2" aria-label="Image 2">
+              <img src="./media/hoodie-2.jpg" alt="" width="72" height="72" draggable="false" />
+            </button>
+            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="2" data-src="./media/hoodie-3.jpg" data-caption="Zip Hoodie — view 3" aria-label="Image 3">
+              <img src="./media/hoodie-3.jpg" alt="" width="72" height="72" draggable="false" />
+            </button>
+            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="3" data-src="./media/hoodie-4.jpg" data-caption="Zip Hoodie — view 4" aria-label="Image 4">
+              <img src="./media/hoodie-4.jpg" alt="" width="72" height="72" draggable="false" />
+            </button>
+            <button type="button" class="vs-gallery__thumb" data-vs-gallery-thumb data-index="4" data-src="./media/hoodie-5.jpg" data-caption="Zip Hoodie — view 5" aria-label="Image 5">
+              <img src="./media/hoodie-5.jpg" alt="" width="72" height="72" draggable="false" />
+            </button>
           </div>
-          <button type="button" class="vs-gallery__nav" data-vs-gallery-next aria-label="Next">›</button>
+          <button type="button" class="vs-gallery__nav vs-gallery__nav--next" data-vs-gallery-next aria-label="Next image">
+            <span aria-hidden="true">›</span>
+          </button>
         </div>
       </aside>
 
+      <!-- RIGHT: scrolls while left stays sticky until bottoms meet -->
       <div class="vs-pdp__info">
-        <p class="vs-rating" id="vs-rating_above_title">★★★★☆ 4.2 · 22 reviews</p>
-        <p class="vl-kicker">Blazers</p>
-        <h1 class="vs-pdp-name">Tailored Blazer</h1>
-        <div class="vs-price-row">
-          <strong data-vs-price-display>₹3,299</strong>
-          <s data-vs-compare-display>₹5,299</s>
-          <span class="vs-badge">SAVE 38%</span>
-        </div>
-        <p class="vs-stub-note">Structured blazer — western wear cut for everyday wear, listed as photographed.</p>
+        <p class="vl-pdp-eyebrow">Hoodies</p>
 
-        <div class="vl-why" id="vs-benefit_bullets">
-          <div class="vl-why__card">Quality piece — listed as photographed</div>
-          <div class="vl-why__card">Size &amp; fit — pick on this page</div>
-          <div class="vl-why__card">Easy returns — tags attached</div>
-          <div class="vl-why__card">Secure Shopify checkout</div>
-        </div>
-
-        <div class="vs-section" id="vs-color_size" style="padding:.75rem 0">
-          <p class="vs-section__label">Size</p>
-          <div class="vs-sizes" data-vs-sizes>
-            <button type="button" class="vs-size" data-vs-size aria-pressed="false">XS</button>
-            <button type="button" class="vs-size" data-vs-size aria-pressed="false">S</button>
-            <button type="button" class="vs-size is-selected" data-vs-size aria-pressed="true">M</button>
-            <button type="button" class="vs-size" data-vs-size aria-pressed="false">L</button>
-            <button type="button" class="vs-size" data-vs-size aria-pressed="false">XL</button>
-            <button type="button" class="vs-size" data-vs-size aria-pressed="false">XXL</button>
+        <div class="vl-pdp-offer">
+          <div class="vl-pdp-offer__meta">
+            <a class="vl-pdp-rating" id="vs-rating_above_title" href="#vs-reviews_list">
+              <span class="vl-pdp-stars" aria-label="4.1 out of 5 stars">★★★★☆</span>
+              <span class="vl-pdp-rating__score">4.1</span>
+              <span class="vl-pdp-rating__count">22 reviews</span>
+            </a>
+            <span class="vl-pdp-offer__dot" aria-hidden="true">·</span>
+            <span class="vl-pdp-sold">1211+ sold</span>
+          </div>
+          <h1 class="vs-pdp-name">Zip Hoodie</h1>
+          <div class="vl-pdp-price-row">
+            <strong class="vl-pdp-price" data-vs-price-display>₹6,297</strong>
+            <s data-vs-compare-display>₹10,197</s>
+            <span class="vl-pdp-save" data-vs-save-display>Save 38%</span>
+            <span class="vl-pdp-stock" id="vs-low_stock"><span class="vl-pdp-stock__dot" aria-hidden="true"></span> Only 7 left</span>
           </div>
         </div>
 
-        <p class="vs-low-stock" id="vs-low_stock">Structured blazer. Shoulder should sit clean. Size up only if you wear heavy layers underneath.</p>
+        <p class="vl-pdp-love__label" id="vs-benefit_bullets">Why you'll love Zip Hoodie</p>
+        <ul class="vl-pdp-love">
+          <li>
+            <span class="vl-pdp-love__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            </span>
+            <div>
+              <strong>Quality piece</strong>
+              <p>Western wear cut for everyday wear — listed as photographed.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vl-pdp-love__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3Z"/></svg>
+            </span>
+            <div>
+              <strong>Size &amp; fit</strong>
+              <p>Use the size options on this page to pick the fit before you order.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vl-pdp-love__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h10"/><path d="M10 8l4 4-4 4"/><path d="M20 6v12"/></svg>
+            </span>
+            <div>
+              <strong>Easy returns</strong>
+              <p>Unworn pieces with tags can be exchanged, subject to stock.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vl-pdp-love__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18"/><path d="M7 7V5"/><path d="M17 7V5"/></svg>
+            </span>
+            <div>
+              <strong>Doorstep delivery</strong>
+              <p>Shipping options and rates appear at checkout for your address.</p>
+            </div>
+          </li>
+          <li>
+            <span class="vl-pdp-love__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <div>
+              <strong>Secure checkout</strong>
+              <p>Add your size to the bag and pay on Shopify when you are ready.</p>
+            </div>
+          </li>
+        </ul>
 
-        <div class="vs-section" id="vs-qty_discount">
-          <p class="vs-bundle__title">Choose a set</p>
-          <div class="vs-bundle" data-vs-bundle>
-            <label class="vs-bundle__option is-selected">
-              <input type="radio" name="qty" value="1" data-price="3299" data-compare="5299" data-label="₹3,299" checked />
-              <span class="vs-bundle__copy"><strong>Buy 1</strong><span>One item · Try this item</span></span>
-              <span class="vs-bundle__price"><em>₹3,299</em><s>₹5,299</s></span>
-            </label>
-            <label class="vs-bundle__option">
-              <input type="radio" name="qty" value="2" data-price="6598" data-compare="10598" data-label="₹6,598" />
-              <span class="vs-bundle__copy"><strong>Buy 2</strong><span>Two items · Everyday + evening</span></span>
-              <span class="vs-bundle__price"><em>₹6,598</em><s>₹10,598</s></span>
-            </label>
-            <label class="vs-bundle__option">
-              <input type="radio" name="qty" value="3" data-price="9897" data-compare="15897" data-label="₹9,897" />
-              <span class="vs-bundle__copy"><strong>Buy 3</strong><span>Three items · Wash, gift, or keep</span></span>
-              <span class="vs-bundle__price"><em>₹9,897</em><s>₹15,897</s></span>
-            </label>
+        <div class="vs-section" id="vs-qty_discount" style="padding:.35rem 0 .85rem">
+          <p class="vl-pdp-packs__label" id="vs-color_size">Choose a set</p>
+          <div class="vl-pdp-packs" data-vs-bundle role="radiogroup" aria-label="Choose a set">
+
+            <div class="vl-pdp-pack" data-pack-card="1">
+              <label class="vl-pdp-pack__head">
+                <input type="radio" name="qty" value="1" data-price="2099" data-compare="3399" data-label="₹2,099" data-save="Save 38%" />
+                <span class="vl-pdp-pack__stack vl-pdp-pack__stack--1" aria-hidden="true">
+                  <span class="vl-pdp-pack__thumb"><img src="./media/hoodie-1.jpg" alt="" width="40" height="40" /></span>
+                </span>
+                <span class="vl-pdp-pack__copy">
+                  <strong>Buy 1</strong>
+                  <small>One item · Try this item</small>
+                </span>
+                <span class="vl-pdp-pack__price">₹2,099</span>
+              </label>
+              <div class="vl-pdp-pack__picks">
+                <label class="vl-pdp-pack__field">
+                  <span>Size</span>
+                  <select aria-label="Size">
+                    <option selected>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="vl-pdp-pack" data-pack-card="2">
+              <span class="vl-pdp-pack__badge">Most popular</span>
+              <label class="vl-pdp-pack__head">
+                <input type="radio" name="qty" value="2" data-price="4198" data-compare="6798" data-label="₹4,198" data-save="Save 38%" />
+                <span class="vl-pdp-pack__stack vl-pdp-pack__stack--2" aria-hidden="true">
+                  <span class="vl-pdp-pack__thumb"><img src="./media/hoodie-1.jpg" alt="" width="40" height="40" /></span>
+                  <span class="vl-pdp-pack__thumb"><img src="./media/hoodie-1.jpg" alt="" width="40" height="40" /></span>
+                </span>
+                <span class="vl-pdp-pack__copy">
+                  <strong>Buy 2</strong>
+                  <small>Two items · Everyday + evening</small>
+                </span>
+                <span class="vl-pdp-pack__price">₹4,198</span>
+              </label>
+              <div class="vl-pdp-pack__picks">
+                <label class="vl-pdp-pack__field">
+                  <span>Size · item 1</span>
+                  <select aria-label="Size item 1">
+                    <option selected>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                  </select>
+                </label>
+                <label class="vl-pdp-pack__field">
+                  <span>Size · item 2</span>
+                  <select aria-label="Size item 2">
+                    <option selected>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="vl-pdp-pack is-selected" data-pack-card="3">
+              <span class="vl-pdp-pack__badge">Best offer</span>
+              <label class="vl-pdp-pack__head">
+                <input type="radio" name="qty" value="3" data-price="6297" data-compare="10197" data-label="₹6,297" data-save="Save 38%" checked />
+                <span class="vl-pdp-pack__stack vl-pdp-pack__stack--3" aria-hidden="true">
+                  <span class="vl-pdp-pack__thumb"><img src="./media/hoodie-1.jpg" alt="" width="40" height="40" /></span>
+                  <span class="vl-pdp-pack__thumb"><img src="./media/hoodie-1.jpg" alt="" width="40" height="40" /></span>
+                  <span class="vl-pdp-pack__thumb"><img src="./media/hoodie-1.jpg" alt="" width="40" height="40" /></span>
+                </span>
+                <span class="vl-pdp-pack__copy">
+                  <strong>Buy 3</strong>
+                  <small>Three items · Wash, gift, or keep</small>
+                </span>
+                <span class="vl-pdp-pack__price">₹6,297</span>
+              </label>
+              <div class="vl-pdp-pack__picks">
+                <label class="vl-pdp-pack__field">
+                  <span>Size · item 1</span>
+                  <select aria-label="Size item 1">
+                    <option selected>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                  </select>
+                </label>
+                <label class="vl-pdp-pack__field">
+                  <span>Size · item 2</span>
+                  <select aria-label="Size item 2">
+                    <option selected>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                  </select>
+                </label>
+                <label class="vl-pdp-pack__field">
+                  <span>Size · item 3</span>
+                  <select aria-label="Size item 3">
+                    <option selected>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+          <p class="vl-pdp-size-guide"><a href="#vs-size_guide">Size guide</a></p>
+        </div>
+
+        <div class="vl-pdp-buy-row" id="vs-wishlist" data-sticky-anchor>
+          <a class="vl-pdp-atc" href="./cart.html" data-vs-atc>Add to bag</a>
+          <a class="vl-pdp-atc vl-pdp-atc--now" href="./cart.html" data-vs-buy-now>Buy now</a>
+        </div>
+
+        <p class="vl-pdp-trust">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>Secure checkout</span>
+          <span aria-hidden="true">·</span>
+          <a href="./contact.html">Easy returns</a>
+        </p>
+
+        <div class="vs-pay-row vs-pdp__pay" aria-label="Accepted payment methods">
+          <img src="../soundwave/payments/amazon.svg" alt="Amazon" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/diners-club.svg" alt="Diners Club" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/discover.svg" alt="Discover" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+        </div>
+
+        <div class="vl-pdp-looks" aria-label="Lifestyle looks" data-vl-looks data-vl-slide>
+          <div class="vl-pdp-looks__grid vl-slide-track" data-vs-looks-track data-vl-slide-card=".vl-pdp-looks__card">
+            <article class="vl-pdp-looks__card">
+              <video muted loop playsinline preload="metadata" aria-label="Look video 1">
+                <source src="./media/pdp-look-1.mp4" type="video/mp4" />
+              </video>
+            </article>
+            <article class="vl-pdp-looks__card">
+              <video muted loop playsinline preload="metadata" aria-label="Look video 2">
+                <source src="./media/pdp-look-2.mp4" type="video/mp4" />
+              </video>
+            </article>
+            <article class="vl-pdp-looks__card">
+              <video muted loop playsinline preload="metadata" aria-label="Look video 3">
+                <source src="./media/pdp-look-3.mp4" type="video/mp4" />
+              </video>
+            </article>
+            <article class="vl-pdp-looks__card">
+              <video muted loop playsinline preload="metadata" aria-label="Look video 4">
+                <source src="./media/pdp-look-4.mp4" type="video/mp4" />
+              </video>
+            </article>
+            <article class="vl-pdp-looks__card">
+              <video muted loop playsinline preload="metadata" aria-label="Look video 5">
+                <source src="./media/pdp-look-5.mp4" type="video/mp4" />
+              </video>
+            </article>
           </div>
         </div>
 
-        <div class="vs-pdp__buy-row" id="vs-wishlist">
-          <a class="vl-btn vl-btn--gold vs-pdp__atc" href="./cart.html" data-vs-atc>Add to bag — ₹3,299</a>
-          <a class="vl-btn vl-btn--outline" href="./cart.html" data-vs-buy-now>Buy now — ₹3,299</a>
-          <button type="button" class="vl-btn vl-btn--outline vs-wish-btn" data-vs-wishlist aria-pressed="false">♡ Wishlist</button>
+        <div class="vl-pdp-details" id="vs-how_to_use">
+          <h2>Details</h2>
+          <table class="vl-pdp-specs">
+            <tbody>
+              <tr><th scope="row">Type</th><td>Hoodies</td></tr>
+              <tr><th scope="row">Finish</th><td>Colour and fabric match the photos on this page. Screens can shift a shade slightly.</td></tr>
+              <tr><th scope="row">Format</th><td>One garment, folded and packed as shown.</td></tr>
+              <tr><th scope="row">How to use</th><td>Check the size chart on this page, then pick your size before checkout.</td></tr>
+              <tr><th scope="row">When</th><td>Casual day, office, or evening — follow the style notes on this listing.</td></tr>
+              <tr><th scope="row">Included</th><td>One piece. Co-ord sets include every piece named in the title.</td></tr>
+              <tr><th scope="row">How it wears</th><td>True to the size chart. Between sizes, size up for a relaxed western fit.</td></tr>
+              <tr><th scope="row">Care</th><td>Wash cold on a gentle cycle, or hand wash. Turn inside out, skip bleach, and air-dry when you can. Follow the care label.</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <p class="vs-stub-note">Secure checkout · Easy returns</p>
-      </div>
-    </div>
-  </section>
+        <div class="vs-section vl-pdp-say" id="vs-reviews_section" style="padding:1.25rem 0 0">
+          <div class="vl-pdp-say__head">
+            <h2 class="vl-pdp-say__title">What they are saying</h2>
+            <div class="vl-pdp-say__nav">
+              <button type="button" class="vl-pdp-say__btn" data-vs-reviews-prev aria-label="Previous reviews">‹</button>
+              <button type="button" class="vl-pdp-say__btn" data-vs-reviews-next aria-label="Next reviews">›</button>
+            </div>
+          </div>
+          <div class="vl-pdp-say__track vl-slide-track" data-vs-reviews-track data-vl-slide-card=".vl-pdp-say__card">
+            <article class="vl-pdp-say__card">
+              <img class="vl-pdp-say__photo" src="./media/say-hoodie-1.jpg" alt="" width="220" height="260" loading="lazy" />
+              <p class="vl-pdp-say__stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <p class="vl-pdp-say__quote">“Zip Hoodie is the layer I reach for without overthinking the outfit.”</p>
+              <p class="vl-pdp-say__meta"><strong>Anvi, 33</strong> <span>✓ Verified buyer</span></p>
+            </article>
+            <article class="vl-pdp-say__card">
+              <img class="vl-pdp-say__photo" src="./media/say-hoodie-2.jpg" alt="" width="220" height="260" loading="lazy" />
+              <p class="vl-pdp-say__stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <p class="vl-pdp-say__quote">“Zip Hoodie was a gift once. They wore it the same week.”</p>
+              <p class="vl-pdp-say__meta"><strong>Kavya, 28</strong> <span>✓ Verified buyer</span></p>
+            </article>
+            <article class="vl-pdp-say__card">
+              <img class="vl-pdp-say__photo" src="./media/say-hoodie-3.jpg" alt="" width="220" height="260" loading="lazy" />
+              <p class="vl-pdp-say__stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <p class="vl-pdp-say__quote">“Zip Hoodie feels easy for everyday. I would order it again.”</p>
+              <p class="vl-pdp-say__meta"><strong>Sana, 30</strong> <span>✓ Verified buyer</span></p>
+            </article>
+            <article class="vl-pdp-say__card">
+              <img class="vl-pdp-say__photo" src="./media/say-hoodie-4.jpg" alt="" width="220" height="260" loading="lazy" />
+              <p class="vl-pdp-say__stars" aria-label="4 out of 5 stars">★★★★☆</p>
+              <p class="vl-pdp-say__quote">“Zip Hoodie matched the photos — the colour is honest in daylight.”</p>
+              <p class="vl-pdp-say__meta"><strong>Diya, 25</strong> <span>✓ Verified buyer</span></p>
+            </article>
+            <article class="vl-pdp-say__card">
+              <img class="vl-pdp-say__photo" src="./media/say-hoodie-1.jpg" alt="" width="220" height="260" loading="lazy" />
+              <p class="vl-pdp-say__stars" aria-label="5 out of 5 stars">★★★★★</p>
+              <p class="vl-pdp-say__quote">“Zip Hoodie is soft, and the zip sits the way the page shows.”</p>
+              <p class="vl-pdp-say__meta"><strong>Tara, 36</strong> <span>✓ Verified buyer</span></p>
+            </article>
+          </div>
+        </div>
 
-  <section class="vs-section" id="vs-photo_reviews">
-    <div class="vs-wrap" data-vl-carousel data-vl-carousel-card=".vl-say-card">
-      <div class="vl-carousel__head">
-        <h2 class="vl-title">What they are saying</h2>
-        <div class="vl-carousel__nav">
-          <button type="button" data-vl-carousel-prev aria-label="Previous">‹</button>
-          <button type="button" data-vl-carousel-next aria-label="Next">›</button>
+        <div class="vl-pdp-size" id="vs-size_guide">
+          <h2>Size guide</h2>
+          <p class="vl-pdp-size__fit">Regular fit with a full zip. Choose your usual size. There is room to layer a tee underneath.</p>
+          <div class="vl-pdp-size__table-wrap" role="region" aria-label="Zip Hoodie size chart" tabindex="0">
+            <table class="vl-pdp-size__table">
+              <thead>
+                <tr><th>Size</th><th>Length</th><th>Chest</th><th>Shoulder</th><th>Sleeve</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">XS</th><td>63 cm</td><td>54 cm</td><td>47 cm</td><td>58 cm</td></tr>
+                <tr><th scope="row">S</th><td>65 cm</td><td>56 cm</td><td>49 cm</td><td>59 cm</td></tr>
+                <tr><th scope="row">M</th><td>67 cm</td><td>58 cm</td><td>51 cm</td><td>60 cm</td></tr>
+                <tr><th scope="row">L</th><td>69 cm</td><td>60 cm</td><td>53 cm</td><td>61 cm</td></tr>
+                <tr><th scope="row">XL</th><td>71 cm</td><td>62 cm</td><td>55 cm</td><td>62 cm</td></tr>
+                <tr><th scope="row">XXL</th><td>73 cm</td><td>64 cm</td><td>57 cm</td><td>63 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
-      <div class="vl-carousel__track" data-vs-reviews-track data-vl-carousel-track>
-        <article class="vl-say-card">
-          <img src="./media/say-1.jpg" alt="" width="400" height="300" loading="lazy" />
-          <div class="vl-say-card__body"><p class="vl-testimonial__stars">★★★★★</p><p>“Tailored Blazer matched the photos after it arrived.”</p><p class="vs-stub-note"><strong>Ira, 27</strong> · Verified buyer</p></div>
-        </article>
-        <article class="vl-say-card">
-          <img src="./media/say-2.jpg" alt="" width="400" height="300" loading="lazy" />
-          <div class="vl-say-card__body"><p class="vl-testimonial__stars">★★★★★</p><p>“Tailored Blazer feels sharp without being stiff. I would order again.”</p><p class="vs-stub-note"><strong>Pia, 29</strong> · Verified buyer</p></div>
-        </article>
-        <article class="vl-say-card">
-          <img src="./media/look-1.jpg" alt="" width="400" height="300" loading="lazy" />
-          <div class="vl-say-card__body"><p class="vl-testimonial__stars">★★★★☆</p><p>“Tailored Blazer looks like the listing. The shoulder sits clean.”</p><p class="vs-stub-note"><strong>Riya, 34</strong> · Verified buyer</p></div>
-        </article>
+    </div>
+  </section>
+
+  <section class="vs-section vl-wear" id="vs-comparison" aria-label="How she wears the zip hoodie" data-vl-wear>
+    <div class="vs-wrap">
+      <h2 class="vl-wear__title">How she wears the zip hoodie</h2>
+      <div class="vl-wear__stage">
+        <button type="button" class="vl-wear__arrow vl-wear__arrow--prev" data-vl-wear-prev aria-label="Previous looks">‹</button>
+        <div class="vl-wear__scroller vl-slide-track" data-vl-wear-track data-vl-slide-card=".vl-wear__card" tabindex="0" role="region" aria-label="Style looks">
+          <article class="vl-wear__card vl-wear__card--studio">
+            <div class="vl-wear__frame">
+              <img src="./media/hoodie-1.jpg" alt="Zip Hoodie" width="900" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <article class="vl-wear__card vl-wear__card--story">
+            <img src="./media/pdp-style-knits-3.jpg" alt="Open over a tank" width="720" height="960" loading="lazy" />
+            <div class="vl-wear__copy">
+              <p class="vl-wear__kicker">Weekend</p>
+              <h3>Open over a tank</h3>
+              <p>Zip down, tank showing, straight jean. Easy on purpose.</p>
+            </div>
+          </article>
+          <article class="vl-wear__card vl-wear__card--studio">
+            <div class="vl-wear__frame">
+              <img src="./media/hoodie-2.jpg" alt="Zip Hoodie" width="900" height="1200" loading="lazy" />
+            </div>
+          </article>
+          <article class="vl-wear__card vl-wear__card--brand">
+            <img src="./media/pdp-style-knits-4.jpg" alt="" width="720" height="960" loading="lazy" />
+            <div class="vl-wear__brandcopy">
+              <p class="vl-wear__kicker">The edit</p>
+              <h3>The layer you live in</h3>
+              <p>Zip Hoodie</p>
+            </div>
+          </article>
+          <article class="vl-wear__card vl-wear__card--studio">
+            <div class="vl-wear__frame">
+              <img src="./media/pdp-style-knits-5.jpg" alt="How she wears the zip hoodie" width="720" height="960" loading="lazy" />
+            </div>
+          </article>
+          <article class="vl-wear__card vl-wear__card--story">
+            <img src="./media/pdp-style-knits-6.jpg" alt="Over a mini" width="720" height="960" loading="lazy" />
+            <div class="vl-wear__copy">
+              <p class="vl-wear__kicker">Night</p>
+              <h3>Over a mini</h3>
+              <p>Hoodie open on a dress. Street, then inside.</p>
+            </div>
+          </article>
+          <article class="vl-wear__card vl-wear__card--studio">
+            <div class="vl-wear__frame">
+              <img src="./media/hoodie-3.jpg" alt="Zip Hoodie" width="900" height="1200" loading="lazy" />
+            </div>
+          </article>
+        </div>
+        <button type="button" class="vl-wear__arrow vl-wear__arrow--next" data-vl-wear-next aria-label="Next looks">›</button>
       </div>
     </div>
   </section>
 
-  <section class="vs-section" id="vs-comparison" aria-label="How she wears this blazer">
-    <div class="vs-wrap">
-      <h2 class="vl-title">How she wears this blazer</h2>
-      <div class="vl-look-grid">
-        <figure class="vl-look-card">
-          <img src="./media/look-1.jpg" alt="" width="400" height="500" loading="lazy" />
-          <figcaption style="padding:.75rem .85rem;font-size:.82rem"><strong>WORK · Tee underneath</strong><br />Black blazer, cream tee, straight trouser. The desk look.</figcaption>
-        </figure>
-        <figure class="vl-look-card">
-          <img src="./media/look-2.jpg" alt="" width="400" height="500" loading="lazy" />
-          <figcaption style="padding:.75rem .85rem;font-size:.82rem"><strong>NIGHT · Over a slip</strong><br />Same blazer, mini slip, dinner without a second outfit.</figcaption>
-        </figure>
+  <!-- photo_reviews — Judge.me style (Corepulse match) -->
+  <section class="vs-section vs-creviews" aria-label="Customer reviews" id="vs-photo_reviews">
+    <div class="vs-wrap" id="vs-reviews_list">
+      <div class="vs-jdgm">
+        <div class="vs-jdgm__top">
+          <div class="vs-jdgm__score">
+            <strong>4.1</strong>
+            <span class="vs-jdgm__stars" aria-hidden="true">★★★★★</span>
+            <span>Based on 22 reviews</span>
+          </div>
+          <div class="vs-jdgm__bars" aria-hidden="true">
+            <div class="vs-jdgm__bar"><span>5</span><i style="--w:86%"></i><em>(16)</em></div>
+            <div class="vs-jdgm__bar"><span>4</span><i style="--w:14%"></i><em>(6)</em></div>
+            <div class="vs-jdgm__bar"><span>3</span><i style="--w:0%"></i><em>(0)</em></div>
+            <div class="vs-jdgm__bar"><span>2</span><i style="--w:0%"></i><em>(0)</em></div>
+            <div class="vs-jdgm__bar"><span>1</span><i style="--w:0%"></i><em>(0)</em></div>
+          </div>
+          <div class="vs-jdgm__photos" aria-label="Customer photos" data-vl-review-photos>
+            <span class="vs-jdgm__photo" style="background-image:url('./media/say-hoodie-1.jpg')"></span>
+            <span class="vs-jdgm__photo" style="background-image:url('./media/say-hoodie-2.jpg')"></span>
+            <span class="vs-jdgm__photo" style="background-image:url('./media/say-hoodie-3.jpg')"></span>
+            <span class="vs-jdgm__photo" style="background-image:url('./media/love-1.jpg')"></span>
+            <span class="vs-jdgm__photo" style="background-image:url('./media/love-2.jpg')"></span>
+            <span class="vs-jdgm__photo" style="background-image:url('./media/love-3.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/love-4.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/love-5.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/say-1.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/say-2.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/look-1.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/look-2.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/faq-left.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/faq-right.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/style-jeans.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/style-dress.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/flash-sweat.jpg')"></span>
+            <span class="vs-jdgm__photo is-extra" hidden style="background-image:url('./media/duo-best.jpg')"></span>
+            <button type="button" class="vs-jdgm__more" data-vl-review-photos-more>+12 more</button>
+          </div>
+          <button type="button" class="vs-jdgm__write" data-vl-review-open>Write a review</button>
+        </div>
+
+        <div class="vs-jdgm__toolbar">
+          <span>Reviews 22</span>
+          <label>
+            Sort
+            <select aria-label="Sort reviews">
+              <option>Most recent</option>
+              <option>Highest rating</option>
+              <option>Lowest rating</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="vs-jdgm__list">
+          <article class="vs-jdgm__item">
+            <header class="vs-jdgm__head">
+              <span class="vs-jdgm__avatar vs-jdgm__avatar--g" aria-hidden="true">I</span>
+              <div class="vs-jdgm__who">
+                <p><strong>Riya L.</strong> <span class="vs-jdgm__verified">✓ Verified buyer</span></p>
+                <span>Ahmedabad, Jaipur, India</span>
+              </div>
+              <time>Today</time>
+            </header>
+            <p class="vs-jdgm__stars" aria-hidden="true">★★★★★</p>
+            <h3>Matches the photos</h3>
+            <p class="vs-jdgm__body">The photos of Zip Hoodie are honest. I wore it the same day.</p>
+            <div class="vs-jdgm__product">
+              <strong>Zip Hoodie</strong>
+              <span>Paid ₹2,099</span>
+              <span class="vs-jdgm__shop" aria-hidden="true">Shop</span>
+            </div>
+            <footer class="vs-jdgm__helpful">
+              <span>Was this helpful?</span>
+              <button type="button">👍 3</button>
+              <button type="button">👎 0</button>
+            </footer>
+          </article>
+
+          <article class="vs-jdgm__item">
+            <header class="vs-jdgm__head">
+              <span class="vs-jdgm__avatar vs-jdgm__avatar--n" aria-hidden="true">M</span>
+              <div class="vs-jdgm__who">
+                <p><strong>Lina P.</strong> <span class="vs-jdgm__verified">✓ Verified buyer</span></p>
+                <span>Pune, Jaipur, India</span>
+              </div>
+              <time>Yesterday</time>
+            </header>
+            <p class="vs-jdgm__stars" aria-hidden="true">★★★★★</p>
+            <h3>True to size</h3>
+            <p class="vs-jdgm__body">I followed the size guide for Zip Hoodie. The fit sits where the page said.</p>
+            <div class="vs-jdgm__product">
+              <strong>Zip Hoodie</strong>
+              <span>Paid ₹2,099</span>
+              <span class="vs-jdgm__shop" aria-hidden="true">Shop</span>
+            </div>
+            <footer class="vs-jdgm__helpful">
+              <span>Was this helpful?</span>
+              <button type="button">👍 5</button>
+              <button type="button">👎 0</button>
+            </footer>
+            <aside class="vs-jdgm__reply">
+              <p class="vs-jdgm__reply-label">Reply from Velora</p>
+              <div class="vs-jdgm__reply-row">
+                <span class="vs-jdgm__avatar vs-jdgm__avatar--brand" aria-hidden="true">V</span>
+                <div>
+                  <p><strong>Velora</strong> <span class="vs-jdgm__owner">Store owner</span></p>
+                  <p>Thanks — glad Zip Hoodie landed well. Tell them to check the size guide for the next colour.</p>
+                </div>
+              </div>
+            </aside>
+          </article>
+
+          <article class="vs-jdgm__item">
+            <header class="vs-jdgm__head">
+              <span class="vs-jdgm__avatar vs-jdgm__avatar--r" aria-hidden="true">E</span>
+              <div class="vs-jdgm__who">
+                <p><strong>Priya N.</strong> <span class="vs-jdgm__verified">✓ Verified buyer</span></p>
+                <span>Hyderabad, Jaipur, India</span>
+              </div>
+              <time>2 days ago</time>
+            </header>
+            <p class="vs-jdgm__stars" aria-hidden="true">★★★★★</p>
+            <h3>Soft fabric</h3>
+            <p class="vs-jdgm__body">The fabric of Zip Hoodie feels like the listing. Not stiff, not cheap.</p>
+            <div class="vs-jdgm__product">
+              <strong>Zip Hoodie</strong>
+              <span>Paid ₹2,099</span>
+              <span class="vs-jdgm__shop" aria-hidden="true">Shop</span>
+            </div>
+            <footer class="vs-jdgm__helpful">
+              <span>Was this helpful?</span>
+              <button type="button">👍 2</button>
+              <button type="button">👎 0</button>
+            </footer>
+          </article>
+
+          <article class="vs-jdgm__item">
+            <header class="vs-jdgm__head">
+              <span class="vs-jdgm__avatar vs-jdgm__avatar--b" aria-hidden="true">K</span>
+              <div class="vs-jdgm__who">
+                <p><strong>Anika R.</strong> <span class="vs-jdgm__verified">✓ Verified buyer</span></p>
+                <span>Jaipur, India</span>
+              </div>
+              <time>3 days ago</time>
+            </header>
+            <p class="vs-jdgm__stars" aria-hidden="true">★★★★★</p>
+            <h3>Easy to pair</h3>
+            <p class="vs-jdgm__body">Zip Hoodie pairs with a white tee and straight jean. I did not need a new outfit.</p>
+            <div class="vs-jdgm__product">
+              <strong>Zip Hoodie</strong>
+              <span>Paid ₹2,099</span>
+              <span class="vs-jdgm__shop" aria-hidden="true">Shop</span>
+            </div>
+            <footer class="vs-jdgm__helpful">
+              <span>Was this helpful?</span>
+              <button type="button">👍 4</button>
+              <button type="button">👎 0</button>
+            </footer>
+          </article>
+        </div>
+
+        <div class="vs-jdgm__actions">
+          <button type="button" class="vs-jdgm__load">Load more reviews</button>
+          <button type="button" class="vs-jdgm__write vs-jdgm__write--solid" data-vl-review-open>Write a review</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="vs-section" id="vs-related_products">
-    <div class="vs-wrap">
-      <h2 class="vl-title">Related products</h2>
-      <div class="vl-grid">
-        <article class="vl-pcard" style="flex:none"><a class="vl-pcard__media vl-media-fill" href="./shop.html" style="background-image:url('./media/hoodie.jpg')"></a><div class="vl-pcard__body"><h3 class="vl-pcard__name"><a href="./shop.html">Zip Hoodie</a></h3><p class="vl-pcard__price">₹2,099 <s>₹3,399</s></p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard" style="flex:none"><a class="vl-pcard__media vl-media-fill" href="./shop.html" style="background-image:url('./media/flash-sweat.jpg')"></a><div class="vl-pcard__body"><h3 class="vl-pcard__name"><a href="./shop.html">Oversized Sweatshirt</a></h3><p class="vl-pcard__price">₹1,799 <s>₹4,699</s></p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard" style="flex:none"><a class="vl-pcard__media vl-media-fill" href="./shop.html" style="background-image:url('./media/style-sweater.jpg')"></a><div class="vl-pcard__body"><h3 class="vl-pcard__name"><a href="./shop.html">Soft Crew Sweater</a></h3><p class="vl-pcard__price">₹2,299</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
+  <div class="vl-review-modal" id="vl-review-modal" hidden data-vl-review-modal>
+    <div class="vl-review-modal__backdrop" data-vl-review-close tabindex="-1" aria-hidden="true"></div>
+    <div class="vl-review-modal__panel" role="dialog" aria-modal="true" aria-labelledby="vl-review-title">
+      <button type="button" class="vl-review-modal__x" data-vl-review-close aria-label="Close">×</button>
+      <p class="vl-review-modal__product" id="vl-review-title">Zip Hoodie</p>
+      <div class="vl-review-modal__stars" data-vl-review-stars role="radiogroup" aria-label="Rating">
+        <button type="button" class="is-on" data-star="1" aria-label="1 star">★</button>
+        <button type="button" class="is-on" data-star="2" aria-label="2 stars">★</button>
+        <button type="button" class="is-on" data-star="3" aria-label="3 stars">★</button>
+        <button type="button" class="is-on" data-star="4" aria-label="4 stars">★</button>
+        <button type="button" class="is-on" data-star="5" aria-label="5 stars" aria-checked="true">★</button>
       </div>
+      <form class="vl-review-modal__form" data-vl-review-form onsubmit="return false">
+        <label>
+          <span>Your name</span>
+          <input type="text" name="name" placeholder="Your name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>City</span>
+          <input type="text" name="city" placeholder="City" autocomplete="address-level2" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="Email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Review title</span>
+          <input type="text" name="title" placeholder="A short title" required />
+        </label>
+        <label>
+          <span>Your review</span>
+          <textarea name="body" rows="4" placeholder="How was this product for you?" required></textarea>
+        </label>
+        <div class="vl-review-modal__photo">
+          <span>Add a photo <em>(optional)</em></span>
+          <label class="vl-review-modal__file">
+            <input type="file" name="photo" accept="image/jpeg,image/png" />
+            Choose image
+          </label>
+          <small>JPG or PNG · up to 2 MB</small>
+        </div>
+        <button type="submit" class="vl-review-modal__submit">Submit review</button>
+      </form>
     </div>
-  </section>
-
-  <section class="vs-section" id="vs-reviews_section">
-    <div class="vs-wrap">
-      <h2 class="vl-title">Reviews <span style="font-weight:600;color:var(--vs-muted)">22</span></h2>
-      <article class="vl-testimonial" style="margin-bottom:.75rem"><p class="vl-testimonial__stars">★★★★★</p><p><strong>Matches the photos</strong> — The photos of Tailored Blazer are honest. I wore it the same day.</p><p class="vs-stub-note">Riya L. · Ahmedabad · Verified buyer · Today</p></article>
-      <article class="vl-testimonial" style="margin-bottom:.75rem"><p class="vl-testimonial__stars">★★★★★</p><p><strong>True to size</strong> — I followed the size guide for Tailored Blazer. The fit sits where the page said.</p><p class="vs-stub-note">Lina P. · Pune · Verified buyer · Yesterday</p></article>
-      <article class="vl-testimonial"><p class="vl-testimonial__stars">★★★★★</p><p><strong>Soft fabric</strong> — The fabric of Tailored Blazer feels like the listing. Not stiff, not cheap.</p><p class="vs-stub-note">Anika R. · Jaipur · Verified buyer · 1 week ago</p></article>
-    </div>
-  </section>
-
-  <section class="vs-section" id="vs-product_faq" aria-label="Questions, answered">
-    <div class="vs-wrap">
-      <p class="vl-kicker">Women's Western Wear</p>
-      <h2 class="vl-title">Questions, answered</h2>
-      <div class="vl-faq">
-        <details open><summary>How do I choose my size?</summary><p>Use the size options on this page and match them with our size guide. If you are between sizes, the product description notes the fit — regular, relaxed, or tailored.</p></details>
-        <details><summary>How should I care for Tailored Blazer?</summary><p>Follow the care label on the garment. Most western wear pieces do best with a gentle wash, low heat or air dry, and a light steam for a clean drape.</p></details>
-        <details><summary>How do I add Tailored Blazer to my bag?</summary><p>Select your size, then tap Add to bag. The bag drawer opens so you can review the piece before checkout.</p></details>
-        <details><summary>Do you offer exchanges?</summary><p>Unworn items with tags attached can be exchanged for another size, subject to stock.</p></details>
-        <details><summary>Shipping and returns</summary><p>Delivery options and rates appear at checkout based on your address.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="vs-section" id="vs-how_to_use" aria-label="How to measure">
-    <div class="vs-wrap" style="max-width:640px">
-      <h3 class="vl-title" style="font-size:1.1rem">How to measure</h3>
-      <ul class="vl-sub" style="padding-left:1.1rem;line-height:1.6">
-        <li>Chest — Measure straight across the chest, 1 cm below the armhole.</li>
-        <li>Shoulder — From the bottom of one shoulder seam straight to the other.</li>
-        <li>Length — From the highest shoulder point down to the hem.</li>
-        <li>Sleeve length — From the shoulder seam down to the cuff.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="vs-section" id="vs-trust_benefits">
-    <div class="vs-wrap vl-trust">
-      <div class="vl-trust__item"><strong>FAST SHIPPING</strong><span>Shipping rates and destinations at checkout.</span></div>
-      <div class="vl-trust__item"><strong>SECURE PAYMENTS</strong><span>Cards and wallets through secure Shopify checkout.</span></div>
-      <div class="vl-trust__item"><strong>EASY RETURNS</strong><span>Return steps and timing in our refund policy.</span></div>
-    </div>
-  </section>
-
-  <div class="vl-sticky-atc vs-sticky-atc" id="vs-sticky_atc" role="region" aria-label="Sticky add to bag">
-    <div>
-      <strong>Tailored Blazer</strong>
-      <div class="vs-stub-note" data-vs-sticky-price>₹3,299 · Tailored Blazer</div>
-    </div>
-    <a class="vl-btn vl-btn--gold" href="./cart.html" data-vs-sticky-atc>Add to bag</a>
   </div>
 
-  <footer class="vs-footer vl-footer" id="vs-payment_logos"><div class="vs-wrap"><p class="vl-footer__brand">Bath Glow</p><p style="font-size:.82rem;margin:.35rem 0 0">Women's western wear for everyday and evening.</p></div></footer>
+  <section class="vs-section vl-related" id="vs-related_products" aria-label="Related products" data-vl-related data-vl-slide>
+    <div class="vs-wrap">
+      <div class="vl-related__head">
+        <h2 class="vl-related__title">Related products</h2>
+        <div class="vl-related__nav">
+          <button type="button" class="vl-related__btn" data-vl-slide-prev aria-label="Previous products">‹</button>
+          <button type="button" class="vl-related__btn" data-vl-slide-next aria-label="Next products">›</button>
+        </div>
+      </div>
+      <div class="vl-related__grid vl-slide-track" data-vl-related-track data-vl-slide-card=".vl-rel-card">
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Oversized Sweatshirt">
+            <span class="vl-rel-card__sale">Sale</span>
+            <img src="./media/sweat-rel.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Oversized Sweatshirt</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹1,799</strong><s>₹4,699</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 61%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.0 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Longline Cardigan">
+            <img src="./media/cardigan-rel.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Longline Cardigan</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹2,299</strong><s>₹3,699</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 37%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.2 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Soft Crew Sweater">
+            <img src="./media/crew-rel.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Soft Crew Sweater</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹1,999</strong><s>₹2,999</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 33%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.1 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="High-Waist Soft Shorts">
+            <img src="./media/style-shorts.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">High-Waist Soft Shorts</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹1,299</strong><s>₹2,099</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 38%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.0 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Tailored Bermuda Shorts">
+            <img src="./media/cat-shorts.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Tailored Bermuda Shorts</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹1,499</strong><s>₹2,299</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 34%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.2 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Casual City Shorts">
+            <span class="vl-rel-card__sale">Sale</span>
+            <img src="./media/style-shorts.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Casual City Shorts</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹1,199</strong><s>₹3,299</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 63%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.0 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Denim Cutoff Shorts">
+            <img src="./media/cat-denim.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Denim Cutoff Shorts</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹1,399</strong><s>₹2,099</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 33%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.1 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+        <article class="vl-rel-card">
+          <a class="vl-rel-card__media" href="./shop.html" aria-label="Lightweight Overshirt">
+            <img src="./media/style-blazer.jpg" alt="" width="400" height="400" loading="lazy" />
+          </a>
+          <div class="vl-rel-card__body">
+            <div class="vl-rel-card__top">
+              <h3 class="vl-rel-card__name"><a href="./shop.html">Lightweight Overshirt</a></h3>
+              <div class="vl-rel-card__prices"><strong>₹2,199</strong><s>₹3,399</s></div>
+            </div>
+            <p class="vl-rel-card__save">Save 35%</p>
+            <p class="vl-rel-card__rating"><span class="vl-rel-card__stars" aria-hidden="true">★★★★☆</span><a href="#vs-reviews_list">4.1 (22)</a></p>
+          </div>
+          <a class="vl-rel-card__atc" href="./cart.html">Add to bag</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="vs-section vl-faq-dark" id="vs-product_faq" aria-label="Questions, answered" style="--vl-faq-left:url('./media/faq-left.jpg');--vl-faq-right:url('./media/faq-right.jpg')">
+    <div class="vl-faq-dark__shade" aria-hidden="true"></div>
+    <div class="vs-wrap vl-faq-dark__inner">
+      <p class="vl-faq-dark__kicker">WOMEN'S WESTERN WEAR</p>
+      <h2 class="vl-faq-dark__title">Questions, answered</h2>
+      <div class="vl-faq vl-faq--dark">
+        <details>
+          <summary>How do I choose my size?</summary>
+          <p>Use the size options on this page and match them with our size guide. Between sizes, size up for a relaxed western fit. Still unsure? Contact us with your usual size.</p>
+        </details>
+        <details>
+          <summary>How should I care for Zip Hoodie?</summary>
+          <p>Wash cold on a gentle cycle, or hand wash. Turn inside out, skip bleach, and air-dry when you can. Follow the care label.</p>
+        </details>
+        <details>
+          <summary>How do I add Zip Hoodie to my bag?</summary>
+          <p>Select your size, choose a set, then tap Add to bag. The bag opens so you can review before checkout. Shipping and payment are confirmed at checkout.</p>
+        </details>
+        <details>
+          <summary>Do you offer exchanges?</summary>
+          <p>Unworn items with tags attached can be exchanged for another size, subject to stock. See the full steps on our returns page.</p>
+        </details>
+        <details>
+          <summary>Shipping and returns</summary>
+          <p>Delivery options and rates appear at checkout based on your address. For windows and steps, see our shipping and returns policies.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust / shipping strip -->
+  <section class="vs-section vs-assurances" aria-label="Shopping assurances">
+    <div class="vs-wrap">
+      <div class="vs-assurances__grid">
+        <div class="vs-assurances__item">
+          <span class="vs-assurances__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h13l3 4v6a1 1 0 0 1-1 1h-1.5a2 2 0 1 1-4 0H10a2 2 0 1 1-4 0H5a1 1 0 0 1-1-1V7z"/><path d="M16 7v4h5"/></svg>
+          </span>
+          <strong>Fast Shipping</strong>
+          <span>Shipping rates and destinations at checkout.</span>
+        </div>
+        <div class="vs-assurances__item">
+          <span class="vs-assurances__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+          </span>
+          <strong>Secure Payments</strong>
+          <span>Cards and wallets through secure Shopify checkout.</span>
+        </div>
+        <div class="vs-assurances__item">
+          <span class="vs-assurances__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 0 1 13.5-5.8"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.5 5.8"/><path d="M4 20v-5h5"/></svg>
+          </span>
+          <strong>Easy Returns</strong>
+          <span>Return steps and timing in our refund policy.</span>
+        </div>
+        <div class="vs-assurances__item">
+          <span class="vs-assurances__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h11a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H10l-4 3v-3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/></svg>
+          </span>
+          <strong>24/7 Support</strong>
+          <span>Message us from Contact — we reply by email quickly.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="vs-footer vl-footer" id="vs-payment_logos">
+    <div class="vs-wrap">
+      <div class="vl-footer__top">
+        <div class="vl-footer__brand-col">
+          <a class="vl-footer__logo" href="./index.html">
+            <img src="./media/logo.png" alt="" width="36" height="36" />
+            <span>WOMEN'S WESTERN WEAR</span>
+          </a>
+          <p class="vl-footer__tag">Women's western wear for everyday and evening.</p>
+          <form class="vl-footer__sub" onsubmit="return false">
+            <label class="vs-visually-hidden" for="vl-pdp-footer-email">Email</label>
+            <input id="vl-pdp-footer-email" type="email" name="email" placeholder="Your email address" autocomplete="email" />
+            <button type="submit">SUBSCRIBE</button>
+          </form>
+        </div>
+        <nav class="vl-footer__col" aria-label="Customer support">
+          <h3>Customer Support</h3>
+          <ul>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="#vs-footer_faq">FAQ</a></li>
+            <li><a href="./contact.html">Shipping policy</a></li>
+            <li><a href="./contact.html">Return policy</a></li>
+          </ul>
+        </nav>
+        <nav class="vl-footer__col" aria-label="Shop">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="./shop.html">Shop All</a></li>
+            <li><a href="./best-sellers.html">Sale</a></li>
+            <li><a href="./best-sellers.html">Best Seller</a></li>
+            <li><a href="./new-arrivals.html">New</a></li>
+          </ul>
+        </nav>
+        <nav class="vl-footer__col" aria-label="About us">
+          <h3>About Us</h3>
+          <ul>
+            <li><a href="./about.html">About us</a></li>
+            <li><a href="./contact.html">Privacy policy</a></li>
+            <li><a href="./contact.html">Terms &amp; conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="vl-footer__bottom">
+        <p class="vl-footer__copy">© 2024 Bath Glow</p>
+        <div class="vl-pay" aria-label="Payment methods">
+          <img src="../soundwave/payments/amazon.svg" alt="Amazon" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/diners-club.svg" alt="Diners Club" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/discover.svg" alt="Discover" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+        </div>
+        <p class="vl-footer__powered">Powered by Shopify</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="vl-pdp-sticky vs-section" id="vs-sticky_atc" data-pdp-sticky aria-hidden="true">
+    <div class="vl-pdp-sticky__bar">
+      <span class="vl-pdp-sticky__thumb">
+        <img src="./media/hoodie-1.jpg" alt="" width="48" height="48" class="vl-pdp-sticky__img" />
+      </span>
+      <div class="vl-pdp-sticky__copy">
+        <p class="vl-pdp-sticky__title">Zip Hoodie</p>
+        <div class="vl-pdp-sticky__meta">
+          <strong class="vl-pdp-sticky__price" data-vs-sticky-price>₹6,297</strong>
+          <s class="vl-pdp-sticky__compare" data-vs-sticky-compare>₹10,197</s>
+          <span class="vl-pdp-save vl-pdp-sticky__save" data-vs-sticky-save>Save 38%</span>
+        </div>
+      </div>
+      <a class="vl-pdp-sticky__add" href="./cart.html" data-vs-sticky-atc>Add to cart</a>
+    </div>
+  </div>
+
+  <script src="../_shared/scroll.js"></script>
   <script src="./site.js"></script>
 </body>
 </html>

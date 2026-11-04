@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { fetchAdminSystem, type AdminSystem } from "@/api/admin";
 
-export const instant = false;
-
 export default function AdminSystemPage() {
   const [data, setData] = useState<AdminSystem | null>(null);
   const [error, setError] = useState<string | null>(null);

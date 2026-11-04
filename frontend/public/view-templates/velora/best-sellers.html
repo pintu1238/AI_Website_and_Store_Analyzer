@@ -36,61 +36,204 @@
         <a href="./shop.html">Shop All</a>
         <a href="./best-sellers.html" aria-current="page">Best Seller</a>
         <a href="./new-arrivals.html">New</a>
-        <a href="./contact.html">About Us</a>
+        <a href="./about.html">About Us</a>
         <a href="./contact.html">Contact Us</a>
       </nav>
       <a class="vl-bag" href="./cart.html">Bag</a>
     </div>
   </header>
-  <section class="vs-section vl-page-hero"><div class="vs-wrap"><h1>Best sellers</h1><p class="vl-sub" style="margin:.5rem auto 0">Western wear favourites — honest photos, true sizes, prices in INR (₹).</p></div></section>
+
   <section class="vs-section" id="vs-product_grid">
-    <div class="vs-wrap vl-collection">
+    <div class="vs-wrap vl-collection" data-vl-collection data-collection="best-sellers" data-default-sort="best" data-price-min="799" data-price-max="3499">
       <aside class="vl-filters" aria-label="Filters">
         <h2>Filter</h2>
-        <label>Sort by
-          <select name="sort">
-            <option>Featured</option>
-            <option>Best selling</option>
-            <option>Price: low to high</option>
-            <option>Price: high to low</option>
-            <option>Newest</option>
+        <label class="vl-filters__sort">Sort
+          <select name="sort" data-vl-sort>
+            <option value="best" selected>Best selling</option>
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="newest">Newest</option>
           </select>
         </label>
-        <fieldset>
-          <legend>Category</legend>
-          <label><input type="checkbox" /> Tops</label>
-          <label><input type="checkbox" /> Denim</label>
-          <label><input type="checkbox" checked /> Dresses</label>
-          <label><input type="checkbox" /> Jackets &amp; Blazers</label>
-          <label><input type="checkbox" /> Co-ord Sets</label>
-        </fieldset>
-        <fieldset>
-          <legend>Price</legend>
-          <label><input type="radio" name="price" /> Under ₹1,500</label>
-          <label><input type="radio" name="price" checked /> ₹1,500 – ₹3,500</label>
-          <label><input type="radio" name="price" /> ₹3,500+</label>
-        </fieldset>
-        <fieldset>
-          <legend>Availability</legend>
-          <label><input type="checkbox" checked /> In stock</label>
-          <label><input type="checkbox" checked /> On sale</label>
-        </fieldset>
+        <details class="vl-filters__group" open>
+          <summary>Category</summary>
+          <label><input type="checkbox" data-vl-cat="tops" /> Women's Tops <em data-vl-cat-count="tops">(0)</em></label>
+          <label><input type="checkbox" data-vl-cat="denim" /> Jeans &amp; Denim <em data-vl-cat-count="denim">(0)</em></label>
+          <label><input type="checkbox" data-vl-cat="dresses" /> Dresses <em data-vl-cat-count="dresses">(0)</em></label>
+          <label><input type="checkbox" data-vl-cat="jackets" /> Jackets &amp; Blazers <em data-vl-cat-count="jackets">(0)</em></label>
+          <label><input type="checkbox" data-vl-cat="coords" /> Co-ord Sets <em data-vl-cat-count="coords">(0)</em></label>
+          <label><input type="checkbox" data-vl-cat="sweaters" /> Sweaters &amp; Sweatshirts <em data-vl-cat-count="sweaters">(0)</em></label>
+        </details>
+        <details class="vl-filters__group" open>
+          <summary>Price</summary>
+          <p class="vl-filters__price-range" data-vl-price-label>₹799 — ₹3,499</p>
+          <input type="range" data-vl-price-max min="799" max="3499" value="3499" step="100" aria-label="Maximum price" />
+        </details>
+        <button type="button" class="vl-filters__clear" data-vl-clear hidden>Clear filters</button>
       </aside>
-      <div class="vl-grid">
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/hoodie.jpg')" aria-label="Zip Hoodie"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Zip Hoodie</a></h3><p class="vl-pcard__price">₹2,099 <s>₹3,399</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./product.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/blazer-1.jpg')" aria-label="Tailored Blazer"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.2 (22)</p><h3 class="vl-pcard__name"><a href="./product.html">Tailored Blazer</a></h3><p class="vl-pcard__price">₹3,299 <s>₹5,299</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/denim-jacket.jpg')" aria-label="Classic Denim Jacket"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Classic Denim Jacket</a></h3><p class="vl-pcard__price">₹2,799 <s>₹4,499</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/knit-set.jpg')" aria-label="Matching Knit Set"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.0 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Matching Knit Set</a></h3><p class="vl-pcard__price">₹2,699 <s>₹4,299</s></p><p class="vl-pcard__save">Save 37%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/sequin.jpg')" aria-label="Sequin Party Dress"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Sequin Party Dress</a></h3><p class="vl-pcard__price">₹3,499 <s>₹5,599</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/bodycon.jpg')" aria-label="Bodycon Party Dress"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.2 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Bodycon Party Dress</a></h3><p class="vl-pcard__price">₹2,099 <s>₹3,399</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/midi.jpg')" aria-label="Midi Wrap Dress"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.0 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Midi Wrap Dress</a></h3><p class="vl-pcard__price">₹2,199 <s>₹3,499</s></p><p class="vl-pcard__save">Save 37%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/flared.jpg')" aria-label="Flared Denim Jeans"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.2 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Flared Denim Jeans</a></h3><p class="vl-pcard__price">₹2,599 <s>₹4,199</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/mom.jpg')" aria-label="Mom Fit Jeans"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.0 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Mom Fit Jeans</a></h3><p class="vl-pcard__price">₹2,399 <s>₹3,899</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
-        <article class="vl-pcard"><a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/wideleg.jpg')" aria-label="Wide-Leg Dark Jeans"></a><div class="vl-pcard__body"><p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p><h3 class="vl-pcard__name"><a href="./shop.html">Wide-Leg Dark Jeans</a></h3><p class="vl-pcard__price">₹2,799 <s>₹4,499</s></p><p class="vl-pcard__save">Save 38%</p><a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a></div></article>
+
+      <div class="vl-collection__main">
+        <header class="vl-collection__head">
+          <h1>Best Sellers</h1>
+          <p data-vl-result-copy>Western wear favourites — honest photos, true sizes, prices in INR (₹).</p>
+        </header>
+        <p class="vl-collection__empty" data-vl-empty hidden>No products match these filters. Try clearing a category or raising the price.</p>
+        <div class="vl-grid vl-grid--collection" data-vl-product-grid>
+          <article class="vl-pcard" data-vl-product data-category="sweaters" data-price="2099" data-rating="4.1" data-featured="1" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/hoodie.jpg')" aria-label="Zip Hoodie"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Zip Hoodie</a></h3><p class="vl-pcard__price">₹2,099<br /><s>₹3,399</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="jackets" data-price="3299" data-rating="4.2" data-featured="0" data-new="0">
+            <a href="./product.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/blazer-1.jpg')" aria-label="Tailored Blazer"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./product.html">Tailored Blazer</a></h3><p class="vl-pcard__price">₹3,299<br /><s>₹5,299</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.2 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="jackets" data-price="2799" data-rating="4.1" data-featured="2" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/denim-jacket.jpg')" aria-label="Classic Denim Jacket"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Classic Denim Jacket</a></h3><p class="vl-pcard__price">₹2,799<br /><s>₹4,499</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="coords" data-price="2699" data-rating="4.0" data-featured="3" data-new="1">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/knit-set.jpg')" aria-label="Matching Knit Set"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Matching Knit Set</a></h3><p class="vl-pcard__price">₹2,699<br /><s>₹4,299</s></p></div>
+              <p class="vl-pcard__save">Save 37%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.0 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="dresses" data-price="3499" data-rating="4.1" data-featured="4" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/sequin.jpg')" aria-label="Sequin Party Dress"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Sequin Party Dress</a></h3><p class="vl-pcard__price">₹3,499<br /><s>₹5,599</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="dresses" data-price="2099" data-rating="4.2" data-featured="5" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/bodycon.jpg')" aria-label="Bodycon Party Dress"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Bodycon Party Dress</a></h3><p class="vl-pcard__price">₹2,099<br /><s>₹3,399</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.2 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="dresses" data-price="2199" data-rating="4.0" data-featured="6" data-new="1">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/midi.jpg')" aria-label="Midi Wrap Dress"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Midi Wrap Dress</a></h3><p class="vl-pcard__price">₹2,199<br /><s>₹3,499</s></p></div>
+              <p class="vl-pcard__save">Save 37%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.0 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="denim" data-price="2599" data-rating="4.2" data-featured="7" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/flared.jpg')" aria-label="Flared Denim Jeans"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Flared Denim Jeans</a></h3><p class="vl-pcard__price">₹2,599<br /><s>₹4,199</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.2 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="denim" data-price="2399" data-rating="4.0" data-featured="8" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/mom.jpg')" aria-label="Mom Fit Jeans"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Mom Fit Jeans</a></h3><p class="vl-pcard__price">₹2,399<br /><s>₹3,899</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.0 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+          <article class="vl-pcard" data-vl-product data-category="denim" data-price="2799" data-rating="4.1" data-featured="9" data-new="0">
+            <a href="./shop.html" class="vl-pcard__media vl-media-fill" style="background-image:url('./media/wideleg.jpg')" aria-label="Wide-Leg Dark Jeans"><span class="vl-pcard__badge">Sale</span></a>
+            <div class="vl-pcard__body">
+              <div class="vl-pcard__row"><h3 class="vl-pcard__name"><a href="./shop.html">Wide-Leg Dark Jeans</a></h3><p class="vl-pcard__price">₹2,799<br /><s>₹4,499</s></p></div>
+              <p class="vl-pcard__save">Save 38%</p>
+              <p class="vl-pcard__stars">★★★★☆ 4.1 (22)</p>
+              <a class="vl-pcard__btn" href="./cart.html">ADD TO BAG</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
-  <footer class="vs-footer vl-footer" id="vs-payment_logos"><div class="vs-wrap"><p class="vl-footer__brand">Bath Glow</p><p style="font-size:.82rem;margin:.35rem 0 0">Women's western wear for everyday and evening.</p></div></footer>
+  <footer class="vs-footer vl-footer" id="vs-payment_logos">
+    <div class="vs-wrap">
+      <div class="vl-footer__top">
+        <div class="vl-footer__brand-col">
+          <a class="vl-footer__logo" href="./index.html">
+            <img src="./media/logo.png" alt="" width="36" height="36" />
+            <span>WOMEN'S WESTERN WEAR</span>
+          </a>
+          <p class="vl-footer__tag">Women's western wear for everyday and evening.</p>
+          <form class="vl-footer__sub" onsubmit="return false">
+            <label class="vs-visually-hidden" for="vl-best-sellers-footer-email">Email</label>
+            <input id="vl-best-sellers-footer-email" type="email" name="email" placeholder="Your email address" autocomplete="email" />
+            <button type="submit">SUBSCRIBE</button>
+          </form>
+        </div>
+        <nav class="vl-footer__col" aria-label="Customer support">
+          <h3>Customer Support</h3>
+          <ul>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./index.html#vs-footer_faq">FAQ</a></li>
+            <li><a href="./contact.html">Shipping policy</a></li>
+            <li><a href="./contact.html">Return policy</a></li>
+          </ul>
+        </nav>
+        <nav class="vl-footer__col" aria-label="Shop">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="./shop.html">Shop All</a></li>
+            <li><a href="./best-sellers.html">Sale</a></li>
+            <li><a href="./best-sellers.html">Best Seller</a></li>
+            <li><a href="./new-arrivals.html">New</a></li>
+          </ul>
+        </nav>
+        <nav class="vl-footer__col" aria-label="About us">
+          <h3>About Us</h3>
+          <ul>
+            <li><a href="./about.html">About us</a></li>
+            <li><a href="./contact.html">Privacy policy</a></li>
+            <li><a href="./contact.html">Terms &amp; conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="vl-footer__bottom">
+        <p class="vl-footer__copy">© 2024 Bath Glow</p>
+        <div class="vl-pay" aria-label="Payment methods">
+          <img src="../soundwave/payments/amazon.svg" alt="Amazon" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/diners-club.svg" alt="Diners Club" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/discover.svg" alt="Discover" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+        </div>
+        <p class="vl-footer__powered">Powered by Shopify</p>
+      </div>
+    </div>
+  </footer>
   <script src="./site.js"></script>
 </body>
 </html>

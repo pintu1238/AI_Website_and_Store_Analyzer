@@ -6,8 +6,6 @@ import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { fetchAdminAudits, type AdminAuditListItem } from "@/api/admin";
 
-export const instant = false;
-
 const FILTERS = ["", "completed", "failed", "running", "queued", "pending"] as const;
 
 export default function AdminAuditsPage() {

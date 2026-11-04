@@ -1,6 +1,6 @@
 /**
- * Assert every Shopify checklist code is mapped to ≥2 View Store HTML templates
- * (Pulse + Auraflow).
+ * Assert every Shopify checklist code is mapped to ≥3 View Store HTML templates
+ * (Pulse + Velora + Auraflow).
  * Run: node scripts/assert-view-store-coverage.mjs
  */
 import { readFileSync } from "node:fs";
@@ -28,7 +28,7 @@ if (codes.length !== 23) {
   process.exit(1);
 }
 
-const min = 2;
+const min = 3;
 let failed = false;
 
 for (const code of codes) {

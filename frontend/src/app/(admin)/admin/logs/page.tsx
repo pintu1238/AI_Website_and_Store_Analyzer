@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { fetchAdminLogs, type AdminLogItem } from "@/api/admin";
 
-export const instant = false;
-
 export default function AdminLogsPage() {
   const [items, setItems] = useState<AdminLogItem[]>([]);
   const [total, setTotal] = useState(0);

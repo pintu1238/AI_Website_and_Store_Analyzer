@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact · Velora</title>
+  <title>Contact Us · Velora</title>
   <link rel="stylesheet" href="../_shared/base.css" />
   <link rel="stylesheet" href="../_shared/sections.css" />
   <link rel="stylesheet" href="./velora.css" />
@@ -36,25 +36,102 @@
         <a href="./shop.html">Shop All</a>
         <a href="./best-sellers.html">Best Seller</a>
         <a href="./new-arrivals.html">New</a>
-        <a href="./contact.html">About Us</a>
+        <a href="./about.html">About Us</a>
         <a href="./contact.html" aria-current="page">Contact Us</a>
       </nav>
       <a class="vl-bag" href="./cart.html">Bag</a>
     </div>
   </header>
-  <section class="vs-section"><div class="vs-wrap" style="max-width:560px">
-    <p class="vl-kicker">Support</p>
-    <h1 class="vl-title">Contact us</h1>
-    <p class="vl-sub">Questions on sizing, shipping, or returns — send a note and the store will reply.</p>
-    <form class="vl-contact" style="margin-top:1.25rem" onsubmit="return false">
-      <label>Name<input type="text" name="name" placeholder="Your name" /></label>
-      <label>Email<input type="email" name="email" placeholder="you@email.com" /></label>
-      <label>Order ID (optional)<input type="text" name="order" placeholder="#BG-0000" /></label>
-      <label>Message<textarea name="message" rows="5" placeholder="How can we help?"></textarea></label>
-      <button type="submit" class="vl-btn vl-btn--gold">Send message</button>
-    </form>
-  </div></section>
-  <footer class="vs-footer vl-footer" id="vs-payment_logos"><div class="vs-wrap"><p class="vl-footer__brand">Bath Glow</p><p style="font-size:.82rem;margin:.35rem 0 0">Women's western wear for everyday and evening.</p></div></footer>
+
+  <section class="vs-section vl-page-hero">
+    <div class="vs-wrap">
+      <h1>Contact Us</h1>
+      <p class="vl-sub" style="margin:.5rem auto 0;max-width:36rem">Questions on sizing, shipping, or returns — send a note and the store will reply.</p>
+    </div>
+  </section>
+
+  <section class="vs-section" id="vs-contact">
+    <div class="vs-wrap vl-contact-layout">
+      <form class="vl-contact" onsubmit="return false">
+        <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required /></label>
+        <label>Email<input type="email" name="email" placeholder="you@email.com" autocomplete="email" required /></label>
+        <label>Phone (optional)<input type="tel" name="phone" placeholder="+91" autocomplete="tel" /></label>
+        <label>Order ID (optional)<input type="text" name="order" placeholder="#BG-0000" /></label>
+        <label>Message<textarea name="message" rows="5" placeholder="How can we help?" required></textarea></label>
+        <button type="submit" class="vl-btn vl-btn--gold">Send message</button>
+      </form>
+      <aside class="vl-contact-aside">
+        <h2>Customer support</h2>
+        <p>We help with fit questions, order updates, shipping, and returns for women's western wear orders.</p>
+        <ul>
+          <li><strong>Email</strong><br />support@bathglow.store</li>
+          <li><strong>Hours</strong><br />Mon–Sat, 10:00–18:00 IST</li>
+          <li><strong>Shop</strong><br /><a href="./shop.html">Shop All</a> · <a href="./best-sellers.html">Best Seller</a> · <a href="./new-arrivals.html">New</a></li>
+        </ul>
+        <p class="vl-contact-aside__note">Prefer reading first? See <a href="./about.html">About Us</a> for how we list sizes and prices.</p>
+      </aside>
+    </div>
+  </section>
+  <footer class="vs-footer vl-footer" id="vs-payment_logos">
+    <div class="vs-wrap">
+      <div class="vl-footer__top">
+        <div class="vl-footer__brand-col">
+          <a class="vl-footer__logo" href="./index.html">
+            <img src="./media/logo.png" alt="" width="36" height="36" />
+            <span>WOMEN'S WESTERN WEAR</span>
+          </a>
+          <p class="vl-footer__tag">Women's western wear for everyday and evening.</p>
+          <form class="vl-footer__sub" onsubmit="return false">
+            <label class="vs-visually-hidden" for="vl-contact-footer-email">Email</label>
+            <input id="vl-contact-footer-email" type="email" name="email" placeholder="Your email address" autocomplete="email" />
+            <button type="submit">SUBSCRIBE</button>
+          </form>
+        </div>
+        <nav class="vl-footer__col" aria-label="Customer support">
+          <h3>Customer Support</h3>
+          <ul>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./index.html#vs-footer_faq">FAQ</a></li>
+            <li><a href="./contact.html">Shipping policy</a></li>
+            <li><a href="./contact.html">Return policy</a></li>
+          </ul>
+        </nav>
+        <nav class="vl-footer__col" aria-label="Shop">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="./shop.html">Shop All</a></li>
+            <li><a href="./best-sellers.html">Sale</a></li>
+            <li><a href="./best-sellers.html">Best Seller</a></li>
+            <li><a href="./new-arrivals.html">New</a></li>
+          </ul>
+        </nav>
+        <nav class="vl-footer__col" aria-label="About us">
+          <h3>About Us</h3>
+          <ul>
+            <li><a href="./about.html">About us</a></li>
+            <li><a href="./contact.html">Privacy policy</a></li>
+            <li><a href="./contact.html">Terms &amp; conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="vl-footer__bottom">
+        <p class="vl-footer__copy">© 2024 Bath Glow</p>
+        <div class="vl-pay" aria-label="Payment methods">
+          <img src="../soundwave/payments/amazon.svg" alt="Amazon" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/american-express.svg" alt="American Express" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/apple-pay.svg" alt="Apple Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/diners-club.svg" alt="Diners Club" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/discover.svg" alt="Discover" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
+          <img src="../soundwave/payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
+        </div>
+        <p class="vl-footer__powered">Powered by Shopify</p>
+      </div>
+    </div>
+  </footer>
   <script src="./site.js"></script>
 </body>
 </html>

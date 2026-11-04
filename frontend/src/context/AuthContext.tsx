@@ -28,8 +28,8 @@ type AuthContextValue = {
   user: User | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  login: (payload: LoginPayload) => Promise<void>;
-  register: (payload: RegisterPayload) => Promise<void>;
+  login: (payload: LoginPayload) => Promise<User>;
+  register: (payload: RegisterPayload) => Promise<User>;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 };
@@ -62,11 +62,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (payload: LoginPayload) => {
     const data = await loginUser(payload);
     setUser(data.user);
+    return data.user;
   }, []);
 
   const register = useCallback(async (payload: RegisterPayload) => {
     const data = await registerUser(payload);
     setUser(data.user);
+    return data.user;
   }, []);
 
   const logout = useCallback(async () => {

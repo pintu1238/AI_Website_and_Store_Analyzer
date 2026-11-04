@@ -12,6 +12,7 @@ from modules.admin.router import router as admin_router
 from modules.audits.router import router as audits_router
 from modules.auth.router import router as auth_router
 from modules.health.router import router as health_router
+from modules.view_store.router import router as view_store_router
 from modules.websites.router import router as websites_router
 
 
@@ -45,6 +46,7 @@ def create_app() -> FastAPI:
     app.include_router(websites_router)
     app.include_router(audits_router)
     app.include_router(admin_router)
+    app.include_router(view_store_router)
 
     @app.get("/")
     def root() -> dict:
@@ -78,6 +80,9 @@ def create_app() -> FastAPI:
                 "retry": "POST /audits/{audit_id}/retry",
                 "cancel": "POST /audits/{audit_id}/cancel",
                 "worker": "python run_worker.py (Redis + Celery)",
+            },
+            "view_store": {
+                "velora_products": "GET /view-store/velora/products?collection=&category=&minPrice=&maxPrice=&sort=",
             },
             "ai": {
                 "ollama_enabled": settings.ollama_enabled,

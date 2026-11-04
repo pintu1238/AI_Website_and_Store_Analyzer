@@ -25,8 +25,8 @@ export default function LoginPageClient() {
     setLoading(true);
 
     try {
-      await login({ email, password });
-      router.push(ROUTES.dashboard);
+      const user = await login({ email, password });
+      router.push(user.role === "admin" ? ROUTES.admin : ROUTES.dashboard);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {

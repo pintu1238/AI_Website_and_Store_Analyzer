@@ -12,8 +12,6 @@ import {
 } from "@/api/admin";
 import { ROUTES } from "@/constants/routes";
 
-export const instant = false;
-
 export default function AdminUserDetailPage() {
   const params = useParams<{ id: string }>();
   const userId = params.id;

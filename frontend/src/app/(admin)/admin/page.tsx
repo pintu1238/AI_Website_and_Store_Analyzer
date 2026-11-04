@@ -12,8 +12,6 @@ import {
 } from "@/api/admin";
 import { ROUTES } from "@/constants/routes";
 
-export const instant = false;
-
 function Stat({
   label,
   value,
@@ -24,12 +22,16 @@ function Stat({
   hint?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#e5e7eb] bg-white p-4 shadow-sm">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">
+    <div className="rounded-[14px] border border-[#e8ebe4] bg-white p-4 shadow-sm dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af] dark:text-[#71717a]">
         {label}
       </p>
-      <p className="mt-2 text-2xl font-semibold tabular-nums text-[#111111]">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-[#6b7280]">{hint}</p> : null}
+      <p className="mt-2 text-2xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+        {value}
+      </p>
+      {hint ? (
+        <p className="mt-1 text-xs text-[#6b7280] dark:text-[#a1a1aa]">{hint}</p>
+      ) : null}
     </div>
   );
 }
@@ -79,24 +81,36 @@ export default function AdminOverviewPage() {
         />
       </div>
 
-      <section className="mt-8 rounded-2xl border border-[#e5e7eb] bg-white p-5">
+      <section className="mt-8 rounded-[14px] border border-[#e8ebe4] bg-white p-5 dark:border-[#2a2a2a] dark:bg-[#141414]">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-[#111111]">Recent failed scans</h2>
-          <Link href={ROUTES.adminAudits} className="text-xs font-semibold text-[#6b7280] underline">
+          <h2 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+            Recent failed scans
+          </h2>
+          <Link
+            href={ROUTES.adminAudits}
+            className="text-xs font-semibold text-[#6b7280] underline dark:text-[#a1a1aa]"
+          >
             View all audits
           </Link>
         </div>
         {failed.length === 0 ? (
-          <p className="mt-3 text-sm text-[#6b7280]">No failed scans in the latest page.</p>
+          <p className="mt-3 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+            No failed scans in the latest page.
+          </p>
         ) : (
-          <ul className="mt-3 divide-y divide-[#f3f4f6]">
+          <ul className="mt-3 divide-y divide-[#f3f4f6] dark:divide-[#27272a]">
             {failed.map((row) => (
-              <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+              <li
+                key={row.id}
+                className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm"
+              >
                 <div>
-                  <p className="font-medium text-[#111111]">{row.domain ?? "Unknown domain"}</p>
-                  <p className="text-xs text-[#6b7280]">{row.user_email}</p>
+                  <p className="font-medium text-[#111111] dark:text-[#fafafa]">
+                    {row.domain ?? "Unknown domain"}
+                  </p>
+                  <p className="text-xs text-[#6b7280] dark:text-[#a1a1aa]">{row.user_email}</p>
                 </div>
-                <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-red-700">
+                <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-red-700 dark:bg-red-950/40 dark:text-red-300">
                   {row.status}
                 </span>
               </li>
