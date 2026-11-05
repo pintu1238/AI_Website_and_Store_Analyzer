@@ -2,14 +2,13 @@
 
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, ScanSearch } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
 import {
   cardAccentLine,
   cardGlowOrb,
-  cardHoverArrow,
   interactiveCard,
   interactiveCardStat,
 } from "@/components/marketing/marketingCardStyles";
@@ -54,7 +53,7 @@ export function ToolLandingHero({
         <div className="mt-6 grid grid-cols-1 gap-8 sm:mt-8 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
           <Reveal className="order-2 min-w-0 lg:order-1">
             <div>
-              <p className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#e5e7eb] bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] dark:border-[#3f3f46] dark:bg-[#18181b] dark:text-[#fafafa]">
+              <p className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#e5e7eb] bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] dark:border-[#3f3f46] dark:bg-[#171717] dark:text-[#fafafa]">
                 <BadgeIcon className="h-3.5 w-3.5 shrink-0 text-[#c4f542]" aria-hidden />
                 {badge}
               </p>
@@ -68,7 +67,7 @@ export function ToolLandingHero({
                 {highlights.map(({ icon: Icon, text }) => (
                   <li
                     key={text}
-                    className="group/item flex gap-3 rounded-xl border border-transparent p-2 transition-[border-color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:border-[#e5e7eb] hover:bg-white/80 dark:hover:border-[#3f3f46] dark:hover:bg-[#18181b]/80"
+                    className="group/item flex gap-3 rounded-xl border border-transparent p-2 transition-[border-color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:border-[#e5e7eb] hover:bg-white/80 dark:hover:border-[#3f3f46] dark:hover:bg-[#171717]/80"
                   >
                     <span className="icon-chip mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#0a0a0a] transition-[transform,background-color] duration-500 group-hover/item:scale-110 group-hover/item:-rotate-3">
                       <Icon className="h-4 w-4" aria-hidden />
@@ -98,9 +97,6 @@ export function ToolLandingHero({
                     {toHeadingCase(scanTitle)}
                   </h2>
                 </div>
-                <span className={cn(cardHoverArrow, "hidden shrink-0 sm:inline-flex")} aria-hidden>
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
               </div>
               <p className="relative mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
                 {scanSubtitle}

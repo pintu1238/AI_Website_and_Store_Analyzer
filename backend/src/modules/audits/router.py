@@ -41,6 +41,10 @@ from modules.engines.scoring import CATEGORY_WEIGHTS, FORMULA_VERSION
 router = APIRouter(tags=["audits"])
 
 
+def _admin_can_read(user: User) -> bool:
+    return getattr(user, "role", "user") == "admin"
+
+
 @router.post(
     "/websites/{website_id}/audits",
     response_model=AuditResponse,
@@ -74,7 +78,12 @@ def get_audit(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> AuditResponse:
-    audit = get_audit_for_user(db, current_user.id, audit_id)
+    audit = get_audit_for_user(
+        db,
+        current_user.id,
+        audit_id,
+        allow_any_owner=_admin_can_read(current_user),
+    )
     return AuditResponse.model_validate(audit)
 
 
@@ -86,7 +95,11 @@ def get_audit_findings(
     current_user: User = Depends(get_current_user),
 ) -> AuditFindingListResponse:
     items, total = list_audit_findings(
-        db, current_user.id, audit_id, category=category
+        db,
+        current_user.id,
+        audit_id,
+        category=category,
+        allow_any_owner=_admin_can_read(current_user),
     )
     return AuditFindingListResponse(
         items=[AuditFindingItem.model_validate(item) for item in items],
@@ -105,7 +118,12 @@ def get_audit_recommendations(
     current_user: User = Depends(get_current_user),
 ) -> RecommendationsResponse:
     """Explain-only tips; never changes official checklist scores."""
-    return get_recommendations_for_user(db, current_user.id, audit_id)
+    return get_recommendations_for_user(
+        db,
+        current_user.id,
+        audit_id,
+        allow_any_owner=_admin_can_read(current_user),
+    )
 
 
 @router.get(
@@ -119,7 +137,11 @@ def get_audit_category(
     current_user: User = Depends(get_current_user),
 ) -> AuditCategoryReport:
     audit, items, total = get_audit_category_report(
-        db, current_user.id, audit_id, category
+        db,
+        current_user.id,
+        audit_id,
+        category,
+        allow_any_owner=_admin_can_read(current_user),
     )
     scores = audit.category_scores if isinstance(audit.category_scores, dict) else {}
     raw = scores.get(category)
@@ -152,7 +174,12 @@ def get_audit_pages(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> AuditPageListResponse:
-    items, total = list_audit_pages(db, current_user.id, audit_id)
+    items, total = list_audit_pages(
+        db,
+        current_user.id,
+        audit_id,
+        allow_any_owner=_admin_can_read(current_user),
+    )
     return AuditPageListResponse(
         items=[AuditPageListItem.model_validate(item) for item in items],
         total=total,
@@ -166,7 +193,13 @@ def get_audit_page_detail(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> AuditPageDetail:
-    page = get_audit_page(db, current_user.id, audit_id, page_id)
+    page = get_audit_page(
+        db,
+        current_user.id,
+        audit_id,
+        page_id,
+        allow_any_owner=_admin_can_read(current_user),
+    )
     return AuditPageDetail.model_validate(page)
 
 
@@ -178,7 +211,12 @@ def get_audit_home_screenshot(
 ) -> FileResponse | Response:
     # Prefer disk FileResponse; fall back to DB bytes so API still works
     # when the worker wrote bytes but the file isn't on this host.
-    path = get_home_screenshot_path(db, current_user.id, audit_id)
+    path = get_home_screenshot_path(
+        db,
+        current_user.id,
+        audit_id,
+        allow_any_owner=_admin_can_read(current_user),
+    )
     if path is not None:
         return FileResponse(
             path,
@@ -186,7 +224,12 @@ def get_audit_home_screenshot(
             headers={"Content-Disposition": 'inline; filename="home-screenshot.png"'},
         )
     try:
-        data = get_home_screenshot_bytes(db, current_user.id, audit_id)
+        data = get_home_screenshot_bytes(
+            db,
+            current_user.id,
+            audit_id,
+            allow_any_owner=_admin_can_read(current_user),
+        )
     except Exception:
         return Response(status_code=204)
     if not data:

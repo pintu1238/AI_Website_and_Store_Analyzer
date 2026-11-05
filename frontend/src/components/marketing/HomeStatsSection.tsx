@@ -15,7 +15,7 @@ const stats = [
 
 export function HomeStatsSection() {
   return (
-    <section className="section-y">
+    <section className="home-band--muted section-y">
       <Container>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((item, index) => (

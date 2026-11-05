@@ -123,7 +123,7 @@ export function SearchVisibilityToolPage() {
   const content = SEO_CHECKER_LANDING;
   return (
     <>
-      <div className="bg-[#f4f5f3] dark:bg-[#0f0f0f]">
+      <div className="mkt-band--black bg-[#f4f5f3] dark:bg-[#0a0a0a]">
         <ToolLandingHero
           breadcrumb={content.breadcrumb}
           badge={content.badge}
@@ -137,7 +137,7 @@ export function SearchVisibilityToolPage() {
           stats={STATS}
         />
 
-        <section className="border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#141416]">
+        <section className="mkt-band--muted border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#171717]">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
               <Reveal>
@@ -150,7 +150,7 @@ export function SearchVisibilityToolPage() {
                   )}
                 >
                   <div
-                    className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#c4f542]/0 blur-2xl transition-[background-color,transform] duration-500 group-hover:bg-[#c4f542]/25 group-hover:scale-125"
+                    className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-transparent"
                     aria-hidden
                   />
                   <p className="relative text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c8d4b8]">
@@ -182,7 +182,7 @@ export function SearchVisibilityToolPage() {
           </Container>
         </section>
 
-        <section className="section-y">
+        <section className="mkt-band--black section-y">
           <Container>
             <Reveal className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -220,7 +220,7 @@ export function SearchVisibilityToolPage() {
           </Container>
         </section>
 
-        <section className="border-t border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#141416]">
+        <section className="mkt-band--muted border-t border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#171717]">
           <Container className="max-w-5xl">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -273,7 +273,7 @@ export function SearchVisibilityToolPage() {
           </Container>
         </section>
 
-        <section className="section-y" aria-labelledby="search-tool-faq">
+        <section className="mkt-band--black section-y" aria-labelledby="search-tool-faq">
           <Container className="max-w-3xl">
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -290,7 +290,7 @@ export function SearchVisibilityToolPage() {
               </p>
             </Reveal>
             <Reveal delay={80}>
-              <div className="group mt-8 rounded-3xl border border-[#e5e7eb] bg-white p-1 transition-[border-color,box-shadow] duration-500 hover:border-[#c4f542]/45 hover:shadow-[0_20px_44px_rgba(17,17,17,0.07)] dark:border-[#333338] dark:bg-[#18181b] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.45)]">
+              <div className="group mt-8 rounded-3xl border border-[#e5e7eb] bg-white p-1 transition-[border-color,box-shadow] duration-500 hover:border-[#d4d4d8] hover:shadow-[0_20px_44px_rgba(17,17,17,0.07)] dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[#3f3f46] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.45)]">
                 <FaqAccordion items={content.faqs} />
               </div>
             </Reveal>

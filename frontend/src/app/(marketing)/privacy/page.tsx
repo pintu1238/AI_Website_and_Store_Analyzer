@@ -69,7 +69,7 @@ function CheckIcon() {
 export default function PrivacyPage() {
   return (
     <>
-      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-14 pt-16 sm:pb-16 sm:pt-20">
+      <section className="mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden pb-14 pt-16 sm:pb-16 sm:pt-20">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center rounded-full bg-[#c4f542] px-3.5 py-1.5 text-xs font-semibold text-[#111111]">
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
             {principles.map((item) => (
               <article
                 key={item.title}
-                className="rounded-[1.5rem] border border-[#e5e7eb] bg-white/90 p-5 text-left shadow-[0_1px_0_rgba(17,17,17,0.03)]"
+                className="home-surface rounded-[1.5rem] border border-[#e5e7eb] bg-white/90 p-5 text-left shadow-[0_1px_0_rgba(17,17,17,0.03)]"
               >
                 <p className="text-base font-semibold tracking-tight text-[#111111]">
                   {toHeadingCase(item.title)}
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
         </Container>
       </section>
 
-      <section className="section-y bg-white">
+      <section className="mkt-band--muted section-y bg-[#f4f5f3]">
         <Container>
           <div className="grid min-w-0 gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
             <OnThisPageNav items={toc} />
@@ -271,9 +271,9 @@ export default function PrivacyPage() {
         </Container>
       </section>
 
-      <section className="section-y bg-[#f4f5f3]">
+      <section className="mkt-band--black section-y bg-white">
         <Container>
-          <div className="mx-auto max-w-3xl rounded-[1.75rem] bg-white px-6 py-10 text-center sm:px-10">
+          <div className="home-surface mx-auto max-w-3xl rounded-[1.75rem] bg-white px-6 py-10 text-center sm:px-10">
             <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
               {toHeadingCase("Audit a public page without handing over a login")}
             </h2>

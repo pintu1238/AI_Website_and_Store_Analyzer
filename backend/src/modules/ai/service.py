@@ -157,10 +157,14 @@ def get_recommendations_for_user(
     db: Session,
     user_id: UUID,
     audit_id: UUID,
+    *,
+    allow_any_owner: bool = False,
 ) -> RecommendationsResponse:
     from modules.audits.service import _load_audit
 
-    audit = _load_audit(db, user_id, audit_id)
+    audit = _load_audit(
+        db, user_id, audit_id, allow_any_owner=allow_any_owner
+    )
     row = db.scalar(
         select(AuditRecommendation).where(AuditRecommendation.audit_id == audit.id)
     )

@@ -18,7 +18,7 @@ export function Input({ label, className, id, ...props }: InputProps) {
       <input
         id={inputId}
         className={cn(
-          "h-12 w-full rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm text-[#111111] outline-none transition",
+          "h-12 w-full rounded-[2px] border border-[#e5e7eb] bg-white px-4 text-sm text-[#111111] outline-none transition",
           "placeholder:text-[#6b7280] focus:border-[#c4f542] focus:ring-4 focus:ring-[rgba(196,245,66,0.28)]",
           "dark:border-[#3f3f46] dark:bg-[#141414] dark:text-[#fafafa] dark:placeholder:text-[#a1a1aa]",
           "dark:focus:border-[#c4f542] dark:focus:ring-[rgba(196,245,66,0.2)]",

@@ -97,13 +97,13 @@ export function AppShell({ children, title, description }: AppShellProps) {
   return (
     <div
       className={cn(
-        "app-shell flex min-h-full min-h-[100dvh] w-full flex-1",
+        "app-shell flex min-h-full min-h-[100dvh] w-full max-w-full min-w-0 flex-1 max-[1279px]:overflow-x-clip",
         isAppWorkspace
-          ? "bg-[#ececea] dark:bg-[#0f0f0f]"
-          : "bg-[#f4f7ee] dark:bg-[#0f0f0f]",
+          ? "bg-[#ececea] dark:bg-[#171717]"
+          : "bg-[#f4f7ee] dark:bg-[#171717]",
       )}
     >
-      <aside className="sticky top-0 hidden h-[100dvh] w-[17.25rem] shrink-0 flex-col border-r border-[#e8ebe4] bg-white shadow-[8px_0_32px_rgba(17,17,17,0.03)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none lg:flex">
+      <aside className="sticky top-0 hidden h-[100dvh] w-[17.25rem] shrink-0 flex-col border-r border-[#e8ebe4] bg-white shadow-[8px_0_32px_rgba(17,17,17,0.03)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none xl:flex">
         <div className="px-5 pb-4 pt-5">
           <BrandLogo href={ROUTES.dashboard} size="header" tone={logoTone} />
         </div>
@@ -182,10 +182,10 @@ export function AppShell({ children, title, description }: AppShellProps) {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 max-w-full flex-1 flex-col">
       <header
         className={cn(
-          "sticky top-0 z-40 w-full border-b border-[#111111]/10 bg-white/95 shadow-sm shadow-[#111111]/[0.04] backdrop-blur-md dark:border-[#2a2a2a] dark:bg-[#141414]/95 dark:shadow-none lg:hidden",
+          "sticky top-0 z-40 w-full border-b border-[#111111]/10 bg-white/95 shadow-sm shadow-[#111111]/[0.04] backdrop-blur-md dark:border-[#2a2a2a] dark:bg-[#141414]/95 dark:shadow-none xl:hidden",
           mobileNavOpen && "invisible",
         )}
         role="banner"
@@ -218,7 +218,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
         </div>
       </header>
 
-      <header className="sticky top-0 z-30 hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-[#e8ebe4] bg-white/95 px-6 backdrop-blur-md dark:border-[#2a2a2a] dark:bg-[#141414]/95 lg:flex lg:px-8">
+      <header className="sticky top-0 z-30 hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-[#e8ebe4] bg-white/95 px-6 backdrop-blur-md dark:border-[#2a2a2a] dark:bg-[#141414]/95 xl:flex xl:px-8">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
             {toHeadingCase(title)}
@@ -248,7 +248,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Workspace menu"
-              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#0f0f0f] lg:hidden"
+              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#171717] xl:hidden"
             >
               <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-[#2a2a2a] dark:bg-[#141414]">
                 <div
@@ -354,14 +354,14 @@ export function AppShell({ children, title, description }: AppShellProps) {
 
       <main
         className={cn(
-          "dash-sharp w-full flex-1 bg-transparent px-3 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
-          mobileNavOpen && "max-lg:invisible",
+          "dash-sharp w-full min-w-0 max-w-full flex-1 bg-transparent px-3 pb-8 pt-5 max-[1279px]:overflow-x-clip sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
+          mobileNavOpen && "max-xl:invisible",
         )}
         aria-hidden={mobileNavOpen ? true : undefined}
       >
         <SiteMotion variant="app">
           {showPageHeading && (
-            <div className="mb-6 lg:hidden">
+            <div className="mb-6 xl:hidden">
               <h1 className="text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.1rem] dark:text-[#fafafa]">
                 {toHeadingCase(title)}
               </h1>

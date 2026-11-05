@@ -82,6 +82,8 @@ export function ScannerPanel({
     }
   }
 
+  void embedded;
+
   return (
     <div
       className={cn(
@@ -90,17 +92,17 @@ export function ScannerPanel({
         className,
       )}
     >
-      <div className="relative border-b border-[#e5e7eb] bg-white px-6 py-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-semibold text-[#111111]">
+      <div className="relative border-b border-[#e5e7eb] bg-white px-4 py-4 dark:border-[#333338] dark:bg-[#171717] sm:px-6 sm:py-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-[#111111] sm:text-lg dark:text-[#fafafa]">
               {toHeadingCase("Shopify store scanner")}
             </h2>
-            <p className="mt-1 text-sm text-[#6b7280]">
+            <p className="mt-1 text-sm leading-5 text-[#6b7280] dark:text-[#a1a1aa]">
               Queue a conversion checklist. Progress updates live, then open the full report.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111111]">
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111111] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7]">
             <Globe className="h-3.5 w-3.5" {...lucideDefaults} />
             ~2–5 min typical
           </span>
@@ -108,12 +110,16 @@ export function ScannerPanel({
       </div>
 
       {prefilled && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#e5e7eb] bg-[#f4f5f3] px-6 py-3 text-sm text-[#6b7280]">
-          <Info className="h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
-          URL pre-filled from your link — edit if needed, then start the scan.
+        <div className="flex flex-col gap-2 border-b border-[#e5e7eb] bg-[#f4f5f3] px-4 py-3 text-sm text-[#6b7280] dark:border-[#333338] dark:bg-[#141416] dark:text-[#a1a1aa] sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 sm:px-6">
+          <div className="flex min-w-0 items-start gap-2">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#111111] dark:text-[#e4e4e7]" {...lucideDefaults} />
+            <span className="min-w-0 leading-5">
+              URL pre-filled from your link — edit if needed, then start the scan.
+            </span>
+          </div>
           <button
             type="button"
-            className="ml-auto text-xs font-semibold text-[#111111] underline underline-offset-2"
+            className="self-start text-xs font-semibold text-[#111111] underline underline-offset-2 dark:text-[#fafafa] sm:ml-auto sm:self-center"
             onClick={() => setPrefilled(false)}
           >
             Dismiss
@@ -121,59 +127,82 @@ export function ScannerPanel({
         </div>
       )}
 
-      <div className={cn("mx-6 mb-4 mt-4 px-4 py-4 sm:mx-7 sm:px-5", scannerTheme.outlineInsetMuted)}>
+      <div
+        className={cn(
+          "mx-4 mt-4 px-3.5 py-3.5 sm:mx-6 sm:px-5 sm:py-4",
+          scannerTheme.outlineInsetMuted,
+        )}
+      >
         <div className="flex items-start gap-2.5">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#6b7280]" {...lucideDefaults} />
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#6b7280] dark:text-[#a1a1aa]" {...lucideDefaults} />
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
               {toHeadingCase("Before you scan")}
             </p>
-            <ul className={cn("mt-2 space-y-1 text-sm leading-6", scannerTheme.body)}>
+            <ul className={cn("mt-2 space-y-1.5 text-[13px] leading-5 sm:text-sm sm:leading-6", scannerTheme.body)}>
               {eligibility.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line} className="break-words">
+                  {line}
+                </li>
               ))}
             </ul>
           </div>
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-5 p-6 sm:p-7">
-        <div className={cn("rounded-[10px] border border-[#e5e7eb] bg-white p-4")}>
-          <Input
-            label="Shopify store URL"
-            name="url"
-            type="url"
-            inputMode="url"
-            autoComplete="url"
-            required
-            value={url}
-            onChange={(e) => setUrl(stripRedundantUrlSchemes(e.target.value))}
-            onPaste={(e) => {
-              const pasted = e.clipboardData.getData("text").trim();
-              if (!pasted) return;
-              e.preventDefault();
-              const cleaned = stripRedundantUrlSchemes(pasted);
-              setUrl(
-                /^https?:\/\//i.test(cleaned)
-                  ? cleaned
-                  : `https://${cleaned.replace(/^\/+/, "")}`,
-              );
-            }}
-            placeholder="https://your-store.myshopify.com"
-          />
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" size="md" className="min-w-[10.5rem]" disabled={loading}>
+      <form onSubmit={onSubmit} className="space-y-4 p-4 pb-5 sm:space-y-5 sm:p-6 sm:pb-7 lg:p-7">
+        <Input
+          label="Shopify store URL"
+          name="url"
+          type="url"
+          inputMode="url"
+          autoComplete="url"
+          required
+          value={url}
+          onChange={(e) => setUrl(stripRedundantUrlSchemes(e.target.value))}
+          onPaste={(e) => {
+            const pasted = e.clipboardData.getData("text").trim();
+            if (!pasted) return;
+            e.preventDefault();
+            const cleaned = stripRedundantUrlSchemes(pasted);
+            setUrl(
+              /^https?:\/\//i.test(cleaned)
+                ? cleaned
+                : `https://${cleaned.replace(/^\/+/, "")}`,
+            );
+          }}
+          placeholder="https://your-store.myshopify.com"
+          className="min-w-0"
+        />
+
+        <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center min-[480px]:gap-3">
+          <Button
+            type="submit"
+            size="md"
+            className="h-12 w-full min-h-[3rem] min-[480px]:h-auto min-[480px]:min-h-0 min-[480px]:w-auto min-[480px]:min-w-[10.5rem]"
+            disabled={loading}
+          >
             {loading ? "Starting scan…" : "Start store scan"}
           </Button>
-          <Button href={ROUTES.websites} variant="secondary" size="md">
+          <Button
+            href={ROUTES.websites}
+            variant="secondary"
+            size="md"
+            className="h-12 w-full min-h-[3rem] min-[480px]:h-auto min-[480px]:min-h-0 min-[480px]:w-auto"
+          >
             Manage stores
           </Button>
-          <Button href={ROUTES.tools} variant="ghost" size="md" className="text-[#6b7280]">
+          <Button
+            href={ROUTES.tools}
+            variant="ghost"
+            size="sm"
+            className="w-full justify-center text-[#6b7280] dark:text-[#a1a1aa] min-[480px]:w-auto"
+          >
             Single-page tools
           </Button>
         </div>
-        <p className="text-xs text-[#6b7280]" aria-live="polite">
+
+        <p className="text-xs leading-5 text-[#6b7280] dark:text-[#a1a1aa]" aria-live="polite">
           {loading
             ? "Queuing audit — checklist checks across 4 groups."
             : "We save the store to your workspace when you submit."}
@@ -181,13 +210,13 @@ export function ScannerPanel({
       </form>
 
       {message && (
-        <div className="border-t border-[#e5e7eb] bg-[#fafaf9] px-6 py-4 text-sm text-[#111111]">
+        <div className="border-t border-[#e5e7eb] bg-[#fafaf9] px-4 py-4 text-sm text-[#111111] dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] sm:px-6">
           {message}
         </div>
       )}
       {error && (
         <div
-          className="border-t border-[#e5e7eb] bg-red-50 px-6 py-4 text-sm text-red-700"
+          className="border-t border-[#e5e7eb] bg-red-50 px-4 py-4 text-sm text-red-700 dark:border-[#333338] dark:bg-red-950/30 dark:text-red-300 sm:px-6"
           role="alert"
         >
           {error}

@@ -116,7 +116,7 @@ export function ScannerPageLowerSections() {
     <div className="mt-8 space-y-8 pb-4">
       <section
         className={cn(
-          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#171717] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-report-heading"
       >
@@ -140,7 +140,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#171717] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-full-checklist-heading"
       >
@@ -172,7 +172,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#171717] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-vs-tools-heading"
       >
@@ -214,7 +214,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#171717] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-rescan-heading"
       >
@@ -246,7 +246,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#18181b] sm:px-8 sm:py-10",
+          "dash-in rounded-[10px] border-0 bg-white px-5 py-8 shadow-sm dark:bg-[#171717] sm:px-8 sm:py-10",
         )}
         aria-labelledby="scanner-faq-heading"
       >
@@ -264,7 +264,7 @@ export function ScannerPageLowerSections() {
 
       <section
         className={cn(
-          "dash-in rounded-[10px] border-0 bg-white px-6 py-8 shadow-sm dark:bg-[#18181b] sm:px-10 sm:py-9",
+          "dash-in rounded-[10px] border-0 bg-white px-6 py-8 shadow-sm dark:bg-[#171717] sm:px-10 sm:py-9",
         )}
       >
         <h2 className={cn("text-lg", scannerTheme.title)}>

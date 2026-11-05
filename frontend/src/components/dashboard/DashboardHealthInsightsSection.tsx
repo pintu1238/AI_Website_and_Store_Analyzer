@@ -347,7 +347,7 @@ function CategoryDonut({
           })
         )}
       </svg>
-      <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#18181b]">
+      <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#171717]">
         <Gauge className="mb-0.5 h-5 w-5 text-[#2563eb] dark:text-[#c4f542]" {...lucideDefaults} />
         <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#111111] dark:text-[#fafafa]">
           {overall != null ? overall : "—"}
@@ -359,7 +359,7 @@ function CategoryDonut({
 }
 
 const CARD =
-  "dash-card relative overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white p-5 shadow-[0_10px_28px_rgba(17,17,17,0.05)] sm:p-6 dark:border-[#333338] dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]";
+  "dash-card relative overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white p-5 shadow-[0_10px_28px_rgba(17,17,17,0.05)] sm:p-6 dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]";
 
 type DashboardHealthInsightsSectionProps = {
   audits: Audit[];
@@ -447,7 +447,7 @@ export function DashboardHealthInsightsSection({
 
   return (
     <section className="mt-6 dash-in" aria-label="Performance charts">
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:gap-5">
+      <div className="dash-pair-grid">
         {/* Score overview — reference left card */}
         <article className={cn(CARD, "dash-in dash-d2")}>
           <header className="relative flex flex-wrap items-center justify-between gap-3">

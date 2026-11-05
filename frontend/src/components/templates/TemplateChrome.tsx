@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 export function TemplateChrome({
@@ -27,7 +28,7 @@ export function TemplateChrome({
           Example template · {code}
         </p>
         <h3 className="mt-1 text-base font-semibold text-[var(--foreground)] dark:text-[#fafafa]">
-          {title}
+          {toHeadingCase(title)}
         </h3>
         <p className="mt-1 text-sm text-[var(--muted)] dark:text-[#a1a1aa]">{blurb}</p>
       </div>
@@ -47,7 +48,7 @@ export function StoreFrame({
     <div
       className={cn(
         "overflow-hidden rounded-xl border border-[#d5d8d1] bg-white shadow-[0_12px_40px_rgba(17,17,17,0.08)]",
-        "dark:border-[#3f3f46] dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]",
+        "dark:border-[#3f3f46] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]",
         className,
       )}
     >

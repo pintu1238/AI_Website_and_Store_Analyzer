@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
-import { Check, Mail } from "lucide-react";
+import {
+  Check,
+  Clock3,
+  Handshake,
+  Lock,
+  Mail,
+  MessageSquare,
+  ScanSearch,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
 import { APP_NAME, CONTACT_EMAIL } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 
 import { ContactForm } from "./ContactForm";
+import "./contact-responsive.css";
 
 export const metadata: Metadata = {
   title: "Contact Us | SignalCart",
@@ -14,127 +27,200 @@ export const metadata: Metadata = {
     "Write to SignalCart about an audit, a privacy request, or a partnership. We read notes about public storefront scans.",
 };
 
-const facts = ["Audit help", "Privacy requests", "Partnerships"];
-
 const include = [
   "The storefront URL you scanned.",
   "The page that looked wrong — home, product, or cart.",
   "What the report said, in one sentence.",
 ];
 
-const notes = [
+const infoRows = [
+  {
+    label: "Direct email",
+    body: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
+    Icon: Mail,
+  },
+  {
+    label: "Audits and accounts",
+    body: "Tell us the storefront URL and what looked wrong in the report. Account questions are fastest from the email on your workspace.",
+    Icon: ScanSearch,
+  },
+  {
+    label: "Privacy requests",
+    body: "Ask for a copy of your saved reports or for the workspace to be deleted. We only scan pages a shopper can already open.",
+    Icon: ShieldCheck,
+  },
+  {
+    label: "Partnerships",
+    body: "Agencies and app teams can write with the stores you want scored and how you would use the checklist.",
+    Icon: Handshake,
+  },
+  {
+    label: "Hours",
+    body: "We reply to everything, in the order it arrives.",
+    Icon: Clock3,
+  },
+];
+
+const nextSteps = [
   {
     index: "01",
-    title: "Audits and accounts",
-    body: "Tell us the storefront URL and what looked wrong in the report. Account questions are fastest from the email on your workspace.",
+    title: "You send it",
+    body: "Send opens your email app with the note already filled in. Nothing is saved on this page until you hit send in your mail client.",
+    Icon: Send,
   },
   {
     index: "02",
-    title: "Privacy",
-    body: "Ask for a copy of your saved reports or for the workspace to be deleted. We only scan pages a shopper can already open.",
+    title: "We read it properly",
+    body: "We read notes about public storefront scans, accounts, and privacy requests — then reply at the email you give us.",
+    Icon: MessageSquare,
   },
   {
     index: "03",
-    title: "Partnerships",
-    body: "Agencies and app teams can write with the stores you want scored and how you would use the checklist.",
+    title: "You get a clear next step",
+    body: "Audit help, a privacy action, or a partnership reply — with the storefront URL and report detail you included.",
+    Icon: Check,
   },
 ];
 
 export default function ContactPage() {
   return (
-    <>
-      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-24 pt-14 sm:pb-28 sm:pt-20">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="inline-flex items-center rounded-full bg-[#c4f542] px-3.5 py-1.5 text-xs font-semibold text-[#111111]">
-              Company
+    <div className="contact-ref">
+      <section className="contact-hero mkt-band--black relative overflow-hidden">
+        <div className="contact-hero__grid pointer-events-none absolute inset-0" aria-hidden />
+        <Container size="wide" className="relative z-10">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <p className="contact-pill inline-flex items-center gap-2">
+              <Mail className="h-3.5 w-3.5" aria-hidden />
+              Contact us
             </p>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#111111] sm:text-5xl">
-              {toHeadingCase("Contact us")}
+            <h1 className="contact-hero__title">
+              {toHeadingCase("Contact us")}{" "}
+              <span>{toHeadingCase("Send a note")}</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280]">
-              Questions about a {APP_NAME} scan, your account, or a privacy request. Send a note
-              and we will reply at the email you give us.
+            <p className="contact-hero__lede">
+              Questions about a {APP_NAME} scan, your account, or a privacy request. Send a note and
+              we will reply at the email you give us.
             </p>
-            <ul className="mt-6 flex flex-wrap items-center justify-center gap-2">
-              {facts.map((item) => (
-                <li
-                  key={item}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111]"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#c4f542]" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
-      <section className="relative z-10 -mt-12 bg-transparent pb-16 sm:-mt-14 sm:pb-20">
-        <Container>
-          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]">
-            <ContactForm />
+      <section className="contact-page mkt-band--muted relative z-10">
+        <Container size="wide">
+          <div className="contact-page__layout">
+            <Reveal delay={60} className="min-w-0">
+              <ContactForm />
+            </Reveal>
 
-            <aside className="space-y-4">
-              <div className="overflow-hidden rounded-[1.75rem] bg-[#111111] p-6 text-white sm:p-7">
-                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#c4f542]">
-                  <Mail className="h-3.5 w-3.5" aria-hidden />
-                  Direct email
-                </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="mt-4 block break-all text-[1.65rem] font-semibold leading-tight tracking-tight text-white underline decoration-[#c4f542] decoration-2 underline-offset-[6px]"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                <p className="mt-4 text-sm leading-6 text-white/70">
-                  Prefer your own mail app? Write here. The form above addresses the same inbox.
-                </p>
-              </div>
+            <Reveal delay={140} className="min-w-0">
+              <aside className="contact-aside">
+                <h2 className="contact-aside__title">{toHeadingCase("Contact information")}</h2>
 
-              <div className="rounded-[1.75rem] border border-[#e5e7eb] bg-[#f4f5f3] p-6">
-                <h2 className="text-base font-semibold tracking-tight text-[#111111]">
-                  {toHeadingCase("What to include")}
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {include.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-6 text-[#6b7280]">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c4f542] text-[#111111]">
-                        <Check className="h-3 w-3" strokeWidth={3} aria-hidden />
+                <ul className="contact-aside__list">
+                  {infoRows.map((row) => (
+                    <li key={row.label}>
+                      <span className="contact-aside__ico" aria-hidden>
+                        <row.Icon className="h-4 w-4" strokeWidth={2} />
                       </span>
-                      {item}
+                      <div className="min-w-0">
+                        <p className="contact-aside__label">{toHeadingCase(row.label)}</p>
+                        {"href" in row && row.href ? (
+                          <a href={row.href} className="contact-aside__mail">
+                            {row.body}
+                          </a>
+                        ) : (
+                          <p className="contact-aside__body">{row.body}</p>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <div className="divide-y divide-[#e5e7eb] overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white">
-                {notes.map((item) => (
-                  <article key={item.title} className="p-6">
-                    <p className="text-xs font-bold tracking-[0.14em] text-[#6b7280]">{item.index}</p>
-                    <h2 className="mt-2 text-base font-semibold tracking-tight text-[#111111]">
-                      {toHeadingCase(item.title)}
-                    </h2>
-                    <p className="mt-2 text-sm leading-6 text-[#6b7280]">{item.body}</p>
-                  </article>
-                ))}
-              </div>
+                <div className="contact-aside__include">
+                  <p className="contact-aside__kicker">{toHeadingCase("What to include")}</p>
+                  <ul>
+                    {include.map((item) => (
+                      <li key={item}>
+                        <span aria-hidden>
+                          <Check className="h-3 w-3" strokeWidth={3} />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <p className="px-1 text-sm leading-6 text-[#6b7280]">
-                How we handle saved reports is on the{" "}
-                <a
-                  href={ROUTES.privacy}
-                  className="font-semibold text-[#111111] underline decoration-[#c4f542] underline-offset-4"
-                >
-                  privacy policy
-                </a>
-                .
-              </p>
-            </aside>
+                <p className="contact-aside__privacy">
+                  <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  <span>
+                    How we handle saved reports is on the{" "}
+                    <a href={ROUTES.privacy}>{toHeadingCase("privacy policy")}</a>.
+                  </span>
+                </p>
+              </aside>
+            </Reveal>
           </div>
         </Container>
       </section>
-    </>
+
+      <section className="contact-next mkt-band--black relative overflow-hidden">
+        <div className="contact-hero__grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+        <Container size="wide" className="relative z-10">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="contact-pill contact-pill--muted">After you send it</p>
+            <h2 className="contact-section-title">{toHeadingCase("What happens next")}</h2>
+            <p className="contact-section-lede">
+              Your note goes to {CONTACT_EMAIL}. We reply at the email you give us.
+            </p>
+          </Reveal>
+
+          <ol className="contact-steps">
+            {nextSteps.map((step, index) => (
+              <Reveal key={step.index} delay={index * 90} className="h-full">
+                <li className="contact-step">
+                  <div className="contact-step__top">
+                    <span className="contact-aside__ico" aria-hidden>
+                      <step.Icon className="h-4 w-4" strokeWidth={2} />
+                    </span>
+                    <span className="contact-step__n">{step.index}</span>
+                  </div>
+                  <h3>{toHeadingCase(step.title)}</h3>
+                  <p>{step.body}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className="contact-cta mkt-band--muted relative overflow-hidden">
+        <div className="contact-hero__grid pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+        <Container size="wide" className="relative z-10">
+          <Reveal className="mx-auto max-w-2xl text-center" variant="scale">
+            <h2 className="contact-hero__title contact-hero__title--sm">
+              {toHeadingCase("Would rather just scan?")}{" "}
+              <span>{toHeadingCase("Analyze a storefront.")}</span>
+            </h2>
+            <p className="contact-section-lede">
+              Paste a public Shopify URL, get a health mark and ranked fixes — free to start, no
+              credit card required.
+            </p>
+            <div className="contact-cta__actions">
+              <Button href={ROUTES.home + "#analyze"} size="lg">
+                {toHeadingCase("Analyze a storefront")} →
+              </Button>
+              <Button href={ROUTES.sampleReport} variant="secondary" size="lg">
+                {toHeadingCase("View a sample report")}
+              </Button>
+            </div>
+            <p className="contact-cta__note">
+              <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+              Free to start · No credit card required
+            </p>
+          </Reveal>
+        </Container>
+      </section>
+    </div>
   );
 }

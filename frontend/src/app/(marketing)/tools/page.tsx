@@ -8,7 +8,7 @@ export default function ToolsPage() {
   const toolCount = NAV_TOOL_LINKS.filter((link) => link.href !== "/tools").length;
 
   return (
-    <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-16">
+    <section className="mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-16">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="hero-orb hero-orb-1" />
         <div className="hero-orb hero-orb-2" />
@@ -24,7 +24,7 @@ export default function ToolsPage() {
           </p>
         </div>
 
-        <section className="home-panel mx-auto mt-12 max-w-3xl p-6 sm:p-8">
+        <section className="home-surface home-panel mx-auto mt-12 max-w-3xl rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-8">
           <h2 className="text-center text-xl font-semibold text-[#111111] dark:text-[#fafafa]">
             {toHeadingCase("Run a unified website audit")}
           </h2>

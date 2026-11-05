@@ -15,7 +15,7 @@ export function impactBadgeClass(level: string, surface: "plain" | "tinted") {
       return "border-amber-400 bg-amber-50 text-amber-950 shadow-sm ring-1 ring-amber-200/80 dark:border-amber-500/40 dark:ring-amber-500/25";
     if (key === "low")
       return "border-lime-500/60 bg-lime-50 text-lime-900 shadow-sm ring-1 ring-lime-300/70 dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.1)] dark:text-[#d9f99d] dark:ring-[rgba(196,245,66,0.2)]";
-    return "border-[#e5e7eb] bg-white/90 text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#18181b]";
+    return "border-[#e5e7eb] bg-white/90 text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#171717]";
   }
   if (key === "high")
     return "border-red-300 bg-red-50 text-red-800 dark:border-red-500/40 dark:text-red-200";

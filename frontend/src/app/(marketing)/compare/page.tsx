@@ -6,7 +6,7 @@ import { toHeadingCase } from "@/lib/headingCase";
 export default function ComparePage() {
   return (
     <>
-      <section className="hero-mesh hero-mesh-animated relative overflow-hidden section-y">
+      <section className="mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden section-y">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <div className="hero-orb hero-orb-1" />
           <div className="hero-orb hero-orb-2" />

@@ -58,7 +58,7 @@ export default function HomePage() {
 
       <HomeAuditModulesSection />
 
-      <section className="bg-[#f4f5f3] section-y">
+      <section className="home-band--black bg-[#f4f5f3] section-y">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
@@ -74,7 +74,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section id="comparison-heading" className="section-y">
+      <section id="comparison-heading" className="home-band--muted section-y">
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
@@ -85,7 +85,7 @@ export default function HomePage() {
             </p>
           </Reveal>
           <Reveal delay={120} variant="scale">
-          <div className="mt-10 overflow-x-auto rounded-3xl border border-[#e5e7eb]">
+          <div className="home-surface mt-10 overflow-x-auto rounded-3xl border border-[#e5e7eb] bg-white">
             <table className="min-w-full text-left text-sm">
               <thead className="bg-[#f4f5f3] text-[#111111]">
                 <tr>
@@ -122,7 +122,7 @@ export default function HomePage() {
 
       <HomeStatsSection />
 
-      <section id="pricing" className="bg-white pt-10 pb-16 sm:pb-20">
+      <section id="pricing" className="home-band--black bg-white pt-10 pb-16 sm:pb-20">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-[#c4f542] px-3.5 py-1.5 text-xs font-semibold text-[#0a0a0a]">
@@ -139,7 +139,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={120} variant="scale">
-          <div className="mx-auto mt-8 max-w-[52rem] rounded-[1.75rem] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-10 sm:py-9 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+          <div className="home-surface mx-auto mt-8 max-w-[52rem] rounded-[1.75rem] border border-[#e5e7eb] bg-white px-6 py-7 sm:px-10 sm:py-9 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-md">
                 <h3 className="text-[1.35rem] font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
@@ -189,7 +189,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section id="faq-heading" className="pt-10 pb-16 sm:pb-20">
+      <section id="faq-heading" className="home-band--muted pt-10 pb-16 sm:pb-20">
         <Container>
           <Reveal className="mx-auto mb-8 max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">

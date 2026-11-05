@@ -125,7 +125,7 @@ export default function AdminUserDetailPageClient() {
                       <span className="text-xs font-semibold uppercase text-[#6b7280]">{a.status}</span>
                       {a.status === "completed" ? (
                         <Link
-                          href={`/audits/${a.id}`}
+                          href={`/admin/audits/${a.id}`}
                           className="text-xs font-semibold text-[#111111] underline"
                         >
                           Open report

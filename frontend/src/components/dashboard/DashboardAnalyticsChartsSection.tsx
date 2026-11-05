@@ -21,7 +21,7 @@ const CARD = cn(
   "shadow-[0_1px_0_rgba(17,17,17,0.04),0_12px_32px_rgba(17,17,17,0.06)]",
   "transition-[transform,box-shadow,border-color] duration-300",
   "hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:shadow-[0_16px_40px_rgba(17,17,17,0.09)]",
-  "dark:border-[#333338] dark:bg-[#18181b]",
+  "dark:border-[#333338] dark:bg-[#171717]",
   "dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
   "dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]",
 );
@@ -82,7 +82,7 @@ function ScoreMixDonut({ slices }: { slices: Slice[] }) {
           />
         ))}
       </svg>
-      <div className="pointer-events-none absolute inset-[30%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#18181b]">
+      <div className="pointer-events-none absolute inset-[30%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#171717]">
         <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#111111] dark:text-[#fafafa]">
           {total}
         </span>
@@ -121,74 +121,74 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
   const avg = Math.round((total / days.length) * 10) / 10;
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col">
-      <div className="mb-4 grid shrink-0 grid-cols-3 gap-2">
-        <div className="rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-3 py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#a1a1aa]">
+    <div className="flex w-full flex-col">
+      <div className="mb-3 grid shrink-0 grid-cols-3 gap-1.5 sm:mb-4 sm:gap-2">
+        <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
+          <p className="truncate text-[9px] font-semibold uppercase tracking-wider text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
             Total
           </p>
-          <p className="mt-0.5 text-base font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+          <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
             {total}
           </p>
         </div>
-        <div className="rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-3 py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#a1a1aa]">
+        <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
+          <p className="truncate text-[9px] font-semibold uppercase tracking-wider text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
             Peak
           </p>
-          <p className="mt-0.5 text-base font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+          <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
             {max}
           </p>
         </div>
-        <div className="rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-3 py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#a1a1aa]">
+        <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
+          <p className="truncate text-[9px] font-semibold uppercase tracking-wider text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
             Daily avg
           </p>
-          <p className="mt-0.5 text-base font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+          <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
             {avg}
           </p>
         </div>
       </div>
 
-      <div className="flex min-h-[220px] flex-1 flex-col rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-3 py-4 dark:border-[#2a2a2a] dark:bg-[#141416] sm:px-4">
-        <div className="flex min-h-0 flex-1 items-end gap-2 sm:gap-2.5">
+      <div className="rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416] sm:px-4 sm:py-3.5">
+        <div className="flex items-end gap-1 sm:gap-2">
           {days.map((day, index) => {
-            const pct = day.count === 0 ? 0 : Math.max(12, (day.count / max) * 100);
+            const pct = day.count === 0 ? 0 : Math.max(14, (day.count / max) * 100);
             const isPeak = day.count === max && day.count > 0;
             return (
               <div
                 key={day.key}
                 className={cn(
-                  "flex h-full min-w-0 flex-1 flex-col items-center gap-2",
+                  "flex min-w-0 flex-1 flex-col items-center gap-1",
                   "dash-in",
                   `dash-d${Math.min(index + 1, 6)}`,
                 )}
               >
                 <span
                   className={cn(
-                    "shrink-0 text-[11px] font-semibold tabular-nums",
+                    "shrink-0 text-[10px] font-semibold tabular-nums sm:text-[11px]",
                     isPeak ? "text-[#111111] dark:text-[#c4f542]" : "text-[#6b7280] dark:text-[#a1a1aa]",
                   )}
                 >
                   {day.count}
                 </span>
-                <div className="relative flex w-full min-h-0 flex-1 items-end justify-center">
-                  <div className="absolute inset-x-[18%] inset-y-0 rounded-[5px] bg-[#eef0ea] dark:bg-[#27272a]" />
+                <div className="relative flex h-[100px] w-full items-end justify-center sm:h-[120px]">
+                  <div className="absolute inset-x-[10%] bottom-0 top-0 rounded-[5px] bg-[#eef0ea] dark:bg-[#27272a] sm:inset-x-[14%]" />
                   <div
                     className={cn(
-                      "relative z-[1] w-[64%] rounded-[5px] transition-[height] duration-500",
+                      "relative z-[1] w-[80%] rounded-[5px] transition-[height] duration-500 sm:w-[68%]",
                       isPeak
                         ? "bg-[#c4f542] shadow-[0_8px_18px_rgba(196,245,66,0.35)]"
                         : day.count === 0
                           ? "bg-[#d4d4d8] dark:bg-[#3f3f46]"
                           : "bg-[#111111] dark:bg-[#e4e4e7]",
                     )}
-                    style={{ height: day.count === 0 ? "6%" : `${pct}%` }}
+                    style={{ height: day.count === 0 ? "8%" : `${pct}%` }}
                     title={`${day.label}: ${day.count}`}
                   />
                 </div>
                 <span
                   className={cn(
-                    "shrink-0 text-[10px] font-semibold",
+                    "shrink-0 text-[9px] font-semibold sm:text-[10px]",
                     isPeak ? "text-[#111111] dark:text-[#fafafa]" : "text-[#9ca3af]",
                   )}
                 >
@@ -297,21 +297,23 @@ function CardHeader({
   iconClass: string;
 }) {
   return (
-    <header className="relative mb-4 flex items-start gap-3">
+    <header className="relative mb-3 flex items-start gap-2.5 sm:mb-4 sm:gap-3">
       <span
         className={cn(
-          "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] border",
+          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border sm:h-10 sm:w-10",
           iconClass,
         )}
       >
-        <Icon className="h-[18px] w-[18px]" {...lucideDefaults} />
+        <Icon className="h-[16px] w-[16px] sm:h-[18px] sm:w-[18px]" {...lucideDefaults} />
       </span>
       <div className="min-w-0 pt-0.5">
-        <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
+        <h3 className="text-[14px] font-semibold tracking-tight text-[#111111] sm:text-[15px] dark:text-[#fafafa]">
           {toHeadingCase(title)}
         </h3>
         {subtitle ? (
-          <p className="mt-0.5 text-[12px] leading-5 text-[#6b7280] dark:text-[#a1a1aa]">{subtitle}</p>
+          <p className="mt-0.5 text-[11px] leading-4 text-[#6b7280] sm:text-[12px] sm:leading-5 dark:text-[#a1a1aa]">
+            {subtitle}
+          </p>
         ) : null}
       </div>
     </header>
@@ -379,7 +381,7 @@ export function DashboardAnalyticsChartsSection({
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+      <div className="dash-pair-grid dash-pair-grid--equal">
         {/* 1 — Score mix: donut + legend side by side */}
         <article className={cn(CARD, "dash-in dash-d1 h-full p-5 sm:p-6")}>
           <div
@@ -392,7 +394,7 @@ export function DashboardAnalyticsChartsSection({
             subtitle="How completed audits land across health bands."
             iconClass="border-[#99f6e4] bg-[#f0fdfa] text-[#0f766e] dark:border-[rgba(45,212,191,0.25)] dark:bg-[rgba(45,212,191,0.1)] dark:text-[#5eead4]"
           />
-          <div className="relative grid items-center gap-5 sm:grid-cols-[auto_1fr]">
+          <div className="dash-mix-inner relative grid items-center gap-5 sm:grid-cols-[auto_1fr]">
             {ready ? (
               <ScoreMixDonut slices={scoreBands} />
             ) : (
@@ -438,7 +440,7 @@ export function DashboardAnalyticsChartsSection({
         <article
           className={cn(
             CARD,
-            "dash-in dash-d3 flex h-full !rounded-[5px] flex-col p-5 sm:p-6",
+            "dash-in dash-d3 flex !rounded-[5px] flex-col p-4 sm:p-6",
           )}
         >
           <CardHeader
@@ -447,11 +449,11 @@ export function DashboardAnalyticsChartsSection({
             subtitle="Daily scan volume in your workspace."
             iconClass="border-[#d9f99d] bg-[#eef6c4] text-[#3f6212] dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#c4f542]"
           />
-          <div className="min-h-0 flex-1">
+          <div>
             {ready ? (
               <AuditActivityChart audits={audits} />
             ) : (
-              <div className="h-full min-h-[220px] w-full animate-pulse rounded-[5px] bg-[#f4f5f3] dark:bg-[#141416]" />
+              <div className="h-[168px] w-full animate-pulse rounded-[5px] bg-[#f4f5f3] dark:bg-[#141416] sm:h-[196px]" />
             )}
           </div>
         </article>

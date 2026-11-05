@@ -231,8 +231,8 @@ export function DashboardOnboardingSection({
   const NextIcon = nextVisual.icon;
 
   return (
-      <section className="mt-6 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <article className="dash-in dash-d5 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#18181b]">
+      <section className="dash-pair-grid dash-pair-grid--onboard mt-6">
+        <article className="dash-in dash-d5 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#171717]">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
@@ -302,7 +302,7 @@ export function DashboardOnboardingSection({
           </ol>
         </article>
 
-        <article className="dash-in dash-d6 relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#c4f542]/55 bg-white p-6 shadow-sm dark:border-[rgba(196,245,66,0.28)] dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-7">
+        <article className="dash-in dash-d6 relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#c4f542]/55 bg-white p-6 shadow-sm dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-7">
           <div className="relative">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -383,8 +383,8 @@ export function DashboardInsightsSection({
   const topFindings: AuditFinding[] = (latest?.findings_preview ?? []).slice(0, 3);
 
   return (
-      <section className="mt-6 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-7">
+      <section className="dash-pair-grid dash-pair-grid--insights mt-6">
+        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#171717] sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
@@ -470,7 +470,7 @@ export function DashboardInsightsSection({
           )}
         </article>
 
-        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-7">
+        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#171717] sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
@@ -530,7 +530,7 @@ export function DashboardInsightsSection({
 export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
   return (
     <>
-      <section className="dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#18181b] dark:bg-none sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+      <section className="dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:bg-none sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <p className="text-sm font-semibold text-[#111111] dark:text-[#f4f4f5]">
           <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">
             {toHeadingCase("Pro tip")}

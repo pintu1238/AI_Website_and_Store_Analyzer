@@ -30,7 +30,7 @@ const findings = [
 export function HomeAuditBriefing() {
   return (
     <div className="mx-auto mt-12 max-w-5xl">
-      <article className="overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white shadow-[0_24px_60px_rgba(17,17,17,0.06)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+      <article className="home-surface overflow-hidden rounded-[1.75rem] border border-[#e5e7eb] bg-white shadow-[0_24px_60px_rgba(17,17,17,0.06)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
         <div className="grid lg:grid-cols-[17.5rem_1fr]">
           <aside className="flex flex-col justify-between gap-8 border-b border-[#e5e7eb] px-6 py-8 sm:px-8 lg:border-b-0 lg:border-r">
             <div>

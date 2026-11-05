@@ -110,7 +110,7 @@ export function AdminShell({
   }, [mobileNavOpen]);
 
   return (
-    <div className="app-shell flex min-h-full min-h-[100dvh] w-full flex-1 bg-[#ececea] dark:bg-[#0f0f0f]">
+    <div className="app-shell flex min-h-full min-h-[100dvh] w-full max-w-full min-w-0 flex-1 bg-[#ececea] max-[1279px]:overflow-x-clip dark:bg-[#171717]">
       <aside className="sticky top-0 hidden h-[100dvh] w-[17.25rem] shrink-0 flex-col border-r border-[#e8ebe4] bg-white shadow-[8px_0_32px_rgba(17,17,17,0.03)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none lg:flex">
         <div className="px-5 pb-3 pt-5">
           <BrandLogo href={ROUTES.admin} size="header" tone={logoTone} />
@@ -262,7 +262,7 @@ export function AdminShell({
                 role="dialog"
                 aria-modal="true"
                 aria-label="Admin menu"
-                className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#0f0f0f] lg:hidden"
+                className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#171717] lg:hidden"
               >
                 <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-[#2a2a2a] dark:bg-[#141414]">
                   <div

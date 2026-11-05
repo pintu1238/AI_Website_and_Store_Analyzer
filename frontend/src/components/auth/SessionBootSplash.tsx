@@ -51,7 +51,7 @@ export function SessionBootSplash({
         className={cn(
           "w-full max-w-sm rounded-[10px] border border-[#e5e7eb] bg-white px-8 py-10 text-center",
           "shadow-[0_24px_60px_rgba(17,17,17,0.06)]",
-          "dark:border-[#333338] dark:bg-[#18181b] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]",
+          "dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]",
         )}
       >
         <div className="mx-auto flex justify-center">

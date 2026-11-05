@@ -43,7 +43,7 @@ const CARD = cn(
   "relative flex h-full flex-col overflow-hidden rounded-[5px]",
   "border border-[#e8ebe4] bg-white p-5",
   "shadow-[0_1px_0_rgba(17,17,17,0.04),0_10px_28px_rgba(17,17,17,0.05)]",
-  "dark:border-[#333338] dark:bg-[#18181b]",
+  "dark:border-[#333338] dark:bg-[#171717]",
   "dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
 );
 
@@ -117,7 +117,7 @@ function WeightDonut({
           return node;
         })}
       </svg>
-      <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#18181b]">
+      <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#171717]">
         <span className="text-2xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
           4
         </span>
@@ -168,7 +168,7 @@ function PageTypeDonut() {
           return node;
         })}
       </svg>
-      <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#18181b]">
+      <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#171717]">
         <span className="text-2xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
           3
         </span>

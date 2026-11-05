@@ -50,7 +50,7 @@ function DropdownPanel({
       role="menu"
       aria-label="Tools directory"
     >
-      <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white py-2 shadow-xl shadow-[#111111]/8 dark:border-[#333338] dark:bg-[#18181b] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
+      <div className="overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white py-2 shadow-xl shadow-[#111111]/8 dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
         {items.map((item) => (
           <Link
             key={item.href}
@@ -200,12 +200,17 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
             <div className="hidden items-center gap-2 lg:flex">
               <ThemeToggle />
               {isAuthenticated ? (
-                <Button href={ROUTES.dashboard} size="sm">
-                  Dashboard
-                </Button>
+                <>
+                  <Button href={ROUTES.login} variant="secondary" size="sm">
+                    {toHeadingCase("Sign in")}
+                  </Button>
+                  <Button href={ROUTES.dashboard} size="sm">
+                    Dashboard
+                  </Button>
+                </>
               ) : (
                 <>
-                  <Button href={ROUTES.login} variant="ghost" size="sm">
+                  <Button href={ROUTES.login} variant="secondary" size="sm">
                     {toHeadingCase("Sign in")}
                   </Button>
                   <Button href={startHref} size="sm">
@@ -268,7 +273,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                     type="button"
                     aria-label="Close navigation menu"
                     onClick={() => setOpen(false)}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/10 bg-[#f4f5f3] text-[#111111] transition hover:bg-[#eef6c4] dark:border-[#2f342c] dark:bg-[#24271f] dark:text-[#f3f4f0] dark:hover:bg-[#2a3218]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/10 bg-[#f4f5f3] text-[#111111] transition hover:bg-[#e5e7eb] dark:border-[#2f342c] dark:bg-[#24271f] dark:text-[#f3f4f0] dark:hover:bg-[#2a3218]"
                   >
                     <X className="h-5 w-5" strokeWidth={2} aria-hidden />
                   </button>
@@ -337,9 +342,25 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
 
               <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_rgba(17,17,17,0.06)]">
                 {isAuthenticated ? (
-                  <Button href={ROUTES.dashboard} size="md" className="h-12 w-full justify-center">
-                    Dashboard
-                  </Button>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Button
+                      href={ROUTES.login}
+                      variant="secondary"
+                      size="md"
+                      className="h-12 w-full justify-center"
+                      onClick={() => setOpen(false)}
+                    >
+                      {toHeadingCase("Sign in")}
+                    </Button>
+                    <Button
+                      href={ROUTES.dashboard}
+                      size="md"
+                      className="h-12 w-full justify-center"
+                      onClick={() => setOpen(false)}
+                    >
+                      Dashboard
+                    </Button>
+                  </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-2.5">
                     <Button

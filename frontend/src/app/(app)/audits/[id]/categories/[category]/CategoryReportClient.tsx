@@ -16,18 +16,20 @@ import {
 } from "lucide-react";
 
 import {
-  auditCategoryPath,
-  auditDetailPath,
   fetchAuditCategory,
   type AuditCategoryReport,
 } from "@/api/audits";
 import { ImpactLevelBadge } from "@/components/audit/FindingMetaBadges";
-import { ChecklistPanel } from "@/components/audit/ChecklistPanel";
+import { ChecklistPanel, ItemViewToggle, type ItemViewMode } from "@/components/audit/ChecklistPanel";
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { ExampleButton } from "@/components/examples/ExampleButton";
 import { HealthRing } from "@/components/dashboard/HealthRing";
+import {
+  ReportShell,
+  useReportChrome,
+  useSendAdminToAdminReport,
+} from "@/components/audit/reportChrome";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
-import { AppShell } from "@/components/layout/AppShell";
 import { AUDIT_CATEGORIES } from "@/constants/report";
 import {
   CHECKLIST_POINTS,
@@ -35,8 +37,6 @@ import {
 } from "@/constants/shopifyChecklist";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { useTheme } from "@/context/ThemeContext";
-import { ROUTES } from "@/constants/routes";
-import { impactAccent } from "@/lib/impactLevelStyles";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -212,6 +212,8 @@ function themeFor(key: string): CategoryTheme {
 export default function CategoryReportClient() {
   const params = useParams<{ id: string; category: string }>();
   const { theme: colorMode } = useTheme();
+  const { detailPath, categoryPath, listPath, listLabel } = useReportChrome();
+  const leavingForAdmin = useSendAdminToAdminReport();
   const auditId = params.id;
   const category = params.category;
 
@@ -220,6 +222,7 @@ export default function CategoryReportClient() {
   const [report, setReport] = useState<AuditCategoryReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [findingsView, setFindingsView] = useState<ItemViewMode>("list");
   const load = useCallback(async () => {
     if (!known) {
       setError("Unknown category");
@@ -270,8 +273,16 @@ export default function CategoryReportClient() {
   };
   const BannerBadgeIcon = banner.BadgeIcon;
 
+  if (leavingForAdmin) {
+    return (
+      <div className="px-4 py-10 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+        Opening this report in admin…
+      </div>
+    );
+  }
+
   return (
-    <AppShell
+    <ReportShell
       title={report?.label ?? toHeadingCase("Category report")}
       description={preview?.description ?? "Shopify checklist group score"}
     >
@@ -279,7 +290,7 @@ export default function CategoryReportClient() {
         <div className="space-y-6">
           <div className="h-52 animate-pulse rounded-[10px] bg-[#e5e7eb]/80 dark:bg-[#27272a]" />
           <div className="h-12 animate-pulse rounded-[10px] bg-[#f4f5f3] dark:bg-[#1c1c1f]" />
-          <div className="h-96 animate-pulse rounded-[10px] bg-white shadow-sm dark:bg-[#18181b] dark:shadow-none" />
+          <div className="h-96 animate-pulse rounded-[10px] bg-white shadow-sm dark:bg-[#171717] dark:shadow-none" />
         </div>
       ) : error ? (
         <section className="rounded-[10px] border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700 dark:border-red-500/30 dark:text-red-200">
@@ -308,18 +319,17 @@ export default function CategoryReportClient() {
             darkImageSrc={banner.darkImageSrc}
             imageAlt={banner.imageAlt}
             primaryCta={{
-              href: auditDetailPath(auditId),
+              href: detailPath(auditId),
               label: "Full report",
             }}
-            secondaryCta={{ href: ROUTES.history, label: "History" }}
+            secondaryCta={{ href: listPath, label: listLabel }}
           />
 
           <section
             className={cn(
-              "relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]",
+              "relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]",
             )}
           >
-            <div className={cn("h-1.5 w-full", theme.rail)} aria-hidden />
             <div
               className={cn(
                 "pointer-events-none absolute -right-16 top-0 h-40 w-40 rounded-full blur-3xl",
@@ -327,7 +337,7 @@ export default function CategoryReportClient() {
               )}
               aria-hidden
             />
-            <div className="relative grid gap-5 p-4 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-center lg:gap-6 lg:p-5">
+            <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-center lg:gap-6 lg:p-5">
               <div
                 className={cn(
                   "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
@@ -347,20 +357,20 @@ export default function CategoryReportClient() {
 
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
                     <BannerBadgeIcon className="h-4 w-4" {...lucideDefaults} />
                   </span>
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280]">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
                       {toHeadingCase("How this group scores")}
                     </p>
-                    <p className="text-sm font-semibold text-[#111111]">
+                    <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                       {presentCount} present · {missingCount} missing · weight{" "}
                       {(report.weight * 100).toFixed(0)}%
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 text-sm leading-6 text-[#6b7280] line-clamp-3 sm:line-clamp-4">
+                <p className="mt-3 text-sm leading-6 text-[#6b7280] line-clamp-3 dark:text-[#a1a1aa] sm:line-clamp-4">
                   {report.how_scored}
                 </p>
                 <div className="mt-3 flex items-center gap-3">
@@ -382,18 +392,18 @@ export default function CategoryReportClient() {
                 </p>
               </div>
 
-              <ul className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+              <ul className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-1">
                 <li
                   className={cn(
-                    "flex items-center gap-2.5 rounded-[10px] border px-3 py-2.5",
+                    "flex min-w-0 items-center gap-2.5 rounded-[10px] border px-3 py-2.5",
                     theme.chip,
                   )}
                 >
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ffffff] text-[#1c1c1c] shadow-sm dark:bg-[#0a0a0a] dark:text-[#f4f4f5] dark:shadow-none">
                     <Layers className="h-4 w-4" {...lucideDefaults} />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                  <div className="min-w-0 flex-1 overflow-hidden">
+                    <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-[#a1a1aa]">
                       Weight
                     </p>
                     <p className={cn("text-lg font-semibold tabular-nums", theme.chipText)}>
@@ -401,12 +411,12 @@ export default function CategoryReportClient() {
                     </p>
                   </div>
                 </li>
-                <li className="flex items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
                     <CheckCircle2 className="h-4 w-4" {...lucideDefaults} />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                  <div className="min-w-0 flex-1 overflow-hidden">
+                    <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-[#a1a1aa]">
                       Present
                     </p>
                     <p className="text-lg font-semibold tabular-nums text-[#1c1c1c] dark:text-[#f4f4f5]">
@@ -415,7 +425,7 @@ export default function CategoryReportClient() {
                     </p>
                   </div>
                 </li>
-                <li className="flex items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
                   <span
                     className={cn(
                       "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px]",
@@ -426,8 +436,8 @@ export default function CategoryReportClient() {
                   >
                     <XCircle className="h-4 w-4" {...lucideDefaults} />
                   </span>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                  <div className="min-w-0 flex-1 overflow-hidden">
+                    <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-[#a1a1aa]">
                       Missing
                     </p>
                     <p className="text-lg font-semibold tabular-nums text-[#1c1c1c] dark:text-[#f4f4f5]">
@@ -440,7 +450,7 @@ export default function CategoryReportClient() {
           </section>
 
           <nav
-            className="dash-in dash-d1 grid grid-cols-2 gap-2 rounded-[10px] border border-[#e5e7eb] bg-white p-2 shadow-sm dark:border-[#333338] dark:bg-[#18181b] dark:shadow-none sm:grid-cols-4"
+            className="dash-in dash-d1 flex flex-wrap gap-2 rounded-[10px] border border-[#e5e7eb] bg-white p-2 shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:shadow-none"
             aria-label="Category groups"
           >
             {AUDIT_CATEGORIES.map((item) => {
@@ -449,9 +459,9 @@ export default function CategoryReportClient() {
               return (
                 <Link
                   key={item.key}
-                  href={auditCategoryPath(auditId, item.key)}
+                  href={categoryPath(auditId, item.key)}
                   className={cn(
-                    "flex items-center justify-center gap-2 rounded-[10px] border px-3 py-2.5 text-sm font-semibold transition-colors",
+                    "inline-flex w-fit max-w-full items-center gap-2 rounded-full border px-3 py-2 text-sm font-semibold transition-colors",
                     active
                       ? itemTheme.tabActive
                       : "border-transparent text-zinc-500 hover:bg-[#f4f5f3] hover:text-[#1c1c1c] dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#f4f4f5]",
@@ -495,11 +505,16 @@ export default function CategoryReportClient() {
           </section>
 
           <section className="app-lower-surface dash-in dash-d3 p-5 sm:p-6">
-            <div className="flex items-center gap-2">
-              <Layers className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
-              <h2 className="text-base font-semibold text-[#111111]">
-                {toHeadingCase(`Missing findings (${report.findings_total})`)}
-              </h2>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
+                <h2 className="text-base font-semibold text-[#111111]">
+                  {toHeadingCase(`Missing findings (${report.findings_total})`)}
+                </h2>
+              </div>
+              {report.findings.length > 0 ? (
+                <ItemViewToggle mode={findingsView} onChange={setFindingsView} />
+              ) : null}
             </div>
             <p className="mt-1 text-sm text-[#6b7280]">
               Only gaps detected in this group.
@@ -508,32 +523,16 @@ export default function CategoryReportClient() {
               <p className="mt-4 rounded-[10px] border border-dashed border-[#c4f542]/40 bg-[#eef6c4]/30 px-4 py-6 text-center text-sm text-[#3f6212] dark:!border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] dark:!text-[#d9f99d]">
                 All checklist points present in this group.
               </p>
-            ) : (
-              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {report.findings.map((finding, index) => {
+            ) : findingsView === "list" ? (
+              <ul className="mt-5 overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white dark:border-[#2a2a2a] dark:bg-[#141414]">
+                {report.findings.map((finding) => {
                   const checklistCode = codeFromFinding(finding.code);
-                  const accent = impactAccent(finding.severity);
                   return (
                     <li
                       key={finding.id}
-                      className="checklist-card group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#18181b]"
-                      style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
+                      className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <span
-                        className={cn(
-                          "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
-                          accent.bar,
-                        )}
-                        aria-hidden
-                      />
-                      <div
-                        className={cn(
-                          "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
-                          accent.glow,
-                        )}
-                        aria-hidden
-                      />
-                      <div className="relative flex h-full flex-col p-4 pt-5">
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <ImpactLevelBadge label={finding.severity} surface="tinted" />
                           {checklistCode ? (
@@ -542,7 +541,42 @@ export default function CategoryReportClient() {
                             </span>
                           ) : null}
                         </div>
-                        <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
+                        <h3 className="mt-2 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
+                          {finding.title}
+                        </h3>
+                        {finding.detail ? (
+                          <p className="mt-1 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+                            {finding.detail}
+                          </p>
+                        ) : null}
+                      </div>
+                      <ExampleButton
+                        code={checklistCode ?? finding.code}
+                        className="self-start"
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {report.findings.map((finding) => {
+                  const checklistCode = codeFromFinding(finding.code);
+                  return (
+                    <li
+                      key={finding.id}
+                      className="flex h-full flex-col rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
+                    >
+                      <div className="flex h-full flex-col p-4">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <ImpactLevelBadge label={finding.severity} surface="tinted" />
+                          {checklistCode ? (
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
+                              {checklistCode}
+                            </span>
+                          ) : null}
+                        </div>
+                        <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
                           {finding.title}
                         </h3>
                         {finding.detail ? (
@@ -552,7 +586,7 @@ export default function CategoryReportClient() {
                         ) : (
                           <span className="mt-2 flex-1" aria-hidden />
                         )}
-                        <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
+                        <div className="mt-4 flex justify-start border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
                           <ExampleButton code={checklistCode ?? finding.code} />
                         </div>
                       </div>
@@ -564,6 +598,6 @@ export default function CategoryReportClient() {
           </section>
         </div>
       )}
-    </AppShell>
+    </ReportShell>
   );
 }

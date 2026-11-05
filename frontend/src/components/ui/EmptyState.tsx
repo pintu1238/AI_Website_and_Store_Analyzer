@@ -37,7 +37,7 @@ export function EmptyState({
       {actionLabel && actionHref && (
         <Link
           href={actionHref}
-          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#c4f542] px-4 text-sm font-medium text-[#111111] hover:bg-[#b0e030]"
+          className="mt-6 inline-flex h-11 items-center justify-center rounded-[2px] bg-[#c4f542] px-4 text-sm font-medium text-[#111111] hover:bg-[#b0e030]"
         >
           {toHeadingCase(actionLabel)}
         </Link>

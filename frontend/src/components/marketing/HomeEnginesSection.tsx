@@ -1,13 +1,12 @@
 "use client";
 
-import { Accessibility, ArrowUpRight, Gauge, ScanSearch, Sparkles } from "lucide-react";
+import { Accessibility, Gauge, ScanSearch, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
 import {
   cardAccentLine,
   cardGlowOrb,
-  cardHoverArrow,
   iconChip,
   interactiveCardTilt,
 } from "@/components/marketing/marketingCardStyles";
@@ -40,7 +39,7 @@ const engines: Array<{ title: string; body: string; Icon: LucideIcon }> = [
 
 export function HomeEnginesSection() {
   return (
-    <section id="workflows-heading" className="section-y bg-[#f4f5f3]">
+    <section id="workflows-heading" className="home-band--black section-y bg-[#f4f5f3]">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
@@ -58,20 +57,15 @@ export function HomeEnginesSection() {
             <Reveal key={item.title} delay={index * 90} className="h-full">
               <article className={interactiveCardTilt}>
                 <div className={cardGlowOrb} aria-hidden />
-                <div className="relative flex items-start justify-between">
-                  <span
-                    className={cn(
-                      iconChip,
-                      "h-11 w-11 rounded-xl",
-                      "transition-[transform,box-shadow] duration-500 group-hover:scale-110",
-                    )}
-                  >
-                    <item.Icon className="h-5 w-5 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
-                  </span>
-                  <span className={cardHoverArrow} aria-hidden>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
+                <span
+                  className={cn(
+                    iconChip,
+                    "relative h-11 w-11 rounded-xl",
+                    "transition-[transform,box-shadow] duration-500 group-hover:scale-110",
+                  )}
+                >
+                  <item.Icon className="h-5 w-5 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
+                </span>
                 <h3 className="relative mt-4 text-lg font-semibold text-[#111111]">
                   {toHeadingCase(item.title)}
                 </h3>

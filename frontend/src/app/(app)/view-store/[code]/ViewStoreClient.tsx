@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import { AppShell } from "@/components/layout/AppShell";
+import { ReportShell } from "@/components/audit/reportChrome";
 import {
   embedSrcForLink,
   getViewStoreEntry,
@@ -11,20 +11,35 @@ import {
   viewStoreHref,
   type ViewTemplateId,
 } from "@/data/viewStores";
+import { ROUTES } from "@/constants/routes";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 
 type ViewStoreClientProps = {
   code: string;
   /** Prefer `template`; `store` accepted briefly for old bookmarks */
   initialTemplate?: string;
+  /** Admin chrome — no customer Dashboard / History shell */
+  admin?: boolean;
 };
 
 export function ViewStoreClient({
   code,
   initialTemplate,
+  admin = false,
 }: ViewStoreClientProps) {
   const router = useRouter();
+  const { user, isLoading } = useAuth();
   const entry = getViewStoreEntry(code);
+
+  // Admin opened a customer View Store URL — keep them in admin chrome.
+  useEffect(() => {
+    if (admin || isLoading || user?.role !== "admin") return;
+    const q = initialTemplate
+      ? `?template=${encodeURIComponent(initialTemplate)}`
+      : "";
+    router.replace(`${ROUTES.adminViewStore}/${encodeURIComponent(code)}${q}`);
+  }, [admin, code, initialTemplate, isLoading, router, user?.role]);
 
   const initialId: ViewTemplateId = useMemo(() => {
     if (initialTemplate && isViewTemplateId(initialTemplate)) {
@@ -36,9 +51,13 @@ export function ViewStoreClient({
 
   const [activeId, setActiveId] = useState<ViewTemplateId>(initialId);
 
+  if (!admin && (isLoading || user?.role === "admin")) {
+    return null;
+  }
+
   if (!entry) {
     return (
-      <AppShell
+      <ReportShell
         title="View store"
         description="No demo template mapped for this checklist point."
       >
@@ -50,11 +69,11 @@ export function ViewStoreClient({
         <button
           type="button"
           onClick={() => router.back()}
-          className="mt-4 inline-flex text-sm font-semibold text-[#111111] underline"
+          className="mt-4 inline-flex text-sm font-semibold text-[#111111] underline dark:text-[#fafafa]"
         >
           ← Back
         </button>
-      </AppShell>
+      </ReportShell>
     );
   }
 
@@ -63,7 +82,7 @@ export function ViewStoreClient({
   const iframeSrc = active ? embedSrcForLink(active) : "";
 
   return (
-    <AppShell
+    <ReportShell
       title={`View store · ${entry.label}`}
       description={
         entry.links.length === 1
@@ -99,9 +118,10 @@ export function ViewStoreClient({
                   aria-selected={selected}
                   onClick={() => {
                     setActiveId(link.templateId);
-                    router.replace(viewStoreHref(entry.code, link.templateId), {
-                      scroll: false,
-                    });
+                    router.replace(
+                      viewStoreHref(entry.code, link.templateId, { admin }),
+                      { scroll: false },
+                    );
                   }}
                   className={cn(
                     "inline-flex min-h-9 items-center rounded-full border px-3.5 text-[12px] font-semibold transition",
@@ -132,6 +152,6 @@ export function ViewStoreClient({
           ) : null}
         </div>
       </div>
-    </AppShell>
+    </ReportShell>
   );
 }

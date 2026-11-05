@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-
 import {
   AuditModuleIcon,
   type AuditModuleIconKey,
@@ -10,7 +8,6 @@ import { Container } from "@/components/layout/Container";
 import {
   cardAccentLine,
   cardGlowOrb,
-  cardHoverArrow,
   iconChip,
   interactiveCard,
 } from "@/components/marketing/marketingCardStyles";
@@ -53,7 +50,7 @@ const modules: Array<{ title: string; body: string; icon: AuditModuleIconKey }> 
 
 export function HomeAuditModulesSection() {
   return (
-    <section id="features" className="section-y">
+    <section id="features" className="home-band--muted section-y">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
@@ -73,11 +70,8 @@ export function HomeAuditModulesSection() {
             <Reveal key={item.title} delay={index * 70} className="h-full">
               <article className={interactiveCard}>
                 <div className={cardGlowOrb} aria-hidden />
-                <div className="relative z-10 flex items-start justify-between">
+                <div className="relative z-10">
                   <MotionModuleIcon moduleIcon={item.icon} />
-                  <span className={cardHoverArrow} aria-hidden>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.25} />
-                  </span>
                 </div>
                 <h3 className="relative mt-5 text-lg font-semibold text-[#111111]">
                   {toHeadingCase(item.title)}
@@ -102,7 +96,7 @@ function MotionModuleIcon({ moduleIcon }: { moduleIcon: AuditModuleIconKey }) {
         iconChip,
         "h-12 w-12",
         "transition-[transform,box-shadow] duration-500 group-hover:scale-110 group-hover:-rotate-3",
-        "group-hover:shadow-[0_12px_28px_rgba(196,245,66,0.28)] dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
+        "group-hover:shadow-[0_12px_28px_rgba(17,17,17,0.12)] dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
       )}
       aria-hidden
     >

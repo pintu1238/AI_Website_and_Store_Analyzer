@@ -32,7 +32,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
 
   return (
     <>
-      <div className="bg-[#f4f5f3] dark:bg-[#0f0f0f]">
+      <div className="mkt-band--black bg-[#f4f5f3] dark:bg-[#0a0a0a]">
         <ToolLandingHero
           breadcrumb={content.breadcrumb}
           badge={content.badge}
@@ -46,7 +46,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           stats={stats}
         />
 
-        <section className="border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#141416]">
+        <section className="mkt-band--muted border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#171717]">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
               <Reveal>
@@ -58,10 +58,6 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
                     "hover:shadow-[0_28px_56px_rgba(17,17,17,0.22)] dark:hover:shadow-[0_28px_56px_rgba(0,0,0,0.5)]",
                   )}
                 >
-                  <div
-                    className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#c4f542]/0 blur-2xl transition-[background-color,transform] duration-500 group-hover:bg-[#c4f542]/25 group-hover:scale-125"
-                    aria-hidden
-                  />
                   <p className="relative text-[11px] font-semibold uppercase tracking-[0.16em] text-[#c8d4b8]">
                     {whyAside.label}
                   </p>
@@ -89,7 +85,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="section-y">
+        <section className="mkt-band--black section-y">
           <Container>
             <Reveal className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -122,7 +118,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="border-t border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#141416]">
+        <section className="mkt-band--muted border-t border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#171717]">
           <Container className="max-w-5xl">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -175,7 +171,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="section-y" aria-labelledby={config.faqSectionId}>
+        <section className="mkt-band--black section-y" aria-labelledby={config.faqSectionId}>
           <Container className="max-w-3xl">
             <Reveal className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">

@@ -93,7 +93,7 @@ function ConceptCard({ concept }: { concept: LogoConceptMeta }) {
         <Link
           href={concept.markHref}
           download
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-4 text-xs font-semibold text-[#111111] transition hover:border-[#c4f542]/60 hover:bg-[#eef6c4]"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-4 text-xs font-semibold text-[#111111] transition hover:border-[#d4d4d8] hover:bg-[#f4f5f3]"
         >
           <Download className="h-3.5 w-3.5" {...lucideDefaults} />
           {toHeadingCase("Download mark")}

@@ -207,9 +207,14 @@ export function viewStoreUnavailable(raw?: string | null): boolean {
   return !hasViewStoreLinks(raw);
 }
 
-export function viewStoreHref(code: string, templateId?: string): string {
+export function viewStoreHref(
+  code: string,
+  templateId?: string,
+  opts?: { admin?: boolean },
+): string {
   const q = templateId ? `?template=${encodeURIComponent(templateId)}` : "";
-  return `/view-store/${encodeURIComponent(code)}${q}`;
+  const base = opts?.admin ? "/admin/view-store" : "/view-store";
+  return `${base}/${encodeURIComponent(code)}${q}`;
 }
 
 export function embedSrcForLink(link: ViewStoreLink): string {

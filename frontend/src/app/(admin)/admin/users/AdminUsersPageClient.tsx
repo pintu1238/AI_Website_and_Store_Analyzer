@@ -5,9 +5,10 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
-  type ReactNode,
 } from "react";
+import { Check, ChevronDown, LayoutGrid, List } from "lucide-react";
 
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
@@ -117,28 +118,72 @@ function StatCard({
   );
 }
 
-function FilterPill({
-  active,
-  onClick,
-  children,
+function ModernSelect({
+  label,
+  value,
+  options,
+  onChange,
 }: {
-  active: boolean;
-  onClick: () => void;
-  children: ReactNode;
+  label: string;
+  value: string;
+  options: readonly { value: string; label: string }[];
+  onChange: (value: string) => void;
 }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const current = options.find((option) => option.value === value) ?? options[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "rounded-full px-2.5 py-1 text-[11px] font-bold transition sm:px-3 sm:py-1.5 sm:text-xs",
-        active
-          ? "bg-[#c4f542] text-[#111111]"
-          : "border border-[#e5e7eb] bg-white text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#a1a1aa]",
-      )}
-    >
-      {children}
-    </button>
+    <div ref={rootRef} className={cn("au-menu", open && "is-open")}>
+      <button
+        type="button"
+        className="au-menu-btn"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${label}, ${current?.label ?? ""}`}
+        onClick={() => setOpen((currentOpen) => !currentOpen)}
+      >
+        <span className="au-menu-value">{current?.label}</span>
+        <ChevronDown className="au-menu-chev" aria-hidden />
+      </button>
+      <div className="au-menu-panel" role="listbox" aria-label={label}>
+        {options.map((option) => {
+          const active = option.value === value;
+          return (
+            <button
+              key={option.label}
+              type="button"
+              role="option"
+              aria-selected={active}
+              className={cn("au-menu-item", active && "is-active")}
+              onClick={() => {
+                onChange(option.value);
+                setOpen(false);
+              }}
+            >
+              <span>{option.label}</span>
+              <Check className="au-menu-check" aria-hidden />
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -154,14 +199,10 @@ function UserActionButton({
   onToggle: (u: AdminUserListItem) => void;
 }) {
   if (u.id === meId) {
-    return (
-      <span className="text-[10px] font-semibold text-[#9ca3af]">You</span>
-    );
+    return <span className="au-card-note">You</span>;
   }
   if (u.role === "admin" && u.is_active) {
-    return (
-      <span className="text-[10px] font-semibold text-[#9ca3af]">—</span>
-    );
+    return <span className="au-card-note">Protected</span>;
   }
   return (
     <button
@@ -192,6 +233,7 @@ export default function AdminUsersPageClient() {
   const [bulkBusy, setBulkBusy] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [page, setPage] = useState(1);
+  const [view, setView] = useState<"list" | "cards">("list");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -316,7 +358,7 @@ export default function AdminUsersPageClient() {
       title="Users"
       description="Find any customer account, see stores & scans, disable abuse."
     >
-      <div className="admin-users">
+      <div className={cn("admin-users", view === "list" ? "au-view-list" : "au-view-cards")}>
       <div className="au-stats">
         <StatCard label="Total Users" value={stats?.users_total ?? "—"} />
         <StatCard label="Active" value={stats?.users_active ?? "—"} />
@@ -334,61 +376,62 @@ export default function AdminUsersPageClient() {
           placeholder="Search email or name…"
           className="au-search focus:border-[#111111] dark:focus:border-[#c4f542]"
         />
-        <div className="au-toolbar-row">
-          <select
-            value={sort}
-            onChange={(e) => {
-              setPage(1);
-              setSort(e.target.value);
-            }}
-            className="min-w-0 flex-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] min-[425px]:flex-none dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+        <ModernSelect
+          label="Role"
+          value={role}
+          options={ROLE_FILTERS}
+          onChange={(value) => {
+            setPage(1);
+            setRole(value);
+          }}
+        />
+        <ModernSelect
+          label="Status"
+          value={status}
+          options={STATUS_FILTERS}
+          onChange={(value) => {
+            setPage(1);
+            setStatus(value);
+          }}
+        />
+        <ModernSelect
+          label="Sort"
+          value={sort}
+          options={SORT_OPTIONS}
+          onChange={(value) => {
+            setPage(1);
+            setSort(value);
+          }}
+        />
+        <div className="au-view-toggle" role="group" aria-label="View mode">
           <button
             type="button"
-            onClick={() => downloadUsersCsv(items)}
-            disabled={items.length === 0}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
+            aria-pressed={view === "list"}
+            onClick={() => setView("list")}
+            className={cn("au-view-btn", view === "list" && "au-view-btn--active")}
           >
-            Export CSV
+            <List className="h-3.5 w-3.5" aria-hidden />
+            List
           </button>
-          <p className="text-xs text-[#6b7280] sm:text-sm dark:text-[#a1a1aa]">
-            {total} users
-          </p>
+          <button
+            type="button"
+            aria-pressed={view === "cards"}
+            onClick={() => setView("cards")}
+            className={cn("au-view-btn", view === "cards" && "au-view-btn--active")}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" aria-hidden />
+            Cards
+          </button>
         </div>
-      </div>
-
-      <div className="au-filters">
-        {ROLE_FILTERS.map((f) => (
-          <FilterPill
-            key={f.value || "role-all"}
-            active={role === f.value}
-            onClick={() => {
-              setPage(1);
-              setRole(f.value);
-            }}
-          >
-            {f.label}
-          </FilterPill>
-        ))}
-        <span className="mx-0.5 hidden h-4 w-px self-center bg-[#e5e7eb] min-[425px]:inline-block dark:bg-[#3f3f46]" />
-        {STATUS_FILTERS.map((f) => (
-          <FilterPill
-            key={f.value || "status-all"}
-            active={status === f.value}
-            onClick={() => {
-              setPage(1);
-              setStatus(f.value);
-            }}
-          >
-            {f.label}
-          </FilterPill>
-        ))}
+        <button
+          type="button"
+          onClick={() => downloadUsersCsv(items)}
+          disabled={items.length === 0}
+          className="au-export"
+        >
+          Export CSV
+        </button>
+        <p className="au-count">{total} users</p>
       </div>
 
       {selected.size > 0 ? (
@@ -431,83 +474,62 @@ export default function AdminUsersPageClient() {
             const canSelect =
               u.id !== me?.id && !(u.role === "admin" && u.is_active);
             return (
-              <article
-                key={u.id}
-                className="min-w-0 rounded-[14px] border border-[#e5e7eb] bg-white p-3 dark:border-[#2a2a2a] dark:bg-[#141414]"
-              >
-                <div className="flex items-start gap-2">
+              <article key={u.id} className="au-card">
+                <div className="au-card-top">
                   <input
                     type="checkbox"
                     checked={selected.has(u.id)}
                     disabled={!canSelect}
                     onChange={() => toggleOne(u.id)}
                     aria-label={`Select ${u.email}`}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#c4f542] disabled:opacity-30"
+                    className="au-card-check"
                   />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <Link
-                          href={`${ROUTES.adminUsers}/${u.id}`}
-                          className="break-words text-sm font-medium text-[#111111] underline-offset-2 hover:underline dark:text-[#fafafa]"
-                        >
-                          {toHeadingCase(u.full_name)}
-                        </Link>
-                        <p className="truncate text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-                          {u.email}
-                        </p>
-                      </div>
-                      <span
-                        className={
-                          u.is_active
-                            ? "shrink-0 rounded-full bg-[#c4f542] px-2 py-0.5 text-[10px] font-bold text-black"
-                            : "shrink-0 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300"
-                        }
-                      >
-                        {u.is_active ? "Active" : "Disabled"}
-                      </span>
-                    </div>
-                    <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-                      <p>
-                        <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                          Role
-                        </span>{" "}
-                        {toHeadingCase(u.role)}
-                      </p>
-                      <p>
-                        <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                          Stores
-                        </span>{" "}
-                        {u.websites_count}
-                      </p>
-                      <p>
-                        <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                          Scans
-                        </span>{" "}
-                        {u.audits_count}
-                      </p>
-                      <p>
-                        <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                          Joined
-                        </span>{" "}
-                        {formatDate(u.created_at)}
-                      </p>
-                      <p className="col-span-2">
-                        <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                          Last Scan
-                        </span>{" "}
-                        {formatDate(u.last_audit_at)}
-                      </p>
-                    </div>
-                    <div className="mt-2.5">
-                      <UserActionButton
-                        u={u}
-                        meId={me?.id}
-                        busyId={busyId}
-                        onToggle={(row) => void toggleActive(row)}
-                      />
-                    </div>
+                  <div className="au-card-id">
+                    <Link
+                      href={`${ROUTES.adminUsers}/${u.id}`}
+                      className="au-card-name"
+                    >
+                      {toHeadingCase(u.full_name)}
+                    </Link>
+                    <p className="au-card-email">{u.email}</p>
                   </div>
+                  <span
+                    className={
+                      u.is_active ? "au-card-status" : "au-card-status au-card-status--off"
+                    }
+                  >
+                    {u.is_active ? "Active" : "Disabled"}
+                  </span>
+                </div>
+                <dl className="au-card-meta">
+                  <div>
+                    <dt>Role</dt>
+                    <dd>{toHeadingCase(u.role)}</dd>
+                  </div>
+                  <div className="au-card-meta-right">
+                    <dt>Stores</dt>
+                    <dd>{u.websites_count}</dd>
+                  </div>
+                  <div>
+                    <dt>Scans</dt>
+                    <dd>{u.audits_count}</dd>
+                  </div>
+                  <div className="au-card-meta-right">
+                    <dt>Joined</dt>
+                    <dd>{formatDate(u.created_at)}</dd>
+                  </div>
+                  <div className="au-card-meta-wide">
+                    <dt>Last scan</dt>
+                    <dd>{formatDate(u.last_audit_at)}</dd>
+                  </div>
+                </dl>
+                <div className="au-card-action">
+                  <UserActionButton
+                    u={u}
+                    meId={me?.id}
+                    busyId={busyId}
+                    onToggle={(row) => void toggleActive(row)}
+                  />
                 </div>
               </article>
             );
@@ -517,7 +539,7 @@ export default function AdminUsersPageClient() {
 
       {/* Desktop table — visible from 768+ via CSS */}
       <div className="au-table-wrap">
-        <table className="w-full min-w-[920px] text-left text-sm">
+        <table className="au-table w-full min-w-0 text-left text-sm">
           <thead className="bg-[#f4f5f3] text-xs font-semibold tracking-wide text-[#6b7280] dark:bg-[#1a1a1a] dark:text-[#a1a1aa]">
             <tr>
               <th className="px-3 py-3">
@@ -531,9 +553,9 @@ export default function AdminUsersPageClient() {
               </th>
               <th className="px-4 py-3">User</th>
               <th className="px-4 py-3">Role</th>
-              <th className="px-4 py-3">Stores</th>
+              <th className="au-col-right px-4 py-3">Stores</th>
               <th className="px-4 py-3">Scans</th>
-              <th className="px-4 py-3">Joined</th>
+              <th className="au-col-right px-4 py-3">Joined</th>
               <th className="px-4 py-3">Last Scan</th>
               <th className="px-4 py-3">Status</th>
               <th className="px-4 py-3">Action</th>
@@ -578,23 +600,23 @@ export default function AdminUsersPageClient() {
                       >
                         {toHeadingCase(u.full_name)}
                       </Link>
-                      <p className="text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                      <p className="text-xs text-[#4b5563] dark:text-[#a1a1aa]">
                         {u.email}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[#111111] dark:text-[#e4e4e7]">
+                    <td className="px-4 py-3 text-xs font-semibold text-[#111111] dark:text-[#fafafa]">
                       {toHeadingCase(u.role)}
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-[#111111] dark:text-[#e4e4e7]">
+                    <td className="au-col-right px-4 py-3 tabular-nums text-[#111111] dark:text-[#fafafa]">
                       {u.websites_count}
                     </td>
-                    <td className="px-4 py-3 tabular-nums text-[#111111] dark:text-[#e4e4e7]">
+                    <td className="px-4 py-3 tabular-nums text-[#111111] dark:text-[#fafafa]">
                       {u.audits_count}
                     </td>
-                    <td className="px-4 py-3 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                    <td className="au-col-right px-4 py-3 text-xs text-[#4b5563] dark:text-[#a1a1aa]">
                       {formatDate(u.created_at)}
                     </td>
-                    <td className="px-4 py-3 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                    <td className="px-4 py-3 text-xs text-[#4b5563] dark:text-[#a1a1aa]">
                       {formatDate(u.last_audit_at)}
                     </td>
                     <td className="px-4 py-3">

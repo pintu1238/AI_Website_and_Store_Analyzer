@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 
 import type { ExampleCatalogEntry } from "@/data/exampleTemplates";
 import { EXAMPLE_STYLE_LABELS } from "@/data/exampleTemplates";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type ExampleModalProps = {
@@ -116,7 +117,7 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
               id={titleId}
               className="mt-1 text-lg font-semibold text-[var(--foreground)] dark:text-[#fafafa]"
             >
-              {entry.label}
+              {toHeadingCase(entry.label)}
             </h2>
           </div>
           <button
@@ -133,14 +134,14 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
         <div className="space-y-2 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3 dark:border-[#333338] dark:bg-[#1c1c1f] sm:px-5">
           <p className="text-xs leading-relaxed text-[var(--muted)] dark:text-[#d4d4d8]">
             <span className="font-semibold text-[var(--foreground)] dark:text-[#fafafa]">Where: </span>
-            {entry.placement.summary}
+            {toHeadingCase(entry.placement.summary)}
           </p>
           <p className="text-xs leading-relaxed text-[var(--muted)] dark:text-[#a1a1aa]">
             {entry.placement.detail}
           </p>
           <p className="text-xs leading-relaxed text-[var(--muted)] dark:text-[#a1a1aa]">
             <span className="font-semibold text-[var(--foreground)] dark:text-[#fafafa]">
-              Why it converts:{" "}
+              {toHeadingCase("Why it converts")}:{" "}
             </span>
             {entry.placement.why}
           </p>
@@ -180,12 +181,12 @@ export function ExampleModal({ entry, open, onClose }: ExampleModalProps) {
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-[max(1rem,env(safe-area-inset-bottom))] dark:bg-[#141416] sm:p-5">
               <div className="mb-3 space-y-1">
                 <p className="text-sm font-medium text-[var(--foreground)] dark:text-[#fafafa]">
-                  {active?.title}
+                  {active?.title ? toHeadingCase(active.title) : null}
                 </p>
                 {active?.pitch ? (
                   <p className="text-sm text-[var(--muted)] dark:text-[#a1a1aa]">
                     <span className="font-medium text-[var(--foreground)] dark:text-[#e4e4e7]">
-                      What you see:{" "}
+                      {toHeadingCase("What you see")}:{" "}
                     </span>
                     {active.pitch}
                   </p>

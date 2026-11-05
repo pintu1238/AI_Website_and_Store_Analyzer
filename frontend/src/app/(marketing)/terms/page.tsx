@@ -165,7 +165,7 @@ function SectionNumber({ n }: { n: number }) {
 export default function TermsPage() {
   return (
     <>
-      <section className="hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
+      <section className="mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
         <Container className="text-center">
           <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-medium text-[#6b7280]">
             Legal · Terms of use
@@ -181,7 +181,7 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
+      <section className="mkt-band--muted border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
@@ -221,7 +221,7 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="section-y">
+      <section className="mkt-band--black section-y">
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
@@ -248,7 +248,7 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="pb-14 sm:pb-20">
+      <section className="mkt-band--muted bg-[#f4f5f3] pb-14 sm:pb-20">
         <Container>
           <div className="mx-auto max-w-3xl">
             <ol className="space-y-8">
@@ -256,7 +256,7 @@ export default function TermsPage() {
                 <li
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-28 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-6 sm:p-8"
+                  className="home-surface scroll-mt-28 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-6 sm:p-8"
                 >
                   <div className="flex items-start gap-4">
                     <SectionNumber n={index + 1} />

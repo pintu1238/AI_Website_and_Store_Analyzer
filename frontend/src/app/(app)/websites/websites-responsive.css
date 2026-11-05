@@ -1,0 +1,366 @@
+/* =========================================
+   WEBSITES / REPORTS — RESPONSIVE
+   ========================================= */
+
+.websites-page .ws-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.websites-page .ws-toolbar__search {
+  width: 100%;
+  min-width: 0;
+}
+
+.websites-page .ws-toolbar__controls {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.websites-page .ws-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.websites-page .ws-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.websites-page .ws-snapshot-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINT SYSTEM
+   ========================================= */
+
+/* Tiny Mobile */
+@media (max-width: 320px) {
+  .websites-page .ws-stats {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .websites-page .ws-cards {
+    gap: 0.5rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media (min-width: 321px) and (max-width: 374px) {
+  .websites-page .ws-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Small Mobile */
+@media (min-width: 375px) and (max-width: 424px) {
+  .websites-page .ws-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+  }
+}
+
+/* Standard Mobile */
+@media (min-width: 425px) and (max-width: 575px) {
+  .websites-page .ws-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .websites-page .ws-cards {
+    gap: 0.75rem;
+  }
+}
+
+/* Large Mobile / Small Tablet */
+@media (min-width: 576px) and (max-width: 767px) {
+  .websites-page .ws-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .websites-page .ws-snapshot-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Standard Tablet — 1 card per row, toolbar stacked cleanly */
+@media (min-width: 768px) and (max-width: 991px) {
+  .websites-page .ws-toolbar {
+    gap: 0.75rem;
+  }
+
+  .websites-page .ws-toolbar__search {
+    width: 100%;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    width: 100%;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .websites-page .ws-snapshot-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+
+  .websites-page .ws-snapshot-list > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tablet Landscape / Portrait */
+@media (min-width: 992px) and (max-width: 1023px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .websites-page .ws-toolbar__search {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .websites-page .ws-snapshot-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Landscape Tablet / Small Laptop — sidebar open, still 1 card */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .websites-page .ws-toolbar__search {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 12rem;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 18rem;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.875rem;
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .websites-page .ws-snapshot-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Small Laptop */
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .websites-page .ws-toolbar__search {
+    flex: 1 1 auto;
+    min-width: 14rem;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .websites-page .ws-snapshot-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Laptop */
+@media (min-width: 1280px) and (max-width: 1365px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .websites-page .ws-toolbar__search {
+    flex: 1 1 auto;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .websites-page .ws-snapshot-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Small Desktop */
+@media (min-width: 1366px) and (max-width: 1439px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    width: auto;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+/* Standard Desktop */
+@media (min-width: 1440px) and (max-width: 1679px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .websites-page .ws-toolbar__controls {
+    width: auto;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.125rem;
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1680px) and (max-width: 1919px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.125rem;
+  }
+}
+
+/* Large 2K / QHD Displays */
+@media (min-width: 1920px) and (max-width: 2559px) {
+  .websites-page .ws-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .websites-page .ws-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* 4K / Ultra-Wide Displays */
+@media (min-width: 2560px) and (max-width: 3839px) {
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* 5K / Super Ultra-Wide Displays */
+@media (min-width: 3840px) and (max-width: 5119px) {
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* 8K / Extreme Ultra-Wide Displays */
+@media (min-width: 5120px) {
+  .websites-page .ws-cards {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.75rem;
+  }
+}

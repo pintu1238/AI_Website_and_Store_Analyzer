@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { History, RotateCw } from "lucide-react";
 
 import { auditOpenPath, fetchAudits, type Audit } from "@/api/audits";
-import { fetchWebsites, type Website } from "@/api/websites";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ROUTES } from "@/constants/routes";
@@ -15,7 +14,6 @@ import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 
 const RECENT_AUDIT_LIMIT = 5;
-const RECENT_STORE_LIMIT = 16;
 
 export function ScannerRecentActivity({
   className,
@@ -25,7 +23,6 @@ export function ScannerRecentActivity({
 }) {
   const [audits, setAudits] = useState<Audit[]>([]);
   const [auditTotal, setAuditTotal] = useState(0);
-  const [websites, setWebsites] = useState<Website[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { isLoading: authLoading, isAuthenticated } = useAuth();
@@ -33,21 +30,18 @@ export function ScannerRecentActivity({
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
-    const [auditResult, siteResult] = await Promise.allSettled([
-      fetchAudits(RECENT_AUDIT_LIMIT),
-      fetchWebsites(),
-    ]);
-    const auditData =
-      auditResult.status === "fulfilled" ? auditResult.value : { items: [] as Audit[] };
-    const siteData =
-      siteResult.status === "fulfilled" ? siteResult.value : { items: [] as Website[] };
-    setAudits(auditData.items.slice(0, RECENT_AUDIT_LIMIT));
-    setAuditTotal("total" in auditData ? (auditData.total ?? auditData.items.length) : auditData.items.length);
-    setWebsites(siteData.items.filter((w) => !w.archived_at).slice(0, RECENT_STORE_LIMIT));
-    const failed =
-      auditResult.status === "rejected" && siteResult.status === "rejected";
-    setError(failed ? "unavailable" : null);
-    setLoading(false);
+    try {
+      const auditData = await fetchAudits(RECENT_AUDIT_LIMIT);
+      setAudits(auditData.items.slice(0, RECENT_AUDIT_LIMIT));
+      setAuditTotal(auditData.total ?? auditData.items.length);
+      setError(null);
+    } catch {
+      setError("unavailable");
+      setAudits([]);
+      setAuditTotal(0);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -58,19 +52,18 @@ export function ScannerRecentActivity({
       setLoading(false);
       setError("Not authenticated");
       setAudits([]);
-      setWebsites([]);
       return;
     }
     void load();
   }, [authLoading, isAuthenticated, load]);
 
-  const showEmpty = !loading && !error && audits.length === 0 && websites.length === 0;
+  const showEmpty = !loading && !error && audits.length === 0;
 
   return (
     <section
       className={cn(
         scannerTheme.outlineSection,
-        "flex h-full min-h-[inherit] w-full flex-1 flex-col",
+        "flex w-full flex-col",
         className,
       )}
       aria-labelledby="scanner-recent-heading"
@@ -118,13 +111,13 @@ export function ScannerRecentActivity({
             </Link>
           </p>
         ) : showEmpty || error ? (
-          <div className="flex min-h-0 flex-1 flex-col">
-            <p className="text-sm leading-6 text-[#6b7280]">
+          <div className="flex flex-col">
+            <p className="text-sm leading-6 text-[#6b7280] dark:text-[#a1a1aa]">
               No scans yet. Start your first checklist run with the form above — reports will show up
               here and in{" "}
               <Link
                 href={ROUTES.history}
-                className="font-medium text-[#3f6212] underline underline-offset-2"
+                className="font-medium text-[#3f6212] underline underline-offset-2 dark:text-[#c4f542]"
               >
                 History
               </Link>
@@ -134,13 +127,12 @@ export function ScannerRecentActivity({
               <button
                 type="button"
                 onClick={() => void load()}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/50"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-white px-3 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/50 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa]"
               >
                 <RotateCw className="h-3 w-3" {...lucideDefaults} />
                 {toHeadingCase("Refresh")}
               </button>
             ) : null}
-            <div className="min-h-0 flex-1" aria-hidden />
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col gap-0">
@@ -212,25 +204,6 @@ export function ScannerRecentActivity({
               </div>
             )}
 
-            {websites.length > 0 && (
-              <div className="mt-auto shrink-0 border-t border-[#c4f542]/20 pt-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
-                  Saved stores
-                </p>
-                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {websites.map((site) => (
-                    <li key={site.id} className="min-w-0">
-                      <Link
-                        href={`${ROUTES.scanner}?url=${encodeURIComponent(site.url)}`}
-                        className="flex min-h-[2.85rem] items-center rounded-[10px] border border-[#e5e7eb] bg-white/90 px-3.5 py-2.5 text-[13px] font-medium text-[#111111] transition-all hover:border-[#c4f542]/50 hover:bg-[#eef6c4]/60 sm:min-h-[2.75rem] sm:px-3 sm:py-2 sm:text-xs"
-                      >
-                        <span className="truncate">{site.display_name ?? site.domain}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         )}
       </div>

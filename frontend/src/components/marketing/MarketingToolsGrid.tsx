@@ -57,10 +57,10 @@ export function MarketingToolsGrid() {
           href={tool.href}
           className={cn(
             "group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[#e5e7eb] bg-white p-6",
-            "dark:border-[#333338] dark:bg-[#18181b]",
+            "dark:border-[#333338] dark:bg-[#171717]",
             "transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
             "hover:-translate-y-1.5 hover:border-[#111111]/18 hover:shadow-[0_22px_48px_rgba(17,17,17,0.09)]",
-            "dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.45)]",
+            "dark:hover:border-[#3f3f46] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.45)]",
             index % 3 === 1 && "hover:-rotate-[0.35deg]",
           )}
         >
@@ -68,7 +68,7 @@ export function MarketingToolsGrid() {
             <span className="icon-chip inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#0a0a0a] ring-1 ring-[#c4f542]/35 transition-transform duration-500 group-hover:scale-105">
               <AuditModuleIcon name={tool.icon} className="h-7 w-7 text-[#0a0a0a]" />
             </span>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-[#c4f542] dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:border-[#c4f542] dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:border-[#e4e4e7] dark:group-hover:bg-[#e4e4e7] dark:group-hover:text-[#0a0a0a]">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </div>
@@ -88,7 +88,7 @@ export function MarketingToolsGrid() {
               </span>
             ))}
           </div>
-          <p className="relative mt-5 text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:text-[#fafafa] dark:group-hover:text-[#c4f542]">
+          <p className="relative mt-5 text-sm font-semibold text-[#111111] transition-colors duration-300 dark:text-[#fafafa]">
             Launch tool →
           </p>
           <div className={cardAccentLine} aria-hidden />

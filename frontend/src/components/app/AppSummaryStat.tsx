@@ -24,7 +24,7 @@ export function AppSummaryStat({
   return (
     <div
       className={cn(
-        "relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white px-3.5 py-3 shadow-sm dark:border-[#333338] dark:bg-[#18181b] dark:shadow-none sm:px-4 sm:py-3.5",
+        "relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white px-3.5 py-3 shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:shadow-none sm:px-4 sm:py-3.5",
         accent && "border-[#c4f542]/45 bg-[#eef6c4]/55 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
         className,
       )}

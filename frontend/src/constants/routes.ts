@@ -14,6 +14,9 @@ export const ROUTES = {
   sampleReport: "/sample-report",
   tools: "/tools",
   compare: "/compare",
+  compareLighthouse: "/compare/lighthouse",
+  compareWave: "/compare/wave",
+  comparePagespeed: "/compare/pagespeed",
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",
@@ -23,6 +26,7 @@ export const ROUTES = {
   admin: "/admin",
   adminUsers: "/admin/users",
   adminAudits: "/admin/audits",
+  adminViewStore: "/admin/view-store",
   adminSystem: "/admin/system",
   adminLogs: "/admin/logs",
 } as const;

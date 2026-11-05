@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
+import { useReportChrome } from "@/components/audit/reportChrome";
 import {
   getViewStoreEntry,
   hasViewStoreLinks,
@@ -22,6 +23,7 @@ export function ViewStoreButton({
   stopPropagation = true,
 }: ViewStoreButtonProps) {
   const router = useRouter();
+  const { admin } = useReportChrome();
   const entry = getViewStoreEntry(code);
 
   if (!hasViewStoreLinks(code) || !entry) {
@@ -37,10 +39,12 @@ export function ViewStoreButton({
           e.stopPropagation();
           e.preventDefault();
         }
-        router.push(viewStoreHref(entry.code, entry.links[0]?.templateId));
+        router.push(
+          viewStoreHref(entry.code, entry.links[0]?.templateId, { admin }),
+        );
       }}
       className={cn(
-        "inline-flex min-h-8 cursor-pointer items-center rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] transition hover:border-[#111111] hover:bg-[#111111] hover:text-[var(--lime)]",
+        "inline-flex w-fit max-w-full shrink-0 cursor-pointer items-center self-start rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] transition hover:border-[#111111] hover:bg-[#111111] hover:text-[var(--lime)]",
         className,
       )}
     >

@@ -48,7 +48,7 @@ export function ExampleButton({
           setOpen(true);
         }}
         className={cn(
-          "inline-flex min-h-8 cursor-pointer items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold transition",
+          "inline-flex w-fit max-w-full shrink-0 cursor-pointer items-center self-start rounded-full border px-2.5 py-1 text-[11px] font-semibold transition",
           ready
             ? "border-[#111111] bg-[#111111] text-[var(--lime)] hover:bg-[#222]"
             : "border-[var(--border)] bg-[var(--background)] text-[var(--muted)] hover:border-[#111111]/40 hover:text-[var(--foreground)]",

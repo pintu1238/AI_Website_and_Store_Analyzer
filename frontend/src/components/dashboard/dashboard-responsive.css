@@ -1,0 +1,309 @@
+/* =========================================
+   DASHBOARD — RESPONSIVE BREAKPOINT SYSTEM
+   ========================================= */
+
+.dashboard-page .dash-kpi-grid,
+.dashboard-page .dash-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.dashboard-page .dash-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Tiny Mobile */
+@media (max-width: 320px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Extra Small Mobile */
+@media (min-width: 321px) and (max-width: 374px) {
+  .dashboard-page .dash-kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Small Mobile */
+@media (min-width: 375px) and (max-width: 424px) {
+  .dashboard-page .dash-kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+  }
+}
+
+/* Standard Mobile */
+@media (min-width: 425px) and (max-width: 575px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* Large Mobile / Small Tablet */
+@media (min-width: 576px) and (max-width: 767px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Standard Tablet — 1 card / section per row */
+@media (min-width: 768px) and (max-width: 991px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-mix-inner {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Tablet Landscape / Portrait */
+@media (min-width: 992px) and (max-width: 1023px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-mix-inner {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+/* Landscape Tablet / Small Laptop — includes ~1032 iPad Pro content width */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.125rem;
+  }
+
+  .dashboard-page .dash-mix-inner {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+/* Small Laptop */
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.125rem;
+  }
+}
+
+/* Laptop+ — restore multi-column layouts */
+@media (min-width: 1280px) and (max-width: 1365px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .dashboard-page .dash-pair-grid--equal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-page .dash-pair-grid--onboard {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .dashboard-page .dash-pair-grid--insights {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* Small Desktop */
+@media (min-width: 1366px) and (max-width: 1439px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .dashboard-page .dash-pair-grid--equal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-page .dash-pair-grid--onboard {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .dashboard-page .dash-pair-grid--insights {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* Standard Desktop */
+@media (min-width: 1440px) and (max-width: 1679px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .dashboard-page .dash-pair-grid--equal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-page .dash-pair-grid--onboard {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .dashboard-page .dash-pair-grid--insights {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1680px) and (max-width: 1919px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.125rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .dashboard-page .dash-pair-grid--equal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-page .dash-pair-grid--onboard {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .dashboard-page .dash-pair-grid--insights {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* Large 2K / QHD Displays */
+@media (min-width: 1920px) and (max-width: 2559px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .dashboard-page .dash-pair-grid--equal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-page .dash-pair-grid--onboard {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .dashboard-page .dash-pair-grid--insights {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* 4K / Ultra-Wide Displays */
+@media (min-width: 2560px) and (max-width: 3839px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .dashboard-page .dash-pair-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .dashboard-page .dash-pair-grid--equal {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-page .dash-pair-grid--onboard {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .dashboard-page .dash-pair-grid--insights {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* 5K / Super Ultra-Wide Displays */
+@media (min-width: 3840px) and (max-width: 5119px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 8K / Extreme Ultra-Wide Displays */
+@media (min-width: 5120px) {
+  .dashboard-page .dash-kpi-grid,
+  .dashboard-page .dash-actions-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Full-span chart cards inside equal pair grids */
+.dashboard-page .dash-span-2 {
+  grid-column: 1 / -1;
+}

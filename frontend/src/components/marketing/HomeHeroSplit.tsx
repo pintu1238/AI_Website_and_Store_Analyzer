@@ -147,7 +147,7 @@ export function HomeHeroSplit() {
   }
 
   return (
-    <section id="analyze" className="home-hero-banner relative overflow-hidden">
+    <section id="analyze" className="home-hero-banner home-band--black relative overflow-hidden">
       <Container size="wide" className="relative z-10 w-full py-[90px]">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-10 xl:gap-14">
           <Reveal className="max-w-[36rem]">

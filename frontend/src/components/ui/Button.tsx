@@ -12,11 +12,11 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClass: Record<ButtonVariant, string> = {
   primary:
-    "rounded-full bg-[var(--brand)] text-[var(--on-brand)] shadow-[0_8px_18px_rgba(196,245,66,0.32)] hover:-translate-y-0.5 hover:bg-[var(--brand-hover)] hover:shadow-[0_14px_28px_rgba(196,245,66,0.5)] active:translate-y-0 dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.5)]",
+    "rounded-[2px] bg-[var(--brand)] text-[var(--on-brand)] shadow-[0_8px_18px_rgba(196,245,66,0.32)] hover:-translate-y-0.5 hover:bg-[var(--brand-hover)] hover:shadow-[0_14px_28px_rgba(196,245,66,0.5)] active:translate-y-0 dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.5)]",
   secondary:
-    "rounded-full border border-[#e5e7eb] bg-white text-[#111111] hover:-translate-y-0.5 hover:border-[#c4f542] hover:bg-[#f7fcec] hover:shadow-[0_10px_24px_rgba(17,17,17,0.06)] active:translate-y-0 dark:border-[#2a2a2a] dark:bg-[#171717] dark:text-[#f4f4f5] dark:hover:border-[#c4f542]/50 dark:hover:bg-[#1f1f1f] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.4)]",
+    "rounded-[2px] border border-[#e5e7eb] bg-white text-[#111111] hover:-translate-y-0.5 hover:border-[#c4f542] hover:bg-[#f7fcec] hover:shadow-[0_10px_24px_rgba(17,17,17,0.06)] active:translate-y-0 dark:border-[#2a2a2a] dark:bg-[#171717] dark:text-[#f4f4f5] dark:hover:border-[#c4f542]/50 dark:hover:bg-[#1f1f1f] dark:hover:shadow-[0_6px_18px_rgba(0,0,0,0.4)]",
   ghost:
-    "rounded-full text-[#111111] hover:-translate-y-0.5 hover:bg-[#f4f5f3] active:translate-y-0 dark:text-[#f4f4f5] dark:hover:bg-[#1f1f1f]",
+    "rounded-[2px] text-[#111111] hover:-translate-y-0.5 hover:bg-[#f4f5f3] active:translate-y-0 dark:text-[#f4f4f5] dark:hover:bg-[#1f1f1f]",
 };
 
 const sizeClass: Record<ButtonSize, string> = {

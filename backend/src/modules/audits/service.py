@@ -51,11 +51,20 @@ def _get_owned_website(db: Session, user_id: UUID, website_id: UUID) -> Website:
     return website
 
 
-def _load_audit(db: Session, user_id: UUID, audit_id: UUID) -> Audit:
+def _load_audit(
+    db: Session,
+    user_id: UUID,
+    audit_id: UUID,
+    *,
+    allow_any_owner: bool = False,
+) -> Audit:
+    filters = [Audit.id == audit_id]
+    if not allow_any_owner:
+        filters.append(Audit.user_id == user_id)
     audit = db.scalar(
         select(Audit)
         .options(joinedload(Audit.website), joinedload(Audit.job))
-        .where(Audit.id == audit_id, Audit.user_id == user_id)
+        .where(*filters)
     )
     if audit is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Audit not found")
@@ -248,8 +257,14 @@ def _attach_findings_preview(db: Session, audit: Audit, *, limit: int = 5) -> Au
     return audit
 
 
-def get_audit_for_user(db: Session, user_id: UUID, audit_id: UUID) -> Audit:
-    audit = _load_audit(db, user_id, audit_id)
+def get_audit_for_user(
+    db: Session,
+    user_id: UUID,
+    audit_id: UUID,
+    *,
+    allow_any_owner: bool = False,
+) -> Audit:
+    audit = _load_audit(db, user_id, audit_id, allow_any_owner=allow_any_owner)
     _attach_page_counts(db, audit)
     return _attach_findings_preview(db, audit)
 
@@ -261,8 +276,9 @@ def list_audit_findings(
     *,
     category: str | None = None,
     limit: int = 100,
+    allow_any_owner: bool = False,
 ) -> tuple[list[AuditFinding], int]:
-    _load_audit(db, user_id, audit_id)
+    _load_audit(db, user_id, audit_id, allow_any_owner=allow_any_owner)
     filters = [AuditFinding.audit_id == audit_id]
     if category:
         filters.append(AuditFinding.category == category)
@@ -285,6 +301,8 @@ def get_audit_category_report(
     user_id: UUID,
     audit_id: UUID,
     category: str,
+    *,
+    allow_any_owner: bool = False,
 ) -> tuple[Audit, list[AuditFinding], int]:
     from constants.report import AUDIT_CATEGORY_KEYS
 
@@ -293,9 +311,16 @@ def get_audit_category_report(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Unknown category",
         )
-    audit = get_audit_for_user(db, user_id, audit_id)
+    audit = get_audit_for_user(
+        db, user_id, audit_id, allow_any_owner=allow_any_owner
+    )
     items, total = list_audit_findings(
-        db, user_id, audit_id, category=category, limit=200
+        db,
+        user_id,
+        audit_id,
+        category=category,
+        limit=200,
+        allow_any_owner=allow_any_owner,
     )
     return audit, items, total
 
@@ -331,8 +356,10 @@ def list_audit_pages(
     db: Session,
     user_id: UUID,
     audit_id: UUID,
+    *,
+    allow_any_owner: bool = False,
 ) -> tuple[list[AuditPage], int]:
-    _load_audit(db, user_id, audit_id)
+    _load_audit(db, user_id, audit_id, allow_any_owner=allow_any_owner)
     statement = (
         select(AuditPage)
         .where(AuditPage.audit_id == audit_id)
@@ -347,8 +374,10 @@ def get_audit_page(
     user_id: UUID,
     audit_id: UUID,
     page_id: UUID,
+    *,
+    allow_any_owner: bool = False,
 ) -> AuditPage:
-    _load_audit(db, user_id, audit_id)
+    _load_audit(db, user_id, audit_id, allow_any_owner=allow_any_owner)
     page = db.scalar(
         select(AuditPage).where(
             AuditPage.id == page_id,
@@ -390,9 +419,11 @@ def get_home_screenshot_path(
     db: Session,
     user_id: UUID,
     audit_id: UUID,
+    *,
+    allow_any_owner: bool = False,
 ) -> Path | None:
     """Return filesystem path for the homepage screenshot, or None if unavailable."""
-    _load_audit(db, user_id, audit_id)
+    _load_audit(db, user_id, audit_id, allow_any_owner=allow_any_owner)
     home = _home_page_with_screenshot(db, audit_id)
     if home is None or not home.screenshot_path:
         return None
@@ -406,12 +437,14 @@ def get_home_screenshot_bytes(
     db: Session,
     user_id: UUID,
     audit_id: UUID,
+    *,
+    allow_any_owner: bool = False,
 ) -> bytes:
     """
     Return PNG bytes for the homepage screenshot.
     Prefers DB bytes (works across API/worker hosts), then local disk.
     """
-    _load_audit(db, user_id, audit_id)
+    _load_audit(db, user_id, audit_id, allow_any_owner=allow_any_owner)
     home = _home_page_with_screenshot(db, audit_id)
     if home is None:
         raise HTTPException(

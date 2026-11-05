@@ -22,7 +22,7 @@ export function FaqAccordion({
       id={id}
       className={cn(
         "divide-y divide-[#e5e7eb] overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white",
-        "dark:divide-[#333338] dark:border-[#333338] dark:bg-[#18181b]",
+        "dark:divide-[#333338] dark:border-[#333338] dark:bg-[#171717]",
         className,
       )}
     >

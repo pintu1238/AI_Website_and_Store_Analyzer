@@ -39,7 +39,7 @@ const steps: Array<{ title: string; body: string; Icon: LucideIcon }> = [
 
 export function HomeHowItWorksSection() {
   return (
-    <section id="how-it-works-heading" className="relative overflow-hidden bg-[#f4f5f3] section-y">
+    <section id="how-it-works-heading" className="home-band--black relative overflow-hidden bg-[#f4f5f3] section-y">
       <div
         className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#c4f542]/35 to-transparent lg:block"
         aria-hidden
@@ -69,7 +69,7 @@ export function HomeHowItWorksSection() {
                       iconChip,
                       "h-11 w-11 shrink-0 rounded-xl",
                       "transition-[transform,box-shadow] duration-500 group-hover:scale-110",
-                      "group-hover:shadow-[0_10px_24px_rgba(196,245,66,0.35)] dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
+                      "group-hover:shadow-[0_10px_24px_rgba(17,17,17,0.12)] dark:group-hover:shadow-[0_8px_18px_rgba(0,0,0,0.4)]",
                     )}
                   >
                     <step.Icon className="h-5 w-5 text-[#0a0a0a]" strokeWidth={2} aria-hidden />

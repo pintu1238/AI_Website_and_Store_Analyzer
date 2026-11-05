@@ -2,7 +2,6 @@
 
 import {
   Accessibility,
-  ArrowUpRight,
   Gauge,
   ListOrdered,
   SearchX,
@@ -49,7 +48,7 @@ const problems: Array<{ title: string; body: string; Icon: LucideIcon; tag: stri
 
 export function HomeProblemSection() {
   return (
-    <section className="section-y">
+    <section className="home-band--muted section-y">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
@@ -79,7 +78,7 @@ export function HomeProblemSection() {
                   >
                     <item.Icon className="h-6 w-6 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
                   </span>
-                  <span className="rounded-full bg-[#f4f5f3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#6b7280] transition-colors duration-300 group-hover:bg-[#eef6c4] group-hover:text-[#0a0a0a] dark:bg-[#27272a] dark:text-[#d4d4d8]">
+                  <span className="rounded-full bg-[#f4f5f3] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#6b7280] dark:bg-[#27272a] dark:text-[#d4d4d8]">
                     {item.tag}
                   </span>
                 </div>
@@ -89,15 +88,6 @@ export function HomeProblemSection() {
                 <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
                   {item.body}
                 </p>
-                <span
-                  className={cn(
-                    "relative mt-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280]",
-                    "opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#c4f542]/40 group-hover:bg-[#c4f542] group-hover:text-[#0a0a0a]",
-                  )}
-                  aria-hidden
-                >
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
                 <div className={cardAccentLine} aria-hidden />
               </article>
             </Reveal>

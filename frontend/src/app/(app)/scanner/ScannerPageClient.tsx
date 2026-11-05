@@ -63,21 +63,27 @@ export default function ScannerPageClient() {
         <div
           className={cn(
             scannerTheme.outlineSection,
-            "dash-in dash-d2 overflow-hidden py-5 sm:py-6 lg:py-7",
+            "dash-in dash-d2 overflow-hidden py-3 sm:py-5 xl:py-7",
           )}
         >
-          <div className="grid gap-5 px-5 sm:px-6 lg:px-8 lg:grid-cols-[1.32fr_0.68fr] lg:items-stretch">
-            <div className="flex min-h-0 flex-col gap-5">
-              <Suspense
-                fallback={
-                  <div className="app-scanner-inner p-6 text-sm text-[#6b7280]">Loading scanner…</div>
-                }
-              >
-                <ScannerPanel className="dash-in dash-d2 shrink-0 border-0 shadow-none" />
-              </Suspense>
-              <ScannerRecentActivity className="dash-in dash-d3 min-h-[min(22rem,55vh)] flex-1 border-0 lg:min-h-0" />
-            </div>
-            <ScannerChecklistAside className="dash-in dash-d4 h-full min-h-0 lg:border-0 lg:shadow-none" />
+          {/*
+            Stack on phone/tablet/small laptop (sidebar eats width).
+            Side-by-side only from xl so the preview column stays readable.
+          */}
+          <div className="grid grid-cols-1 gap-4 px-3 sm:gap-5 sm:px-5 md:px-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(17.5rem,24rem)] xl:items-start xl:gap-6 xl:px-8">
+            <Suspense
+              fallback={
+                <div className="app-scanner-inner p-4 text-sm text-[#6b7280] sm:p-6">
+                  Loading scanner…
+                </div>
+              }
+            >
+              <ScannerPanel className="dash-in dash-d2 min-w-0 border-0 shadow-none" />
+            </Suspense>
+
+            <ScannerChecklistAside className="dash-in dash-d3 min-w-0 border-0 shadow-none xl:row-span-2 xl:self-start" />
+
+            <ScannerRecentActivity className="dash-in dash-d4 min-w-0 border-0 shadow-none" />
           </div>
         </div>
       </div>

@@ -37,6 +37,8 @@ import {
   ScanSearch,
 } from "lucide-react";
 
+import "./dashboard-responsive.css";
+
 function score100(value: number | null | undefined): number | null {
   if (value == null || Number.isNaN(Number(value))) return null;
   const n = Number(value);
@@ -159,7 +161,7 @@ export function DashboardView() {
 
   return (
     <AppShell title="Dashboard" description={toHeadingCase("Workspace overview")}>
-      <div className="dash-sharp">
+      <div className="dashboard-page dash-sharp">
       {highlighted && (
         <p className="dash-in mb-4 rounded-full border border-[#c4f542]/20 bg-[#c4f542] px-4 py-2 text-sm font-medium text-[#111111]">
           Latest audit is saved in your workspace.
@@ -188,14 +190,14 @@ export function DashboardView() {
         </div>
       </AppPageBanner>
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="dash-kpi-grid mt-6">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
             <article
               key={stat.label}
               className={cn(
-                "dash-in dash-card relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#18181b]",
+                "dash-in dash-card relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#171717]",
                 stat.accent &&
                   "border-[#c4f542]/40 bg-[#eef6c4]/35 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
                 `dash-d${index + 1}`,
@@ -264,13 +266,13 @@ export function DashboardView() {
         ready={ready}
       />
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="dash-actions-grid mt-6">
         {QUICK_ACTIONS.map((item, index) => (
           <Link
             key={item.href}
             href={item.href}
             className={cn(
-              "dash-in dash-card group rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#18181b]",
+              "dash-in dash-card group rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#171717]",
               `dash-d${index + 3}`,
             )}
           >

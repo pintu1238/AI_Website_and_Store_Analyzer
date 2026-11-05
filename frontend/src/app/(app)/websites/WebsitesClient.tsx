@@ -38,6 +38,8 @@ import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
+import "./websites-responsive.css";
+
 type SortKey = "added" | "name" | "lastScan" | "score";
 
 const ACTIVE = new Set(["pending", "queued", "running"]);
@@ -171,196 +173,199 @@ export default function WebsitesClient() {
 
   return (
     <AppShell title="Reports" description="Tracked storefronts in your workspace">
-      <AppPageBanner
-        badge="Report"
-        BadgeIcon={FileText}
-        title={
-          <>
-            Download <BannerAccent>{toHeadingCase("detailed reports")}</BannerAccent>
-          </>
-        }
-        description="Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
-        imageSrc="/images/app-banners/reports.jpg"
-        darkImageSrc="/images/app-banners/reports-user-dark.jpg"
-        imageAlt="Website audit report preview with score and download"
-        primaryCta={{ href: ROUTES.scanner, label: "New scan" }}
-        secondaryCta={{ href: ROUTES.history, label: "View history" }}
-        className="app-page-banner--reports mb-4"
-      />
-
-      <aside className="app-lower-surface dash-in dash-d1 mb-4 flex flex-col justify-between gap-6 p-5 sm:flex-row sm:items-end sm:p-6">
-        <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#505b3b]">
-            <Sparkles className="h-3.5 w-3.5 text-[#637a1c]" {...lucideDefaults} />
-            {toHeadingCase("Workspace snapshot")}
-          </p>
-          <ul className="mt-4 grid gap-3 text-sm leading-6 text-[#6b7280] sm:grid-cols-3">
-            <li className="flex gap-2">
-              <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
-              <span>
-                <span className="font-semibold text-[#111111]">
-                  {loading ? "—" : stats.saved}
-                </span>{" "}
-                {toHeadingCase("saved storefront")}
-                {stats.saved === 1 ? "" : "s"} in this workspace.
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <ScanLine className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
-              <span>
-                {loading ? (
-                  "Loading scan coverage…"
-                ) : stats.stale > 0 ? (
-                  <>
-                    <span className="font-semibold text-[#111111]">{stats.stale}</span>{" "}
-                    {toHeadingCase("still need a first checklist run")}.
-                  </>
-                ) : (
-                  toHeadingCase("Every saved store has at least one scan.")
-                )}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
-              <span>
-                {loading ? (
-                  "Checking active runs…"
-                ) : stats.activeRuns > 0 ? (
-                  <>
-                    <span className="font-semibold text-[#111111]">{stats.activeRuns}</span>{" "}
-                    {toHeadingCase("scan runs in progress right now")}.
-                  </>
-                ) : (
-                  toHeadingCase("No scans running — queue one anytime.")
-                )}
-              </span>
-            </li>
-          </ul>
-        </div>
-        <Link
-          href={ROUTES.dashboard}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-transparent py-2 text-center text-xs font-semibold text-[#6b7280] transition hover:text-[#111111]"
-        >
-          {toHeadingCase("Back to dashboard")}
-          <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
-        </Link>
-      </aside>
-
-      <section
-        className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4"
-        aria-label="Store inventory stats"
-      >
-        <AppSummaryStat label="Saved" value={loading ? "—" : String(stats.saved)} icon={Store} />
-        <AppSummaryStat
-          label="Scanned"
-          value={loading ? "—" : String(stats.withScan)}
-          icon={ScanLine}
+      <div className="websites-page">
+        <AppPageBanner
+          badge="Report"
+          BadgeIcon={FileText}
+          title={
+            <>
+              Download <BannerAccent>{toHeadingCase("detailed reports")}</BannerAccent>
+            </>
+          }
+          description="Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
+          imageSrc="/images/app-banners/reports.jpg"
+          darkImageSrc="/images/app-banners/reports-user-dark.jpg"
+          imageAlt="Website audit report preview with score and download"
+          primaryCta={{ href: ROUTES.scanner, label: "New scan" }}
+          secondaryCta={{ href: ROUTES.history, label: "View history" }}
+          className="app-page-banner--reports mb-4"
         />
-        <AppSummaryStat
-          label="Best score"
-          value={loading || stats.best == null ? "—" : String(Math.round(stats.best))}
-          icon={Trophy}
-        />
-        <AppSummaryStat
-          label="Awaiting scan"
-          value={loading ? "—" : String(stats.stale)}
-          icon={Hourglass}
-          accent={stats.stale > 0}
-        />
-      </section>
 
-      <section className="app-workspace mt-6 dash-in dash-d1">
-        {error ? (
-          <div className="border-b border-[#e5e7eb] bg-red-50 px-5 py-3 sm:px-8">
-            <p className="text-sm text-red-600">{error}</p>
-          </div>
-        ) : null}
-
-        <div className="border-b border-[#e5e7eb] px-5 py-4 sm:px-8">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            <div className="relative min-w-0 flex-1">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
-                {...lucideDefaults}
-              />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by name or domain…"
-                className="h-11 w-full rounded-full border border-transparent bg-[#f4f5f3] pl-10 pr-4 text-sm text-[#111111] outline-none transition focus:border-[#e5e7eb] focus:bg-white focus:shadow-sm"
-              />
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <FilterSelect
-                ariaLabel="Sort stores"
-                value={sortKey}
-                onChange={setSortKey}
-                options={[
-                  { value: "lastScan", label: "Last scanned" },
-                  { value: "added", label: "Date added" },
-                  { value: "name", label: "Name A–Z" },
-                  { value: "score", label: "Highest score" },
-                ]}
-              />
-              <button
-                type="button"
-                onClick={() => void load()}
-                disabled={loading}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-4 text-sm font-medium text-[#111111] transition hover:bg-[#f4f5f3] disabled:opacity-50"
-              >
-                <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
-              </button>
-            </div>
-          </div>
-          <p className="mt-2 text-xs text-[#6b7280]">
-            {loading ? "Loading stores…" : `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`}
-          </p>
-        </div>
-
-        <div className="p-5 sm:p-8">
-          {loading ? (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="h-64 animate-pulse rounded-[10px] bg-[#f4f5f3]" />
-              ))}
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-[10px] border border-dashed border-[#d1d5db] bg-[#fafaf9] px-6 py-16 text-center">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-[10px] bg-white shadow-sm ring-1 ring-[#e5e7eb]">
-                <Store className="h-7 w-7 text-[#111111]" {...lucideDefaults} />
-              </span>
-              <p className="mt-4 text-lg font-semibold text-[#111111]">
-                {items.length === 0 ? "No stores saved yet" : "No results"}
-              </p>
-              <p className="mt-2 max-w-sm text-sm text-[#6b7280]">
-                {items.length === 0
-                  ? "Run a scan from Analyze to save a storefront in your workspace."
-                  : "Try another search term."}
-              </p>
-              {items.length === 0 && (
-                <Button href={ROUTES.scanner} className="mt-6">
-                  Scan without saving
-                </Button>
-              )}
-            </div>
-          ) : (
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((site, index) => (
-                <StoreCard
-                  key={site.id}
-                  site={site}
-                  latest={latestBySite.get(site.id)}
-                  scanning={scanningId === site.id}
-                  index={index}
-                  onScan={() => void onScanNow(site)}
-                  onArchive={() => void onQuickArchive(site)}
-                />
-              ))}
+        <aside className="app-lower-surface dash-in dash-d1 mb-4 flex flex-col justify-between gap-6 p-5 sm:flex-row sm:items-end sm:p-6">
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#505b3b]">
+              <Sparkles className="h-3.5 w-3.5 text-[#637a1c]" {...lucideDefaults} />
+              {toHeadingCase("Workspace snapshot")}
+            </p>
+            <ul className="ws-snapshot-list mt-4 text-sm leading-6 text-[#6b7280]">
+              <li className="flex gap-2">
+                <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+                <span>
+                  <span className="font-semibold text-[#111111]">
+                    {loading ? "—" : stats.saved}
+                  </span>{" "}
+                  {toHeadingCase("saved storefront")}
+                  {stats.saved === 1 ? "" : "s"} in this workspace.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <ScanLine className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+                <span>
+                  {loading ? (
+                    "Loading scan coverage…"
+                  ) : stats.stale > 0 ? (
+                    <>
+                      <span className="font-semibold text-[#111111]">{stats.stale}</span>{" "}
+                      {toHeadingCase("still need a first checklist run")}.
+                    </>
+                  ) : (
+                    toHeadingCase("Every saved store has at least one scan.")
+                  )}
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+                <span>
+                  {loading ? (
+                    "Checking active runs…"
+                  ) : stats.activeRuns > 0 ? (
+                    <>
+                      <span className="font-semibold text-[#111111]">{stats.activeRuns}</span>{" "}
+                      {toHeadingCase("scan runs in progress right now")}.
+                    </>
+                  ) : (
+                    toHeadingCase("No scans running — queue one anytime.")
+                  )}
+                </span>
+              </li>
             </ul>
-          )}
-        </div>
-      </section>
+          </div>
+          <Link
+            href={ROUTES.dashboard}
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-transparent py-2 text-center text-xs font-semibold text-[#6b7280] transition hover:text-[#111111]"
+          >
+            {toHeadingCase("Back to dashboard")}
+            <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
+          </Link>
+        </aside>
+
+        <section className="ws-stats mt-4" aria-label="Store inventory stats">
+          <AppSummaryStat label="Saved" value={loading ? "—" : String(stats.saved)} icon={Store} />
+          <AppSummaryStat
+            label="Scanned"
+            value={loading ? "—" : String(stats.withScan)}
+            icon={ScanLine}
+          />
+          <AppSummaryStat
+            label="Best score"
+            value={loading || stats.best == null ? "—" : String(Math.round(stats.best))}
+            icon={Trophy}
+          />
+          <AppSummaryStat
+            label="Awaiting scan"
+            value={loading ? "—" : String(stats.stale)}
+            icon={Hourglass}
+            accent={stats.stale > 0}
+          />
+        </section>
+
+        <section className="app-workspace mt-6 dash-in dash-d1">
+          {error ? (
+            <div className="border-b border-[#e5e7eb] bg-red-50 px-5 py-3 sm:px-8 dark:border-[#333338] dark:bg-red-950/30">
+              <p className="text-sm text-red-600 dark:text-red-300">{error}</p>
+            </div>
+          ) : null}
+
+          <div className="border-b border-[#e5e7eb] px-4 py-4 dark:border-[#333338] sm:px-8">
+            <div className="ws-toolbar">
+              <div className="ws-toolbar__search relative min-w-0">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
+                  {...lucideDefaults}
+                />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search by name or domain…"
+                  className="h-11 w-full rounded-full border border-transparent bg-[#f4f5f3] pl-10 pr-4 text-sm text-[#111111] outline-none transition focus:border-[#e5e7eb] focus:bg-white focus:shadow-sm dark:bg-[#141416] dark:text-[#fafafa] dark:focus:border-[#3f3f46] dark:focus:bg-[#171717]"
+                />
+              </div>
+              <div className="ws-toolbar__controls">
+                <FilterSelect
+                  className="min-w-0 flex-1"
+                  ariaLabel="Sort stores"
+                  value={sortKey}
+                  onChange={setSortKey}
+                  options={[
+                    { value: "lastScan", label: "Last scanned" },
+                    { value: "added", label: "Date added" },
+                    { value: "name", label: "Name A–Z" },
+                    { value: "score", label: "Highest score" },
+                  ]}
+                />
+                <button
+                  type="button"
+                  onClick={() => void load()}
+                  disabled={loading}
+                  aria-label="Refresh stores"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-white text-[#111111] transition hover:bg-[#f4f5f3] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:bg-[#1c1c1f]"
+                >
+                  <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
+                </button>
+              </div>
+            </div>
+            <p className="mt-2 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+              {loading
+                ? "Loading stores…"
+                : `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`}
+            </p>
+          </div>
+
+          <div className="p-4 sm:p-6 lg:p-8">
+            {loading ? (
+              <div className="ws-cards">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="h-64 animate-pulse rounded-[10px] bg-[#f4f5f3] dark:bg-[#27272a]" />
+                ))}
+              </div>
+            ) : filtered.length === 0 ? (
+              <div className="flex flex-col items-center justify-center rounded-[10px] border border-dashed border-[#d1d5db] bg-[#fafaf9] px-6 py-16 text-center dark:border-[#3f3f46] dark:bg-[#141416]">
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-[10px] bg-white shadow-sm ring-1 ring-[#e5e7eb] dark:bg-[#171717] dark:ring-[#333338]">
+                  <Store className="h-7 w-7 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
+                </span>
+                <p className="mt-4 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
+                  {items.length === 0 ? "No stores saved yet" : "No results"}
+                </p>
+                <p className="mt-2 max-w-sm text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+                  {items.length === 0
+                    ? "Run a scan from Analyze to save a storefront in your workspace."
+                    : "Try another search term."}
+                </p>
+                {items.length === 0 && (
+                  <Button href={ROUTES.scanner} className="mt-6">
+                    Scan without saving
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <ul className="ws-cards">
+                {filtered.map((site, index) => (
+                  <StoreCard
+                    key={site.id}
+                    site={site}
+                    latest={latestBySite.get(site.id)}
+                    scanning={scanningId === site.id}
+                    index={index}
+                    onScan={() => void onScanNow(site)}
+                    onArchive={() => void onQuickArchive(site)}
+                  />
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      </div>
     </AppShell>
   );
 }

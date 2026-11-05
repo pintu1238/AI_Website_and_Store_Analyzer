@@ -180,7 +180,7 @@ export default function AuditProgressClient() {
   if (loading && !audit) {
     return (
       <AppShell title="Scan progress" description="">
-        <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-8">
+        <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden p-6 dark:border-[#333338] dark:bg-[#171717] sm:p-8">
           <div className="h-6 w-40 animate-pulse rounded bg-[#e5e7eb] dark:bg-[#27272a]" />
           <div className="mt-4 h-10 w-3/4 animate-pulse rounded bg-[#f4f5f3] dark:bg-[#1c1c1f]" />
           <div className="mt-6 h-3 animate-pulse rounded-full bg-[#e5e7eb] dark:bg-[#27272a]" />
@@ -200,7 +200,7 @@ export default function AuditProgressClient() {
   if (!audit) {
     return (
       <AppShell title="Scan progress" description="">
-        <section className="app-lower-surface dash-in max-w-2xl p-6 dark:border-[#333338] dark:bg-[#18181b]">
+        <section className="app-lower-surface dash-in max-w-2xl p-6 dark:border-[#333338] dark:bg-[#171717]">
           <p className="text-sm text-red-600 dark:text-red-300">{error ?? "Audit not found"}</p>
           <Button href={ROUTES.history} variant="secondary" className="mt-4">
             {toHeadingCase("Back to history")}
@@ -225,7 +225,7 @@ export default function AuditProgressClient() {
 
   return (
     <AppShell title="Scan progress" description="">
-      <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden dark:border-[#333338] dark:bg-[#18181b]">
+      <section className="app-lower-surface dash-in mx-auto max-w-2xl overflow-hidden dark:border-[#333338] dark:bg-[#171717]">
         <div className="border-b border-[#e5e7eb] px-5 py-5 dark:border-[#333338] sm:px-8">
           <Link
             href={auditDetailPath(audit.id)}

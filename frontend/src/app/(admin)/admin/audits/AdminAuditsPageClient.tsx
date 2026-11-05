@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { Check, ChevronDown, LayoutGrid, List } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
@@ -16,8 +17,22 @@ import { cn } from "@/lib/utils";
 
 import "../admin-audits-responsive.css";
 
+const STATUS_VALUES = new Set([
+  "completed",
+  "failed",
+  "running",
+  "queued",
+  "pending",
+]);
+
+function statusFromLocation() {
+  if (typeof window === "undefined") return "";
+  const raw = new URLSearchParams(window.location.search).get("status") ?? "";
+  return STATUS_VALUES.has(raw) ? raw : "";
+}
+
 const STATUS_FILTERS = [
-  { value: "", label: "All" },
+  { value: "", label: "All statuses" },
   { value: "completed", label: "Completed" },
   { value: "failed", label: "Failed" },
   { value: "running", label: "Running" },
@@ -38,6 +53,125 @@ const SORT_OPTIONS = [
   { value: "score_desc", label: "Score High → Low" },
   { value: "score_asc", label: "Score Low → High" },
 ] as const;
+
+function FilterMenu({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: readonly { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  const listId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  const [shown, setShown] = useState(false);
+  const [open, setOpen] = useState(false);
+  const current = options.find((option) => option.value === value) ?? options[0];
+
+  function clearCloseTimer() {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+
+  function openMenu() {
+    clearCloseTimer();
+    window.dispatchEvent(new CustomEvent("aa-filter-menu", { detail: label }));
+    setShown(true);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setOpen(true));
+    });
+  }
+
+  function closeMenu() {
+    setOpen(false);
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => setShown(false), 220);
+  }
+
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, []);
+
+  useEffect(() => {
+    function onOther(event: Event) {
+      if ((event as CustomEvent<string>).detail !== label) closeMenu();
+    }
+    window.addEventListener("aa-filter-menu", onOther);
+    return () => window.removeEventListener("aa-filter-menu", onOther);
+  }, [label]);
+
+  useEffect(() => {
+    if (!shown) return;
+
+    function onPointer(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) closeMenu();
+    }
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") closeMenu();
+    }
+
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [shown]);
+
+  return (
+    <div ref={rootRef} className={cn("aa-menu", open && "aa-menu--open")}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={`${label}, ${current.label}`}
+        onClick={() => (open ? closeMenu() : openMenu())}
+        className={cn("aa-menu-trigger", open && "aa-menu-trigger--open")}
+      >
+        <span>{current.label}</span>
+        <ChevronDown className="aa-menu-chevron" aria-hidden />
+      </button>
+      {shown ? (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-label={label}
+          className={cn("aa-menu-panel", open && "aa-menu-panel--open")}
+        >
+          {options.map((option, index) => {
+            const active = option.value === value;
+            return (
+              <li key={option.value || option.label}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  style={{ animationDelay: `${index * 36}ms` }}
+                  className={cn("aa-menu-option", active && "aa-menu-option--active")}
+                  onClick={() => {
+                    onChange(option.value);
+                    closeMenu();
+                  }}
+                >
+                  <span>{option.label}</span>
+                  <Check className="aa-menu-check" strokeWidth={2.5} aria-hidden />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
 
 const PAGE_SIZE = 20;
 
@@ -65,6 +199,54 @@ function shortError(msg: string | null | undefined) {
   if (!msg) return "—";
   const clean = msg.replace(/^\[.*?\]\s*/, "").trim();
   return clean.length > 56 ? `${clean.slice(0, 56)}…` : clean;
+}
+
+function formatWhen(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
+}
+
+function ScoreCell({ score }: { score: number | null }) {
+  if (score == null || Number.isNaN(score)) {
+    return <span className="text-sm text-[#9ca3af] dark:text-[#71717a]">—</span>;
+  }
+  const width = Math.max(0, Math.min(100, score));
+  const bar = score >= 70 ? "bg-[#c4f542]" : score >= 40 ? "bg-amber-400" : "bg-red-500";
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className={cn("w-9 text-sm font-semibold tabular-nums", scoreClass(score))}>
+        {score.toFixed(1)}
+      </span>
+      <span className="aa-score-track" aria-hidden>
+        <span className={cn("aa-score-fill", bar)} style={{ width: `${width}%` }} />
+      </span>
+    </div>
+  );
+}
+
+function EmptyScans() {
+  return (
+    <div className="aa-empty">
+      <p className="aa-empty-title">No scans match these filters</p>
+      <p className="aa-empty-sub">Clear the search, or pick another status.</p>
+    </div>
+  );
+}
+
+function SkeletonStack() {
+  return (
+    <div className="flex flex-col gap-2.5" aria-busy="true">
+      {Array.from({ length: 5 }).map((_, index) => (
+        <div key={index} className="aa-skel" />
+      ))}
+    </div>
+  );
 }
 
 function downloadAuditsCsv(rows: AdminAuditListItem[]) {
@@ -103,37 +285,20 @@ function downloadAuditsCsv(rows: AdminAuditListItem[]) {
   URL.revokeObjectURL(url);
 }
 
-function StatCard({ label, value }: { label: string; value: string | number }) {
+function StatCard({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string | number;
+  tone: "total" | "completed" | "failed" | "running";
+}) {
   return (
-    <div className="aa-stat">
+    <div className={cn("aa-stat", `aa-stat--${tone}`)}>
       <p className="aa-stat-label">{toHeadingCase(label)}</p>
       <p className="aa-stat-value">{value}</p>
     </div>
-  );
-}
-
-function FilterPill({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "rounded-full px-2.5 py-1 text-[11px] font-bold transition sm:px-3 sm:py-1.5 sm:text-xs",
-        active
-          ? "bg-[#c4f542] text-[#111111]"
-          : "border border-[#e5e7eb] bg-white text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#a1a1aa]",
-      )}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -148,10 +313,7 @@ function AuditRowActions({
 }) {
   if (a.status === "completed") {
     return (
-      <Link
-        href={`/audits/${a.id}`}
-        className="rounded-lg border border-[#e5e7eb] px-2.5 py-1 text-[10px] font-bold text-[#111111] dark:border-[#3f3f46] dark:text-[#fafafa]"
-      >
+      <Link href={`/admin/audits/${a.id}`} className="aa-action aa-action--primary">
         Open Report
       </Link>
     );
@@ -162,7 +324,7 @@ function AuditRowActions({
         type="button"
         disabled={retryingId === a.id}
         onClick={() => onRetry(a)}
-        className="rounded-lg border border-[#e5e7eb] px-2.5 py-1 text-[10px] font-bold text-[#111111] disabled:opacity-50 dark:border-[#3f3f46] dark:text-[#fafafa]"
+        className="aa-action"
       >
         {retryingId === a.id ? "…" : "Retry"}
       </button>
@@ -174,7 +336,7 @@ function AuditRowActions({
 }
 
 export default function AdminAuditsPageClient() {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(statusFromLocation);
   const [q, setQ] = useState("");
   const [range, setRange] = useState("");
   const [sort, setSort] = useState("newest");
@@ -186,6 +348,7 @@ export default function AdminAuditsPageClient() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [retryingId, setRetryingId] = useState<string | null>(null);
+  const [view, setView] = useState<"list" | "cards">("list");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -248,12 +411,12 @@ export default function AdminAuditsPageClient() {
       title="All Audits"
       description="Every scan on the platform — filter by status for support."
     >
-      <div className="admin-audits">
+      <div className={cn("admin-audits", view === "list" ? "aa-view-list" : "aa-view-cards")}>
       <div className="aa-stats">
-        <StatCard label="Total" value={stats?.audits_total ?? "—"} />
-        <StatCard label="Completed" value={stats?.audits_completed ?? "—"} />
-        <StatCard label="Failed" value={stats?.audits_failed ?? "—"} />
-        <StatCard label="Running" value={stats?.audits_running ?? "—"} />
+        <StatCard label="Total" tone="total" value={stats?.audits_total ?? "—"} />
+        <StatCard label="Completed" tone="completed" value={stats?.audits_completed ?? "—"} />
+        <StatCard label="Failed" tone="failed" value={stats?.audits_failed ?? "—"} />
+        <StatCard label="Running" tone="running" value={stats?.audits_running ?? "—"} />
       </div>
 
       <section className="aa-pipeline">
@@ -264,8 +427,9 @@ export default function AdminAuditsPageClient() {
               Queued, pending, and running scans — not affected by filters below
             </p>
           </div>
-          <span className="shrink-0 rounded-full bg-[#c4f542] px-2.5 py-0.5 text-[10px] font-bold text-black">
-            {pipeline.length} Active
+          <span className="aa-live">
+            {pipeline.length > 0 ? <span className="aa-live-dot" aria-hidden /> : null}
+            {pipeline.length} active
           </span>
         </div>
         {pipeline.length === 0 ? (
@@ -329,91 +493,94 @@ export default function AdminAuditsPageClient() {
         )}
       </section>
 
-      <div className="aa-toolbar">
-        <input
-          value={q}
-          onChange={(e) => {
-            setPage(1);
-            setQ(e.target.value);
-          }}
-          placeholder="Search store or email…"
-          className="aa-search focus:border-[#111111] dark:focus:border-[#c4f542]"
-        />
-        <div className="aa-toolbar-row">
-          <select
-            value={sort}
+      <div className="aa-panel">
+        <div className="aa-toolbar">
+          <input
+            value={q}
             onChange={(e) => {
               setPage(1);
-              setSort(e.target.value);
+              setQ(e.target.value);
             }}
-            className="min-w-0 flex-1 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] min-[425px]:flex-none dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+            placeholder="Search store or email…"
+            className="aa-search"
+            aria-label="Search store or email"
+          />
+          <FilterMenu
+            label="Status"
+            value={status}
+            options={STATUS_FILTERS}
+            onChange={(next) => {
+              setPage(1);
+              setStatus(next);
+            }}
+          />
+          <FilterMenu
+            label="Time range"
+            value={range}
+            options={RANGE_FILTERS}
+            onChange={(next) => {
+              setPage(1);
+              setRange(next);
+            }}
+          />
+          <FilterMenu
+            label="Sort"
+            value={sort}
+            options={SORT_OPTIONS}
+            onChange={(next) => {
+              setPage(1);
+              setSort(next);
+            }}
+          />
+          <div className="aa-view-toggle" role="group" aria-label="View mode">
+            <button
+              type="button"
+              aria-pressed={view === "list"}
+              onClick={() => setView("list")}
+              className={cn("aa-view-btn", view === "list" && "aa-view-btn--active")}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden />
+              List
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === "cards"}
+              onClick={() => setView("cards")}
+              className={cn("aa-view-btn", view === "cards" && "aa-view-btn--active")}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden />
+              Cards
+            </button>
+          </div>
           <button
             type="button"
             onClick={() => downloadAuditsCsv(items)}
             disabled={items.length === 0}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
+            className="aa-action"
           >
             Export CSV
           </button>
-          <p className="text-xs text-[#6b7280] sm:text-sm dark:text-[#a1a1aa]">
-            {total} matched
+          <p className="aa-match">
+            <strong>{total}</strong> matched
           </p>
         </div>
       </div>
 
-      <div className="aa-filters">
-        {STATUS_FILTERS.map((f) => (
-          <FilterPill
-            key={f.value || "all"}
-            active={status === f.value}
-            onClick={() => {
-              setPage(1);
-              setStatus(f.value);
-            }}
-          >
-            {f.label}
-          </FilterPill>
-        ))}
-        <span className="mx-0.5 hidden h-4 w-px self-center bg-[#e5e7eb] min-[425px]:inline-block dark:bg-[#3f3f46]" />
-        {RANGE_FILTERS.map((f) => (
-          <FilterPill
-            key={f.value || "range-all"}
-            active={range === f.value}
-            onClick={() => {
-              setPage(1);
-              setRange(f.value);
-            }}
-          >
-            {f.label}
-          </FilterPill>
-        ))}
-      </div>
-
-      {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+      {error ? (
+        <p className="mt-3 rounded-[14px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+          {error}
+        </p>
+      ) : null}
 
       {/* Mobile cards — visible below 768 via CSS */}
       <div className="aa-cards">
         {loading ? (
-          <p className="rounded-[14px] border border-[#e5e7eb] bg-white px-3 py-4 text-sm text-[#6b7280] dark:border-[#2a2a2a] dark:bg-[#141414] dark:text-[#a1a1aa]">
-            Loading…
-          </p>
+          <SkeletonStack />
         ) : items.length === 0 ? (
-          <p className="rounded-[14px] border border-[#e5e7eb] bg-white px-3 py-4 text-sm text-[#6b7280] dark:border-[#2a2a2a] dark:bg-[#141414] dark:text-[#a1a1aa]">
-            No audits found.
-          </p>
+          <EmptyScans />
         ) : (
           items.map((a) => (
-            <article
-              key={a.id}
-              className="min-w-0 rounded-[14px] border border-[#e5e7eb] bg-white p-3 dark:border-[#2a2a2a] dark:bg-[#141414]"
-            >
+            <article key={a.id} className="aa-card">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="break-all text-sm font-medium text-[#111111] dark:text-[#fafafa]">
@@ -425,7 +592,7 @@ export default function AdminAuditsPageClient() {
                 </div>
                 <span
                   className={cn(
-                    "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                    "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]",
                     STATUS_BADGE[a.status] ??
                       "bg-[#f3f4f6] text-[#111111] dark:bg-[#27272a] dark:text-[#e4e4e7]",
                   )}
@@ -433,40 +600,25 @@ export default function AdminAuditsPageClient() {
                   {toHeadingCase(a.status)}
                 </span>
               </div>
-              <div className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-                <p>
-                  <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                    Score
-                  </span>{" "}
-                  <span
-                    className={cn(
-                      "font-semibold tabular-nums",
-                      scoreClass(
-                        a.overall_score != null ? Number(a.overall_score) : null,
-                      ),
-                    )}
-                  >
-                    {a.overall_score != null
-                      ? Number(a.overall_score).toFixed(1)
-                      : "—"}
-                  </span>
-                </p>
-                <p className="truncate">
-                  <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                    When
-                  </span>{" "}
-                  {new Date(a.created_at).toLocaleString()}
-                </p>
-                {a.status === "failed" ? (
-                  <p className="col-span-2 break-words">
-                    <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                      Error
-                    </span>{" "}
-                    {shortError(a.error_message)}
-                  </p>
-                ) : null}
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <ScoreCell
+                  score={a.overall_score != null ? Number(a.overall_score) : null}
+                />
+                <time
+                  dateTime={a.created_at}
+                  title={new Date(a.created_at).toLocaleString()}
+                  className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]"
+                >
+                  {formatWhen(a.created_at)}
+                </time>
               </div>
-              <div className="mt-2.5">
+              {a.status === "failed" ? (
+                <p className="mt-2 break-words text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
+                  <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">Error </span>
+                  {shortError(a.error_message)}
+                </p>
+              ) : null}
+              <div className="aa-card-action">
                 <AuditRowActions
                   a={a}
                   retryingId={retryingId}
@@ -480,7 +632,7 @@ export default function AdminAuditsPageClient() {
 
       {/* Desktop table — visible from 768+ via CSS */}
       <div className="aa-table-wrap">
-        <table className="w-full min-w-[980px] text-left text-sm">
+        <table className="aa-table w-full text-left text-sm">
           <thead className="bg-[#f4f5f3] text-xs font-semibold tracking-wide text-[#6b7280] dark:bg-[#1a1a1a] dark:text-[#a1a1aa]">
             <tr>
               <th className="px-4 py-3">Store</th>
@@ -494,15 +646,17 @@ export default function AdminAuditsPageClient() {
           </thead>
           <tbody className="divide-y divide-[#f3f4f6] dark:divide-[#27272a]">
             {loading ? (
-              <tr>
-                <td colSpan={7} className="px-4 py-6 text-[#6b7280] dark:text-[#a1a1aa]">
-                  Loading…
-                </td>
-              </tr>
+              Array.from({ length: 6 }).map((_, index) => (
+                <tr key={index}>
+                  <td colSpan={7} className="px-4 py-2">
+                    <div className="aa-skel" />
+                  </td>
+                </tr>
+              ))
             ) : items.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-[#6b7280] dark:text-[#a1a1aa]">
-                  No audits found.
+                <td colSpan={7} className="px-4 py-2">
+                  <EmptyScans />
                 </td>
               </tr>
             ) : (
@@ -520,7 +674,7 @@ export default function AdminAuditsPageClient() {
                   <td className="px-4 py-3">
                     <span
                       className={cn(
-                        "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                        "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]",
                         STATUS_BADGE[a.status] ??
                           "bg-[#f3f4f6] text-[#111111] dark:bg-[#27272a] dark:text-[#e4e4e7]",
                       )}
@@ -528,20 +682,18 @@ export default function AdminAuditsPageClient() {
                       {toHeadingCase(a.status)}
                     </span>
                   </td>
-                  <td
-                    className={cn(
-                      "px-4 py-3 tabular-nums font-semibold",
-                      scoreClass(
-                        a.overall_score != null ? Number(a.overall_score) : null,
-                      ),
-                    )}
-                  >
-                    {a.overall_score != null
-                      ? Number(a.overall_score).toFixed(1)
-                      : "—"}
+                  <td className="px-4 py-3">
+                    <ScoreCell
+                      score={a.overall_score != null ? Number(a.overall_score) : null}
+                    />
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
-                    {new Date(a.created_at).toLocaleString()}
+                  <td className="whitespace-nowrap px-4 py-3 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
+                    <time
+                      dateTime={a.created_at}
+                      title={new Date(a.created_at).toLocaleString()}
+                    >
+                      {formatWhen(a.created_at)}
+                    </time>
                   </td>
                   <td className="max-w-[220px] px-4 py-3 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
                     {a.status === "failed" ? shortError(a.error_message) : "—"}
@@ -571,7 +723,7 @@ export default function AdminAuditsPageClient() {
             type="button"
             disabled={page <= 1 || loading}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
+            className="aa-action"
           >
             Prev
           </button>
@@ -582,7 +734,7 @@ export default function AdminAuditsPageClient() {
             type="button"
             disabled={page >= totalPages || loading}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
+            className="aa-action"
           >
             Next
           </button>

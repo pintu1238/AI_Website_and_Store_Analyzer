@@ -33,7 +33,7 @@
   --danger: #dc2626;
   --sidebar: #111111;
   --hero-glow: rgba(196, 245, 66, 0.28);
-  --radius: 0.875rem;
+  --radius: 2px;
 }
 
 html.dark {
@@ -62,6 +62,14 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 1279px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
 html.dark {
   color-scheme: dark;
 }
@@ -75,15 +83,16 @@ body {
 
 /* Marketing dark pass — remap common hardcoded light tokens */
 html.dark .theme-marketing {
-  background: var(--background);
+  background: #0a0a0a;
   color: var(--foreground);
 }
 
+/* Default cards on black canvas → #171717 */
 html.dark .theme-marketing .bg-white,
 html.dark .theme-marketing .bg-white\/80,
 html.dark .theme-marketing .bg-white\/90,
 html.dark .theme-marketing .bg-white\/95 {
-  background-color: var(--surface-elevated) !important;
+  background-color: #171717 !important;
 }
 
 html.dark .theme-marketing .hover\:bg-white:hover,
@@ -96,6 +105,7 @@ html.dark .theme-marketing .group\/preview:hover .group-hover\/preview\:bg-white
   background-color: #1c1c1f !important;
 }
 
+/* Muted section canvas → #171717 */
 html.dark .theme-marketing .bg-\[\#f4f5f3\],
 html.dark .theme-marketing .bg-\[\#f4f5f3\]\/50,
 html.dark .theme-marketing .bg-\[\#f4f5f3\]\/70,
@@ -103,6 +113,52 @@ html.dark .theme-marketing .bg-\[\#ececea\],
 html.dark .theme-marketing .bg-\[\#f9fafb\],
 html.dark .theme-marketing .bg-\[\#fafaf9\] {
   background-color: #171717 !important;
+}
+
+/* Cards inside muted (#171717) sections → black */
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .bg-white,
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .bg-white\/80,
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .bg-white\/90,
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .bg-white\/95,
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .dark\:bg-\[\#171717\],
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .dark\:bg-\[\#1c1c1c\],
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .dark\:bg-\[\#141416\],
+html.dark .theme-marketing .bg-\[\#f4f5f3\] .home-surface {
+  background-color: #0a0a0a !important;
+}
+
+/* White sections become black; nested cards stay #171717 */
+html.dark .theme-marketing section.bg-white {
+  background-color: #0a0a0a !important;
+}
+
+html.dark .theme-marketing section.bg-white .bg-white,
+html.dark .theme-marketing section.bg-white .dark\:bg-\[\#171717\],
+html.dark .theme-marketing section.bg-white .dark\:bg-\[\#1c1c1c\],
+html.dark .theme-marketing section.bg-white .home-surface {
+  background-color: #171717 !important;
+}
+
+html.dark .theme-marketing section.bg-white .bg-\[\#f4f5f3\] {
+  background-color: #171717 !important;
+}
+
+/* Explicit dark section tokens used on tool landings */
+html.dark .theme-marketing .dark\:bg-\[\#0f0f0f\] {
+  background-color: #0a0a0a !important;
+}
+
+html.dark .theme-marketing .dark\:bg-\[\#141416\] {
+  background-color: #171717 !important;
+}
+
+html.dark .theme-marketing .dark\:bg-\[\#141416\] .bg-white,
+html.dark .theme-marketing .dark\:bg-\[\#141416\] .dark\:bg-\[\#171717\],
+html.dark .theme-marketing .dark\:bg-\[\#141416\] .dark\:bg-\[\#1c1c1c\],
+html.dark .theme-marketing .dark\:bg-\[\#141416\] .dark\:bg-\[\#141416\],
+html.dark .theme-marketing .dark\:bg-\[\#141416\] .bg-\[\#f4f5f3\],
+html.dark .theme-marketing .dark\:bg-\[\#141416\] .home-surface {
+  background-color: #0a0a0a !important;
 }
 
 /* Soft status chips — keep readable on dark tool landings */
@@ -176,19 +232,20 @@ html.dark .theme-marketing .border-\[\#d4d8cc\] {
   border-color: #3f3f46 !important;
 }
 
-html.dark .theme-marketing .bg-white {
-  background-color: #1c1c1c !important;
-}
-
 html.dark .theme-marketing .divide-\[\#e5e7eb\] > :not([hidden]) ~ :not([hidden]) {
   border-color: #3f3f46 !important;
 }
 
 html.dark .theme-marketing .hero-mesh {
-  background-color: #0f0f0f;
+  background-color: #0a0a0a;
   background-image:
     radial-gradient(ellipse 70% 40% at 50% -12%, rgba(196, 245, 66, 0.05), transparent 55%),
     radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.03), transparent 40%);
+}
+
+html.dark .theme-marketing .bg-\[\#111111\],
+html.dark .theme-marketing .dark\:bg-\[\#111111\] {
+  background-color: #0a0a0a !important;
 }
 
 html.dark .theme-marketing .hero-orb-1,
@@ -217,6 +274,55 @@ html.dark .theme-marketing .cta-glow::before {
 html.dark .theme-marketing .report-mock-card,
 html.dark .theme-marketing .report-mock-card--in {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Explicit bands (homepage + any landing): black ↔ #171717 */
+html.dark .theme-marketing .home-band--black,
+html.dark .theme-marketing .mkt-band--black {
+  background-color: #0a0a0a !important;
+}
+
+html.dark .theme-marketing .home-band--muted,
+html.dark .theme-marketing .mkt-band--muted {
+  background-color: #171717 !important;
+}
+
+html.dark .theme-marketing .home-band--black .home-surface,
+html.dark .theme-marketing .home-band--black .bg-white,
+html.dark .theme-marketing .home-band--black .dark\:bg-\[\#171717\],
+html.dark .theme-marketing .home-band--black .dark\:bg-\[\#1c1c1c\],
+html.dark .theme-marketing .mkt-band--black .home-surface,
+html.dark .theme-marketing .mkt-band--black .bg-white,
+html.dark .theme-marketing .mkt-band--black .dark\:bg-\[\#171717\],
+html.dark .theme-marketing .mkt-band--black .dark\:bg-\[\#1c1c1c\] {
+  background-color: #171717 !important;
+}
+
+html.dark .theme-marketing .home-band--muted .home-surface,
+html.dark .theme-marketing .home-band--muted .bg-white,
+html.dark .theme-marketing .home-band--muted .dark\:bg-\[\#171717\],
+html.dark .theme-marketing .home-band--muted .dark\:bg-\[\#1c1c1c\],
+html.dark .theme-marketing .home-band--muted .dark\:bg-\[\#141416\],
+html.dark .theme-marketing .mkt-band--muted .home-surface,
+html.dark .theme-marketing .mkt-band--muted .bg-white,
+html.dark .theme-marketing .mkt-band--muted .dark\:bg-\[\#171717\],
+html.dark .theme-marketing .mkt-band--muted .dark\:bg-\[\#1c1c1c\],
+html.dark .theme-marketing .mkt-band--muted .dark\:bg-\[\#141416\] {
+  background-color: #0a0a0a !important;
+}
+
+html.dark .theme-marketing .home-band--black .bg-\[\#f4f5f3\],
+html.dark .theme-marketing .home-band--black .dark\:bg-\[\#27272a\],
+html.dark .theme-marketing .mkt-band--black .bg-\[\#f4f5f3\],
+html.dark .theme-marketing .mkt-band--black .dark\:bg-\[\#27272a\] {
+  background-color: #0a0a0a !important;
+}
+
+html.dark .theme-marketing .home-band--muted .bg-\[\#f4f5f3\],
+html.dark .theme-marketing .home-band--muted .dark\:bg-\[\#27272a\],
+html.dark .theme-marketing .mkt-band--muted .bg-\[\#f4f5f3\],
+html.dark .theme-marketing .mkt-band--muted .dark\:bg-\[\#27272a\] {
+  background-color: #171717 !important;
 }
 
 html.dark .theme-marketing .shadow-\[0_8px_18px_rgba\(196\,245\,66\,0\.32\)\],
@@ -678,7 +784,7 @@ html.dark .home-hero-banner {
   background:
     radial-gradient(ellipse 58% 72% at 8% 42%, rgba(196, 245, 66, 0.09), transparent 62%),
     radial-gradient(ellipse 46% 58% at 96% 18%, rgba(196, 245, 66, 0.05), transparent 64%),
-    #0f0f0f !important;
+    #0a0a0a !important;
   color: #f4f4f5 !important;
 }
 
@@ -1181,13 +1287,13 @@ html.dark .app-shell .app-workspace,
 html.dark .app-shell .app-store-tile,
 html.dark .app-shell .app-scanner-inner {
   border-color: #333338;
-  background: #18181b;
+  background: #0a0a0a;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   color: #f4f4f5;
 }
 
 html.dark .app-shell .app-lower-surface--muted {
-  background: linear-gradient(165deg, #141416 0%, #18181b 55%, #121214 100%);
+  background: linear-gradient(165deg, #0a0a0a 0%, #0a0a0a 55%, #0a0a0a 100%);
 }
 
 /* Sidebar hover: lime chip + black icon (not white) */
@@ -1431,6 +1537,11 @@ html.dark .app-shell .text-\[\#505b3b\] {
   color: #d4d4d8 !important;
 }
 
+/* Detail / body copy used on finding cards — was invisible on remapped dark surfaces */
+html.dark .app-shell .text-\[\#4b5563\] {
+  color: #fafafa !important;
+}
+
 html.dark .app-shell .text-\[\#3f6212\] {
   color: #c4f542 !important;
 }
@@ -1450,11 +1561,25 @@ html.dark .app-shell .border-\[\#c4f542\]\/55 {
   border-color: rgba(196, 245, 66, 0.28) !important;
 }
 
-html.dark .app-shell .bg-white,
+html.dark .app-shell .bg-white {
+  background-color: #0a0a0a !important;
+}
+
 html.dark .app-shell .bg-white\/80,
 html.dark .app-shell .bg-white\/90,
 html.dark .app-shell .bg-white\/95 {
-  background-color: #18181b !important;
+  background-color: #171717 !important;
+}
+
+html.dark .app-shell aside.bg-white,
+html.dark .app-shell header.bg-white\/95,
+html.dark .app-shell header .bg-white,
+html.dark .app-shell header .bg-white\/95 {
+  background-color: #141414 !important;
+}
+
+html.dark .app-shell .dark\:bg-\[\#171717\] {
+  background-color: #0a0a0a !important;
 }
 
 html.dark .app-shell .bg-\[\#f4f5f3\],
@@ -1501,10 +1626,10 @@ html.dark .app-shell .via-\[\#f8faf3\],
 html.dark .app-shell .to-white,
 html.dark .app-shell .from-white,
 html.dark .app-shell .to-\[\#f8faf3\] {
-  --tw-gradient-from: #18181b !important;
-  --tw-gradient-via: #18181b !important;
-  --tw-gradient-to: #18181b !important;
-  --tw-gradient-stops: #18181b, #18181b !important;
+  --tw-gradient-from: #0a0a0a !important;
+  --tw-gradient-via: #0a0a0a !important;
+  --tw-gradient-to: #0a0a0a !important;
+  --tw-gradient-stops: #0a0a0a, #0a0a0a !important;
 }
 
 html.dark .app-shell .hover\:bg-\[\#f4f5f3\]:hover,
@@ -1518,7 +1643,7 @@ html.dark .app-shell .divide-\[\#e5e7eb\] > :not([hidden]) ~ :not([hidden]) {
 }
 
 html.dark .app-shell .dash-card {
-  background-color: #18181b;
+  background-color: #0a0a0a;
   border-color: #333338;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
@@ -1532,7 +1657,7 @@ html.dark .app-shell .dash-tip-strip {
   background: linear-gradient(
     90deg,
     rgba(196, 245, 66, 0.12) 0%,
-    #18181b 46%,
+    #0a0a0a 46%,
     rgba(196, 245, 66, 0.08) 100%
   ) !important;
   border-color: rgba(196, 245, 66, 0.28) !important;
@@ -1540,7 +1665,7 @@ html.dark .app-shell .dash-tip-strip {
 
 html.dark .app-shell .app-lower-surface--accent {
   border-color: rgba(196, 245, 66, 0.28);
-  background: linear-gradient(135deg, rgba(196, 245, 66, 0.1) 0%, #18181b 50%, #141416 100%);
+  background: linear-gradient(135deg, rgba(196, 245, 66, 0.1) 0%, #0a0a0a 50%, #0a0a0a 100%);
 }
 
 html.dark .app-shell input,
@@ -1760,7 +1885,7 @@ html.dark .app-shell [class*="bg-[var(--brand)]"] {
 }
 
 html.dark .sc-orbit {
-  background: #0a0a0a;
+  background: #171717;
   color: #f4f4f5;
 }
 
@@ -1772,7 +1897,7 @@ html.dark .sc-orbit__grid {
 }
 
 html.dark .sc-orbit__fade {
-  background: linear-gradient(to bottom, transparent, #0a0a0a);
+  background: linear-gradient(to bottom, transparent, #171717);
 }
 
 html.dark .sc-orbit__radial::before {
@@ -1861,7 +1986,8 @@ html.dark .sc-orbit__rows span b { color: #111111; }
 
 html.dark .sc-orbit__card {
   border-color: #2a2a2a;
-  background: linear-gradient(180deg, #1c1c1c, #141414);
+  background-color: #0a0a0a;
+  background-image: none;
   box-shadow: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 18px 40px -26px rgb(0 0 0 / 85%);
   color: #fafafa;
 }
@@ -2574,6 +2700,143 @@ html.dark .app-shell .app-page-banner__cta-secondary:hover {
   }
 }
 
+/*
+  Hide banner images whenever layout stacks them under copy (mobile + tablet).
+  Desktop (1280+) keeps the right-side image on all AppPageBanner pages.
+*/
+@media (max-width: 1279px) {
+  .app-page-banner__visual,
+  .app-page-banner__visual-glow,
+  .app-page-banner__img,
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__visual,
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__img,
+  html.dark .app-shell .app-page-banner:not(.app-page-banner--themed-art) .app-page-banner__visual,
+  html.dark .app-shell .app-page-banner:not(.app-page-banner--themed-art) .app-page-banner__img {
+    display: none !important;
+  }
+
+  .app-page-banner__inner,
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__inner {
+    gap: 0.75rem;
+    padding: 1.1rem 1rem 1.05rem;
+  }
+
+  .app-page-banner__copy,
+  .app-page-banner__extra {
+    max-width: 100%;
+  }
+}
+
+/* Phone and tablet: stacked banner, nothing wider than the screen */
+@media (max-width: 1279px) {
+  .app-page-banner {
+    max-width: 100%;
+    overflow: clip;
+    border-radius: 16px;
+  }
+
+  .app-page-banner__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 1.05rem 0.9rem 0.95rem;
+  }
+
+  .app-page-banner__copy,
+  .app-page-banner__extra,
+  .app-page-banner__visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .app-page-banner__title {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: clamp(1.55rem, 7.2vw, 2.15rem);
+    line-height: 1.14;
+  }
+
+  .app-page-banner__lede {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .app-page-banner__visual {
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .app-page-banner__img {
+    width: 100%;
+    max-width: 100%;
+    height: 11.5rem;
+    max-height: 11.5rem;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__inner {
+    padding: 1.05rem 0.9rem 0.95rem;
+  }
+
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__copy {
+    max-width: 100%;
+  }
+
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__visual {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__visual::after {
+    content: none;
+  }
+
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__img {
+    height: 11.5rem;
+    max-height: 11.5rem;
+    object-position: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .app-page-banner__inner,
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__inner {
+    padding: 1.35rem 1.25rem 1.2rem;
+    gap: 1.15rem;
+  }
+
+  .app-page-banner__title {
+    font-size: clamp(1.85rem, 4vw, 2.45rem);
+  }
+
+  .app-page-banner__img,
+  html.dark .app-shell .app-page-banner--themed-art .app-page-banner__img {
+    height: 15rem;
+    max-height: 15rem;
+  }
+}
+
 
 /* SignalCart home orbit */
 .sc-orbit {
@@ -3143,4 +3406,49 @@ html.dark .app-shell .app-page-banner__cta-secondary:hover {
   .sc-orbit__halo, .sc-orbit__core::before, .sc-orbit__pulse, .sc-orbit__core-ring, .sc-orbit__wire, .sc-orbit__live, .sc-orbit__core, .sc-orbit__mod { animation: none; }
   .sc-orbit__wire { stroke-dashoffset: 0; }
   .sc-orbit__live { display: none; }
+}
+
+/* ========== SHARP UI: max 2px radius site-wide (marketing + app + admin) ========== */
+html body *:not(svg):not(img):not(video):not(canvas) {
+  border-radius: 2px !important;
+}
+
+/* Keep true circles: equal-size rounded-full (avatars, icon chips, dots) */
+html body .rounded-full.h-1.w-1,
+html body .rounded-full.h-1\.5.w-1\.5,
+html body .rounded-full.h-2.w-2,
+html body .rounded-full.h-2\.5.w-2\.5,
+html body .rounded-full.h-3.w-3,
+html body .rounded-full.h-3\.5.w-3\.5,
+html body .rounded-full.h-4.w-4,
+html body .rounded-full.h-5.w-5,
+html body .rounded-full.h-6.w-6,
+html body .rounded-full.h-7.w-7,
+html body .rounded-full.h-8.w-8,
+html body .rounded-full.h-9.w-9,
+html body .rounded-full.h-10.w-10,
+html body .rounded-full.h-11.w-11,
+html body .rounded-full.h-12.w-12,
+html body .rounded-full.h-14.w-14,
+html body .rounded-full.h-16.w-16,
+html body .rounded-full.size-1,
+html body .rounded-full.size-1\.5,
+html body .rounded-full.size-2,
+html body .rounded-full.size-2\.5,
+html body .rounded-full.size-3,
+html body .rounded-full.size-3\.5,
+html body .rounded-full.size-4,
+html body .rounded-full.size-5,
+html body .rounded-full.size-6,
+html body .rounded-full.size-7,
+html body .rounded-full.size-8,
+html body .rounded-full.size-9,
+html body .rounded-full.size-10,
+html body .rounded-full.size-11,
+html body .rounded-full.size-12,
+html body .pf-avatar,
+html body .aa-live-dot,
+html body .keep-round,
+html body .rounded-full[class*="h-\["][class*="w-\["] {
+  border-radius: 9999px !important;
 }

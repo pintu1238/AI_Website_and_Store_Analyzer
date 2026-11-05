@@ -6,17 +6,19 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowUpRight, FileStack, RefreshCw } from "lucide-react";
 
 import {
-  auditDetailPath,
   fetchAuditById,
   fetchAuditPages,
   type Audit,
   type AuditPage,
   type AuditPageType,
 } from "@/api/audits";
+import {
+  ReportShell,
+  useReportChrome,
+  useSendAdminToAdminReport,
+} from "@/components/audit/reportChrome";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
-import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
-import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -91,6 +93,8 @@ function StatChip({
 export default function AuditPagesClient() {
   const params = useParams<{ id: string }>();
   const auditId = params.id;
+  const { detailPath, listPath, listLabel } = useReportChrome();
+  const leavingForAdmin = useSendAdminToAdminReport();
 
   const [audit, setAudit] = useState<Audit | null>(null);
   const [pages, setPages] = useState<AuditPage[]>([]);
@@ -143,13 +147,21 @@ export default function AuditPagesClient() {
 
   const domain = audit?.website?.domain ?? audit?.website?.display_name ?? "Store";
 
+  if (leavingForAdmin) {
+    return (
+      <div className="px-4 py-10 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+        Opening this report in admin…
+      </div>
+    );
+  }
+
   return (
-    <AppShell title="Crawled pages" description="">
+    <ReportShell title="Crawled pages" description="">
       <section className="app-lower-surface dash-in overflow-hidden">
         <div className="flex flex-col gap-4 border-b border-[#e5e7eb] px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-6">
           <div className="min-w-0">
             <Link
-              href={auditDetailPath(auditId)}
+              href={detailPath(auditId)}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6b7280] transition-colors hover:text-[#111111]"
             >
               <ArrowLeft className="h-4 w-4" {...lucideDefaults} />
@@ -170,8 +182,8 @@ export default function AuditPagesClient() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2 sm:shrink-0">
-            <Button href={ROUTES.history} variant="secondary" size="sm">
-              {toHeadingCase("History")}
+            <Button href={listPath} variant="secondary" size="sm">
+              {toHeadingCase(listLabel)}
             </Button>
             <button
               type="button"
@@ -277,6 +289,6 @@ export default function AuditPagesClient() {
           )}
         </div>
       </section>
-    </AppShell>
+    </ReportShell>
   );
 }

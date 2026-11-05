@@ -327,7 +327,7 @@ export default function HistoryPageClient() {
             <div
               key={i}
               className={cn(
-                "animate-pulse rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3] dark:border-[#333338] dark:bg-[#18181b]",
+                "animate-pulse rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3] dark:border-[#333338] dark:bg-[#171717]",
                 view === "cards" ? "h-56" : "h-28",
               )}
             />
@@ -499,7 +499,7 @@ function AuditCard({
       <li
         className={cn(
           "checklist-card group relative flex h-full flex-col overflow-hidden rounded-[10px] border bg-white shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
-          "dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+          "dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
           variant === "active"
             ? "border-[#c4f542]/55 dark:border-[rgba(196,245,66,0.35)]"
             : "border-[#e8ebe4] dark:border-[#333338]",
@@ -588,7 +588,7 @@ function AuditCard({
   return (
     <li
       className={cn(
-        "dash-card overflow-hidden rounded-[10px] border bg-white p-3.5 shadow-sm dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-4 lg:p-5",
+        "dash-card overflow-hidden rounded-[10px] border bg-white p-3.5 shadow-sm dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-4 lg:p-5",
         variant === "active"
           ? "border-[#c4f542]/35 bg-white ring-1 ring-[#c4f542]/20 dark:border-[rgba(196,245,66,0.35)] dark:ring-[rgba(196,245,66,0.15)]"
           : "border-[#e5e7eb] bg-white dark:border-[#333338]",

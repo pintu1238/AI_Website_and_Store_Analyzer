@@ -10,7 +10,7 @@ export const scannerTheme = {
   ),
   outlineSection: cn(
     "relative overflow-hidden rounded-[10px] border-0 bg-white shadow-sm",
-    "dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+    "dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
   ),
   outlineInset: cn(
     "rounded-[10px] border border-[#e5e7eb] bg-[#fafaf9]",
@@ -35,21 +35,24 @@ export const scannerTheme = {
     "-left-16 top-0 h-40 w-40",
   ),
   headerBar:
-    "border-b border-[#c4f542]/20 bg-white/55 backdrop-blur-sm dark:border-[#333338] dark:bg-[#18181b]/80",
+    "border-b border-[#c4f542]/20 bg-white/55 backdrop-blur-sm dark:border-[#333338] dark:bg-[#171717]/80",
   inset:
     "rounded-[10px] border border-[#c4f542]/20 bg-white/75 backdrop-blur-sm dark:border-[#333338] dark:bg-[#141416]",
   listRow: cn(
     "rounded-[10px] border border-[#e5e7eb] bg-white/90 shadow-sm transition-[border-color,box-shadow]",
     "hover:border-[#c4f542]/45 hover:shadow-[0_8px_20px_rgba(17,17,17,0.06)]",
-    "dark:border-[#333338] dark:bg-[#18181b] dark:hover:border-[rgba(196,245,66,0.3)]",
+    "dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[rgba(196,245,66,0.3)]",
   ),
   matrixCard: cn(
-    "flex h-full min-h-0 flex-col overflow-hidden rounded-[10px] border-0",
-    "bg-white shadow-sm dark:bg-[#18181b] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+    "flex h-full min-h-0 flex-col overflow-hidden rounded-[2px]",
+    "border border-[#e5e7eb] bg-white",
+    "shadow-[0_8px_24px_rgba(17,17,17,0.08),0_2px_6px_rgba(17,17,17,0.04)]",
+    "dark:border-[#3f3f46] dark:bg-[#1c1c1f]",
+    "dark:shadow-[0_16px_40px_rgba(0,0,0,0.55),0_4px_12px_rgba(0,0,0,0.35)]",
   ),
   matrixHeader: cn(
-    "border-b border-[#eef6c4] bg-white px-5 py-4 sm:px-6 sm:py-5",
-    "dark:border-[#333338] dark:bg-[#18181b]",
+    "border-b border-[#e5e7eb] bg-[#fafaf9] px-5 py-4 sm:px-6 sm:py-5",
+    "dark:border-[#3f3f46] dark:bg-[#232326]",
   ),
   eyebrow:
     "text-[10px] font-semibold uppercase tracking-[0.16em] text-[#505b3b] dark:text-[#a1a1aa]",

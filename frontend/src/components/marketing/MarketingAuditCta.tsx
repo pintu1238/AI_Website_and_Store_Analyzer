@@ -28,7 +28,7 @@ export function MarketingAuditCta({
     <Reveal
       variant="scale"
       className={cn(
-        "cta-glow rounded-[2rem] bg-[#111111] px-8 py-12 text-center text-white sm:px-12",
+        "cta-glow rounded-[2rem] bg-[#111111] px-8 py-12 text-center text-white dark:bg-[#0a0a0a] sm:px-12",
         className,
       )}
     >
@@ -45,7 +45,7 @@ export function MarketingAuditCta({
   if (embedded) return card;
 
   return (
-    <section className={cn("section-y bg-white dark:bg-[#0f0f0f]", sectionClassName)}>
+    <section className={cn("home-band--black section-y bg-white dark:bg-[#0a0a0a]", sectionClassName)}>
       <Container>{card}</Container>
     </section>
   );

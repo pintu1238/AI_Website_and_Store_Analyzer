@@ -1,6 +1,10 @@
 "use client";
 
+import { LayoutGrid, List } from "lucide-react";
+import { useState } from "react";
+
 import { FindingActions } from "@/components/examples/FindingActions";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 export type ChecklistRow = {
@@ -13,6 +17,8 @@ export type ChecklistRow = {
   detail?: string | null;
 };
 
+export type ItemViewMode = "list" | "cards";
+
 type ChecklistPanelProps = {
   items: ChecklistRow[];
   presentCount?: number;
@@ -21,14 +27,71 @@ type ChecklistPanelProps = {
   showSummary?: boolean;
 };
 
+export function ItemViewToggle({
+  mode,
+  onChange,
+}: {
+  mode: ItemViewMode;
+  onChange: (mode: ItemViewMode) => void;
+}) {
+  const options: Array<{ id: ItemViewMode; label: string; Icon: typeof List }> = [
+    { id: "list", label: "List", Icon: List },
+    { id: "cards", label: "Cards", Icon: LayoutGrid },
+  ];
+
+  return (
+    <div
+      className="inline-flex rounded-full border border-[#e5e7eb] bg-[#f4f5f3] p-0.5 dark:border-[#3f3f46] dark:bg-[#141416]"
+      role="group"
+      aria-label="Layout"
+    >
+      {options.map((option) => {
+        const active = mode === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(option.id)}
+            className={cn(
+              "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition",
+              active
+                ? "bg-[#111111] text-[#c4f542] dark:bg-[#c4f542] dark:text-[#111111]"
+                : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]",
+            )}
+          >
+            <option.Icon className="h-3.5 w-3.5" aria-hidden />
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function StatusChip({ present }: { present: boolean }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex w-fit shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+        present
+          ? "bg-[#ecfccb] text-[#3f6212] dark:bg-[#1a220f] dark:text-[#d9f99d]"
+          : "bg-[#fff1f2] text-[#be123c] dark:bg-[#2a1218] dark:text-[#fda4af]",
+      )}
+    >
+      {present ? "Present" : "Missing"}
+    </span>
+  );
+}
+
 export function ChecklistPanel({
   items,
   presentCount,
   totalCount,
   showSummary = true,
 }: ChecklistPanelProps) {
-  const present =
-    presentCount ?? items.filter((item) => item.present).length;
+  const [mode, setMode] = useState<ItemViewMode>("list");
+  const present = presentCount ?? items.filter((item) => item.present).length;
   const total = totalCount ?? items.length;
 
   if (items.length === 0) {
@@ -41,68 +104,83 @@ export function ChecklistPanel({
 
   return (
     <div className="space-y-3">
-      {showSummary ? (
-        <p className="text-sm text-[#6b7280]">
-          Checklist{" "}
-          <span className="font-semibold text-[#111111]">
-            {present}/{total}
-          </span>{" "}
-          present
-        </p>
-      ) : null}
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {items.map((item, index) => (
-          <li
-            key={item.code}
-            className="checklist-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#18181b]"
-            style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
-          >
-            <span
-              className={cn(
-                "absolute inset-x-0 top-0 h-1 origin-left transition-all duration-300 group-hover:h-1.5",
-                item.present ? "bg-[#84cc16]" : "bg-[#e11d48]",
-              )}
-              aria-hidden
-            />
-            <div
-              className={cn(
-                "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
-                item.present ? "bg-[#c4f542]/40" : "bg-[#fb7185]/30",
-              )}
-              aria-hidden
-            />
-            <div className="relative flex h-full flex-col p-4 pt-5">
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={cn(
-                    "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
-                    item.present
-                      ? "bg-[#ecfccb] text-[#3f6212] dark:bg-[#1a220f] dark:text-[#d9f99d]"
-                      : "bg-[#fff1f2] text-[#be123c] dark:bg-[#2a1218] dark:text-[#fda4af]",
-                  )}
-                >
-                  {item.present ? "Present" : "Missing"}
-                </span>
-                <span className="text-[11px] font-semibold tabular-nums text-[#6b7280]">
-                  {item.marks.toFixed(1)} pts
-                </span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {showSummary ? (
+          <p className="text-sm text-[#6b7280]">
+            Checklist{" "}
+            <span className="font-semibold text-[#111111]">
+              {present}/{total}
+            </span>{" "}
+            present
+          </p>
+        ) : (
+          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9ca3af] dark:text-[#71717a]">
+            {total} {total === 1 ? "point" : "points"}
+          </span>
+        )}
+        <ItemViewToggle mode={mode} onChange={setMode} />
+      </div>
+
+      {mode === "list" ? (
+        <ul className="overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white dark:border-[#2a2a2a] dark:bg-[#141414]">
+          {items.map((item) => (
+            <li
+              key={item.code}
+              className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <StatusChip present={item.present} />
+                  <h3 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+                    {toHeadingCase(item.label)}
+                  </h3>
+                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280] sm:ml-auto">
+                    {item.marks.toFixed(1)} pts
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+                  <span className="font-mono text-[10px] text-[#9ca3af] dark:text-[#71717a]">
+                    {item.code}
+                  </span>
+                  {" · "}
+                  {item.present ? item.description : item.detail || item.description}
+                </p>
               </div>
-              <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#111111]">
-                {item.label}
-              </h3>
-              <span className="mt-2 w-fit rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
-                {item.code}
-              </span>
-              <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
-                {item.present ? item.description : item.detail || item.description}
-              </p>
-              <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
-                <FindingActions code={item.code} />
+              <FindingActions code={item.code} className="shrink-0 self-start sm:self-auto" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {items.map((item) => (
+            <li
+              key={item.code}
+              className="flex h-full flex-col rounded-2xl border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
+            >
+              <div className="flex h-full flex-col p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <StatusChip present={item.present} />
+                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280]">
+                    {item.marks.toFixed(1)} pts
+                  </span>
+                </div>
+                <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
+                  {toHeadingCase(item.label)}
+                </h3>
+                <span className="mt-2 w-fit rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
+                  {item.code}
+                </span>
+                <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
+                  {item.present ? item.description : item.detail || item.description}
+                </p>
+                <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
+                  <FindingActions code={item.code} />
+                </div>
               </div>
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -1,13 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Download,
+  RefreshCw,
+  ScrollText,
+  Search,
+  Shield,
+} from "lucide-react";
 
 import { AdminShell } from "@/components/admin/AdminShell";
 import {
@@ -22,7 +26,7 @@ import { cn } from "@/lib/utils";
 import "../admin-logs-responsive.css";
 
 const ACTION_FILTERS = [
-  { value: "", label: "All" },
+  { value: "", label: "All actions" },
   { value: "enable", label: "Enable" },
   { value: "disable", label: "Disable" },
   { value: "bulk", label: "Bulk" },
@@ -36,26 +40,165 @@ const RANGE_FILTERS = [
   { value: "30d", label: "30d" },
 ] as const;
 
+function FilterMenu({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: readonly { value: string; label: string }[];
+  onChange: (value: string) => void;
+}) {
+  const listId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  const [shown, setShown] = useState(false);
+  const [open, setOpen] = useState(false);
+  const current = options.find((option) => option.value === value) ?? options[0];
+
+  function clearCloseTimer() {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }
+
+  function openMenu() {
+    clearCloseTimer();
+    window.dispatchEvent(new CustomEvent("al-filter-menu", { detail: label }));
+    setShown(true);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setOpen(true));
+    });
+  }
+
+  function closeMenu() {
+    setOpen(false);
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => setShown(false), 220);
+  }
+
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, []);
+
+  useEffect(() => {
+    function onOther(event: Event) {
+      if ((event as CustomEvent<string>).detail !== label) closeMenu();
+    }
+    window.addEventListener("al-filter-menu", onOther);
+    return () => window.removeEventListener("al-filter-menu", onOther);
+  }, [label]);
+
+  useEffect(() => {
+    if (!shown) return;
+
+    function onPointer(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) closeMenu();
+    }
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") closeMenu();
+    }
+
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [shown]);
+
+  return (
+    <div ref={rootRef} className={cn("al-menu", open && "al-menu--open")}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={`${label}, ${current.label}`}
+        onClick={() => (open ? closeMenu() : openMenu())}
+        className={cn("al-menu-trigger", open && "al-menu-trigger--open")}
+      >
+        <span>{current.label}</span>
+        <ChevronDown className="al-menu-chevron" aria-hidden />
+      </button>
+      {shown ? (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-label={label}
+          className={cn("al-menu-panel", open && "al-menu-panel--open")}
+        >
+          {options.map((option, index) => {
+            const active = option.value === value;
+            return (
+              <li key={option.value || option.label}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={active}
+                  style={{ animationDelay: `${index * 36}ms` }}
+                  className={cn("al-menu-option", active && "al-menu-option--active")}
+                  onClick={() => {
+                    onChange(option.value);
+                    closeMenu();
+                  }}
+                >
+                  <span>{option.label}</span>
+                  <Check className="al-menu-check" strokeWidth={2.5} aria-hidden />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
 const PAGE_SIZE = 20;
 
 function actionBadgeClass(action: string) {
   if (action.includes("disable")) {
-    return "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300";
+    return "al-badge al-badge--danger";
   }
   if (action.includes("enable")) {
-    return "bg-[#c4f542] text-black";
+    return "al-badge al-badge--lime";
   }
   if (action.includes("retry")) {
-    return "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300";
+    return "al-badge al-badge--sky";
   }
   if (action.includes("bulk")) {
-    return "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300";
+    return "al-badge al-badge--violet";
   }
-  return "bg-[#f3f4f6] text-[#111111] dark:bg-[#27272a] dark:text-[#e4e4e7]";
+  return "al-badge al-badge--muted";
+}
+
+function actionDotClass(action: string) {
+  if (action.includes("disable")) return "al-dot al-dot--danger";
+  if (action.includes("enable")) return "al-dot al-dot--lime";
+  if (action.includes("retry")) return "al-dot al-dot--sky";
+  if (action.includes("bulk")) return "al-dot al-dot--violet";
+  return "al-dot";
 }
 
 function isUserTarget(log: AdminLogItem) {
   return log.target_type === "user" && Boolean(log.target_id);
+}
+
+function formatWhen(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
 }
 
 function downloadLogsCsv(rows: AdminLogItem[]) {
@@ -92,71 +235,80 @@ function downloadLogsCsv(rows: AdminLogItem[]) {
   URL.revokeObjectURL(url);
 }
 
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="al-stat">
-      <p className="al-stat-label">{toHeadingCase(label)}</p>
-      <p className="al-stat-value">{value}</p>
-    </div>
-  );
-}
-
-function FilterPill({
-  active,
-  onClick,
-  children,
+function StatCard({
+  label,
+  value,
+  hint,
 }: {
-  active: boolean;
-  onClick: () => void;
-  children: ReactNode;
+  label: string;
+  value: string | number;
+  hint: string;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "rounded-full px-2.5 py-1 text-[11px] font-bold transition sm:px-3 sm:py-1.5 sm:text-xs",
-        active
-          ? "bg-[#c4f542] text-[#111111]"
-          : "border border-[#e5e7eb] bg-white text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#a1a1aa]",
-      )}
-    >
-      {children}
-    </button>
+    <article className="al-stat">
+      <p className="al-stat-label">{toHeadingCase(label)}</p>
+      <p className="al-stat-value">{value}</p>
+      <p className="al-stat-hint">{hint}</p>
+    </article>
   );
 }
 
-function TargetCell({ log }: { log: AdminLogItem }) {
+function TargetLink({ log }: { log: AdminLogItem }) {
+  const shortId = log.target_id ? `${log.target_id.slice(0, 8)}…` : null;
   return (
-    <span className="text-xs text-[#6b7280] dark:text-[#a1a1aa]">
-      <span>{toHeadingCase(log.target_type)}</span>
-      {log.target_id ? (
+    <span className="al-target">
+      <span className="al-target__type">{toHeadingCase(log.target_type)}</span>
+      {shortId ? (
         isUserTarget(log) ? (
-          <>
-            {" "}
-            <Link
-              href={`${ROUTES.adminUsers}/${log.target_id}`}
-              className="font-semibold text-[#111111] underline-offset-2 hover:underline dark:text-[#fafafa]"
-            >
-              {log.target_id.slice(0, 8)}…
-            </Link>
-          </>
+          <Link
+            href={`${ROUTES.adminUsers}/${log.target_id}`}
+            className="al-target__id al-target__id--link"
+          >
+            {shortId}
+          </Link>
         ) : (
-          <span className="text-[#111111] dark:text-[#e4e4e7]">
-            {" "}
-            {log.target_id.slice(0, 8)}…
-          </span>
+          <span className="al-target__id">{shortId}</span>
         )
-      ) : null}
+      ) : (
+        <span className="al-target__id">—</span>
+      )}
     </span>
   );
 }
 
-function MetaBlock({ meta }: { meta: Record<string, unknown> }) {
+function EmptyState() {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-xl border border-[#e5e7eb] bg-white p-2.5 text-[11px] leading-relaxed text-[#111111] dark:border-[#2a2a2a] dark:bg-[#0a0a0a] dark:text-[#e4e4e7] sm:p-3">
-      {JSON.stringify(meta, null, 2)}
-    </pre>
+    <div className="al-empty">
+      <span className="al-empty__icon" aria-hidden>
+        <ScrollText className="h-6 w-6" strokeWidth={2} />
+      </span>
+      <h3 className="al-empty__title">No admin actions yet</h3>
+      <p className="al-empty__copy">
+        This log fills when an admin enables/disables users, runs bulk access
+        changes, or retries a failed audit. Browsing Overview does not create
+        events.
+      </p>
+      <div className="al-empty__actions">
+        <Link href={ROUTES.adminUsers} className="al-btn al-btn--primary">
+          Go to Users
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
+        <Link href={ROUTES.adminAudits} className="al-btn al-btn--ghost">
+          Go to Audits
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function LogsSkeleton() {
+  return (
+    <div className="al-skeleton" aria-hidden>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div key={i} className="al-skel-row" />
+      ))}
+    </div>
   );
 }
 
@@ -211,6 +363,7 @@ export default function AdminLogsPageClient() {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const rangeStart = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
   const rangeEnd = Math.min(page * PAGE_SIZE, total);
+  const isEmpty = !loading && items.length === 0 && !q && !action && !range;
 
   function toggleExpand(id: string) {
     setExpanded((prev) => {
@@ -224,263 +377,235 @@ export default function AdminLogsPageClient() {
   return (
     <AdminShell
       title="Admin Action Log"
-      description="Who changed what — disable/enable and future ops actions."
+      description="Accountability trail — who changed access, bulk actions, and audit retries."
     >
       <div className="admin-logs">
-      <div className="al-stats">
-        <StatCard label="Total Events" value={stats?.events_total ?? "—"} />
-        <StatCard label="Today" value={stats?.events_today ?? "—"} />
-        <StatCard label="Disables" value={stats?.disables ?? "—"} />
-        <StatCard
-          label="Enables / Retries"
-          value={stats ? `${stats.enables} / ${stats.retries}` : "—"}
-        />
-      </div>
+        <section className="al-hero">
+          <div className="al-hero__icon" aria-hidden>
+            <Shield className="h-5 w-5" strokeWidth={2} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="al-eyebrow">Audit trail</p>
+            <h2 className="al-hero__title">Platform ops history</h2>
+            <p className="al-hero__copy">
+              Every sensitive admin change lands here: user enable/disable, bulk
+              access updates, and failed-audit retries — with actor, time, and
+              notes.
+            </p>
+          </div>
+        </section>
 
-      <div className="al-toolbar">
-        <input
-          value={q}
-          onChange={(e) => {
-            setPage(1);
-            setQ(e.target.value);
-          }}
-          placeholder="Search actor, action, note…"
-          className="al-search focus:border-[#111111] dark:focus:border-[#c4f542]"
-        />
-        <div className="al-toolbar-row">
-          <button
-            type="button"
-            onClick={() => void load()}
-            disabled={loading}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
-          >
-            {loading ? "Refreshing…" : "Refresh"}
-          </button>
-          <button
-            type="button"
-            onClick={() => downloadLogsCsv(items)}
-            disabled={items.length === 0}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
-          >
-            Export CSV
-          </button>
-          <p className="text-xs text-[#6b7280] sm:text-sm dark:text-[#a1a1aa]">
-            {total} matched
-          </p>
+        <div className="al-stats">
+          <StatCard
+            label="Total Events"
+            value={stats?.events_total ?? (loading ? "—" : 0)}
+            hint="All logged admin actions"
+          />
+          <StatCard
+            label="Today"
+            value={stats?.events_today ?? (loading ? "—" : 0)}
+            hint="Actions since midnight UTC"
+          />
+          <StatCard
+            label="Disables"
+            value={stats?.disables ?? (loading ? "—" : 0)}
+            hint="Accounts turned off"
+          />
+          <StatCard
+            label="Enables / Retries"
+            value={
+              stats ? `${stats.enables} / ${stats.retries}` : loading ? "—" : "0 / 0"
+            }
+            hint="Access restores · scan retries"
+          />
         </div>
-      </div>
 
-      <div className="al-filters">
-        {ACTION_FILTERS.map((f) => (
-          <FilterPill
-            key={f.value || "action-all"}
-            active={action === f.value}
-            onClick={() => {
-              setPage(1);
-              setAction(f.value);
-            }}
-          >
-            {f.label}
-          </FilterPill>
-        ))}
-        <span className="mx-0.5 hidden h-4 w-px self-center bg-[#e5e7eb] min-[425px]:inline-block dark:bg-[#3f3f46]" />
-        {RANGE_FILTERS.map((f) => (
-          <FilterPill
-            key={f.value || "range-all"}
-            active={range === f.value}
-            onClick={() => {
-              setPage(1);
-              setRange(f.value);
-            }}
-          >
-            {f.label}
-          </FilterPill>
-        ))}
-      </div>
+        <section className="al-panel">
+          <div className="al-panel__head">
+            <div className="min-w-0">
+              <p className="al-eyebrow">Feed</p>
+              <h2 className="al-panel__title">Action timeline</h2>
+              <p className="al-panel__sub">
+                Newest first. Filter by action type or date range.
+              </p>
+            </div>
+          </div>
 
-      {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
+          <div className="al-toolbar">
+            <div className="al-toolbar__search">
+              <label className="al-search-wrap">
+                <Search className="al-search-icon" aria-hidden />
+                <input
+                  value={q}
+                  onChange={(e) => {
+                    setPage(1);
+                    setQ(e.target.value);
+                  }}
+                  placeholder="Search actor, action, note…"
+                  className="al-search"
+                />
+              </label>
+            </div>
 
-      {/* Mobile cards — visible below 768 via CSS */}
-      <div className="al-cards">
-        {loading ? (
-          <p className="rounded-[14px] border border-[#e5e7eb] bg-white px-3 py-4 text-sm text-[#6b7280] dark:border-[#2a2a2a] dark:bg-[#141414] dark:text-[#a1a1aa]">
-            Loading…
-          </p>
-        ) : items.length === 0 ? (
-          <p className="rounded-[14px] border border-[#e5e7eb] bg-white px-3 py-4 text-sm text-[#6b7280] dark:border-[#2a2a2a] dark:bg-[#141414] dark:text-[#a1a1aa]">
-            No admin actions yet.
-          </p>
-        ) : (
-          items.map((log) => {
-            const open = expanded.has(log.id);
-            return (
-              <article
-                key={log.id}
-                className="min-w-0 rounded-[14px] border border-[#e5e7eb] bg-white p-3 dark:border-[#2a2a2a] dark:bg-[#141414]"
+            <div className="al-toolbar__filters">
+              <FilterMenu
+                label="Action"
+                value={action}
+                options={ACTION_FILTERS}
+                onChange={(value) => {
+                  setPage(1);
+                  setAction(value);
+                }}
+              />
+              <FilterMenu
+                label="Time range"
+                value={range}
+                options={RANGE_FILTERS}
+                onChange={(value) => {
+                  setPage(1);
+                  setRange(value);
+                }}
+              />
+            </div>
+
+            <div className="al-toolbar__actions">
+              <button
+                type="button"
+                onClick={() => void load()}
+                disabled={loading}
+                className="al-btn al-btn--ghost"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-[#111111] dark:text-[#fafafa]">
-                      {log.actor_email ?? "unknown"}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-                      {new Date(log.created_at).toLocaleString()}
-                    </p>
-                  </div>
-                  <span
-                    className={cn(
-                      "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold",
-                      actionBadgeClass(log.action),
-                    )}
-                  >
-                    {toHeadingCase(log.action.replaceAll(".", " "))}
-                  </span>
-                </div>
-                <div className="mt-2 space-y-1 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-                  <p>
-                    <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                      Target
-                    </span>{" "}
-                    <TargetCell log={log} />
-                  </p>
-                  <p className="break-words">
-                    <span className="font-semibold text-[#111111] dark:text-[#e4e4e7]">
-                      Note
-                    </span>{" "}
-                    {log.note || "—"}
-                  </p>
-                </div>
-                {log.meta ? (
-                  <div className="mt-2.5">
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(log.id)}
-                      className="rounded-lg border border-[#e5e7eb] px-2.5 py-1 text-[10px] font-bold text-[#111111] dark:border-[#3f3f46] dark:text-[#fafafa]"
-                    >
-                      {open ? "Hide" : "Meta"}
-                    </button>
-                    {open ? <MetaBlock meta={log.meta} /> : null}
-                  </div>
-                ) : null}
-              </article>
-            );
-          })
-        )}
-      </div>
+                <RefreshCw
+                  className={cn("h-3.5 w-3.5", loading && "animate-spin")}
+                  aria-hidden
+                />
+                {loading ? "Refreshing" : "Refresh"}
+              </button>
+              <button
+                type="button"
+                onClick={() => downloadLogsCsv(items)}
+                disabled={items.length === 0}
+                className="al-btn al-btn--ghost"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden />
+                Export CSV
+              </button>
+              <p className="al-match">
+                <strong>{total}</strong> matched
+              </p>
+            </div>
+          </div>
 
-      {/* Desktop table — visible from 768+ via CSS */}
-      <div className="al-table-wrap">
-        <table className="w-full min-w-[900px] text-left text-sm">
-          <thead className="bg-[#f4f5f3] text-xs font-semibold tracking-wide text-[#6b7280] dark:bg-[#1a1a1a] dark:text-[#a1a1aa]">
-            <tr>
-              <th className="px-4 py-3">When</th>
-              <th className="px-4 py-3">Actor</th>
-              <th className="px-4 py-3">Action</th>
-              <th className="px-4 py-3">Target</th>
-              <th className="px-4 py-3">Note</th>
-              <th className="px-4 py-3">Detail</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#f3f4f6] dark:divide-[#27272a]">
-            {loading ? (
-              <tr>
-                <td colSpan={6} className="px-4 py-6 text-[#6b7280] dark:text-[#a1a1aa]">
-                  Loading…
-                </td>
-              </tr>
+          {error ? (
+            <p className="al-error">{error}</p>
+          ) : null}
+
+          <div className="al-feed">
+            {loading && items.length === 0 ? (
+              <LogsSkeleton />
             ) : items.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="px-4 py-6 text-[#6b7280] dark:text-[#a1a1aa]">
-                  No admin actions yet.
-                </td>
-              </tr>
+              isEmpty ? (
+                <EmptyState />
+              ) : (
+                <div className="al-empty al-empty--compact">
+                  <h3 className="al-empty__title">No matching events</h3>
+                  <p className="al-empty__copy">
+                    Try clearing search or switching filters.
+                  </p>
+                </div>
+              )
             ) : (
-              items.map((log) => {
-                const open = expanded.has(log.id);
-                return (
-                  <Fragment key={log.id}>
-                    <tr className="hover:bg-[#f4f5f3] dark:hover:bg-[#1f1f1f]">
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
-                        {new Date(log.created_at).toLocaleString()}
-                      </td>
-                      <td className="px-4 py-3 text-xs font-medium text-[#111111] dark:text-[#fafafa]">
-                        {log.actor_email ?? "unknown"}
-                      </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={cn(
-                            "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
-                            actionBadgeClass(log.action),
-                          )}
-                        >
-                          {toHeadingCase(log.action.replaceAll(".", " "))}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3">
-                        <TargetCell log={log} />
-                      </td>
-                      <td className="max-w-[240px] px-4 py-3 text-xs text-[#111111] dark:text-[#e4e4e7]">
-                        {log.note || "—"}
-                      </td>
-                      <td className="px-4 py-3">
-                        {log.meta ? (
-                          <button
-                            type="button"
-                            onClick={() => toggleExpand(log.id)}
-                            className="rounded-lg border border-[#e5e7eb] px-2.5 py-1 text-[10px] font-bold text-[#111111] dark:border-[#3f3f46] dark:text-[#fafafa]"
-                          >
-                            {open ? "Hide" : "Meta"}
-                          </button>
-                        ) : (
-                          <span className="text-[10px] font-semibold text-[#9ca3af]">
-                            —
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                    {open && log.meta ? (
-                      <tr className="bg-[#fafafa] dark:bg-[#121212]">
-                        <td colSpan={6} className="px-4 py-3">
-                          <MetaBlock meta={log.meta} />
-                        </td>
-                      </tr>
-                    ) : null}
-                  </Fragment>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
+              <ol className="al-timeline">
+                {items.map((log, idx) => {
+                  const open = expanded.has(log.id);
+                  const actionLabel = toHeadingCase(
+                    log.action.replaceAll(".", " "),
+                  );
+                  return (
+                    <li key={log.id} className="al-event">
+                      <div className="al-event__rail" aria-hidden>
+                        <span className={actionDotClass(log.action)} />
+                        {idx < items.length - 1 ? (
+                          <span className="al-event__line" />
+                        ) : null}
+                      </div>
+                      <article className="al-event__card">
+                        <div className="al-event__top">
+                          <div className="min-w-0 flex-1">
+                            <div className="al-event__meta">
+                              <span className={actionBadgeClass(log.action)}>
+                                {actionLabel}
+                              </span>
+                              <time dateTime={log.created_at}>
+                                {formatWhen(log.created_at)}
+                              </time>
+                            </div>
+                            <p className="al-event__actor">
+                              {log.actor_email ?? "Unknown admin"}
+                            </p>
+                          </div>
+                          <TargetLink log={log} />
+                        </div>
 
-      <div className="al-pager">
-        <p className="text-xs text-[#6b7280] sm:text-sm dark:text-[#a1a1aa]">
-          {total === 0
-            ? "No events"
-            : `Showing ${rangeStart}–${rangeEnd} of ${total}`}
-        </p>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={page <= 1 || loading}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
-          >
-            Prev
-          </button>
-          <span className="min-w-[4.5rem] text-center text-xs font-bold tabular-nums text-[#111111] dark:text-[#fafafa]">
-            {page} / {totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={page >= totalPages || loading}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-bold text-[#111111] disabled:opacity-40 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#fafafa]"
-          >
-            Next
-          </button>
-        </div>
-      </div>
+                        <p className="al-event__note">
+                          {log.note?.trim()
+                            ? log.note
+                            : "No note attached to this action."}
+                        </p>
+
+                        {log.meta ? (
+                          <div className="al-event__detail">
+                            <button
+                              type="button"
+                              onClick={() => toggleExpand(log.id)}
+                              className="al-btn al-btn--tiny"
+                            >
+                              {open ? "Hide detail" : "Show detail"}
+                            </button>
+                            {open ? (
+                              <pre className="al-meta">
+                                {JSON.stringify(log.meta, null, 2)}
+                              </pre>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </article>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </div>
+
+          <div className="al-pager">
+            <p className="al-pager__copy">
+              {total === 0
+                ? "No events in this view"
+                : `Showing ${rangeStart}–${rangeEnd} of ${total}`}
+            </p>
+            <div className="al-pager__controls">
+              <button
+                type="button"
+                disabled={page <= 1 || loading}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="al-btn al-btn--ghost"
+              >
+                Prev
+              </button>
+              <span className="al-pager__page">
+                {page} / {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={page >= totalPages || loading}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="al-btn al-btn--ghost"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
       </div>
     </AdminShell>
   );

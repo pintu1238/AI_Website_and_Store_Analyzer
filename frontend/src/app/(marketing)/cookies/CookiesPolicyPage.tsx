@@ -124,7 +124,7 @@ function CheckIcon() {
 export function CookiesPolicyPage() {
   return (
     <>
-      <section className="cookie-policy-hero hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
+      <section className="cookie-policy-hero mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-14 sm:pb-20 sm:pt-20">
         <div className="cookie-policy-hero__chips pointer-events-none absolute inset-0" aria-hidden />
         <Container className="relative z-10">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
@@ -210,7 +210,7 @@ export function CookiesPolicyPage() {
         </Container>
       </section>
 
-      <section className="section-y border-y border-[#e5e7eb] bg-[#f4f5f3]">
+      <section className="mkt-band--muted section-y border-y border-[#e5e7eb] bg-[#f4f5f3]">
         <Container>
           <Reveal className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b7280]">
@@ -232,7 +232,7 @@ export function CookiesPolicyPage() {
         </Container>
       </section>
 
-      <section className="section-y bg-white">
+      <section className="mkt-band--black section-y bg-white">
         <Container>
           <div className="grid min-w-0 gap-10 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
             <Reveal>

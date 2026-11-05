@@ -72,16 +72,16 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
       <form
         onSubmit={onSubmit}
         className={cn(
-          "flex w-full flex-col gap-2 rounded-[1.75rem] border border-[#e5e7eb] bg-white p-2 dark:border-[#2a2a2a] dark:bg-[#171717]",
-          "max-sm:shadow-[0_20px_52px_rgba(17,17,17,0.1)] dark:max-sm:shadow-[0_8px_22px_rgba(0,0,0,0.4)]",
+          "flex w-full flex-col gap-2 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-1.5 dark:border-[#3f3f46] dark:bg-[#141416]",
+          "max-sm:shadow-[0_12px_32px_rgba(17,17,17,0.08)] dark:max-sm:shadow-[0_8px_22px_rgba(0,0,0,0.35)]",
           "sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5",
           !compact && "sm:shadow-[0_18px_50px_rgba(17,17,17,0.08)] dark:sm:shadow-[0_8px_22px_rgba(0,0,0,0.4)]",
           compact &&
-            "max-sm:border-[#e5e7eb] max-sm:shadow-[0_10px_28px_rgba(17,17,17,0.07)] sm:shadow-[0_14px_44px_rgba(0,0,0,0.22)] dark:sm:shadow-[0_6px_18px_rgba(0,0,0,0.45)]",
+            "max-sm:border-[#d4d4d8] max-sm:shadow-[0_8px_22px_rgba(17,17,17,0.06)] sm:shadow-[0_14px_44px_rgba(0,0,0,0.22)] dark:max-sm:border-[#3f3f46] dark:sm:shadow-[0_6px_18px_rgba(0,0,0,0.45)]",
         )}
       >
-        <div className="flex min-h-[3rem] min-w-0 flex-1 items-center gap-2.5 rounded-2xl bg-[#f4f5f3]/70 px-3.5 py-0.5 sm:min-h-0 sm:rounded-none sm:bg-transparent sm:px-3 sm:py-0">
-          <IconGlobe className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#6b7280] sm:h-4 sm:w-4" />
+        <div className="flex min-h-[3rem] min-w-0 flex-1 items-center gap-2.5 rounded-[0.9rem] bg-[#f4f5f3] px-3 py-0.5 dark:bg-[#1c1c1f] sm:min-h-0 sm:rounded-none sm:bg-transparent sm:px-3 sm:py-0 dark:sm:bg-transparent">
+          <IconGlobe className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#6b7280] dark:text-[#a1a1aa] sm:h-4 sm:w-4" />
           <input
             required
             type="url"
@@ -96,14 +96,14 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
               setUrl(stripRedundantUrlSchemes(pasted));
             }}
             placeholder="https://your-website.com"
-            className="h-12 w-full min-w-0 bg-transparent text-base text-[#111111] outline-none placeholder:text-[#6b7280] dark:text-[#f4f4f5] dark:placeholder:text-[#a1a1aa] sm:h-11 sm:text-sm"
+            className="h-12 w-full min-w-0 bg-transparent text-base text-[#111111] outline-none placeholder:text-[#6b7280] dark:text-[#f4f4f5] dark:placeholder:text-[#71717a] sm:h-11 sm:text-sm"
             aria-label="Website URL"
           />
         </div>
         <Button
           type="submit"
           size="md"
-          className="h-12 w-full min-h-[3rem] shrink-0 text-[15px] font-semibold tracking-tight shadow-[0_10px_28px_rgba(196,245,66,0.32)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] sm:h-11 sm:min-h-0 sm:w-auto sm:min-w-[8.5rem] sm:text-sm sm:font-medium sm:shadow-none"
+          className="h-12 w-full min-h-[3rem] shrink-0 rounded-[0.9rem] text-[15px] font-semibold tracking-tight shadow-[0_10px_28px_rgba(196,245,66,0.32)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] sm:h-11 sm:min-h-0 sm:w-auto sm:min-w-[8.5rem] sm:rounded-full sm:text-sm sm:font-medium sm:shadow-none"
           disabled={isLoading || submitting}
         >
           {submitting ? toHeadingCase("Analyzing…") : `${toHeadingCase("Analyze")} →`}
