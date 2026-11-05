@@ -212,7 +212,7 @@ export function HomeHeroSplit() {
             </ul>
           </Reveal>
 
-          <Reveal delay={140} variant="scale" className="w-full">
+          <Reveal delay={140} variant="up" amount={0.3} className="w-full">
             <ReportCard />
           </Reveal>
         </div>

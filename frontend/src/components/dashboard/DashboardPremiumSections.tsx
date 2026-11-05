@@ -12,8 +12,6 @@ import {
 import { auditOpenPath, type Audit, type AuditFinding } from "@/api/audits";
 import type { Website } from "@/api/websites";
 import { Button } from "@/components/ui/Button";
-import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { relativeTime } from "@/lib/time";
 import { toHeadingCase } from "@/lib/headingCase";
@@ -31,7 +29,7 @@ const NEXT_STEP_VISUAL: Record<
   },
   scan: {
     icon: ScanSearch,
-    chips: ["23 pts", "4 groups", "Live"],
+    chips: ["Checklist", "4 groups", "Live"],
     before: "—",
     after: "Run",
   },
@@ -56,7 +54,7 @@ const NEXT_STEP_VISUAL: Record<
 };
 
 const DASHBOARD_TIPS = [
-  "Scan homepage, a product page, and cart for the fullest 21-point checklist coverage.",
+  "Scan homepage, a product page, and cart for the fullest checklist coverage.",
   "Save stores under Reports so you can rescan after theme updates without re-pasting URLs.",
   "Start with Trust and Urgency groups — they often move conversion scores fastest.",
   "Re-run a scan after fixes to prove score lift in History.",
@@ -121,7 +119,7 @@ export function buildOnboardingSteps(
     {
       id: "scan",
       title: "Run your first scan",
-      description: `${CHECKLIST_TOTAL_POINTS} checklist detectors across four conversion groups.`,
+      description: "Checklist detectors across four conversion groups.",
       done: audits.length > 0,
       href: ROUTES.scanner,
       cta: "Open scanner",
@@ -532,42 +530,6 @@ export function DashboardInsightsSection({
 export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
   return (
     <>
-      <section className="mt-6">
-        <article className="dash-in overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#18181b] sm:p-8">
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#d4d4d8]">
-              {toHeadingCase("Conversion checklist")}
-            </p>
-            <h3 className="mt-1 text-xl font-semibold text-[#111111] dark:text-[#fafafa]">
-              {toHeadingCase(`What the ${CHECKLIST_TOTAL_POINTS}-point scan covers`)}
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
-              Four weighted groups on every storefront crawl — urgency, trust, product page, and cart.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {AUDIT_CATEGORY_PREVIEWS.map((group, index) => (
-              <div
-                key={group.key}
-                className={cn(
-                  "rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/60 p-4 transition hover:border-[#c4f542]/50 hover:bg-white hover:shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
-                  "dark:border-[#333338] dark:bg-[#141416] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_10px_28px_rgba(0,0,0,0.35)]",
-                  `dash-d${index + 1}`,
-                )}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">{group.label}</p>
-                  <span className="rounded-full bg-[#c4f542] px-2 py-0.5 text-[10px] font-bold text-[#0a0a0a] dark:text-[#0a0a0a]">
-                    {group.weight}
-                  </span>
-                </div>
-                <p className="mt-2 text-xs leading-5 text-[#6b7280] dark:text-[#d4d4d8]">{group.description}</p>
-              </div>
-            ))}
-          </div>
-        </article>
-      </section>
-
       <section className="dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#18181b] dark:bg-none sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <p className="text-sm font-semibold text-[#111111] dark:text-[#f4f4f5]">
           <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">

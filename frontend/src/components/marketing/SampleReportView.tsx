@@ -13,7 +13,6 @@ import {
   SAMPLE_OVERALL_SCORE,
   SAMPLE_PRESENT_COUNT,
   SAMPLE_REPORT,
-  SAMPLE_TOTAL_POINTS,
   sampleChecklistRows,
 } from "@/data/sampleReport";
 import { toHeadingCase } from "@/lib/headingCase";
@@ -36,8 +35,8 @@ export function SampleReportView() {
               {toHeadingCase("See what a real report looks like")}
             </h1>
             <p className="mt-2 max-w-xl text-sm leading-6 text-[#687064]">
-              Static demo of the 23-point Shopify conversion checklist — same
-              layout you get after scanning your own store.
+              Static demo of the Shopify conversion checklist — same layout you get
+              after scanning your own store.
             </p>
           </div>
           <Button href={`${ROUTES.home}#analyze`} size="md">
@@ -68,8 +67,7 @@ export function SampleReportView() {
                 </p>
                 <p className="mt-3 text-xs text-[#687064]">
                   Sample crawl · {SAMPLE_REPORT.pagesFetched} pages ·{" "}
-                  {SAMPLE_PRESENT_COUNT}/{SAMPLE_TOTAL_POINTS} checklist points
-                  present
+                  {SAMPLE_PRESENT_COUNT} checklist items present
                 </p>
               </div>
 
@@ -81,7 +79,7 @@ export function SampleReportView() {
                   {SAMPLE_OVERALL_SCORE.toFixed(1)}
                 </p>
                 <p className="mt-1 text-xs text-[#687064]">
-                  Checklist score · {SAMPLE_TOTAL_POINTS} equal-weight points
+                  Checklist score out of 100
                 </p>
               </div>
             </div>
@@ -113,8 +111,7 @@ export function SampleReportView() {
             Checklist Groups
           </h3>
           <p className="mt-1 text-sm text-[#687064]">
-            Four Shopify groups. Overall = present / {SAMPLE_TOTAL_POINTS} ×
-            100.
+            Four Shopify groups. Overall score is out of 100.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {AUDIT_CATEGORIES.map((category) => {

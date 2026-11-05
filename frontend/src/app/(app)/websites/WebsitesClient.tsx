@@ -179,7 +179,7 @@ export default function WebsitesClient() {
             Download <BannerAccent>{toHeadingCase("detailed reports")}</BannerAccent>
           </>
         }
-        description="Save storefronts once, run the 21-point checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
+        description="Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
         imageSrc="/images/app-banners/reports.jpg"
         darkImageSrc="/images/app-banners/reports-user-dark.jpg"
         imageAlt="Website audit report preview with score and download"

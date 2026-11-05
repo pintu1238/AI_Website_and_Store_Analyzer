@@ -10,7 +10,6 @@ import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { toHeadingCase } from "@/lib/headingCase";
 import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
@@ -98,8 +97,7 @@ export function ScannerPanel({
               {toHeadingCase("Shopify store scanner")}
             </h2>
             <p className="mt-1 text-sm text-[#6b7280]">
-              Queue a {CHECKLIST_TOTAL_POINTS}-point conversion checklist. Progress updates live, then
-              open the full report.
+              Queue a conversion checklist. Progress updates live, then open the full report.
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111111]">
@@ -177,7 +175,7 @@ export function ScannerPanel({
         </div>
         <p className="text-xs text-[#6b7280]" aria-live="polite">
           {loading
-            ? `Queuing audit — ${CHECKLIST_TOTAL_POINTS} checklist checks across 4 groups.`
+            ? "Queuing audit — checklist checks across 4 groups."
             : "We save the store to your workspace when you submit."}
         </p>
       </form>

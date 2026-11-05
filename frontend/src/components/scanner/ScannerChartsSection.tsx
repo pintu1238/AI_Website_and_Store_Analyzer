@@ -35,7 +35,7 @@ const PAGE_TYPES = [
 const PIPELINE = [
   { key: "url", label: "Submit URL", detail: "Public storefront", pct: 100, color: "#c4f542" },
   { key: "crawl", label: "Crawl pages", detail: "Home · PDP · Cart", pct: 78, color: "#84cc16" },
-  { key: "detect", label: "Detect checklist", detail: `${CHECKLIST_TOTAL_POINTS} detectors`, pct: 55, color: "#2563eb" },
+  { key: "detect", label: "Detect checklist", detail: "Checklist detectors", pct: 55, color: "#2563eb" },
   { key: "score", label: "Score & report", detail: "0–100 + fixes", pct: 32, color: "#6366f1" },
 ] as const;
 
@@ -119,10 +119,10 @@ function WeightDonut({
       </svg>
       <div className="pointer-events-none absolute inset-[28%] flex flex-col items-center justify-center rounded-full bg-white dark:bg-[#18181b]">
         <span className="text-2xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
-          {CHECKLIST_TOTAL_POINTS}
+          4
         </span>
         <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9ca3af]">
-          Points
+          Groups
         </span>
       </div>
     </div>

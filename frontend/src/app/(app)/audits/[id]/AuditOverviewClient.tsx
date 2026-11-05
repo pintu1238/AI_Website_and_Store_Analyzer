@@ -45,7 +45,6 @@ import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { categoryBarTone } from "@/lib/categoryBarTone";
@@ -442,10 +441,7 @@ export default function AuditOverviewClient() {
                     Checklist
                   </p>
                   <p className="flex items-baseline gap-1.5 text-base font-semibold tabular-nums text-[#111111]">
-                    {CHECKLIST_TOTAL_POINTS}
-                    <span className="inline-flex items-center rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#c4f542]">
-                      POINT
-                    </span>
+                    Full
                   </p>
                 </div>
               </li>
@@ -482,14 +478,7 @@ export default function AuditOverviewClient() {
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <AppSummaryStat
             label="Checklist"
-            value={
-              <span className="inline-flex items-baseline gap-1.5">
-                {CHECKLIST_TOTAL_POINTS}
-                <span className="inline-flex items-center rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#c4f542]">
-                  POINT
-                </span>
-              </span>
-            }
+            value="Full"
             icon={ClipboardList}
             accent
           />
@@ -563,7 +552,7 @@ export default function AuditOverviewClient() {
                   {toHeadingCase("Checklist groups")}
                 </h2>
                 <p className="text-xs text-[#6b7280]">
-                  Equal-weight score · present / {CHECKLIST_TOTAL_POINTS} × 100
+                  Equal-weight score out of 100
                 </p>
               </div>
             </div>

@@ -28,7 +28,7 @@ export default function ExampleTemplatesGalleryPage() {
   return (
     <AppShell
       title="Example templates"
-      description="Day 11–12 gallery — all 23 checklist points × 5 styles."
+      description="Day 11–12 gallery — every checklist code × 5 styles."
     >
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Button href={ROUTES.dashboard} variant="secondary" size="sm">

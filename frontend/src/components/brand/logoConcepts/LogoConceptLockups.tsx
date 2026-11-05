@@ -174,7 +174,7 @@ export function ConvertLaneLockup(props: LockupProps) {
 
 export function MerchMeterLockup(props: LockupProps) {
   return (
-    <LockupFrame {...props} name="MerchMeter" tagline="21-point store score" mark={<MarkChevron />} />
+    <LockupFrame {...props} name="MerchMeter" tagline="Store health score" mark={<MarkChevron />} />
   );
 }
 

@@ -145,7 +145,7 @@ body.vs-body[data-vs-template="velora"] .vl-header {
   z-index: 90;
   background: var(--vs-header-bg);
   border-bottom: 1px solid rgba(201, 162, 39, 0.35);
-  padding: 0.55rem 0;
+  padding: 0.7rem 0;
 }
 
 body.vs-body[data-vs-template="velora"] .vl-header .vs-header__bar {
@@ -164,13 +164,16 @@ body.vs-body[data-vs-template="velora"] .vl-brand {
   text-decoration: none;
   color: #fff;
   min-width: 0;
+  max-width: 100%;
 }
 
 body.vs-body[data-vs-template="velora"] .vl-brand img {
-  width: 36px;
-  height: 36px;
+  width: auto;
+  height: 45px;
+  max-width: min(220px, 62vw);
   object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
 
 body.vs-body[data-vs-template="velora"] .vl-header .vl-brand span {
@@ -392,7 +395,24 @@ body.vs-body[data-vs-template="velora"] .vl-hero {
 
 body.vs-body[data-vs-template="velora"] .vl-hero__slides {
   position: relative;
-  height: 300px;
+  height: 100%;
+}
+
+@media (min-width: 981px) {
+  body.vs-body[data-vs-template="velora"] .vl-header {
+    padding: 0.7rem 0;
+  }
+
+  body.vs-body[data-vs-template="velora"] .vl-brand img {
+    height: 45px;
+    max-width: min(220px, 42vw);
+  }
+
+  body.vs-body[data-vs-template="velora"] .vl-hero {
+    height: 700px;
+    min-height: 700px;
+    max-height: 700px;
+  }
 }
 
 body.vs-body[data-vs-template="velora"] .vl-hero__slide {
@@ -2544,6 +2564,181 @@ body.vs-body[data-vs-template="velora"] .vl-about-points p {
 
   body.vs-body[data-vs-template="velora"] .vl-about-points {
     grid-template-columns: 1fr;
+  }
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about__kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vs-gold-dark, #a8861e);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about__kicker--center {
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about__section-title {
+  margin: 0 auto 1.25rem;
+  max-width: 18rem;
+  text-align: center;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-stats {
+  padding-top: 0;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-stats__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-stats__grid article {
+  min-width: 0;
+  padding: 1rem 0.9rem;
+  border: 1px solid var(--vs-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-stats__grid strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-stats__grid span {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--vs-muted, #5c5c5c);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-steps li {
+  min-width: 0;
+  padding: 1rem 1rem 1.05rem;
+  border-radius: 14px;
+  background: #f7f5f1;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-steps span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--vs-gold-dark, #a8861e);
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-steps h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-steps p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5c5c5c;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-promise {
+  margin: 0.5rem 0 0;
+  padding: 2.4rem 1.25rem;
+  background: #111;
+  color: #fff;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-promise__line {
+  margin: 0 auto;
+  max-width: 22rem;
+  font-family: var(--vs-serif);
+  font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-shop {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-shop__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 210px;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-shop__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.62));
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-shop__card span,
+body.vs-body[data-vs-template="velora"] .vl-about-shop__card strong {
+  position: relative;
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-shop__card span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3e2a8;
+}
+
+body.vs-body[data-vs-template="velora"] .vl-about-shop__card strong {
+  margin-top: 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (min-width: 720px) {
+  body.vs-body[data-vs-template="velora"] .vl-about-stats__grid,
+  body.vs-body[data-vs-template="velora"] .vl-about-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  body.vs-body[data-vs-template="velora"] .vl-about-stats__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.vs-body[data-vs-template="velora"] .vl-about-shop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

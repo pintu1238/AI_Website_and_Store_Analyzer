@@ -19,6 +19,8 @@ type MotionBaseProps = {
   delay?: number;
   as?: ElementType;
   variant?: RevealVariant;
+  /** How much of the block must be on screen before it animates. */
+  amount?: number;
 };
 
 function motionStyle(delay: number): CSSProperties {
@@ -39,12 +41,18 @@ function variantClass(variant: RevealVariant) {
 }
 
 /** Plays once when the block enters the viewport. */
+function visibleRatio(rect: DOMRect) {
+  const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+  return Math.max(0, visible) / Math.max(rect.height, 1);
+}
+
 export function Reveal({
   children,
   className,
   delay = 0,
   as: Tag = "div",
   variant = "up",
+  amount = 0.16,
 }: MotionBaseProps) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -59,29 +67,36 @@ export function Reveal({
       return;
     }
 
+    let frame = 0;
     const reveal = () => {
-      setVisible(true);
-      observer.disconnect();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setVisible(true));
     };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) reveal();
+        if (entry && entry.intersectionRatio >= amount) {
+          reveal();
+          observer.disconnect();
+        }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
+      { threshold: [amount], rootMargin: "0px 0px -6% 0px" },
     );
 
-    const rect = node.getBoundingClientRect();
-    const inView =
-      rect.top < window.innerHeight * 0.94 && rect.bottom > window.innerHeight * 0.04;
-    if (inView) {
+    if (visibleRatio(node.getBoundingClientRect()) >= amount) {
       reveal();
-      return;
+      return () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+      };
     }
 
     observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [amount]);
 
   return (
     <Tag

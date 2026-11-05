@@ -17,7 +17,7 @@ import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { Button } from "@/components/ui/Button";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
-import { CHECKLIST_TOTAL_POINTS, type ChecklistGroup } from "@/constants/shopifyChecklist";
+import { type ChecklistGroup } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { ChecklistGroupMatrixCard } from "@/components/scanner/ChecklistGroupMatrixCard";
@@ -80,7 +80,7 @@ const scannerFaqs = [
   {
     question: "Is this different from the marketing tools page?",
     answer:
-      "Yes. The store scanner runs the full 21-point Shopify conversion checklist across multiple templates. Tools like Search Visibility or Performance check one public URL at a time for that module only.",
+      "Yes. The store scanner runs the full Shopify conversion checklist across multiple templates. Tools like Search Visibility or Performance check one public URL at a time for that module only.",
   },
   {
     question: "Does my store need to be on a .myshopify.com domain?",
@@ -151,7 +151,7 @@ export function ScannerPageLowerSections() {
               id="scanner-full-checklist-heading"
               className={cn("mt-1 text-2xl tracking-tight", scannerTheme.title)}
             >
-              {toHeadingCase(`All ${CHECKLIST_TOTAL_POINTS} checklist detectors`)}
+              {toHeadingCase("All checklist detectors")}
             </h2>
             <p className={cn("mt-2 max-w-xl text-sm leading-6", scannerTheme.body)}>
               Equal marks per item — your score is the share of checks present on the crawled

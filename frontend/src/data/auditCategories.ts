@@ -33,7 +33,7 @@ export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = [
 ];
 
 export const MARKETING_AUDIT_MODULES = [
-  "Shopify conversion checklist (23 points)",
+  "Shopify conversion checklist",
   "Urgency & scarcity signals",
   "Trust & social proof",
   "Product Page Conversion Blocks",

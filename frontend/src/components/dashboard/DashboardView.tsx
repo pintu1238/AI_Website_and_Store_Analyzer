@@ -23,7 +23,6 @@ import {
 } from "@/components/icons/NavIcons";
 import { AppShell } from "@/components/layout/AppShell";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { firstName, greetingForHour } from "@/lib/time";
@@ -176,7 +175,7 @@ export function DashboardView() {
             <BannerAccent>{toHeadingCase("analytics dashboard")}</BannerAccent>
           </>
         }
-        description={`Get a complete overview of your storefront performance with powerful insights, live checklist scores, and the next fix to ship. Paste a URL to run the ${CHECKLIST_TOTAL_POINTS}-point conversion audit.`}
+        description="Get a complete overview of your storefront performance with powerful insights, live checklist scores, and the next fix to ship. Paste a URL to run a conversion audit."
         imageSrc="/images/app-banners/dashboard.jpg"
         darkImageSrc="/images/app-banners/dashboard-dark.jpg"
         imageAlt="Analytics dashboard preview with health score and growth chart"

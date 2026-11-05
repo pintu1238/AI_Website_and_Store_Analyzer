@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   Accessibility,
-  ArrowUpRight,
   ClipboardList,
   Code2,
   FileSearch,
@@ -13,7 +12,6 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -35,6 +33,7 @@ const styles = {
   core: "sc-orbit__core",
   pulse: "sc-orbit__pulse",
   ring: "sc-orbit__core-ring",
+  mark: "sc-orbit__mark",
   brand: "sc-orbit__brand",
   label: "sc-orbit__label",
   preview: "sc-orbit__preview",
@@ -59,7 +58,6 @@ type Module = {
   title: string;
   subtitle: string;
   blurb: string;
-  href: string;
   head: string;
   accent: string;
   accent2: string;
@@ -72,7 +70,6 @@ const MODULES: Module[] = [
     title: "Search",
     subtitle: "Visibility",
     blurb: "Metadata, headings, canonicals, and crawl issues ranked in one pass.",
-    href: "/tools/seo-checker",
     head: "On page",
     accent: "#c4f542",
     accent2: "#9ad428",
@@ -87,7 +84,6 @@ const MODULES: Module[] = [
     title: "Performance",
     subtitle: "Core Web Vitals",
     blurb: "LCP, CLS, and blocking resources that slow the first view.",
-    href: "/tools/performance-checker",
     head: "Vitals",
     accent: "#111111",
     accent2: "#3f3f46",
@@ -102,7 +98,6 @@ const MODULES: Module[] = [
     title: "Accessibility",
     subtitle: "WCAG checks",
     blurb: "Contrast, alt text, landmarks, and ARIA that fail a screen reader.",
-    href: "/tools/accessibility-checker",
     head: "WCAG",
     accent: "#c4f542",
     accent2: "#d4f56b",
@@ -117,7 +112,6 @@ const MODULES: Module[] = [
     title: "UI / UX",
     subtitle: "Layout review",
     blurb: "Viewport, type, and hierarchy issues a shopper hits on mobile.",
-    href: "/tools/ui-ux-review",
     head: "Mobile",
     accent: "#111111",
     accent2: "#27272a",
@@ -132,7 +126,6 @@ const MODULES: Module[] = [
     title: "Security",
     subtitle: "Trust signals",
     blurb: "HTTPS, mixed content, and headers that decide if a browser trusts the page.",
-    href: "#features",
     head: "Headers",
     accent: "#c4f542",
     accent2: "#b0e030",
@@ -147,7 +140,6 @@ const MODULES: Module[] = [
     title: "Code",
     subtitle: "Markup health",
     blurb: "Broken markup and technical issues that quietly hurt speed and search.",
-    href: "/tools/javascript-seo-audit",
     head: "Markup",
     accent: "#111111",
     accent2: "#52525b",
@@ -162,7 +154,6 @@ const MODULES: Module[] = [
     title: "Reports",
     subtitle: "Shareable audit",
     blurb: "One health mark, then the findings ranked for the people who will fix them.",
-    href: "/sample-report",
     head: "Sample",
     accent: "#c4f542",
     accent2: "#9ad428",
@@ -177,7 +168,6 @@ const MODULES: Module[] = [
     title: "AI fixes",
     subtitle: "What to ship",
     blurb: "The highest-impact fixes first, with a next step you can copy.",
-    href: "#analyze",
     head: "Priority",
     accent: "#111111",
     accent2: "#3f3f46",
@@ -247,7 +237,7 @@ export function HomeOrbit() {
     <section className={styles.section} aria-label="SignalCart scan modules">
       <div className={styles.grid} aria-hidden />
       <div className={styles.fade} aria-hidden />
-      <Reveal variant="scale" className={styles.sizer}>
+      <Reveal variant="up" amount={0.28} className={styles.sizer}>
         <div className={styles.radial} ref={radialRef}>
           <div className={styles.halo} aria-hidden />
           <div className={`${styles.orbit} ${styles.outer}`} aria-hidden />
@@ -281,8 +271,10 @@ export function HomeOrbit() {
             <span className={styles.pulse} aria-hidden />
             <span className={styles.pulse} aria-hidden />
             <span className={styles.ring} aria-hidden />
-            <span className={styles.brand}>SCAN</span>
-            <span className={styles.label}>CART</span>
+            <div className={styles.mark}>
+              <span className={styles.brand}>SCAN</span>
+              <span className={styles.label}>CART</span>
+            </div>
             <div className={styles.preview}>
               <p className={styles.kicker}>{open?.head}</p>
               <p className={styles.ptitle}>{open?.title}</p>
@@ -308,8 +300,7 @@ export function HomeOrbit() {
                   className={styles.mod}
                   style={{ ["--x" as string]: `${spot.x}%`, ["--y" as string]: `${spot.y}%`, ["--i" as string]: index }}
                 >
-                  <Link
-                    href={item.href}
+                  <div
                     className={[styles.card, isActive ? styles.active : "", isOpen ? styles.open : ""].filter(Boolean).join(" ")}
                     style={{
                       ["--accent" as string]: item.accent,
@@ -318,8 +309,6 @@ export function HomeOrbit() {
                     }}
                     onMouseEnter={() => setHover(index)}
                     onMouseLeave={() => setHover(null)}
-                    onFocus={() => setHover(index)}
-                    onBlur={() => setHover(null)}
                   >
                     <span className={styles.ic} aria-hidden>
                       <item.Icon size={22} strokeWidth={2} />
@@ -327,10 +316,7 @@ export function HomeOrbit() {
                     <span className={styles.name}>{item.title}</span>
                     <span className={styles.sub}>{item.subtitle}</span>
                     <span className={styles.info}>{item.blurb}</span>
-                    <span className={styles.go}>
-                      Explore <ArrowUpRight size={13} aria-hidden />
-                    </span>
-                  </Link>
+                  </div>
                 </div>
               );
             })}

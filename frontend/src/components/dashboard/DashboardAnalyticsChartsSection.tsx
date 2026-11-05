@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Activity, AlertTriangle, Gauge, PieChart as PieIcon } from "lucide-react";
+import { Activity, AlertTriangle, PieChart as PieIcon } from "lucide-react";
 
 import type { Audit } from "@/api/audits";
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
@@ -89,136 +89,6 @@ function ScoreMixDonut({ slices }: { slices: Slice[] }) {
         <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9ca3af]">
           Audits
         </span>
-      </div>
-    </div>
-  );
-}
-
-function HealthGauge({
-  value,
-  target,
-  previous,
-}: {
-  value: number | null;
-  target: number;
-  previous: number | null;
-}) {
-  const clamp = value == null ? 0 : Math.max(0, Math.min(100, value));
-  const delta = value != null && previous != null ? value - previous : null;
-  const onTrack = value != null && value >= target;
-  const size = 176;
-  const r = 68;
-  const stroke = 14;
-  const c = 2 * Math.PI * r;
-  const progress = (clamp / 100) * c;
-  const targetLen = (target / 100) * c;
-
-  return (
-    <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-      <div className="relative mx-auto h-[176px] w-[176px] shrink-0">
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={stroke}
-            className="text-[#f0f1ef] dark:text-[#27272a]"
-          />
-          {/* Target marker ring hint */}
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke="#94a3b8"
-            strokeWidth={2}
-            strokeDasharray={`3 ${c}`}
-            strokeDashoffset={-targetLen}
-            opacity="0.55"
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={r}
-            fill="none"
-            stroke="#c4f542"
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={`${progress} ${c}`}
-            className="drop-shadow-[0_0_12px_rgba(196,245,66,0.35)] transition-[stroke-dasharray] duration-700"
-          />
-        </svg>
-        <div className="pointer-events-none absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1px_rgba(17,17,17,0.04)] dark:bg-[#141416] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
-          <span className="text-[2rem] font-semibold leading-none tracking-tight text-[#111111] dark:text-[#fafafa]">
-            {value == null ? "—" : clamp}
-          </span>
-          <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ca3af]">
-            / 100
-          </span>
-        </div>
-      </div>
-
-      <div className="min-w-0 flex-1 space-y-3">
-        <div
-          className={cn(
-            "inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold",
-            value == null
-              ? "bg-[#f4f5f3] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]"
-              : onTrack
-                ? "bg-[#eef6c4] text-[#3f6212] dark:bg-[rgba(196,245,66,0.15)] dark:text-[#c4f542]"
-                : "bg-[#fff7ed] text-[#9a3412] dark:bg-[rgba(245,158,11,0.14)] dark:text-[#fcd34d]",
-          )}
-        >
-          {value == null ? "No score yet" : onTrack ? "On track vs target" : "Below target"}
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-[12px] border border-[#eef0ea] bg-[#fafaf9] px-2.5 py-3 text-center dark:border-[#2a2a2a] dark:bg-[#141416]">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#a1a1aa]">
-              Target
-            </p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
-              {target}
-            </p>
-          </div>
-          <div className="rounded-[12px] border border-[#eef0ea] bg-[#fafaf9] px-2.5 py-3 text-center dark:border-[#2a2a2a] dark:bg-[#141416]">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#a1a1aa]">
-              Previous
-            </p>
-            <p className="mt-1 text-lg font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
-              {previous == null ? "—" : previous}
-            </p>
-          </div>
-          <div className="rounded-[12px] border border-[#eef0ea] bg-[#fafaf9] px-2.5 py-3 text-center dark:border-[#2a2a2a] dark:bg-[#141416]">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#a1a1aa]">
-              Change
-            </p>
-            <p
-              className={cn(
-                "mt-1 text-lg font-semibold tabular-nums",
-                delta == null
-                  ? "text-[#6b7280]"
-                  : delta >= 0
-                    ? "text-[#3f6212] dark:text-[#c4f542]"
-                    : "text-[#b91c1c] dark:text-[#fca5a5]",
-              )}
-            >
-              {delta == null ? "—" : `${delta > 0 ? "+" : ""}${delta}`}
-            </p>
-          </div>
-        </div>
-
-        <div className="h-2 overflow-hidden rounded-full bg-[#f0f1ef] dark:bg-[#27272a]">
-          <div
-            className="h-full rounded-full bg-[#c4f542] transition-[width] duration-700"
-            style={{ width: `${clamp}%` }}
-          />
-        </div>
-        <p className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-          Progress to 100 · target marker at {target}
-        </p>
       </div>
     </div>
   );
@@ -496,32 +366,6 @@ export function DashboardAnalyticsChartsSection({
 
   const bandTotal = scoreBands.reduce((sum, b) => sum + b.value, 0);
 
-  const avgScore = useMemo(() => {
-    const scored = audits
-      .map((a) => score100(a.overall_score))
-      .filter((v): v is number => v != null);
-    if (scored.length === 0) return null;
-    return Math.round(scored.reduce((sum, v) => sum + v, 0) / scored.length);
-  }, [audits]);
-
-  const previousAvg = useMemo(() => {
-    const completed = audits
-      .filter((a) => a.status === "completed" && a.overall_score != null)
-      .sort(
-        (a, b) =>
-          new Date(b.finished_at ?? b.created_at).getTime() -
-          new Date(a.finished_at ?? a.created_at).getTime(),
-      );
-    if (completed.length < 2) return null;
-    const older = completed.slice(Math.ceil(completed.length / 2));
-    if (older.length === 0) return null;
-    const vals = older
-      .map((a) => score100(a.overall_score))
-      .filter((v): v is number => v != null);
-    if (!vals.length) return null;
-    return Math.round(vals.reduce((s, v) => s + v, 0) / vals.length);
-  }, [audits]);
-
   return (
     <section className="mt-5 dash-in" aria-label="Analytics charts">
       <div className="mb-3 flex items-end justify-between gap-3">
@@ -590,28 +434,7 @@ export function DashboardAnalyticsChartsSection({
           </div>
         </article>
 
-        {/* 2 — Gauge fills card */}
-        <article className={cn(CARD, "dash-in dash-d2 h-full p-5 sm:p-6")}>
-          <div
-            className="pointer-events-none absolute -left-12 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-[#2563eb]/10 blur-3xl dark:bg-[#2563eb]/10"
-            aria-hidden
-          />
-          <CardHeader
-            icon={Gauge}
-            title="Workspace health score"
-            subtitle="Average checklist score across completed audits."
-            iconClass="border-[#bfdbfe] bg-[#eff6ff] text-[#1d4ed8] dark:border-[rgba(37,99,235,0.3)] dark:bg-[rgba(37,99,235,0.12)] dark:text-[#93c5fd]"
-          />
-          <div className="relative w-full">
-            {ready ? (
-              <HealthGauge value={avgScore} target={80} previous={previousAvg} />
-            ) : (
-              <div className="h-[200px] w-full animate-pulse rounded-[5px] bg-[#f4f5f3] dark:bg-[#141416]" />
-            )}
-          </div>
-        </article>
-
-        {/* 3 — Full-width activity bars */}
+        {/* 2 — Full-width activity bars */}
         <article
           className={cn(
             CARD,
@@ -634,7 +457,7 @@ export function DashboardAnalyticsChartsSection({
         </article>
 
         {/* 4 — Severity panel */}
-        <article className={cn(CARD, "dash-in dash-d4 h-full p-5 sm:p-6")}>
+        <article className={cn(CARD, "dash-span-2 dash-in dash-d4 h-full p-5 sm:p-6")}>
           <CardHeader
             icon={AlertTriangle}
             title="Issues by severity"

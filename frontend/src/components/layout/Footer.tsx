@@ -9,12 +9,6 @@ import { NAV_TOOL_LINKS, ROUTES } from "@/constants/routes";
 import { useTheme } from "@/context/ThemeContext";
 import { toHeadingCase } from "@/lib/headingCase";
 
-const productLinks = [
-  { label: "All tools", href: ROUTES.tools },
-  { label: "Compare", href: ROUTES.compare },
-  { label: "Pricing", href: "/#pricing" },
-];
-
 const companyLinks = [
   { label: "About us", href: ROUTES.about },
   { label: "Contact us", href: ROUTES.contact },
@@ -39,24 +33,13 @@ export function Footer() {
   return (
     <footer className="border-t border-[#e5e7eb] bg-[#f4f5f3] dark:border-[#2a2a2a] dark:bg-[#141414]">
       <Container size="wide" className="py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="max-w-sm">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(16rem,1.35fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
+          <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <BrandLogo size="footer" tone={logoTone} />
             <p className="mt-4 text-sm leading-6 text-[#111111] dark:text-[#e4e4e7]">
-              AI-powered Shopify store analysis on a 21-point conversion checklist — scores,
+              AI-powered Shopify store analysis on a conversion checklist — scores,
               missing features, and fixes ranked so your team knows what to ship first.
             </p>
-          </div>
-
-          <div>
-            <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Product</p>
-            <div className="mt-3 space-y-2">
-              {productLinks.map((item) => (
-                <Link key={item.href} href={item.href} className="footer-nav-link">
-                  {toHeadingCase(item.label)}
-                </Link>
-              ))}
-            </div>
           </div>
 
           <div>
@@ -79,7 +62,10 @@ export function Footer() {
                 </Link>
               ))}
             </div>
-            <p className="mt-6 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Account</p>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Account</p>
             <div className="mt-3 space-y-2">
               {accountLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="footer-nav-link">
@@ -87,7 +73,10 @@ export function Footer() {
                 </Link>
               ))}
             </div>
-            <p className="mt-6 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Legal</p>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Legal</p>
             <div className="mt-3 space-y-2">
               {legalLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="footer-nav-link">

@@ -12,7 +12,6 @@ import { ScannerHowItWorks } from "@/components/scanner/ScannerHowItWorks";
 import { ScannerPanel } from "@/components/scanner/ScannerPanel";
 import { ScannerPageLowerSections } from "@/components/scanner/ScannerPageLowerSections";
 import { ScannerRecentActivity } from "@/components/scanner/ScannerRecentActivity";
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
@@ -32,7 +31,7 @@ export default function ScannerPageClient() {
             <BannerAccent>{toHeadingCase("Analyze your")}</BannerAccent> website
           </>
         }
-        description={`Enter your storefront URL and let AI run the ${CHECKLIST_TOTAL_POINTS}-point conversion checklist — urgency, trust, product page, and cart — with ranked recommendations.`}
+        description="Enter your storefront URL and let AI run the conversion checklist — urgency, trust, product page, and cart — with ranked recommendations."
         imageSrc="/images/app-banners/scanner.jpg"
         darkImageSrc="/images/app-banners/scanner-user-dark.jpg"
         imageAlt="Website analysis preview with URL bar and magnifying glass"
@@ -52,7 +51,7 @@ export default function ScannerPageClient() {
       </AppPageBanner>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 lg:grid-cols-4">
-        <AppSummaryStat label="Checklist" value={String(CHECKLIST_TOTAL_POINTS)} icon={ListChecks} accent />
+        <AppSummaryStat label="Checklist" value="Full" icon={ListChecks} accent />
         <AppSummaryStat label="Groups" value="4" icon={Layers3} />
         <AppSummaryStat label="Typical run" value="2–5m" icon={Clock3} />
         <AppSummaryStat label="Progress" value="Live" icon={Activity} accent />

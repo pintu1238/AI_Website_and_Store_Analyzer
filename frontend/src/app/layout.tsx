@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "SignalCart — Shopify conversion checklist audits",
   description:
-    "SignalCart scores Shopify storefronts on a 21-point conversion checklist — urgency, trust, product page, and cart — with fixes ranked first.",
+    "SignalCart scores Shopify storefronts on a conversion checklist — urgency, trust, product page, and cart — with fixes ranked first.",
   icons: {
     icon: "/images/logo-concepts/05-node-constellation.svg",
     apple: "/images/logo-concepts/05-node-constellation.svg",

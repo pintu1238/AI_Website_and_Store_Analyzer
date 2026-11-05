@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/Button";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import {
   CHECKLIST_POINTS,
-  CHECKLIST_TOTAL_POINTS,
   type ChecklistGroup,
 } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
@@ -84,7 +83,7 @@ export function ScannerChecklistAside({
             label="Checklist score"
             value={EXAMPLE_SCORE}
             max={100}
-            caption={`Out of 100 · ${CHECKLIST_TOTAL_POINTS} points`}
+            caption="Out of 100"
           />
         </div>
         <ul className={cn("relative mt-5 space-y-3 p-4 text-left", scannerTheme.inset)}>
@@ -116,7 +115,7 @@ export function ScannerChecklistAside({
 
       <div className="min-h-0 flex-1">
         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
-          {CHECKLIST_TOTAL_POINTS} {toHeadingCase("checklist points")}
+          {toHeadingCase("Checklist groups")}
         </p>
         <ul className="mt-3 space-y-2.5">
           {AUDIT_CATEGORY_PREVIEWS.map((group) => {

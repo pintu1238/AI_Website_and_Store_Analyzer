@@ -34,11 +34,11 @@ const LIVE_CHECK_LINES = [
 
 const DETAIL_BY_BAND: { max: number; detail: string }[] = [
   { max: 5, detail: "Your store is next — checklist pass starting." },
-  { max: 15, detail: "Opening the storefront before the 23-point run." },
+  { max: 15, detail: "Opening the storefront before the checklist run." },
   { max: 55, detail: "Crawling home · cart · product for conversion cues." },
   { max: 65, detail: "Optional snapshot so the report feels grounded." },
   { max: 90, detail: "Reading product & cart structure for scoring." },
-  { max: 100, detail: "Equal-weight scoring across all 23 checklist points." },
+  { max: 100, detail: "Equal-weight scoring across the conversion checklist." },
 ];
 
 function pick(lines: readonly string[], tick: number, progress: number): string {
@@ -75,7 +75,7 @@ export function getScanTheaterCopy(
   if (status === "completed" || p >= 100) {
     return {
       headline: "Teardown ready",
-      detail: "Opening your 23-point conversion report…",
+      detail: "Opening your conversion report…",
     };
   }
 
