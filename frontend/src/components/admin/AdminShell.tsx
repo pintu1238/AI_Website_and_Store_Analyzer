@@ -120,7 +120,7 @@ export function AdminShell({
         </div>
 
         <nav aria-label="Admin" className="min-h-0 flex-1 overflow-y-auto px-3">
-          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9ca3af] dark:text-[#71717a]">
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#9ca3af] dark:text-[#71717a]">
             Platform
           </p>
           <ul className="space-y-1">
@@ -139,7 +139,7 @@ export function AdminShell({
                     className={cn(
                       "group flex items-center gap-3 rounded-[10px] px-2.5 py-2 text-sm font-semibold transition-[transform,background-color,color,box-shadow] duration-300",
                       active
-                        ? "bg-[#111111] text-white shadow-[0_8px_20px_rgba(17,17,17,0.12)] dark:bg-[#c4f542] dark:text-[#0a0a0a] dark:shadow-none"
+                        ? "bg-[#c4f542] text-[#0a0a0a] shadow-none"
                         : "text-[#374151] hover:translate-x-1 hover:bg-[#f4f5f3] dark:text-[#e4e4e7] dark:hover:bg-[#27272a] dark:hover:text-[#fafafa]",
                     )}
                   >
@@ -147,13 +147,13 @@ export function AdminShell({
                       className={cn(
                         "sidebar-nav-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition",
                         active
-                          ? "bg-[#c4f542] text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#c4f542]"
+                          ? "bg-[#0a0a0a] text-[#c4f542]"
                           : "bg-[#eef0ea] text-[#111111] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-[#c4f542] dark:bg-[#27272a] dark:text-[#c4f542] dark:group-hover:scale-110 dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]",
                       )}
                     >
                       <Icon className="h-4 w-4" strokeWidth={2} />
                     </span>
-                    {item.label}
+                    {toHeadingCase(item.label)}
                   </Link>
                 </li>
               );
@@ -235,7 +235,7 @@ export function AdminShell({
 
         <header className="sticky top-0 z-30 hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-[#e8ebe4] bg-white/95 px-6 backdrop-blur-md dark:border-[#2a2a2a] dark:bg-[#141414]/95 lg:flex lg:px-8">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+            <p className="truncate text-base font-semibold text-[#111111] dark:text-[#fafafa]">
               {toHeadingCase(title)}
             </p>
             {description ? (
@@ -318,7 +318,7 @@ export function AdminShell({
                             </span>
                             <span className="min-w-0 flex-1 text-left">
                               <span className="block text-[15px] font-semibold leading-tight text-[#111111] dark:text-[#fafafa]">
-                                {item.label}
+                                {toHeadingCase(item.label)}
                               </span>
                               <span className="mt-0.5 block truncate text-xs text-[#6b7280] dark:text-[#a1a1aa]">
                                 {item.description}
@@ -373,18 +373,18 @@ export function AdminShell({
 
         <main
           className={cn(
-            "dash-sharp w-full flex-1 bg-transparent px-3 pb-8 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6",
+            "dash-sharp w-full min-w-0 flex-1 overflow-x-hidden bg-transparent px-2 pb-8 pt-3 min-[321px]:px-2.5 min-[375px]:px-3 min-[576px]:px-5 min-[576px]:pt-5 min-[768px]:px-6 lg:px-8 lg:pb-10 lg:pt-6 xl:px-10 2xl:px-12",
             mobileNavOpen && "max-lg:invisible",
           )}
           aria-hidden={mobileNavOpen ? true : undefined}
         >
           <SiteMotion variant="app">
-            <div className="mb-6 lg:hidden">
-              <h1 className="text-3xl font-semibold tracking-tight text-[#111111] sm:text-[2.1rem] dark:text-[#fafafa]">
+            <div className="mb-3 min-w-0 min-[375px]:mb-4 sm:mb-6 lg:hidden">
+              <h1 className="break-words text-xl font-semibold tracking-tight text-[#111111] min-[321px]:text-2xl min-[425px]:text-3xl sm:text-[2.5rem] dark:text-[#fafafa]">
                 {toHeadingCase(title)}
               </h1>
               {description ? (
-                <p className="mt-1 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+                <p className="mt-1 text-xs leading-snug text-[#6b7280] min-[375px]:mt-1.5 min-[375px]:text-sm sm:mt-2 sm:text-base dark:text-[#a1a1aa]">
                   {description}
                 </p>
               ) : null}

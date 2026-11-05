@@ -37,10 +37,11 @@ class Settings(BaseSettings):
     port: int | None = None
     frontend_origin: str = "http://localhost:3000"
     database_url: str
-    # Supabase session pooler (~15 clients): use NullPool in dev / when pooler host matches.
-    database_null_pool: bool = True
-    database_pool_size: int = 2
-    database_max_overflow: int = 1
+    # True = new DB connection every request (serverless). False = keep a small pool
+    # so FastAPI refresh/navigation stays fast against Supabase transaction pooler.
+    database_null_pool: bool = False
+    database_pool_size: int = 5
+    database_max_overflow: int = 5
     # Supabase: session pooler :5432 caps clients; transaction :6543 is safer for APIs.
     database_transaction_pooler: bool = True
     jwt_secret: str = "change-me-in-production"
@@ -56,8 +57,8 @@ class Settings(BaseSettings):
     url_request_timeout_seconds: float = 20.0
     url_max_redirects: int = 5
     # Day 11 crawl limits (real fetch arrives Day 12+).
-    crawl_max_pages: int = 6
-    crawl_max_depth: int = 2
+    crawl_max_pages: int = 40
+    crawl_max_depth: int = 12
     crawl_concurrency: int = 2
     # Day 11 stub; Day 12+ should keep false for real HTTP crawl.
     crawl_stub_mode: bool = False
@@ -74,12 +75,12 @@ class Settings(BaseSettings):
     # Hard wall-clock budget for the HTTP crawl loop (excludes engines).
     # Shopify storefronts often need 15–25s for homepage alone — keep headroom
     # for ≥1 PDP + cart after home (see coverage extension in crawl service).
-    crawl_max_seconds: float = 75.0
+    crawl_max_seconds: float = 180.0
     # Extra seconds reserved for PDP + cart after homepage succeeds.
     crawl_coverage_seconds: float = 45.0
 
-    # Day 16 Playwright screenshots — slow on cold start; off by default for faster scans.
-    crawl_screenshots_enabled: bool = False
+    # Day 16 Playwright screenshots — enabled for visual evidence in audits.
+    crawl_screenshots_enabled: bool = True
     crawl_screenshot_width: int = 1440
     crawl_screenshot_height: int = 900
     # Day 20: per-user audit start rate limit

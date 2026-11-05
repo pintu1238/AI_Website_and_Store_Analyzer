@@ -17,12 +17,9 @@ def _connect_args(database_url: str) -> dict[str, object]:
     return args
 
 
-def _use_null_pool(database_url: str, settings: Settings) -> bool:
-    if settings.database_null_pool:
-        return True
-    if "pooler.supabase.com" in database_url.lower():
-        return True
-    return False
+def _use_null_pool(settings: Settings) -> bool:
+    """NullPool only when explicitly enabled (serverless). Long-running API keeps a small pool."""
+    return bool(settings.database_null_pool)
 
 
 @lru_cache
@@ -30,7 +27,7 @@ def get_engine() -> Engine:
     settings = get_settings()
     database_url = settings.effective_database_url
     connect_args = _connect_args(database_url)
-    if _use_null_pool(database_url, settings):
+    if _use_null_pool(settings):
         return create_engine(
             database_url,
             poolclass=NullPool,
