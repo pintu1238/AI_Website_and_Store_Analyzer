@@ -17,6 +17,8 @@ export const ROUTES = {
   privacy: "/privacy",
   terms: "/terms",
   cookies: "/cookies",
+  about: "/about",
+  contact: "/contact",
   logoConcepts: "/logo-concepts",
   admin: "/admin",
   adminUsers: "/admin/users",

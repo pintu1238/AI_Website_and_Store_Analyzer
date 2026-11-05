@@ -8,20 +8,16 @@ import { HomeEnginesSection } from "@/components/marketing/HomeEnginesSection";
 import { HomeHowItWorksSection } from "@/components/marketing/HomeHowItWorksSection";
 import { HomeProblemSection } from "@/components/marketing/HomeProblemSection";
 import { HomeStatsSection } from "@/components/marketing/HomeStatsSection";
-import { HeroAuditMock } from "@/components/marketing/HeroAuditMock";
 import { HomeAuditBriefing } from "@/components/marketing/HomeAuditBriefing";
-import { HeroScanForm } from "@/components/marketing/HeroScanForm";
+import { HomeHeroSplit } from "@/components/marketing/HomeHeroSplit";
+import { HomeOrbit } from "@/components/marketing/HomeOrbit";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { FaqList } from "@/components/marketing/FaqList";
 import { Container } from "@/components/layout/Container";
-import { Reveal, RevealHero } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
-
-const HOME_HERO_HEADLINE = toHeadingCase(
-  "AI-powered website analysis & search visibility audits",
-);
 
 const comparison = [
   ["Search, performance, accessibility & UI/UX in one scan", "Yes", "No", "Partial"],
@@ -50,43 +46,9 @@ export default function HomePage() {
   return (
   <div data-motion-manual>
     <>
-      <section id="analyze" className="hero-mesh hero-mesh-animated relative overflow-hidden pb-20 pt-16 sm:pt-24">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[min(520px,70vh)] overflow-hidden" aria-hidden>
-          <div className="hero-orb hero-orb-1" />
-          <div className="hero-orb hero-orb-2" />
-        </div>
-        <Container className="relative z-10 text-center">
-          <RevealHero delay={0}>
-            <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-semibold text-[#111111]">
-              {HOME_HERO_HEADLINE}
-            </p>
-          </RevealHero>
-          <RevealHero delay={90}>
-            <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-[#111111] sm:text-6xl">
-              {HOME_HERO_HEADLINE}
-            </h1>
-          </RevealHero>
-          <RevealHero delay={160}>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280] sm:text-lg">
-              Run an automated website audit and get a breakdown of search visibility, performance, accessibility,
-              and UI/UX. Actionable recommendations, ranked by impact.
-            </p>
-          </RevealHero>
-          <RevealHero delay={240}>
-            <HeroScanForm />
-          </RevealHero>
-          <RevealHero delay={300}>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#6b7280]">
-              {["Search visibility", "Performance", "Accessibility", "UI/UX", "Best practices"].map((item) => (
-                <span key={item} className="motion-pill rounded-full bg-[#c4f542] px-3 py-1 text-[#0a0a0a]">
-                  {toHeadingCase(item)}
-                </span>
-              ))}
-            </div>
-          </RevealHero>
-          <HeroAuditMock />
-        </Container>
-      </section>
+      <HomeHeroSplit />
+
+      <HomeOrbit />
 
       <CapabilityPillars />
 

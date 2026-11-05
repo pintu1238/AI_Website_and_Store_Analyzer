@@ -183,6 +183,18 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               >
                 Pricing
               </Link>
+              <Link
+                href={ROUTES.about}
+                onMouseEnter={() => setDesktopDropdown(null)}
+                className={cn(
+                  "rounded-full px-3 py-2 text-sm font-bold",
+                  pathname === ROUTES.about
+                    ? "text-[#111111] dark:text-[#f3f4f0]"
+                    : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
+                )}
+              >
+                About Us
+              </Link>
             </nav>
 
             <div className="hidden items-center gap-2 lg:flex">
@@ -312,6 +324,13 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                     className="block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
                   >
                     Pricing
+                  </Link>
+                  <Link
+                    href={ROUTES.about}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
+                  >
+                    About Us
                   </Link>
                 </div>
               </nav>

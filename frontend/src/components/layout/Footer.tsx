@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Container } from "@/components/layout/Container";
 import { APP_NAME } from "@/constants/app";
-import { ROUTES, TOOL_LINKS } from "@/constants/routes";
+import { NAV_TOOL_LINKS, ROUTES } from "@/constants/routes";
 import { useTheme } from "@/context/ThemeContext";
 import { toHeadingCase } from "@/lib/headingCase";
 
@@ -13,6 +13,11 @@ const productLinks = [
   { label: "All tools", href: ROUTES.tools },
   { label: "Compare", href: ROUTES.compare },
   { label: "Pricing", href: "/#pricing" },
+];
+
+const companyLinks = [
+  { label: "About us", href: ROUTES.about },
+  { label: "Contact us", href: ROUTES.contact },
 ];
 
 const accountLinks = [
@@ -57,7 +62,7 @@ export function Footer() {
           <div>
             <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Tools</p>
             <div className="mt-3 space-y-2">
-              {TOOL_LINKS.filter((item) => item.href !== ROUTES.tools).map((item) => (
+              {NAV_TOOL_LINKS.map((item) => (
                 <Link key={item.href} href={item.href} className="footer-nav-link">
                   {toHeadingCase(item.label)}
                 </Link>
@@ -66,7 +71,15 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Account</p>
+            <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Company</p>
+            <div className="mt-3 space-y-2">
+              {companyLinks.map((item) => (
+                <Link key={item.href} href={item.href} className="footer-nav-link">
+                  {toHeadingCase(item.label)}
+                </Link>
+              ))}
+            </div>
+            <p className="mt-6 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">Account</p>
             <div className="mt-3 space-y-2">
               {accountLinks.map((item) => (
                 <Link key={item.href} href={item.href} className="footer-nav-link">

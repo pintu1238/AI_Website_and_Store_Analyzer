@@ -561,39 +561,202 @@
     wireSlideSection(root);
   });
 
-  document.querySelectorAll("[data-vl-slide], [data-vl-slide-track], [data-vs-reviews-track], [data-vl-wear-track], [data-vs-looks-track], [data-vl-related-track], [data-vl-say-avatars]").forEach(function (el) {
+  document.querySelectorAll("[data-vl-slide], [data-vl-slide-track], [data-vs-reviews-track], [data-vl-wear-track], [data-vs-looks-track], [data-vl-related-track]").forEach(function (el) {
     wireSlideSection(el.closest("[data-vl-slide], [data-vl-carousel], [data-vl-wear], [data-vl-looks], [data-vl-related], [data-vl-say]") || el, {
       card: el.getAttribute("data-vl-slide-card") || undefined
     });
   });
 
   document.querySelectorAll("[data-vl-say]").forEach(function (root) {
-    var tabs = root.querySelectorAll("[data-vl-say-tab]");
     var quoteEl = root.querySelector("[data-vl-say-quote]");
     var nameEl = root.querySelector("[data-vl-say-name]");
     var avatars = root.querySelector("[data-vl-say-avatars]");
-    if (avatars) {
-      wireSlideSection(root, {
-        track: avatars,
-        card: ".vl-say__avatar"
-      });
+    if (!avatars) return;
+    var originals = Array.prototype.slice.call(avatars.querySelectorAll("[data-vl-say-tab]"));
+    var n = originals.length;
+    if (!n) return;
+
+    function tag(btn, index, copy) {
+      btn.setAttribute("data-vl-i", String(index));
+      btn.setAttribute("data-vl-copy", String(copy));
     }
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        tabs.forEach(function (t) {
-          t.classList.remove("is-active");
-          t.setAttribute("aria-selected", "false");
-        });
-        tab.classList.add("is-active");
-        tab.setAttribute("aria-selected", "true");
-        var quote = tab.getAttribute("data-quote") || "";
-        var name = tab.getAttribute("data-name") || "";
-        if (quoteEl) quoteEl.textContent = "“" + quote + "”";
-        if (nameEl) nameEl.textContent = name ? "— " + name : "";
-        if (avatars && typeof tab.scrollIntoView === "function") {
-          tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+    originals.forEach(function (btn, i) { tag(btn, i, 1); });
+
+    function makeClone(btn, index, copy) {
+      var clone = btn.cloneNode(true);
+      clone.classList.remove("is-active");
+      clone.setAttribute("aria-selected", "false");
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("tabindex", "-1");
+      clone.setAttribute("data-vl-say-clone", "1");
+      tag(clone, index, copy);
+      return clone;
+    }
+
+    var first = originals[0];
+    originals.forEach(function (btn, i) {
+      avatars.insertBefore(makeClone(btn, i, 0), first);
+    });
+    originals.forEach(function (btn, i) {
+      avatars.appendChild(makeClone(btn, i, 2));
+    });
+
+    var activeIndex = 0;
+    originals.forEach(function (btn, i) {
+      if (btn.classList.contains("is-active")) activeIndex = i;
+    });
+    var activeCopy = 1;
+    var moveToken = 0;
+    var timer = 0;
+    var paused = false;
+    var ignoreClick = false;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function buttonAt(copy, index) {
+      return avatars.querySelector('[data-vl-copy="' + copy + '"][data-vl-i="' + index + '"]');
+    }
+
+    function paint(copy, index) {
+      Array.prototype.forEach.call(avatars.querySelectorAll("[data-vl-say-tab]"), function (btn) {
+        var on = btn.getAttribute("data-vl-copy") === String(copy) && btn.getAttribute("data-vl-i") === String(index);
+        btn.classList.toggle("is-active", on);
+        if (btn.getAttribute("data-vl-copy") === "1" && !btn.hasAttribute("data-vl-say-clone")) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-vl-i") === String(index) ? "true" : "false");
         }
       });
+      var src = originals[index];
+      if (!src) return;
+      var quote = src.getAttribute("data-quote") || "";
+      var person = src.getAttribute("data-name") || "";
+      if (quoteEl) quoteEl.textContent = "“" + quote + "”";
+      if (nameEl) nameEl.textContent = person ? "— " + person : "";
+    }
+
+    function center(copy, index, behavior) {
+      var el = buttonAt(copy, index);
+      if (!el) return;
+      var elRect = el.getBoundingClientRect();
+      var trackRect = avatars.getBoundingClientRect();
+      var delta = (elRect.left + elRect.width / 2) - (trackRect.left + trackRect.width / 2);
+      var left = avatars.scrollLeft + delta;
+      if (behavior === "auto") {
+        var prev = avatars.style.scrollBehavior;
+        avatars.style.scrollBehavior = "auto";
+        avatars.scrollLeft = left;
+        avatars.style.scrollBehavior = prev;
+        return;
+      }
+      avatars.scrollTo({ left: left, behavior: "smooth" });
+    }
+
+    function settleToMiddle(token, index, fromCopy) {
+      if (token !== moveToken || fromCopy === 1) return;
+      var from = buttonAt(fromCopy, index);
+      var mid = buttonAt(1, index);
+      if (!from || !mid) return;
+      var delta = mid.offsetLeft - from.offsetLeft;
+      avatars.style.scrollBehavior = "auto";
+      avatars.scrollLeft += delta;
+      activeCopy = 1;
+      paint(1, index);
+      requestAnimationFrame(function () {
+        avatars.style.scrollBehavior = "";
+      });
+    }
+
+    function go(index, dir, behavior) {
+      index = ((index % n) + n) % n;
+      var copy = 1;
+      if (dir > 0 && activeIndex === n - 1 && index === 0) copy = Math.min(2, activeCopy + 1);
+      else if (dir < 0 && activeIndex === 0 && index === n - 1) copy = Math.max(0, activeCopy - 1);
+      else if (dir !== 0) copy = activeCopy;
+      if (behavior === "auto") copy = 1;
+      var token = ++moveToken;
+      activeIndex = index;
+      activeCopy = copy;
+      paint(copy, index);
+      center(copy, index, behavior || "smooth");
+      if (copy === 1) return;
+      var fromCopy = copy;
+      if ("onscrollend" in window) {
+        var onEnd = function () {
+          avatars.removeEventListener("scrollend", onEnd);
+          settleToMiddle(token, index, fromCopy);
+        };
+        avatars.addEventListener("scrollend", onEnd);
+      } else {
+        window.setTimeout(function () { settleToMiddle(token, index, fromCopy); }, behavior === "auto" ? 40 : 520);
+      }
+    }
+
+    function startLoop() {
+      window.clearInterval(timer);
+      if (reduceMotion || n < 2) return;
+      timer = window.setInterval(function () {
+        if (paused || document.hidden) return;
+        go(activeIndex + 1, 1, "smooth");
+      }, 3200);
+    }
+
+    avatars.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-vl-say-tab]");
+      if (!btn || !avatars.contains(btn) || ignoreClick) {
+        ignoreClick = false;
+        return;
+      }
+      var index = parseInt(btn.getAttribute("data-vl-i"), 10);
+      var copy = parseInt(btn.getAttribute("data-vl-copy"), 10);
+      if (isNaN(index) || isNaN(copy)) return;
+      var token = ++moveToken;
+      activeIndex = index;
+      activeCopy = copy;
+      paint(copy, index);
+      center(copy, index, "smooth");
+      if (copy !== 1) {
+        var onEnd = function () {
+          avatars.removeEventListener("scrollend", onEnd);
+          settleToMiddle(token, index, copy);
+        };
+        if ("onscrollend" in window) avatars.addEventListener("scrollend", onEnd);
+        else window.setTimeout(function () { settleToMiddle(token, index, copy); }, 520);
+      }
+      paused = true;
+      window.setTimeout(function () { paused = false; }, 3600);
+      startLoop();
+    });
+
+    var dragX = 0;
+    var dragOn = false;
+    avatars.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button !== 0) return;
+      dragOn = true;
+      ignoreClick = false;
+      dragX = e.clientX;
+      paused = true;
+    });
+    avatars.addEventListener("pointerup", function (e) {
+      if (!dragOn) return;
+      dragOn = false;
+      var dx = e.clientX - dragX;
+      if (Math.abs(dx) > 36) {
+        ignoreClick = true;
+        go(activeIndex + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, "smooth");
+      }
+      window.setTimeout(function () { paused = false; }, 2800);
+    });
+    avatars.addEventListener("pointercancel", function () {
+      dragOn = false;
+      window.setTimeout(function () { paused = false; }, 2800);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) startLoop();
+    });
+
+    requestAnimationFrame(function () {
+      go(activeIndex, 0, "auto");
+      startLoop();
     });
   });
 
@@ -788,9 +951,64 @@
     });
   });
 
+  document.querySelectorAll(".vl-header").forEach(function (header) {
+    var nav = header.querySelector(".vl-nav");
+    var bar = header.querySelector(".vs-header__bar");
+    var brand = header.querySelector(".vl-brand");
+    if (brand && !brand.getAttribute("aria-label")) brand.setAttribute("aria-label", "Velora");
+    if (!nav || !bar || header.querySelector("[data-vl-menu]")) return;
+    var menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "vl-menu";
+    menuBtn.setAttribute("data-vl-menu", "");
+    menuBtn.setAttribute("aria-label", "Menu");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.innerHTML = "<span></span><span></span><span></span>";
+    var bag = bar.querySelector(".vl-bag");
+    if (bag) {
+      bag.setAttribute("aria-label", "Cart");
+      bag.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.1" fill="currentColor" stroke="none"/><circle cx="18" cy="20" r="1.1" fill="currentColor" stroke="none"/><path d="M3 4h2.2l1.6 9.2a1.6 1.6 0 0 0 1.6 1.3h8.9a1.6 1.6 0 0 0 1.6-1.2L20.5 8H7"/></svg>';
+    }
+    bar.insertBefore(menuBtn, bar.firstChild);
+    menuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = header.classList.toggle("is-menu-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (!e.target.closest("a")) return;
+      header.classList.remove("is-menu-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll(".vl-header.is-menu-open").forEach(function (header) {
+      if (header.contains(e.target)) return;
+      header.classList.remove("is-menu-open");
+      var menuBtn = header.querySelector("[data-vl-menu]");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
   /* Collection filters — frontend UI calls backend filter API */
   document.querySelectorAll("[data-vl-collection]").forEach(function (root) {
     var grid = root.querySelector("[data-vl-product-grid]");
+    var head = root.querySelector(".vl-collection__head");
+    root.classList.add("is-filter-closed");
+    if (head && !head.querySelector("[data-vl-filter-toggle]")) {
+      var toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "vl-filter-toggle";
+      toggle.setAttribute("data-vl-filter-toggle", "");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Filter";
+      head.appendChild(toggle);
+      toggle.addEventListener("click", function () {
+        var closed = root.classList.toggle("is-filter-closed");
+        toggle.setAttribute("aria-expanded", closed ? "false" : "true");
+      });
+    }
     var sortEl = root.querySelector("[data-vl-sort]");
     var priceEl = root.querySelector("[data-vl-price-max]");
     var priceLabel = root.querySelector("[data-vl-price-label]");
