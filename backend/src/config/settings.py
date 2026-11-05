@@ -48,6 +48,17 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     refresh_token_expire_days: int = 14
+    # Day 1 auth — Google OAuth (optional until credentials are configured).
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    google_redirect_uri: str | None = None
+    # Day 1 auth — SMTP for password reset / transactional email.
+    smtp_host: str | None = None
+    smtp_port: int = 465
+    smtp_secure: bool = True
+    smtp_user: str | None = None
+    smtp_pass: str | None = None
+    smtp_from: str | None = None
     # Default 6380: local tporadowski Redis 5 (winget Redis 3 service often owns 6379).
     redis_url: str = "redis://localhost:6380/0"
     celery_broker_url: str | None = None
