@@ -458,7 +458,7 @@ function TypeBadge({ type }: { type: string }) {
       className={cn(
         "inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide",
         essential
-          ? "bg-[#111111] text-[#f4f5f3] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+          ? "bg-[#c4f542] text-[#111111]"
           : "border border-[#e5e7eb] bg-white text-[#111111] dark:border-[#3f3f46] dark:bg-[#141414] dark:text-[#f4f4f5]",
       )}
     >

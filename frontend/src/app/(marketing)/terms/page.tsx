@@ -156,7 +156,7 @@ const sections = [
 
 function SectionNumber({ n }: { n: number }) {
   return (
-    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#111111] text-xs font-semibold tabular-nums text-[#c4f542]">
+    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#111111] text-xs font-semibold tabular-nums text-[#c4f542] dark:bg-[#0a0a0a]">
       {String(n).padStart(2, "0")}
     </span>
   );
@@ -165,15 +165,15 @@ function SectionNumber({ n }: { n: number }) {
 export default function TermsPage() {
   return (
     <>
-      <section className="mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
-        <Container className="text-center">
+      <section className="mkt-band--black hero-mesh hero-mesh-animated relative overflow-hidden pb-12 pt-14 sm:pb-20 sm:pt-24">
+        <Container size="wide" className="text-center">
           <p className="inline-flex items-center rounded-full border border-[#e5e7eb] bg-white px-3 py-1 text-xs font-medium text-[#6b7280]">
             Legal · Terms of use
           </p>
-          <h1 className="home-title mx-auto max-w-3xl text-4xl sm:text-5xl">
+          <h1 className="home-title mx-auto mt-4 max-w-3xl text-[2rem] leading-tight sm:mt-5 sm:text-5xl">
             {toHeadingCase("Terms of use")}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#6b7280] sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl px-1 text-[15px] leading-7 text-[#6b7280] sm:mt-5 sm:text-lg">
             The rules for using Analyzer, running audits, and keeping the platform fair for everyone.
             Read this before you scan a site or create an account.
           </p>
@@ -182,24 +182,21 @@ export default function TermsPage() {
       </section>
 
       <section className="mkt-band--muted border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
-        <Container>
+        <Container size="wide">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#6b7280]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#6b7280] sm:text-sm">
               At a glance
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
               {toHeadingCase("Four rules in plain English")}
             </h2>
-            <p className="mt-3 text-[#6b7280]">
+            <p className="mt-3 text-[15px] text-[#6b7280] sm:text-base">
               The essentials before you read the full terms below.
             </p>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {atAGlance.map((item) => (
-              <article
-                key={item.title}
-                className={interactiveCard}
-              >
+              <article key={item.title} className={interactiveCard}>
                 <div className={cardGlowOrb} aria-hidden />
                 <div
                   className="icon-chip relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#0a0a0a] transition-transform duration-500 group-hover:scale-110"
@@ -222,16 +219,16 @@ export default function TermsPage() {
       </section>
 
       <section className="mkt-band--black section-y">
-        <Container>
+        <Container size="wide">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
               {toHeadingCase("Quick summary")}
             </h2>
-            <p className="mt-3 text-[#6b7280]">
+            <p className="mt-3 text-[15px] text-[#6b7280] sm:text-base">
               By using Analyzer you agree to the full terms below. These are the headlines.
             </p>
           </div>
-          <div className="mx-auto mt-10 max-w-3xl rounded-[1.75rem] border border-[#1111110d] bg-[#eef6c4] px-6 py-8 sm:px-10 sm:py-9">
+          <div className="mx-auto mt-8 max-w-3xl rounded-[1.35rem] border border-[#1111110d] bg-[#eef6c4] px-4 py-6 sm:mt-10 sm:rounded-[1.75rem] sm:px-10 sm:py-9">
             <p className="text-sm leading-7 text-[#111111] sm:text-[15px]">
               Analyzer helps you improve <span className="font-medium">public websites</span>. Use it
               responsibly, do not treat scores as legal or compliance proof, and scan only URLs you
@@ -248,51 +245,52 @@ export default function TermsPage() {
         </Container>
       </section>
 
-      <section className="mkt-band--muted bg-[#f4f5f3] pb-14 sm:pb-20">
-        <Container>
-          <div className="mx-auto max-w-3xl">
-            <ol className="space-y-8">
+      <section className="mkt-band--muted bg-[#f4f5f3] pb-14 pt-2 sm:pb-20 sm:pt-4">
+        <Container size="wide">
+          <div className="mx-auto w-full max-w-3xl">
+            <ol className="space-y-4 sm:space-y-6 md:space-y-8">
               {sections.map((section, index) => (
                 <li
                   key={section.id}
                   id={section.id}
-                  className="home-surface scroll-mt-28 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-6 sm:p-8"
+                  className="home-surface scroll-mt-28 rounded-[1.15rem] border border-[#e5e7eb] bg-white px-4 py-5 sm:rounded-[1.25rem] sm:px-6 sm:py-7 md:p-8"
                 >
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-center gap-3 sm:gap-4">
                     <SectionNumber n={index + 1} />
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-xl font-semibold tracking-tight text-[#111111]">
-                        {toHeadingCase(section.title)}
-                      </h2>
-                      <div className="mt-4 space-y-4">
-                        {section.body.map((paragraph) => (
-                          <p key={paragraph.slice(0, 40)} className="text-[15px] leading-7 text-[#6b7280]">
-                            {paragraph}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
+                    <h2 className="min-w-0 text-lg font-semibold tracking-tight text-[#111111] sm:text-xl">
+                      {toHeadingCase(section.title)}
+                    </h2>
+                  </div>
+                  <div className="mt-4 space-y-3.5 sm:mt-5 sm:space-y-4">
+                    {section.body.map((paragraph) => (
+                      <p
+                        key={paragraph.slice(0, 40)}
+                        className="text-[14px] leading-[1.7] text-[#6b7280] sm:text-[15px] sm:leading-7"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
                   </div>
                 </li>
               ))}
             </ol>
 
-            <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[#e5e7eb] pt-10 sm:flex-row sm:items-center">
-              <div className="flex flex-wrap gap-3 text-sm">
+            <div className="mt-10 flex flex-col items-stretch gap-4 border-t border-[#e5e7eb] pt-8 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-10">
+              <div className="flex flex-wrap gap-2.5 text-sm sm:gap-3">
                 <Link
                   href={ROUTES.privacy}
-                  className="rounded-full border border-[#e5e7eb] px-4 py-2 font-medium text-[#111111] hover:bg-[#f4f5f3]"
+                  className="rounded-full border border-[#e5e7eb] px-4 py-2 font-medium text-[#111111] hover:bg-[#f4f5f3] dark:border-[#2a2a2a] dark:text-[#fafafa] dark:hover:bg-[#171717]"
                 >
                   Privacy policy
                 </Link>
                 <Link
                   href={ROUTES.cookies}
-                  className="rounded-full border border-[#e5e7eb] px-4 py-2 font-medium text-[#111111] hover:bg-[#f4f5f3]"
+                  className="rounded-full border border-[#e5e7eb] px-4 py-2 font-medium text-[#111111] hover:bg-[#f4f5f3] dark:border-[#2a2a2a] dark:text-[#fafafa] dark:hover:bg-[#171717]"
                 >
                   Cookie policy
                 </Link>
               </div>
-              <Button href={ROUTES.signup} size="sm">
+              <Button href={ROUTES.signup} size="sm" className="w-full justify-center sm:w-auto">
                 Create an account
               </Button>
             </div>

@@ -112,6 +112,9 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
   const startHref = isAuthenticated ? ROUTES.dashboard : ROUTES.signup;
   const startLabel = toHeadingCase(isAuthenticated ? "Open dashboard" : "Get started");
 
+  const mobileNavItem =
+    "block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc] dark:border-[#2a2a2a] dark:bg-[#171717] dark:text-[#fafafa] dark:hover:border-[#3f3f46] dark:hover:bg-[#1c1c1c]";
+
   return (
     <header
       className={cn(
@@ -260,9 +263,9 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
-              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#12140f] lg:hidden"
+              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#0a0a0a] lg:hidden"
             >
-              <div className="relative flex items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-[#2f342c] dark:bg-[#1a1c17]">
+              <div className="relative flex items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-[#2a2a2a] dark:bg-[#171717]">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#c4f542]" aria-hidden />
                 <div className="min-w-0 flex-1 pr-2">
                   <BrandLogo size="header" tone={logoTone} />
@@ -273,7 +276,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                     type="button"
                     aria-label="Close navigation menu"
                     onClick={() => setOpen(false)}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/10 bg-[#f4f5f3] text-[#111111] transition hover:bg-[#e5e7eb] dark:border-[#2f342c] dark:bg-[#24271f] dark:text-[#f3f4f0] dark:hover:bg-[#2a3218]"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/10 bg-[#f4f5f3] text-[#111111] transition hover:bg-[#e5e7eb] dark:border-[#333338] dark:bg-[#0a0a0a] dark:text-[#fafafa] dark:hover:bg-[#1c1c1c]"
                   >
                     <X className="h-5 w-5" strokeWidth={2} aria-hidden />
                   </button>
@@ -281,33 +284,29 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               </div>
 
               <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto overscroll-contain px-4 py-4">
-                <p className="mb-3 px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280]">
+                <p className="mb-3 px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
                   Menu
                 </p>
                 <div className="space-y-2">
-                  <Link
-                    href={ROUTES.home}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
-                  >
+                  <Link href={ROUTES.home} onClick={() => setOpen(false)} className={mobileNavItem}>
                     Home
                   </Link>
 
                   <button
                     type="button"
-                    className="flex w-full items-center justify-between rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-left text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
+                    className={cn(mobileNavItem, "flex w-full items-center justify-between text-left")}
                     onClick={() => setMobileSection((value) => (value === "tools" ? null : "tools"))}
                   >
                     Tools <Chevron open={mobileSection === "tools"} />
                   </button>
                   {mobileSection === "tools" ? (
-                    <ul className="mb-1 space-y-1 rounded-2xl border border-[#e8ebe4] bg-white p-2">
+                    <ul className="mb-1 space-y-1 rounded-2xl border border-[#e8ebe4] bg-white p-2 dark:border-[#2a2a2a] dark:bg-[#171717]">
                       {NAV_TOOL_LINKS.map((item) => (
                         <li key={item.href}>
                           <Link
                             href={item.href}
                             onClick={() => setOpen(false)}
-                            className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#505b3b] transition-colors hover:bg-[#f4f5f3] hover:text-[#111111]"
+                            className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#505b3b] transition-colors hover:bg-[#f4f5f3] hover:text-[#111111] dark:text-[#d4d4d8] dark:hover:bg-[#0a0a0a] dark:hover:text-[#c4f542]"
                           >
                             {item.label}
                           </Link>
@@ -316,31 +315,19 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                     </ul>
                   ) : null}
 
-                  <Link
-                    href={ROUTES.compare}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
-                  >
+                  <Link href={ROUTES.compare} onClick={() => setOpen(false)} className={mobileNavItem}>
                     Compare
                   </Link>
-                  <Link
-                    href="/#pricing"
-                    onClick={() => setOpen(false)}
-                    className="block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
-                  >
+                  <Link href="/#pricing" onClick={() => setOpen(false)} className={mobileNavItem}>
                     Pricing
                   </Link>
-                  <Link
-                    href={ROUTES.about}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc]"
-                  >
+                  <Link href={ROUTES.about} onClick={() => setOpen(false)} className={mobileNavItem}>
                     About Us
                   </Link>
                 </div>
               </nav>
 
-              <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_rgba(17,17,17,0.06)]">
+              <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_rgba(17,17,17,0.06)] dark:border-[#2a2a2a] dark:bg-[#171717] dark:shadow-[0_-12px_32px_rgba(0,0,0,0.45)]">
                 {isAuthenticated ? (
                   <div className="grid grid-cols-2 gap-2.5">
                     <Button

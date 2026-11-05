@@ -53,17 +53,14 @@ const iconBox: Record<(typeof pillars)[number]["accent"], string> = {
 
 export function CapabilityPillars() {
   return (
-    <section className="home-band--black relative overflow-hidden border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-48 w-[min(100%,36rem)] -translate-x-1/2 rounded-full bg-[#c4f542]/20 blur-3xl dark:bg-[#c4f542]/06"
-        aria-hidden
-      />
-      <Container className="relative">
+    <section className="mkt-grid-section home-band--black border-y border-[#e5e7eb] bg-[#f4f5f3] section-y">
+      <div className="mkt-box-grid" aria-hidden />
+      <Container className="relative z-10">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#c4f542]">
             Analyzer capabilities and standards
           </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl dark:text-[#fafafa]">
             {toHeadingCase("Built for teams who ship storefronts fast")}
           </h2>
         </Reveal>

@@ -39,20 +39,21 @@ const steps: Array<{ title: string; body: string; Icon: LucideIcon }> = [
 
 export function HomeHowItWorksSection() {
   return (
-    <section id="how-it-works-heading" className="home-band--black relative overflow-hidden bg-[#f4f5f3] section-y">
+    <section id="how-it-works-heading" className="mkt-grid-section home-band--black bg-[#f4f5f3] section-y">
+      <div className="mkt-box-grid" aria-hidden />
       <div
-        className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#c4f542]/35 to-transparent lg:block"
+        className="pointer-events-none absolute inset-x-0 top-1/2 z-[1] hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-[#c4f542]/35 to-transparent lg:block"
         aria-hidden
       />
-      <Container>
+      <Container className="relative z-10">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#c4f542]">
             Workflow
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
             {toHeadingCase("How Analyzer works")}
           </h2>
-          <p className="mt-3 text-[#6b7280]">
+          <p className="mt-3 text-[#6b7280] dark:text-[#d4d4d8]">
             From URL to actionable insights in four steps. No extra setup required.
           </p>
         </Reveal>

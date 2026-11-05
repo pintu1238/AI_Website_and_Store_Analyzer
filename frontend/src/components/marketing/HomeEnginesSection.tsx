@@ -39,16 +39,17 @@ const engines: Array<{ title: string; body: string; Icon: LucideIcon }> = [
 
 export function HomeEnginesSection() {
   return (
-    <section id="workflows-heading" className="home-band--black section-y bg-[#f4f5f3]">
-      <Container>
+    <section id="workflows-heading" className="mkt-grid-section home-band--black section-y bg-[#f4f5f3]">
+      <div className="mkt-box-grid" aria-hidden />
+      <Container className="relative z-10">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#c4f542]">
             Under the hood
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111]">
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
             {toHeadingCase("What powers every audit")}
           </h2>
-          <p className="mt-3 text-[#6b7280]">
+          <p className="mt-3 text-[#6b7280] dark:text-[#d4d4d8]">
             Industry-standard diagnostics plus an AI layer that turns findings into a plan.
           </p>
         </Reveal>

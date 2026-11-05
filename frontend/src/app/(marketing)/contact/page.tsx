@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, RevealHero } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { APP_NAME, CONTACT_EMAIL } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
@@ -89,7 +89,7 @@ export default function ContactPage() {
       <section className="contact-hero mkt-band--black relative overflow-hidden">
         <div className="contact-hero__grid pointer-events-none absolute inset-0" aria-hidden />
         <Container size="wide" className="relative z-10">
-          <Reveal className="mx-auto max-w-3xl text-center">
+          <RevealHero className="mx-auto max-w-3xl text-center">
             <p className="contact-pill inline-flex items-center gap-2">
               <Mail className="h-3.5 w-3.5" aria-hidden />
               Contact us
@@ -102,18 +102,18 @@ export default function ContactPage() {
               Questions about a {APP_NAME} scan, your account, or a privacy request. Send a note and
               we will reply at the email you give us.
             </p>
-          </Reveal>
+          </RevealHero>
         </Container>
       </section>
 
       <section className="contact-page mkt-band--muted relative z-10">
         <Container size="wide">
           <div className="contact-page__layout">
-            <Reveal delay={60} className="min-w-0">
+            <RevealHero delay={80} className="min-w-0">
               <ContactForm />
-            </Reveal>
+            </RevealHero>
 
-            <Reveal delay={140} className="min-w-0">
+            <RevealHero delay={160} className="min-w-0">
               <aside className="contact-aside">
                 <h2 className="contact-aside__title">{toHeadingCase("Contact information")}</h2>
 
@@ -159,7 +159,7 @@ export default function ContactPage() {
                   </span>
                 </p>
               </aside>
-            </Reveal>
+            </RevealHero>
           </div>
         </Container>
       </section>

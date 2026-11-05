@@ -203,6 +203,18 @@ html.dark .theme-marketing .text-\[\#111111\] {
 }
 
 /* Keep dark ink only on solid lime chips/badges (not hover/opacity class names) */
+.tool-card-icon,
+html.dark .theme-marketing .tool-card-icon {
+  background-color: #c4f542 !important;
+  color: #111111 !important;
+}
+
+.tool-card-icon svg,
+html.dark .theme-marketing .tool-card-icon svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+}
+
 html.dark .theme-marketing .icon-chip,
 html.dark .theme-marketing .icon-chip *,
 html.dark .theme-marketing .bg-\[\#c4f542\],
@@ -274,6 +286,55 @@ html.dark .theme-marketing .cta-glow::before {
 html.dark .theme-marketing .report-mock-card,
 html.dark .theme-marketing .report-mock-card--in {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Soft box-grid overlay (same idea as About hero) — use on selected sections */
+.mkt-grid-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mkt-grid-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(196, 245, 66, 0.14), transparent 58%),
+    radial-gradient(ellipse 45% 40% at 90% 85%, rgba(196, 245, 66, 0.06), transparent 55%);
+}
+
+.mkt-box-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 34%, transparent 76%);
+  opacity: 0.9;
+}
+
+html.dark .theme-marketing .mkt-grid-section::before {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% -8%, rgba(196, 245, 66, 0.11), transparent 56%),
+    radial-gradient(ellipse 48% 42% at 88% 90%, rgba(196, 245, 66, 0.05), transparent 55%);
+}
+
+html.dark .theme-marketing .mkt-box-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  opacity: 1;
+}
+
+html.dark .theme-marketing .mkt-grid-section.home-band--black,
+html.dark .theme-marketing .mkt-grid-section.mkt-band--black {
+  background-color: #0a0a0a !important;
 }
 
 /* Explicit bands (homepage + any landing): black ↔ #171717 */
@@ -812,6 +873,28 @@ html.dark .home-hero-banner input::placeholder {
 html.dark .home-hero-ring {
   background: rgba(196, 245, 66, 0.14) !important;
   color: #f4f4f5 !important;
+}
+
+/* Sample report card — phone → tablet → desktop */
+.home-hero-report {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .home-hero-banner .home-hero-report {
+    border-radius: 1.25rem;
+  }
+
+  .home-hero-report .home-hero-ring {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .home-hero-report .home-hero-ring {
+    width: 8rem;
+  }
 }
 
 .home-hero-track {

@@ -65,8 +65,8 @@ export function MarketingToolsGrid() {
           )}
         >
           <div className="relative flex items-start justify-between">
-            <span className="icon-chip inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#0a0a0a] ring-1 ring-[#c4f542]/35 transition-transform duration-500 group-hover:scale-105">
-              <AuditModuleIcon name={tool.icon} className="h-7 w-7 text-[#0a0a0a]" />
+            <span className="tool-card-icon icon-chip inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] ring-1 ring-[#c4f542]/35 transition-transform duration-500 group-hover:scale-105">
+              <AuditModuleIcon name={tool.icon} className="h-7 w-7 text-[#111111]" />
             </span>
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] text-[#6b7280] opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:border-[#e4e4e7] dark:group-hover:bg-[#e4e4e7] dark:group-hover:text-[#0a0a0a]">
               <ArrowUpRight className="h-4 w-4" />

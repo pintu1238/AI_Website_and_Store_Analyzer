@@ -122,8 +122,9 @@ export default function HomePage() {
 
       <HomeStatsSection />
 
-      <section id="pricing" className="home-band--black bg-white pt-10 pb-16 sm:pb-20">
-        <Container>
+      <section id="pricing" className="mkt-grid-section home-band--black bg-white pt-10 pb-16 sm:pb-20">
+        <div className="mkt-box-grid" aria-hidden />
+        <Container className="relative z-10">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-[#c4f542] px-3.5 py-1.5 text-xs font-semibold text-[#0a0a0a]">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0a0a0a]" strokeWidth={2} aria-hidden />
