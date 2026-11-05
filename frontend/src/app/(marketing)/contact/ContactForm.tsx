@@ -187,7 +187,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="contact-form flex h-full flex-col rounded-[2px] border border-[#c4f542] bg-white p-6 shadow-[0_18px_50px_rgba(17,17,17,0.06)] dark:bg-[#18181b] sm:p-8">
+      <div className="contact-form home-surface flex h-full flex-col p-6 sm:p-8 dark:border-[#c4f542]">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-[#c4f542] text-lg font-semibold text-[#111111]">
           ✓
         </span>
@@ -216,7 +216,7 @@ export function ContactForm() {
     <form
       id="write"
       onSubmit={onSubmit}
-      className="contact-form flex h-full min-h-0 flex-col rounded-[2px] border border-[#e5e7eb] bg-white p-5 shadow-[0_18px_50px_rgba(17,17,17,0.06)] dark:border-[#333338] dark:bg-[#18181b] sm:p-7 lg:p-8"
+      className="contact-form home-surface flex h-full min-h-0 flex-col p-5 sm:p-7 lg:p-8"
       noValidate
     >
       <h2 className="text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
