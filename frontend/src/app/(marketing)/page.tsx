@@ -9,6 +9,7 @@ import { HomeHowItWorksSection } from "@/components/marketing/HomeHowItWorksSect
 import { HomeProblemSection } from "@/components/marketing/HomeProblemSection";
 import { HomeStatsSection } from "@/components/marketing/HomeStatsSection";
 import { HeroAuditMock } from "@/components/marketing/HeroAuditMock";
+import { HomeAuditBriefing } from "@/components/marketing/HomeAuditBriefing";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { FaqList } from "@/components/marketing/FaqList";
@@ -99,13 +100,15 @@ export default function HomePage() {
         <Container>
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
-              {toHeadingCase("See your audit in action")}
+              {toHeadingCase("Read the audit like a brief")}
             </h2>
             <p className="mt-3 text-[#6b7280]">
-              Clear scores, prioritized issues, and a report layout your team can scan in seconds.
+              A single health mark, then the four findings ranked for the people who will fix them.
             </p>
           </Reveal>
-          <HeroAuditMock />
+          <Reveal delay={100}>
+            <HomeAuditBriefing />
+          </Reveal>
         </Container>
       </section>
 

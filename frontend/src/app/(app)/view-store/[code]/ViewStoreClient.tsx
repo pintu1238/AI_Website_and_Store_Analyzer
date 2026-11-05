@@ -71,16 +71,16 @@ export function ViewStoreClient({
           : "Pulse, Velora, and Auraflow demos for this checklist point — opens scrolled to the match."
       }
     >
-      <div className="flex min-h-[calc(100vh-11rem)] flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex min-h-[calc(100dvh-8.5rem)] flex-col gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={() => router.back()}
-            className="inline-flex min-h-8 items-center rounded-full border border-[var(--border)] px-3 text-[11px] font-semibold text-[var(--foreground)] hover:border-[#111111]"
+            className="inline-flex min-h-8 w-fit items-center rounded-full border border-[var(--border)] px-3 text-[11px] font-semibold text-[var(--foreground)] hover:border-[#111111]"
           >
             ← Back
           </button>
-          <p className="text-xs text-[var(--muted)]">{active?.where}</p>
+          <p className="min-w-0 text-xs leading-5 text-[var(--muted)] sm:text-right">{active?.where}</p>
         </div>
 
         {entry.links.length > 1 ? (
@@ -121,13 +121,13 @@ export function ViewStoreClient({
           </p>
         )}
 
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-[var(--border)] bg-white shadow-sm">
+        <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm sm:rounded-2xl">
           {iframeSrc ? (
             <iframe
               key={iframeSrc}
               title={`${active.templateName} — ${entry.label}`}
               src={iframeSrc}
-              className="h-[min(78vh,900px)] w-full bg-white"
+              className="h-[calc(100dvh-11.5rem)] min-h-[32rem] w-full bg-white sm:h-[min(78vh,900px)] lg:h-[min(82vh,960px)]"
             />
           ) : null}
         </div>

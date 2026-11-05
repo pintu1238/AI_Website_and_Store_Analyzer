@@ -11,15 +11,12 @@
   <link rel="stylesheet" href="./soundwave.css" />
 </head>
 <body class="vs-body" data-vs-template="soundwave" data-vs-page="cart">
+    <!-- 1. Announcement + countdown -->
   <div class="vs-announce vs-section sw-announce" id="vs-announcement_countdown" data-sw-announce>
     <div class="sw-announce__track" data-sw-announce-track>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v2a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M17 10h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6z"/><path d="M7 10V9a5 5 0 0 1 10 0v1"/><path d="M7 16v1a2 2 0 0 0 2 2h1"/><path d="M17 16v1a2 2 0 0 1-2 2h-1"/></svg>
-          Premium audio
-        </p>
+      <div class="sw-announce__slide sw-announce__slide--sale">
         <div class="sw-announce__row">
-          <span class="sw-announce__label">Sales Ends in</span>
+          <span class="sw-announce__label">Sale ends in</span>
           <div class="vs-announce__timer" data-vs-countdown data-hours="14" aria-label="Sale countdown">
             <span class="vs-announce__unit" data-d data-suffix="d">0d</span>
             <span class="vs-announce__unit" data-h data-suffix="h">00h</span>
@@ -27,29 +24,17 @@
             <span class="vs-announce__unit" data-s data-suffix="s">00s</span>
           </div>
         </div>
-        <a href="./offers.html" class="sw-announce__offer">Offer extended — shop now</a>
-      </div>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">Free express shipping</p>
-        <div class="sw-announce__row">
-          <span class="sw-announce__label">On orders over ₹999</span>
-        </div>
-        <a href="./shop.html" class="sw-announce__offer">Shop all products — shop now</a>
-      </div>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">New drop · Pro Wireless</p>
-        <div class="sw-announce__row">
-          <span class="sw-announce__label">From ₹2,499 this week</span>
-        </div>
-        <a href="./new-arrivals.html" class="sw-announce__offer">See new arrivals — shop now</a>
       </div>
     </div>
   </div>
 
 <header class="vs-header sw-header">
     <div class="vs-wrap vs-header__bar">
+      <button type="button" class="vs-nav-toggle" aria-expanded="false" aria-controls="vs-primary-nav" aria-label="Open menu">
+        <span class="vs-nav-toggle__icon" aria-hidden="true"></span>
+      </button>
       <a class="vs-brand sw-brand" href="./index.html">AURAFLOW</a>
-      <nav class="vs-nav sw-nav" aria-label="Primary">
+      <nav class="vs-nav sw-nav" id="vs-primary-nav" aria-label="Primary">
         <a href="./index.html">Home</a>
         <a href="./shop.html">All Products</a>
         <a href="./best-sellers.html">Best Seller</a>
@@ -62,35 +47,44 @@
     </div>
   </header>
 
-  <section class="vs-section" id="vs-cart_layout">
-    <div class="vs-wrap vs-cart-page">
-      <p class="vs-section__label">Cart</p>
-      <h1 class="vs-section__title">Your cart</h1>
-      <div class="vs-cart-page__grid">
-        <div class="vs-cart">
+  <section class="vs-section sw-cart-page" id="vs-cart_layout" aria-label="Your cart">
+    <div class="vs-wrap sw-cart-page__inner">
+      <p class="vs-section__label sw-cart-page__label">Cart</p>
+      <h1 class="vs-section__title sw-cart-page__title">Your cart</h1>
+
+      <div class="sw-cart-page__grid">
+        <div class="vs-cart sw-cart">
           <table>
             <thead>
               <tr>
-                <th>Product</th>
-                <th>Qty</th>
-                <th>Total</th>
+                <th scope="col">Product</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Total</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>
-                  <div class="vs-cart__line">
-                    <span class="vs-cart__thumb sw-cart__thumb"><img src="./assets/hero-wireless.jpg" alt="" width="52" height="52" loading="lazy" /></span>
-                    <span>
-                      Pro Wireless Earbuds<br />
-                      <span style="color:var(--vs-muted);font-size:.75rem">Graphite · Fit M · ANC on</span>
+                <td data-label="Product">
+                  <div class="vs-cart__line sw-cart__line">
+                    <span class="vs-cart__thumb sw-cart__thumb">
+                      <img src="./assets/hero-wireless.jpg" alt="" width="64" height="64" loading="lazy" />
+                    </span>
+                    <span class="sw-cart__meta">
+                      <strong class="sw-cart__name">Pro Wireless Earbuds</strong>
+                      <span class="sw-cart__variant">Graphite · Fit M · ANC on</span>
                     </span>
                   </div>
                 </td>
-                <td>1</td>
-                <td>₹2,499</td>
+                <td data-label="Qty">
+                  <div class="sw-cart__qty" role="group" aria-label="Quantity">
+                    <button type="button" aria-label="Decrease">−</button>
+                    <span>1</span>
+                    <button type="button" aria-label="Increase">+</button>
+                  </div>
+                </td>
+                <td data-label="Total"><span class="sw-cart__price">₹2,499</span></td>
               </tr>
-              <tr>
+              <tr class="sw-cart__subtotal-row">
                 <td colspan="2"><strong>Subtotal</strong></td>
                 <td><strong>₹2,499</strong></td>
               </tr>
@@ -98,17 +92,19 @@
           </table>
         </div>
 
-        <aside class="vs-cart-aside">
-          <button type="button" class="vs-btn" style="width:100%">Checkout</button>
-          <div class="vs-section" id="vs-express_pay" style="padding:0.85rem 0 0">
-            <p class="vs-bag__express-label" style="margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase">Express pay</p>
-            <div class="vs-express" role="group" aria-label="Express payment options" style="display:flex;flex-wrap:wrap;gap:.5rem">
-              <button type="button" class="vs-express__btn">Shop Pay</button>
-              <button type="button" class="vs-express__btn">GPay</button>
-              <button type="button" class="vs-express__btn">Apple Pay</button>
+        <aside class="vs-cart-aside sw-cart-aside" aria-label="Checkout">
+          <button type="button" class="vs-btn sw-cart-aside__checkout">Checkout</button>
+
+          <div class="sw-cart-aside__express" id="vs-express_pay">
+            <p class="vs-bag__express-label sw-cart-aside__express-label">Express pay</p>
+            <div class="vs-express sw-express" role="group" aria-label="Express payment options">
+              <button type="button" class="vs-express__btn vs-express__btn--shop">Shop Pay</button>
+              <button type="button" class="vs-express__btn vs-express__btn--gpay">GPay</button>
+              <button type="button" class="vs-express__btn vs-express__btn--apple">Apple Pay</button>
             </div>
           </div>
-          <div class="vs-footer__pay" style="margin-top:1.25rem" aria-label="Accepted payment methods">
+
+          <div class="vs-footer__pay sw-cart-aside__pay" aria-label="Accepted payment methods">
             <img src="./payments/visa.svg" alt="Visa" width="38" height="24" loading="lazy" />
             <img src="./payments/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy" />
             <img src="./payments/google-pay.svg" alt="Google Pay" width="38" height="24" loading="lazy" />
@@ -116,7 +112,8 @@
             <img src="./payments/shop-pay.svg" alt="Shop Pay" width="38" height="24" loading="lazy" />
             <img src="./payments/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy" />
           </div>
-          <p class="vs-stub-note" style="margin-top:1rem"><a href="./shop.html">Continue shopping</a></p>
+
+          <p class="sw-cart-aside__continue"><a href="./shop.html">Continue shopping</a></p>
         </aside>
       </div>
     </div>

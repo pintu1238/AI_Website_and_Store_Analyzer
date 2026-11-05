@@ -56,7 +56,7 @@ function isBlockedHost(host: string): boolean {
 
 /** Fix pasted URLs like `https://https://example.com`. */
 export function stripRedundantUrlSchemes(raw: string): string {
-  let value = raw.trim();
+  let value = raw.trim().replace(/\s+/g, "");
   for (;;) {
     const lower = value.toLowerCase();
     if (lower.startsWith("https://https://")) {
@@ -73,6 +73,14 @@ export function stripRedundantUrlSchemes(raw: string): string {
     }
     if (lower.startsWith("http://http://")) {
       value = value.slice("http://".length);
+      continue;
+    }
+    // Collapse accidental repeats anywhere at the start of the host segment
+    // e.g. https://https://https://shop.example.com
+    const collapsed = value.replace(/^(https?:\/\/)+(https:\/\/)/i, "https://");
+    const collapsedHttp = collapsed.replace(/^(https?:\/\/)+(http:\/\/)/i, "http://");
+    if (collapsedHttp !== value) {
+      value = collapsedHttp;
       continue;
     }
     break;

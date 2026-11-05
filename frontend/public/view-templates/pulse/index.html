@@ -24,8 +24,11 @@
 
   <header class="vs-header">
     <div class="vs-wrap vs-header__bar">
+      <button type="button" class="vs-nav-toggle" aria-expanded="false" aria-controls="vs-primary-nav" aria-label="Open menu">
+        <span class="vs-nav-toggle__icon" aria-hidden="true"></span>
+      </button>
       <a class="vs-brand" href="./index.html">Pulse</a>
-      <nav class="vs-nav" aria-label="Primary">
+      <nav class="vs-nav" id="vs-primary-nav" aria-label="Primary">
         <a href="./index.html" aria-current="page">Home</a>
         <a href="./shop.html">Shop All</a>
         <a href="./best-sellers.html">Best Sellers</a>
@@ -74,35 +77,42 @@
         <h2 class="vs-section__title">Deals of the day</h2>
         <p class="vs-stub-note">Curated stacks · timed offer · shop the drop</p>
       </header>
-      <div class="vs-grid">
-        <article class="vs-card">
-          <span class="vs-card__tag">Bestseller</span>
-          <a href="./product.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/tub-249.jpg')" aria-label="Creatine 249g"></a>
-          <h3 class="vs-card__title"><a href="./product.html">Creatine 249g</a></h3>
-          <p class="vs-card__price">₹649 <s style="color:var(--vs-muted);font-weight:500">₹1,499</s></p>
-          <a class="vs-btn" href="./product.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
-        </article>
-        <article class="vs-card">
-          <span class="vs-card__tag">Most loved</span>
-          <a href="./product.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/tubs-2.jpg')" aria-label="2-Tub Duo"></a>
-          <h3 class="vs-card__title"><a href="./product.html">2-Tub Duo</a></h3>
-          <p class="vs-card__price">₹1,298 · Save 12%</p>
-          <a class="vs-btn" href="./product.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
-        </article>
-        <article class="vs-card">
-          <span class="vs-card__tag">Maison value</span>
-          <a href="./product.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/tubs-3.jpg')" aria-label="3-Tub Atelier"></a>
-          <h3 class="vs-card__title"><a href="./product.html">3-Tub Atelier</a></h3>
-          <p class="vs-card__price">₹1,947 · Best value</p>
-          <a class="vs-btn" href="./product.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
-        </article>
-        <article class="vs-card">
-          <span class="vs-card__tag">Gift set</span>
-          <a href="./shop.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/shaker.jpg')" aria-label="Shaker Ritual"></a>
-          <h3 class="vs-card__title"><a href="./shop.html">Shaker Ritual</a></h3>
-          <p class="vs-card__price">₹899</p>
-          <a class="vs-btn" href="./shop.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
-        </article>
+      <div class="vs-deals" data-vs-deals>
+        <div class="vs-deals__carousel">
+          <button type="button" class="vs-deals__nav vs-deals__nav--prev" data-vs-deals-prev aria-label="Previous deal">‹</button>
+          <div class="vs-deals__track" data-vs-deals-track>
+            <article class="vs-card vs-deals__card">
+              <span class="vs-card__tag">Bestseller</span>
+              <a href="./product.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/tub-249.jpg')" aria-label="Creatine 249g"></a>
+              <h3 class="vs-card__title"><a href="./product.html">Creatine 249g</a></h3>
+              <p class="vs-card__price">₹649 <s style="color:var(--vs-muted);font-weight:500">₹1,499</s></p>
+              <a class="vs-btn" href="./product.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
+            </article>
+            <article class="vs-card vs-deals__card">
+              <span class="vs-card__tag">Most loved</span>
+              <a href="./product.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/tubs-2.jpg')" aria-label="2-Tub Duo"></a>
+              <h3 class="vs-card__title"><a href="./product.html">2-Tub Duo</a></h3>
+              <p class="vs-card__price">₹1,298 · Save 12%</p>
+              <a class="vs-btn" href="./product.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
+            </article>
+            <article class="vs-card vs-deals__card">
+              <span class="vs-card__tag">Maison value</span>
+              <a href="./product.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/tubs-3.jpg')" aria-label="3-Tub Atelier"></a>
+              <h3 class="vs-card__title"><a href="./product.html">3-Tub Atelier</a></h3>
+              <p class="vs-card__price">₹1,947 · Best value</p>
+              <a class="vs-btn" href="./product.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
+            </article>
+            <article class="vs-card vs-deals__card">
+              <span class="vs-card__tag">Gift set</span>
+              <a href="./shop.html" class="vs-card__img vs-media-fill" style="background-image:url('./media/shaker.jpg')" aria-label="Shaker Ritual"></a>
+              <h3 class="vs-card__title"><a href="./shop.html">Shaker Ritual</a></h3>
+              <p class="vs-card__price">₹899</p>
+              <a class="vs-btn" href="./shop.html" style="margin-top:.65rem;width:100%;display:inline-flex;justify-content:center">Shop</a>
+            </article>
+          </div>
+          <button type="button" class="vs-deals__nav vs-deals__nav--next" data-vs-deals-next aria-label="Next deal">›</button>
+        </div>
+        <p class="vs-deals__hint">Swipe to see more deals</p>
       </div>
     </div>
   </section>
@@ -278,7 +288,7 @@
       </header>
 
       <div class="vs-train__card">
-        <div class="vs-train__grid">
+        <div class="vs-train__grid" data-vs-train-track>
           <a class="vs-train__tile" href="./product.html">
             <span class="vs-train__media vs-pcard__media--sand" aria-hidden="true"></span>
             <span class="vs-train__label">Unflavoured</span>
@@ -318,7 +328,7 @@
         <p class="vs-section__label">Watch &amp; shop</p>
         <h2 class="vs-section__title">Customer review videos</h2>
       </header>
-      <div class="vs-videos">
+      <div class="vs-videos" data-vs-videos-track>
         <figure class="vs-video vs-video--clip">
           <video src="./media/reel-1.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Ananya mix test"></video>
           <figcaption>Ananya · mix test</figcaption>

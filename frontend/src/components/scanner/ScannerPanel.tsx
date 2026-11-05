@@ -14,7 +14,10 @@ import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { toHeadingCase } from "@/lib/headingCase";
 import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
-import { validateWebsiteUrlInput } from "@/utils/urlValidation";
+import {
+  stripRedundantUrlSchemes,
+  validateWebsiteUrlInput,
+} from "@/utils/urlValidation";
 
 const eligibility = [
   "Public Shopify storefront only — no password or staff-only shops",
@@ -40,7 +43,7 @@ export function ScannerPanel({
   useEffect(() => {
     const fromQuery = searchParams.get("url");
     if (fromQuery) {
-      setUrl(fromQuery);
+      setUrl(stripRedundantUrlSchemes(fromQuery));
       setPrefilled(true);
     }
   }, [searchParams]);
@@ -142,9 +145,22 @@ export function ScannerPanel({
             label="Shopify store URL"
             name="url"
             type="url"
+            inputMode="url"
+            autoComplete="url"
             required
             value={url}
-            onChange={(e) => setUrl(e.target.value)}
+            onChange={(e) => setUrl(stripRedundantUrlSchemes(e.target.value))}
+            onPaste={(e) => {
+              const pasted = e.clipboardData.getData("text").trim();
+              if (!pasted) return;
+              e.preventDefault();
+              const cleaned = stripRedundantUrlSchemes(pasted);
+              setUrl(
+                /^https?:\/\//i.test(cleaned)
+                  ? cleaned
+                  : `https://${cleaned.replace(/^\/+/, "")}`,
+              );
+            }}
             placeholder="https://your-store.myshopify.com"
           />
         </div>

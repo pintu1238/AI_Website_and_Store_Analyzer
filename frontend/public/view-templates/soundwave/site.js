@@ -2,6 +2,28 @@
  * Soundwave multipage helpers — Pulse parity + wishlist / swatches / sizes.
  */
 (function () {
+  var header = document.querySelector(".vs-header");
+  var toggle = document.querySelector(".vs-nav-toggle");
+  if (header && toggle) {
+    var nav = document.getElementById("vs-primary-nav");
+    function setMenu(open) {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    toggle.addEventListener("click", function () {
+      setMenu(!header.classList.contains("is-open"));
+    });
+    if (nav) {
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setMenu(false);
+    });
+  }
+
   /* Shared horizontal track: finger = native pan-x, mouse = drag, arrows = smooth step. */
   function bindDragTrack(track, cardSelector) {
     if (!track) return { scrollByDir: function () {}, slideTo: function () {}, nearest: function () { return 0; } };
@@ -20,7 +42,7 @@
     var animTimer = null;
     var animRaf = 0;
 
-    track.style.touchAction = "pan-x";
+    track.style.touchAction = "pan-x pan-y";
     track.style.webkitOverflowScrolling = "touch";
     track.style.scrollBehavior = track.style.scrollBehavior || "smooth";
 
@@ -145,8 +167,10 @@
 
     track.addEventListener("pointerdown", function (e) {
       if (e.button != null && e.button !== 0) return;
-      if (e.target && e.target.closest && e.target.closest("input, label, select, textarea, button, a")) return;
-      /* Touch/pen: native pan-x. Mouse: drag-to-scroll. */
+      if (animating) return;
+      /* Allow drag on cards/links — only skip form controls */
+      if (e.target && e.target.closest && e.target.closest("input, label, select, textarea, button")) return;
+      /* Touch/pen: native pan-x. Mouse: grab-drag to scroll (works on <a> cards). */
       if (e.pointerType !== "mouse") return;
       dragging = true;
       locked = false;
@@ -166,8 +190,13 @@
       didDrag = false;
     }, true);
 
+    track.addEventListener("dragstart", function (e) {
+      /* Stop browser image/link drag from stealing the gesture */
+      e.preventDefault();
+    }, true);
+
     track.addEventListener("pointermove", function (e) {
-      if (!dragging || e.pointerId !== activePointer || ignored) return;
+      if (!dragging || e.pointerType !== "mouse" || e.pointerId !== activePointer || ignored) return;
       var dx = e.clientX - startX;
       var dy = e.clientY - startY;
       if (!locked) {
@@ -179,15 +208,17 @@
         if (Math.abs(dx) > 6) {
           locked = true;
           track.classList.add("is-dragging");
+          track.style.scrollBehavior = "auto";
           try { track.setPointerCapture(e.pointerId); } catch (_) {}
         } else {
           return;
         }
       }
+      e.preventDefault();
       deltaX = dx;
       didDrag = Math.abs(dx) > 4;
       track.scrollLeft = startScroll - dx;
-    });
+    }, { passive: false });
 
     function endDrag(e) {
       if (!dragging && !locked) {
@@ -199,6 +230,7 @@
       dragging = false;
       locked = false;
       track.classList.remove("is-dragging");
+      track.style.removeProperty("scroll-behavior");
       try {
         if (activePointer != null) track.releasePointerCapture(activePointer);
       } catch (_) {}
@@ -635,6 +667,13 @@
       btn.addEventListener("click", function () { scrollPopular(1); });
     });
   }
+
+  document.querySelectorAll("[data-sw-collections-track]").forEach(function (el) {
+    bindDragTrack(el, ".sw-col-card");
+  });
+  document.querySelectorAll("[data-sw-categories-track]").forEach(function (el) {
+    bindDragTrack(el, ".sw-cat");
+  });
 
   /* Sticky ATC — fixed bottom, reveal after buybox */
   var stickyAtc = document.querySelector("[data-sw-sticky-atc]");

@@ -11,15 +11,12 @@
   <link rel="stylesheet" href="./soundwave.css" />
 </head>
 <body class="vs-body" data-vs-template="soundwave" data-vs-page="product">
+    <!-- 1. Announcement + countdown -->
   <div class="vs-announce vs-section sw-announce" id="vs-announcement_countdown" data-sw-announce>
     <div class="sw-announce__track" data-sw-announce-track>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v2a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M17 10h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6z"/><path d="M7 10V9a5 5 0 0 1 10 0v1"/><path d="M7 16v1a2 2 0 0 0 2 2h1"/><path d="M17 16v1a2 2 0 0 1-2 2h-1"/></svg>
-          Premium audio
-        </p>
+      <div class="sw-announce__slide sw-announce__slide--sale">
         <div class="sw-announce__row">
-          <span class="sw-announce__label">Sales Ends in</span>
+          <span class="sw-announce__label">Sale ends in</span>
           <div class="vs-announce__timer" data-vs-countdown data-hours="14" aria-label="Sale countdown">
             <span class="vs-announce__unit" data-d data-suffix="d">0d</span>
             <span class="vs-announce__unit" data-h data-suffix="h">00h</span>
@@ -27,29 +24,17 @@
             <span class="vs-announce__unit" data-s data-suffix="s">00s</span>
           </div>
         </div>
-        <a href="./offers.html" class="sw-announce__offer">Offer extended — shop now</a>
-      </div>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">Free express shipping</p>
-        <div class="sw-announce__row">
-          <span class="sw-announce__label">On orders over ₹999</span>
-        </div>
-        <a href="./shop.html" class="sw-announce__offer">Shop all products — shop now</a>
-      </div>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">New drop · Pro Wireless</p>
-        <div class="sw-announce__row">
-          <span class="sw-announce__label">From ₹2,499 this week</span>
-        </div>
-        <a href="./new-arrivals.html" class="sw-announce__offer">See new arrivals — shop now</a>
       </div>
     </div>
   </div>
 
 <header class="vs-header sw-header">
     <div class="vs-wrap vs-header__bar">
+      <button type="button" class="vs-nav-toggle" aria-expanded="false" aria-controls="vs-primary-nav" aria-label="Open menu">
+        <span class="vs-nav-toggle__icon" aria-hidden="true"></span>
+      </button>
       <a class="vs-brand sw-brand" href="./index.html">AURAFLOW</a>
-      <nav class="vs-nav sw-nav" aria-label="Primary">
+      <nav class="vs-nav sw-nav" id="vs-primary-nav" aria-label="Primary">
         <a href="./index.html">Home</a>
         <a href="./shop.html">All Products</a>
         <a href="./best-sellers.html">Best Seller</a>

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { fetchAudits, type Audit } from "@/api/audits";
 import { fetchWebsites, type Website } from "@/api/websites";
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
+import { DashboardAnalyticsChartsSection } from "@/components/dashboard/DashboardAnalyticsChartsSection";
 import { DashboardHealthInsightsSection } from "@/components/dashboard/DashboardHealthInsightsSection";
 import {
   DashboardExplainerSection,
@@ -40,7 +41,8 @@ import {
 function score100(value: number | null | undefined): number | null {
   if (value == null || Number.isNaN(Number(value))) return null;
   const n = Number(value);
-  return n <= 10 ? Math.round(n * 10) : Math.round(n);
+  if (n > 0 && n <= 1) return Math.round(n * 100);
+  return Math.round(Math.min(100, Math.max(0, n)));
 }
 
 const QUICK_ACTIONS = [
@@ -101,10 +103,31 @@ export function DashboardView() {
   }, []);
 
   const latest = audits[0];
-  const latestCompleted = useMemo(
-    () => audits.find((item) => item.status === "completed") ?? latest,
-    [audits, latest],
-  );
+  const latestCompleted = useMemo(() => {
+    const scoreOf = (value: number | null | undefined) => {
+      if (value == null || Number.isNaN(Number(value))) return null;
+      const n = Number(value);
+      if (n > 0 && n <= 1) return Math.round(n * 100);
+      return Math.round(Math.min(100, Math.max(0, n)));
+    };
+    const categoryTotal = (item: Audit) => {
+      const raw = item.category_scores;
+      if (!raw || typeof raw !== "object") return 0;
+      return (["urgency", "trust", "pdp", "cart"] as const).reduce((sum, key) => {
+        const scored = scoreOf(raw[key] ?? null);
+        return sum + (scored ?? 0);
+      }, 0);
+    };
+    // Prefer any audit with real scores (not only status=completed shells with 0s).
+    const withPositiveCats = audits.find((item) => categoryTotal(item) > 0);
+    if (withPositiveCats) return withPositiveCats;
+    const withPositiveOverall = audits.find(
+      (item) => (scoreOf(item.overall_score) ?? 0) > 0,
+    );
+    if (withPositiveOverall) return withPositiveOverall;
+    const completed = audits.filter((item) => item.status === "completed");
+    return completed.find((item) => item.overall_score != null) ?? completed[0] ?? latest;
+  }, [audits, latest]);
   const scored = audits.filter((item) => item.overall_score != null);
   const avgScore =
     scored.length > 0
@@ -220,17 +243,19 @@ export function DashboardView() {
         })}
       </section>
 
+      <DashboardHealthInsightsSection
+        audits={audits}
+        ready={ready}
+        latestCompleted={latestCompleted}
+      />
+
+      <DashboardAnalyticsChartsSection audits={audits} ready={ready} />
+
       <DashboardOnboardingSection
         websiteCount={websiteCount}
         audits={audits}
         latest={latest}
         tipIndex={tipIndex}
-      />
-
-      <DashboardHealthInsightsSection
-        audits={audits}
-        ready={ready}
-        latestCompleted={latestCompleted}
       />
 
       <DashboardInsightsSection

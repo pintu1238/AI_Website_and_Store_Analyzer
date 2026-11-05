@@ -2,6 +2,28 @@
  * Pulse multipage helpers — countdown + PDP gallery.
  */
 (function () {
+  var header = document.querySelector(".vs-header");
+  var toggle = document.querySelector(".vs-nav-toggle");
+  if (header && toggle) {
+    var nav = document.getElementById("vs-primary-nav");
+    function setMenu(open) {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    toggle.addEventListener("click", function () {
+      setMenu(!header.classList.contains("is-open"));
+    });
+    if (nav) {
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+    }
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") setMenu(false);
+    });
+  }
+
   /* Shared track: touch = native scroll (no preventDefault); mouse = drag + snap */
   function bindDragTrack(track, cardSelector) {
     if (!track) return { scrollByDir: function () {} };
@@ -144,6 +166,18 @@
     document.querySelectorAll("[data-vs-popular-track]").forEach(function (el) {
       bindDragTrack(el, ".vs-pcard");
     });
+    document.querySelectorAll("[data-vs-deals-track]").forEach(function (el) {
+      bindDragTrack(el, ".vs-deals__card");
+    });
+    document.querySelectorAll("[data-vs-videos-track]").forEach(function (el) {
+      bindDragTrack(el, ".vs-video");
+    });
+    document.querySelectorAll("[data-vs-train-track]").forEach(function (el) {
+      bindDragTrack(el, ".vs-train__tile");
+    });
+    document.querySelectorAll("[data-vs-related-track]").forEach(function (el) {
+      bindDragTrack(el, ".vs-pcard");
+    });
   }
 
   document.querySelectorAll("[data-vs-countdown]").forEach(function (root) {
@@ -172,14 +206,40 @@
     var prev = gallery.querySelector("[data-vs-gallery-prev]");
     var next = gallery.querySelector("[data-vs-gallery-next]");
     var photo = gallery.querySelector("[data-vs-gallery-photo]");
+    if (!stage || !thumbs.length) return;
+
+    var strip = document.createElement("div");
+    strip.className = "vs-gallery__strip";
+    thumbs.forEach(function (thumb) {
+      var img = document.createElement("img");
+      img.className = "vs-gallery__slide";
+      img.alt = thumb.getAttribute("aria-label") || "";
+      img.draggable = false;
+      img.src = thumb.getAttribute("data-src") || "";
+      strip.appendChild(img);
+    });
+    if (photo) photo.remove();
+    stage.insertBefore(strip, stage.firstChild);
+
     var index = 0;
     var startX = 0;
     var startY = 0;
     var deltaX = 0;
     var dragging = false;
     var locked = false;
-    var animating = false;
-    var SWIPE = 48;
+    var pointerId = null;
+    var SWIPE = 42;
+
+    function width() {
+      return stage.getBoundingClientRect().width || 1;
+    }
+
+    function place(offset, animate) {
+      strip.style.transition = animate
+        ? "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)"
+        : "none";
+      strip.style.transform = "translate3d(" + (-index * width() + offset) + "px,0,0)";
+    }
 
     function setThumbs() {
       thumbs.forEach(function (thumb, n) {
@@ -190,55 +250,18 @@
         caption.textContent = active.getAttribute("data-caption") || "";
       }
       if (stage) stage.setAttribute("data-view", String(index));
-    }
-
-    function applySrc(i) {
-      var active = thumbs[i];
-      if (!photo || !active) return;
-      var src = active.getAttribute("data-src");
-      if (src) photo.setAttribute("src", src);
-    }
-
-    function slideTo(nextIndex, dir) {
-      if (!photo || !thumbs.length || animating) return;
-      var target = (nextIndex + thumbs.length) % thumbs.length;
-      if (target === index && !dir) return;
-      animating = true;
-      var width = stage ? stage.getBoundingClientRect().width : 320;
-      var outX = (dir || 1) * -width;
-      var inX = (dir || 1) * width;
-
-      photo.style.transition = "transform 0.28s ease, opacity 0.28s ease";
-      photo.style.transform = "translateX(" + outX + "px)";
-      photo.style.opacity = "0.35";
-
-      window.setTimeout(function () {
-        index = target;
-        applySrc(index);
-        setThumbs();
-        photo.style.transition = "none";
-        photo.style.transform = "translateX(" + inX + "px)";
-        photo.style.opacity = "0.35";
-        // force reflow
-        void photo.offsetWidth;
-        photo.style.transition = "transform 0.32s ease, opacity 0.32s ease";
-        photo.style.transform = "translateX(0)";
-        photo.style.opacity = "1";
-        window.setTimeout(function () {
-          photo.style.transition = "";
-          photo.style.transform = "";
-          animating = false;
-        }, 340);
-      }, 280);
+      var track = gallery.querySelector(".vs-gallery__track");
+      if (track && active) {
+        var left = active.offsetLeft - (track.clientWidth - active.offsetWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
     }
 
     function go(i) {
-      if (!thumbs.length || animating) return;
-      var nextIndex = (i + thumbs.length) % thumbs.length;
-      if (nextIndex === index) return;
-      var dir = nextIndex > index || (index === thumbs.length - 1 && nextIndex === 0) ? 1 : -1;
-      if (index === 0 && nextIndex === thumbs.length - 1) dir = -1;
-      slideTo(nextIndex, dir);
+      var count = thumbs.length;
+      index = ((i % count) + count) % count;
+      place(0, true);
+      setThumbs();
     }
 
     thumbs.forEach(function (thumb) {
@@ -249,124 +272,72 @@
     if (prev) prev.addEventListener("click", function () { go(index - 1); });
     if (next) next.addEventListener("click", function () { go(index + 1); });
 
-    var galleryIgnored = false;
-    var galleryPointer = null;
-
     function onPointerDown(e) {
-      if (animating) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       dragging = true;
       locked = false;
-      galleryIgnored = false;
       deltaX = 0;
       startX = e.clientX;
       startY = e.clientY;
-      galleryPointer = e.pointerId;
-      if (photo) photo.style.transition = "none";
+      pointerId = e.pointerId;
+      strip.style.transition = "none";
     }
 
     function onPointerMove(e) {
-      if (!dragging || !photo || galleryIgnored) return;
-      if (galleryPointer != null && e.pointerId !== galleryPointer) return;
+      if (!dragging || e.pointerId !== pointerId) return;
       var dx = e.clientX - startX;
       var dy = e.clientY - startY;
       if (!locked) {
-        if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) {
-          galleryIgnored = true;
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
           dragging = false;
-          if (stage) stage.classList.remove("is-dragging");
+          place(0, true);
           return;
         }
-        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
           locked = true;
-          if (stage) {
-            stage.classList.add("is-dragging");
-            /* Capture only for mouse — touch keeps page scroll free via touch-action */
-            if (e.pointerType === "mouse") {
-              try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-            }
-          }
+          stage.classList.add("is-dragging");
+          try { stage.setPointerCapture(e.pointerId); } catch (_) {}
         } else {
           return;
         }
       }
-      /* Never preventDefault on touch — that blocks page vertical scroll */
-      if (e.pointerType === "mouse") e.preventDefault();
+      if (e.cancelable) e.preventDefault();
       deltaX = dx;
-      var width = stage ? stage.getBoundingClientRect().width : 320;
-      var resist = Math.max(-width * 0.85, Math.min(width * 0.85, dx));
-      photo.style.transform = "translateX(" + resist + "px)";
-      photo.style.opacity = String(Math.max(0.45, 1 - Math.abs(resist) / (width * 1.4)));
+      var w = width();
+      var edge = (index === 0 && dx > 0) || (index === thumbs.length - 1 && dx < 0);
+      var shift = edge ? dx * 0.35 : dx;
+      shift = Math.max(-w, Math.min(w, shift));
+      place(shift, false);
     }
 
     function onPointerUp(e) {
-      if (!dragging && !locked) {
-        galleryIgnored = false;
-        galleryPointer = null;
-        return;
-      }
-      if (e && galleryPointer != null && e.pointerId !== galleryPointer) return;
+      if (e && pointerId != null && e.pointerId !== pointerId) return;
       var wasLocked = locked;
+      var dx = deltaX;
       dragging = false;
       locked = false;
-      if (stage) stage.classList.remove("is-dragging");
+      stage.classList.remove("is-dragging");
       try {
-        if (galleryPointer != null && stage) stage.releasePointerCapture(galleryPointer);
+        if (pointerId != null) stage.releasePointerCapture(pointerId);
       } catch (_) {}
-      galleryPointer = null;
-      if (!photo || galleryIgnored || !wasLocked) {
-        galleryIgnored = false;
-        if (photo) {
-          photo.style.transition = "";
-          photo.style.transform = "";
-          photo.style.opacity = "";
-        }
+      pointerId = null;
+      if (!wasLocked) {
+        place(0, true);
         return;
       }
-
-      var width = stage ? stage.getBoundingClientRect().width : 320;
-      if (Math.abs(deltaX) >= SWIPE) {
-        var dir = deltaX < 0 ? 1 : -1;
-        animating = true;
-        photo.style.transition = "transform 0.3s ease, opacity 0.3s ease";
-        photo.style.transform = "translateX(" + (dir * -width) + "px)";
-        photo.style.opacity = "0.2";
-        window.setTimeout(function () {
-          index = (index + dir + thumbs.length) % thumbs.length;
-          applySrc(index);
-          setThumbs();
-          photo.style.transition = "none";
-          photo.style.transform = "translateX(" + (dir * width) + "px)";
-          void photo.offsetWidth;
-          photo.style.transition = "transform 0.32s ease, opacity 0.32s ease";
-          photo.style.transform = "translateX(0)";
-          photo.style.opacity = "1";
-          window.setTimeout(function () {
-            photo.style.transition = "";
-            photo.style.transform = "";
-            animating = false;
-          }, 340);
-        }, 300);
-        return;
-      }
-
-      photo.style.transition = "transform 0.28s ease, opacity 0.28s ease";
-      photo.style.transform = "translateX(0)";
-      photo.style.opacity = "1";
-      window.setTimeout(function () {
-        photo.style.transition = "";
-        photo.style.transform = "";
-      }, 300);
+      if (dx <= -SWIPE && index < thumbs.length - 1) go(index + 1);
+      else if (dx >= SWIPE && index > 0) go(index - 1);
+      else place(0, true);
     }
 
-    if (stage) {
-      stage.style.touchAction = "pan-y";
-      stage.addEventListener("pointerdown", onPointerDown);
-      stage.addEventListener("pointermove", onPointerMove, { passive: true });
-      stage.addEventListener("pointerup", onPointerUp);
-      stage.addEventListener("pointercancel", onPointerUp);
-      stage.addEventListener("lostpointercapture", onPointerUp);
-    }
+    stage.style.touchAction = "pan-y";
+    stage.addEventListener("pointerdown", onPointerDown);
+    stage.addEventListener("pointermove", onPointerMove);
+    stage.addEventListener("pointerup", onPointerUp);
+    stage.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("resize", function () { place(0, false); });
+    place(0, false);
+    setThumbs();
   });
 
   /* Bundle selector → ATC / sticky price */
@@ -526,5 +497,20 @@
     popular.querySelectorAll("[data-vs-popular-next]").forEach(function (btn) {
       btn.addEventListener("click", function () { scrollPopular(1); });
     });
+  }
+
+  /* Deals of the day — one card swipe */
+  var deals = document.querySelector("[data-vs-deals]");
+  if (deals) {
+    var dealsTrack = deals.querySelector("[data-vs-deals-track]");
+    var dealsApi = dealsTrack && (dealsTrack._vsDragBound || bindDragTrack(dealsTrack, ".vs-deals__card"));
+    var dealsPrev = deals.querySelector("[data-vs-deals-prev]");
+    var dealsNext = deals.querySelector("[data-vs-deals-next]");
+    if (dealsPrev && dealsApi) {
+      dealsPrev.addEventListener("click", function () { dealsApi.scrollByDir(-1); });
+    }
+    if (dealsNext && dealsApi) {
+      dealsNext.addEventListener("click", function () { dealsApi.scrollByDir(1); });
+    }
   }
 })();

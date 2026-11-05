@@ -12,16 +12,12 @@
   <link rel="stylesheet" href="./soundwave.css" />
 </head>
 <body class="vs-body" data-vs-template="soundwave" data-vs-page="home">
-  <!-- 1. Announcement + countdown -->
+    <!-- 1. Announcement + countdown -->
   <div class="vs-announce vs-section sw-announce" id="vs-announcement_countdown" data-sw-announce>
     <div class="sw-announce__track" data-sw-announce-track>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12v2a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M17 10h1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1v-6z"/><path d="M7 10V9a5 5 0 0 1 10 0v1"/><path d="M7 16v1a2 2 0 0 0 2 2h1"/><path d="M17 16v1a2 2 0 0 1-2 2h-1"/></svg>
-          Premium audio
-        </p>
+      <div class="sw-announce__slide sw-announce__slide--sale">
         <div class="sw-announce__row">
-          <span class="sw-announce__label">Sales Ends in</span>
+          <span class="sw-announce__label">Sale ends in</span>
           <div class="vs-announce__timer" data-vs-countdown data-hours="14" aria-label="Sale countdown">
             <span class="vs-announce__unit" data-d data-suffix="d">0d</span>
             <span class="vs-announce__unit" data-h data-suffix="h">00h</span>
@@ -29,30 +25,17 @@
             <span class="vs-announce__unit" data-s data-suffix="s">00s</span>
           </div>
         </div>
-        <a href="./offers.html" class="sw-announce__offer">Offer extended — shop now</a>
-      </div>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">Free express shipping</p>
-        <div class="sw-announce__row">
-          <span class="sw-announce__label">On orders over ₹999</span>
-        </div>
-        <a href="./shop.html" class="sw-announce__offer">Shop all products — shop now</a>
-      </div>
-      <div class="sw-announce__slide">
-        <p class="sw-announce__title">New drop · Pro Wireless</p>
-        <div class="sw-announce__row">
-          <span class="sw-announce__label">From ₹2,499 this week</span>
-        </div>
-        <a href="./new-arrivals.html" class="sw-announce__offer">See new arrivals — shop now</a>
       </div>
     </div>
   </div>
 
-<!-- 2. White header -->
-  <header class="vs-header sw-header">
+<header class="vs-header sw-header">
     <div class="vs-wrap vs-header__bar">
+      <button type="button" class="vs-nav-toggle" aria-expanded="false" aria-controls="vs-primary-nav" aria-label="Open menu">
+        <span class="vs-nav-toggle__icon" aria-hidden="true"></span>
+      </button>
       <a class="vs-brand sw-brand" href="./index.html">AURAFLOW</a>
-      <nav class="vs-nav sw-nav" aria-label="Primary">
+      <nav class="vs-nav sw-nav" id="vs-primary-nav" aria-label="Primary">
         <a href="./index.html" aria-current="page">Home</a>
         <a href="./shop.html">All Products</a>
         <a href="./best-sellers.html">Best Seller</a>
@@ -120,7 +103,7 @@
       <header class="sw-section-head">
         <h2 class="sw-section-title">Shop By Collection</h2>
       </header>
-      <div class="sw-collections__grid">
+      <div class="sw-collections__grid" data-sw-collections-track>
         <a class="sw-col-card" href="./shop.html">
           <img src="./assets/col-all.jpg" alt="" width="480" height="360" loading="lazy" />
           <span class="sw-col-card__label">All Products</span>
@@ -179,7 +162,7 @@
       <header class="sw-section-head">
         <h2 class="sw-section-title">Categories</h2>
       </header>
-      <div class="sw-categories__grid">
+      <div class="sw-categories__grid" data-sw-categories-track>
         <a class="sw-cat" href="./shop.html">
           <img src="./assets/cat-open-ear.jpg" alt="" width="320" height="400" loading="lazy" />
           <span>Open-Ear</span>
@@ -255,36 +238,54 @@
     </div>
   </section>
 
-  <!-- 8. Bento / limited offer -->
+  <!-- 8. Premium deals bento (same as reference — nothing removed) -->
   <section class="vs-section sw-bento" id="vs-limited_time_offer" aria-label="Today's audio deals">
     <div class="vs-wrap">
       <header class="sw-section-head">
         <p class="sw-kicker">Limited-time</p>
         <h2 class="sw-section-title">Today's audio deals</h2>
       </header>
-      <div class="sw-bento__mosaic">
-        <a class="sw-bento__cell sw-bento__cell--hero" href="./shop.html" style="background-image:url('./assets/bento-hero.jpg')">
-          <span>Studio picks</span>
+
+      <div class="sw-deals">
+        <a class="sw-deals__tile sw-deals__tile--hero" href="./shop.html" style="--sw-deal-bg:url('./assets/bento-hero.jpg')">
+          <div class="sw-deals__copy">
+            <h3 class="sw-deals__title">Headphones to earbuds</h3>
+            <p class="sw-deals__sub">Great sound, home or away</p>
+            <span class="sw-deals__cta sw-deals__cta--pill">Shop now</span>
+          </div>
         </a>
-        <a class="sw-bento__cell sw-bento__cell--wide" href="./best-sellers.html" style="background-image:url('./assets/bento-wide.jpg')">
-          <span>Best sellers</span>
+
+        <div class="sw-deals__mid">
+          <a class="sw-deals__tile sw-deals__tile--wide" href="./best-sellers.html" style="--sw-deal-bg:url('./assets/bento-wide.jpg')">
+            <div class="sw-deals__copy">
+              <h3 class="sw-deals__title sw-deals__title--sm">Open-ear &amp; over-ear picks</h3>
+              <span class="sw-deals__link sw-deals__link--light">Shop now</span>
+            </div>
+          </a>
+          <div class="sw-deals__pair">
+            <a class="sw-deals__tile sw-deals__tile--red" href="./shop.html" style="--sw-deal-bg:url('./assets/bento-red.jpg')">
+              <div class="sw-deals__copy">
+                <h3 class="sw-deals__title sw-deals__title--xs">Audio gifts in as fast as 30 mins.*</h3>
+                <span class="sw-deals__link sw-deals__link--light">Shop now</span>
+              </div>
+            </a>
+            <a class="sw-deals__tile sw-deals__tile--green" href="./shop.html" style="--sw-deal-bg:url('./assets/bento-green.jpg')">
+              <div class="sw-deals__copy">
+                <h3 class="sw-deals__title sw-deals__title--xs">Top audio for music lovers</h3>
+                <span class="sw-deals__link sw-deals__link--light">Shop now</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <a class="sw-deals__tile sw-deals__tile--product" href="./product.html" style="--sw-deal-bg:url('./assets/bento-feature.jpg')">
+          <div class="sw-deals__copy sw-deals__copy--product">
+            <p class="sw-deals__eyebrow">New this season</p>
+            <h3 class="sw-deals__title">Pro Wireless Earbuds</h3>
+            <span class="sw-deals__link">Shop now</span>
+            <p class="sw-deals__price">₹2,499</p>
+          </div>
         </a>
-        <a class="sw-bento__cell" href="./shop.html" style="background-image:url('./assets/bento-red.jpg')">
-          <span>Commute ANC</span>
-        </a>
-        <a class="sw-bento__cell" href="./shop.html" style="background-image:url('./assets/bento-green.jpg')">
-          <span>Sport fit</span>
-        </a>
-        <a class="sw-bento__cell sw-bento__cell--feature" href="./shop.html" style="background-image:url('./assets/bento-feature.jpg')">
-          <span>Desk essentials</span>
-        </a>
-        <article class="sw-bento__deal">
-          <p class="sw-bento__deal-tag">Featured</p>
-          <h3 class="sw-bento__deal-title">Pro Wireless</h3>
-          <p class="sw-bento__deal-price"><strong>₹2,499</strong> <s>₹3,999</s></p>
-          <p class="sw-bento__deal-copy">Adaptive ANC · 36h case · IPX5</p>
-          <a class="sw-btn sw-btn--dark" href="./product.html">Shop now</a>
-        </article>
       </div>
     </div>
   </section>

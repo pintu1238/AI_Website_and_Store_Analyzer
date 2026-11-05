@@ -6,6 +6,7 @@ import { Activity, Clock3, Layers3, ListChecks, ScanSearch } from "lucide-react"
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { AppShell } from "@/components/layout/AppShell";
+import { ScannerChartsSection } from "@/components/scanner/ScannerChartsSection";
 import { ScannerChecklistAside } from "@/components/scanner/ScannerChecklistAside";
 import { ScannerHowItWorks } from "@/components/scanner/ScannerHowItWorks";
 import { ScannerPanel } from "@/components/scanner/ScannerPanel";
@@ -82,6 +83,9 @@ export default function ScannerPageClient() {
         </div>
       </div>
 
+      <div className="mt-8">
+        <ScannerChartsSection />
+      </div>
       <ScannerPageLowerSections />
     </AppShell>
   );

@@ -11,7 +11,10 @@ import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
-import { validateWebsiteUrlInput } from "@/utils/urlValidation";
+import {
+  stripRedundantUrlSchemes,
+  validateWebsiteUrlInput,
+} from "@/utils/urlValidation";
 
 type HeroScanFormProps = {
   compact?: boolean;
@@ -85,7 +88,13 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
             inputMode="url"
             autoComplete="url"
             value={url}
-            onChange={(e) => setUrl(e.target.value)}
+            onChange={(e) => setUrl(stripRedundantUrlSchemes(e.target.value))}
+            onPaste={(e) => {
+              const pasted = e.clipboardData.getData("text").trim();
+              if (!pasted) return;
+              e.preventDefault();
+              setUrl(stripRedundantUrlSchemes(pasted));
+            }}
             placeholder="https://your-website.com"
             className="h-12 w-full min-w-0 bg-transparent text-base text-[#111111] outline-none placeholder:text-[#6b7280] dark:text-[#f4f4f5] dark:placeholder:text-[#a1a1aa] sm:h-11 sm:text-sm"
             aria-label="Website URL"
