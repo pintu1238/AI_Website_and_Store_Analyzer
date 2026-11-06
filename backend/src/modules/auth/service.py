@@ -160,3 +160,35 @@ def reset_password(db: Session, raw_token: str, new_password: str) -> None:
         user.auth_provider = "both"
     row.used_at = now
     db.commit()
+
+
+def change_password(
+    db: Session,
+    user: User,
+    *,
+    current_password: str | None,
+    new_password: str,
+) -> None:
+    """Set a new password for the signed-in user.
+
+    Accounts that already have a password hash must send the current password.
+    Google-only accounts (no hash) can set one without it, and move from
+    ``google`` to ``both`` so email sign-in works afterward.
+    """
+    if user.password_hash is not None:
+        if not current_password:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Current password is required",
+            )
+        if not verify_password(current_password, user.password_hash):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Current password is incorrect",
+            )
+
+    user.password_hash = hash_password(new_password)
+    if user.auth_provider == "google":
+        user.auth_provider = "both"
+    db.commit()
+    db.refresh(user)

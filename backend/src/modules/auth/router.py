@@ -11,6 +11,7 @@ from modules.auth.forgot_rate_limit import (
 from modules.auth.models import User
 from modules.auth.schemas import (
     AuthResponse,
+    ChangePasswordRequest,
     ForgotPasswordRequest,
     LoginRequest,
     LogoutRequest,
@@ -22,6 +23,7 @@ from modules.auth.schemas import (
 )
 from modules.auth.service import (
     authenticate_user,
+    change_password as apply_password_change,
     get_user_by_id,
     register_user,
     request_password_reset,
@@ -142,6 +144,21 @@ def logout(payload: LogoutRequest, db: Session = Depends(get_db)) -> None:
 @router.get("/me", response_model=UserResponse)
 def me(current_user: User = Depends(get_current_user)) -> UserResponse:
     return UserResponse.model_validate(current_user)
+
+
+@router.post("/change-password", response_model=MessageResponse)
+def change_password(
+    payload: ChangePasswordRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    apply_password_change(
+        db,
+        current_user,
+        current_password=payload.current_password,
+        new_password=payload.new_password,
+    )
+    return MessageResponse(message="Password updated")
 
 
 @router.post("/forgot-password", response_model=MessageResponse)

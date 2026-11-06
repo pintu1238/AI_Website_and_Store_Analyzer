@@ -61,6 +61,23 @@ class ResetPasswordRequest(BaseModel):
         return _strong_password(value)
 
 
+class ChangePasswordRequest(BaseModel):
+    current_password: str | None = Field(default=None, max_length=PASSWORD_MAX_LENGTH)
+    new_password: str = Field(min_length=PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH)
+
+    @field_validator("current_password")
+    @classmethod
+    def blank_current_to_none(cls, value: str | None) -> str | None:
+        if value is None or value.strip() == "":
+            return None
+        return value
+
+    @field_validator("new_password")
+    @classmethod
+    def password_strength(cls, value: str) -> str:
+        return _strong_password(value)
+
+
 class MessageResponse(BaseModel):
     message: str
 
@@ -70,6 +87,7 @@ class UserResponse(BaseModel):
     email: EmailStr
     full_name: str
     role: str = "user"
+    auth_provider: str = "password"
     is_active: bool
     is_verified: bool
     created_at: datetime

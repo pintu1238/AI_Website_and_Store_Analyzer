@@ -13,9 +13,10 @@ import {
   Shield,
   Sparkles,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 
 import { auditOpenPath, fetchAudits, type Audit } from "@/api/audits";
+import { changePassword } from "@/api/auth";
 import { fetchWebsites, type Website } from "@/api/websites";
 import { CountUp } from "@/components/dashboard/CountUp";
 import { HealthRing } from "@/components/dashboard/HealthRing";
@@ -71,6 +72,164 @@ function StatSkeleton() {
   );
 }
 
+function isNetworkError(err: unknown): boolean {
+  if (err instanceof TypeError) return true;
+  if (!(err instanceof Error)) return false;
+  const message = err.message.toLowerCase();
+  return (
+    message.includes("failed to fetch") ||
+    message.includes("networkerror") ||
+    message.includes("network request failed") ||
+    message.includes("load failed") ||
+    message.includes("did not respond")
+  );
+}
+
+const passwordFieldClass =
+  "h-11 w-full rounded-[10px] border border-white/15 bg-white/5 px-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#c4f542] focus:ring-4 focus:ring-[rgba(196,245,66,0.22)]";
+
+function ChangePasswordForm({
+  authProvider,
+  onUpdated,
+}: {
+  authProvider: string;
+  onUpdated: () => Promise<void>;
+}) {
+  const needsCurrentPassword = authProvider !== "google";
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setSuccess(null);
+
+    if (newPassword !== confirmPassword) {
+      setError("Passwords do not match");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const result = await changePassword({
+        current_password: needsCurrentPassword ? currentPassword : null,
+        new_password: newPassword,
+      });
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setSuccess(result.message || "Password updated");
+      try {
+        await onUpdated();
+      } catch {
+        // The password is saved even if refreshing the profile fails.
+      }
+    } catch (err) {
+      if (isNetworkError(err)) {
+        setError("Could not reach the server. Check your connection and try again.");
+      } else if (err instanceof Error && err.message) {
+        setError(err.message);
+      } else {
+        setError("Could not update password");
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="mt-6 max-w-md space-y-3">
+      <p className="text-[13px] leading-relaxed text-white/65">
+        {needsCurrentPassword
+          ? "Enter your current password, then choose a new one."
+          : "This account signs in with Google. Set a password to also sign in with email."}
+      </p>
+      {needsCurrentPassword ? (
+        <label className="block space-y-1.5">
+          <span className="text-[13px] font-medium text-white/80">
+            {toHeadingCase("Current password")}
+          </span>
+          <input
+            type="password"
+            name="current-password"
+            autoComplete="current-password"
+            required
+            value={currentPassword}
+            onChange={(event) => setCurrentPassword(event.target.value)}
+            className={passwordFieldClass}
+          />
+        </label>
+      ) : null}
+      <label className="block space-y-1.5">
+        <span className="text-[13px] font-medium text-white/80">
+          {toHeadingCase("New password")}
+        </span>
+        <input
+          type="password"
+          name="new-password"
+          autoComplete="new-password"
+          minLength={8}
+          required
+          value={newPassword}
+          onChange={(event) => setNewPassword(event.target.value)}
+          className={passwordFieldClass}
+        />
+      </label>
+      <p className="text-[12px] text-white/45">
+        Password must include at least one letter and one number.
+      </p>
+      <label className="block space-y-1.5">
+        <span className="text-[13px] font-medium text-white/80">
+          {toHeadingCase("Confirm password")}
+        </span>
+        <input
+          type="password"
+          name="confirm-password"
+          autoComplete="new-password"
+          minLength={8}
+          required
+          value={confirmPassword}
+          onChange={(event) => setConfirmPassword(event.target.value)}
+          className={passwordFieldClass}
+        />
+      </label>
+
+      {error ? (
+        <p className="text-[13px] text-red-300" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {success ? (
+        <p className="text-[13px] font-medium text-[#c4f542]" role="status">
+          {success}
+        </p>
+      ) : null}
+
+      <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:items-center">
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex h-10 items-center justify-center rounded-full bg-[#c4f542] px-4 text-[13px] font-semibold text-[#0a0a0a] transition hover:bg-[#b0e030] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {loading
+            ? toHeadingCase("Updating password...")
+            : toHeadingCase(needsCurrentPassword ? "Update password" : "Set password")}
+        </button>
+        <Link
+          href={ROUTES.forgotPassword}
+          className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 bg-white/5 px-4 text-[13px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white"
+        >
+          {toHeadingCase("Reset password")}
+        </Link>
+      </div>
+    </form>
+  );
+}
+
 const QUICK_ACTIONS = [
   {
     href: ROUTES.scanner,
@@ -93,7 +252,7 @@ const QUICK_ACTIONS = [
 ] as const;
 
 export default function ProfilePageClient() {
-  const { user, logout } = useAuth();
+  const { user, logout, refreshProfile } = useAuth();
   const [websites, setWebsites] = useState<Website[]>([]);
   const [audits, setAudits] = useState<Audit[]>([]);
   const [ready, setReady] = useState(false);
@@ -540,7 +699,8 @@ export default function ProfilePageClient() {
                 {toHeadingCase("Security & session")}
               </h3>
               <p className="mt-1 text-[12px] text-white/65 sm:text-[13px] dark:text-[#a1a1aa]">
-                Reset password for a new credential. Sign out ends this browser session.
+                Change password here, or use reset email if you forgot it. Sign out ends this
+                browser session.
               </p>
             </div>
             <div className="pf-security__btns mt-3 flex flex-col gap-2 sm:mt-0">
@@ -551,6 +711,12 @@ export default function ProfilePageClient() {
                 {toHeadingCase("Sign out")}
               </button>
             </div>
+          </div>
+          <div className="mt-5 border-t border-white/15 pt-5">
+            <ChangePasswordForm
+              authProvider={user.auth_provider}
+              onUpdated={refreshProfile}
+            />
           </div>
         </section>
 

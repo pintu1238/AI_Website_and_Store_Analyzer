@@ -15,6 +15,7 @@ export type User = {
   email: string;
   full_name: string;
   role?: "user" | "admin" | string;
+  auth_provider: string;
   is_active: boolean;
   is_verified: boolean;
   created_at: string;
@@ -44,6 +45,11 @@ export type MessageResponse = {
 
 export type ResetPasswordPayload = {
   token: string;
+  new_password: string;
+};
+
+export type ChangePasswordPayload = {
+  current_password?: string | null;
   new_password: string;
 };
 
@@ -96,6 +102,16 @@ export async function resetPassword(
 ): Promise<MessageResponse> {
   return apiFetch<MessageResponse>("/auth/reset-password", {
     method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function changePassword(
+  payload: ChangePasswordPayload,
+): Promise<MessageResponse> {
+  return apiFetch<MessageResponse>("/auth/change-password", {
+    method: "POST",
+    auth: true,
     body: JSON.stringify(payload),
   });
 }
