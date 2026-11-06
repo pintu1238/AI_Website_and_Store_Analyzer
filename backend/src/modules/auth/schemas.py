@@ -7,6 +7,14 @@ from constants.password import PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH
 from utils.password_validation import PasswordValidationError, validate_password_strength
 
 
+def _strong_password(value: str) -> str:
+    try:
+        validate_password_strength(value)
+    except PasswordValidationError as exc:
+        raise ValueError(str(exc)) from exc
+    return value
+
+
 class RegisterRequest(BaseModel):
     full_name: str = Field(min_length=2, max_length=120)
     email: EmailStr
@@ -15,11 +23,7 @@ class RegisterRequest(BaseModel):
     @field_validator("password")
     @classmethod
     def password_strength(cls, value: str) -> str:
-        try:
-            validate_password_strength(value)
-        except PasswordValidationError as exc:
-            raise ValueError(str(exc)) from exc
-        return value
+        return _strong_password(value)
 
 
 class LoginRequest(BaseModel):
@@ -33,6 +37,32 @@ class RefreshRequest(BaseModel):
 
 class LogoutRequest(BaseModel):
     refresh_token: str = Field(min_length=20, max_length=512)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(min_length=1, max_length=512)
+    new_password: str = Field(min_length=PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH)
+
+    @field_validator("token")
+    @classmethod
+    def strip_token(cls, value: str) -> str:
+        token = value.strip()
+        if not token:
+            raise ValueError("Token is required")
+        return token
+
+    @field_validator("new_password")
+    @classmethod
+    def password_strength(cls, value: str) -> str:
+        return _strong_password(value)
+
+
+class MessageResponse(BaseModel):
+    message: str
 
 
 class UserResponse(BaseModel):

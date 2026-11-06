@@ -4,21 +4,38 @@ from sqlalchemy.orm import Session
 from db.session import get_db
 from middlewares.login_rate_limit import _client_key, record_login_attempt
 from modules.auth.dependencies import get_current_user
+from modules.auth.forgot_rate_limit import (
+    is_forgot_password_rate_limited,
+    record_forgot_password_attempt,
+)
 from modules.auth.models import User
 from modules.auth.schemas import (
     AuthResponse,
+    ForgotPasswordRequest,
     LoginRequest,
     LogoutRequest,
+    MessageResponse,
     RefreshRequest,
     RegisterRequest,
+    ResetPasswordRequest,
     UserResponse,
 )
-from modules.auth.service import authenticate_user, get_user_by_id, register_user
+from modules.auth.service import (
+    authenticate_user,
+    get_user_by_id,
+    register_user,
+    request_password_reset,
+    reset_password as apply_password_reset,
+)
 from modules.auth.session_service import (
     create_user_session,
     get_active_session_by_refresh_token,
     revoke_refresh_session,
     rotate_refresh_session,
+)
+
+FORGOT_PASSWORD_MESSAGE = (
+    "If an account exists for that email, reset instructions have been sent."
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -125,3 +142,29 @@ def logout(payload: LogoutRequest, db: Session = Depends(get_db)) -> None:
 @router.get("/me", response_model=UserResponse)
 def me(current_user: User = Depends(get_current_user)) -> UserResponse:
     return UserResponse.model_validate(current_user)
+
+
+@router.post("/forgot-password", response_model=MessageResponse)
+def forgot_password(
+    payload: ForgotPasswordRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    client_key = _client_key(request)
+    if is_forgot_password_rate_limited(client_key):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many password reset requests. Try again later.",
+        )
+    record_forgot_password_attempt(client_key)
+    request_password_reset(db, payload.email)
+    return MessageResponse(message=FORGOT_PASSWORD_MESSAGE)
+
+
+@router.post("/reset-password", response_model=MessageResponse)
+def reset_password(
+    payload: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    apply_password_reset(db, payload.token, payload.new_password)
+    return MessageResponse(message="Password updated")
