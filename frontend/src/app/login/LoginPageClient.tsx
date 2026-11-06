@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FormEvent, Suspense, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -11,8 +11,10 @@ import { useAuth } from "@/hooks/useAuth";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { toHeadingCase } from "@/lib/headingCase";
 
-export default function LoginPageClient() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const passwordUpdated = searchParams.get("reset") === "1";
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,6 +38,12 @@ export default function LoginPageClient() {
 
   return (
     <AuthLayout title="Welcome back" subtitle="Enter your details to access your account.">
+      {passwordUpdated && (
+        <p className="mb-4 rounded-xl border border-[#c4f542]/40 bg-[#eef6c4] px-4 py-3 text-sm text-[#111111] dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#d9f99d]">
+          Password updated. Sign in with your new password.
+        </p>
+      )}
+
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           label="Email"
@@ -78,5 +86,13 @@ export default function LoginPageClient() {
         </Link>
       </p>
     </AuthLayout>
+  );
+}
+
+export default function LoginPageClient() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-[var(--muted)]">Loading…</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }
