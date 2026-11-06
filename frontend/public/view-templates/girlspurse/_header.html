@@ -1,0 +1,65 @@
+  <header class="vs-header vl-header gp-header">
+    <div class="vs-wrap gp-header__bar vs-header__bar">
+      <a class="gp-header__logo vl-brand" href="./index.html" aria-label="Girls Purse home">
+        <img src="./media/gp-logo-wordmark.svg" alt="Jholière" width="148" height="39" decoding="async" />
+      </a>
+      <nav class="gp-header__nav vl-nav gp-nav" aria-label="Primary">
+        <ul class="gp-nav__list" role="list">
+          <li class="gp-nav__item"><a class="gp-nav__link" href="./new-arrivals.html">New Arrivals</a></li>
+          <li class="gp-nav__item"><a class="gp-nav__link" href="./best-sellers.html">Bestsellers</a></li>
+          <li class="gp-nav__item gp-nav__item--bags">
+            <div class="gp-bags-dropdown" data-gp-bags-menu>
+              <button
+                type="button"
+                class="gp-nav__link gp-nav__bags-trigger"
+                data-gp-bags-trigger
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="gp-bags-panel"
+              >
+                <span class="gp-nav__bags-trigger-text">Bags</span>
+                <span class="gp-nav__bags-chevron" aria-hidden="true"></span>
+              </button>
+              <div
+                id="gp-bags-panel"
+                class="gp-bags-panel"
+                data-gp-bags-panel
+                role="region"
+                aria-label="Bag categories"
+                hidden
+              >
+                <p class="gp-bags-categories__heading">Bags</p>
+                <ul class="gp-bags-categories__list" role="list">
+                  <li><a class="gp-bags-categories__link" href="./shop.html#totes">Tote Bags &amp; Office Bags</a></li>
+                  <li><a class="gp-bags-categories__link" href="./shop.html#handbags">Handbags &amp; Satchel Bags</a></li>
+                  <li><a class="gp-bags-categories__link" href="./shop.html#hobos">Hobo Bags &amp; Small Bags</a></li>
+                  <li><a class="gp-bags-categories__link" href="./shop.html#slings">Sling Bags</a></li>
+                  <li><a class="gp-bags-categories__link" href="./shop.html#clutches">Clutches &amp; Potlis</a></li>
+                  <li><a class="gp-bags-categories__link" href="./shop.html#wallets">Wallets</a></li>
+                  <li><a class="gp-bags-categories__link" href="./shop.html#backpacks">Backpacks</a></li>
+                  <li>
+                    <a class="gp-bags-categories__link gp-bags-categories__link--view-all" href="./shop.html">View All Bags</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="gp-header__actions">
+        <button type="button" class="gp-header__action" aria-label="Search">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><circle cx="9" cy="9" r="4.75" stroke="currentColor" stroke-width="1.4"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.4" d="m12.5 12.5 3.25 3.25"/></svg>
+        </button>
+        <button type="button" class="gp-header__action" aria-label="Account">
+          <svg viewBox="0 0 15 17" aria-hidden="true" fill="none"><path stroke="currentColor" stroke-linejoin="round" stroke-width="1.4" d="M10.375 3.813a3.063 3.063 0 1 1-6.125 0 3.063 3.063 0 0 1 6.125 0ZM7.313 9.5c-3.667 0-6.24 2.691-6.563 6.125h13.125C13.552 12.191 10.979 9.5 7.312 9.5Z"/></svg>
+        </button>
+        <button type="button" class="gp-header__action" aria-label="Open wishlist">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path stroke="currentColor" stroke-width="1.35" d="M10 16.5s-6.5-4.2-6.5-8.35C3.5 5.75 5.55 4 7.85 4c1.35 0 2.6.65 3.15 1.7.55-1.05 1.8-1.7 3.15-1.7 2.3 0 4.35 1.75 4.35 4.15 0 4.15-6.5 8.35-6.5 8.35Z"/></svg>
+        </button>
+        <a class="gp-header__action gp-header__cart vl-bag" href="./cart.html" aria-label="Cart">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><path stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M3.5 3.5h2.1l1.2 7.2a1.5 1.5 0 0 0 1.5 1.2h6.8a1.5 1.5 0 0 0 1.5-1.1l1.2-4.9H6.2"/><circle cx="8.25" cy="15.75" r="1" fill="currentColor"/><circle cx="14.25" cy="15.75" r="1" fill="currentColor"/></svg>
+          <span class="gp-header__cart-bubble" aria-hidden="true">0</span>
+        </a>
+      </div>
+    </div>
+  </header>

@@ -2,11 +2,13 @@ export type ViewTemplateId =
   | "pulse"
   | "soundwave"
   | "velora"
+  | "girlspurse"
+  | "girlsfootwear"
   | "ironfit"
   | "aura"
   | "checkout";
 
-/** Local HTML demo template link (max 2 per checklist point: Pulse + Auraflow). */
+/** Local HTML demo template link (up to VIEW_STORE_MAX per checklist point). */
 export type ViewStoreLink = {
   id: string;
   templateId: ViewTemplateId;

@@ -41,10 +41,11 @@ from modules.crawl.links import (
     extract_same_host_links,
     is_disallowed,
     parse_robots_disallows,
-    product_url_from_catalog_json,
+    product_urls_from_catalog_json,
 )
 from modules.crawl.page_types import (
     classify_page_type,
+    market_path_prefix,
     prioritize_urls,
     shopify_seed_targets,
 )
@@ -176,6 +177,47 @@ def _load_robots(
     return parse_robots_disallows(body), body
 
 
+def _rekey_fetching_placeholder(
+    db: Session,
+    *,
+    audit_id: UUID,
+    requested_url: str,
+    final_normalized_url: str,
+) -> None:
+    """Avoid orphan `fetching` rows when the store redirects (e.g. / → /en-in)."""
+    if not requested_url or not final_normalized_url:
+        return
+    if requested_url.rstrip("/") == final_normalized_url.rstrip("/"):
+        return
+
+    placeholder = db.scalar(
+        select(AuditPage).where(
+            AuditPage.audit_id == audit_id,
+            AuditPage.status == PAGE_STATUS_FETCHING,
+            AuditPage.normalized_url == requested_url,
+        )
+    )
+    if placeholder is None:
+        return
+
+    conflict = db.scalar(
+        select(AuditPage).where(
+            AuditPage.audit_id == audit_id,
+            AuditPage.normalized_url == final_normalized_url,
+            AuditPage.id != placeholder.id,
+        )
+    )
+    if conflict is not None:
+        db.delete(placeholder)
+        db.flush()
+        return
+
+    placeholder.normalized_url = final_normalized_url
+    placeholder.url = final_normalized_url
+    db.add(placeholder)
+    db.flush()
+
+
 def _apply_fetch_to_page(
     db: Session,
     *,
@@ -183,6 +225,13 @@ def _apply_fetch_to_page(
     depth: int,
     result: FetchResult,
 ) -> AuditPage:
+    _rekey_fetching_placeholder(
+        db,
+        audit_id=audit_id,
+        requested_url=result.requested_url,
+        final_normalized_url=result.normalized_url or result.final_url,
+    )
+
     if result.error_code and result.status_code == 0:
         return save_page(
             db,
@@ -417,12 +466,20 @@ def start_crawl(
         raise ValueError(f"ssrf_blocked: {exc}") from exc
 
     seed_kind = classify_page_type(seed_normalized)
-    origin_home = f"{urlparse(seed_normalized).scheme}://{seed_host}/"
+    seed_parsed = urlparse(seed_normalized)
+    origin_home = f"{seed_parsed.scheme}://{seed_host}/"
+    market_prefix = market_path_prefix(seed_normalized)
     preferred_product_url = (
         seed_normalized if seed_kind == PAGE_TYPE_PRODUCT else None
     )
-    # Always crawl store home first (even when seed URL is a PDP).
-    home_seed = origin_home if seed_kind != PAGE_TYPE_HOME else seed_normalized
+    # Prefer market home (/en-in) when the user pasted a localized storefront URL.
+    # Bare `/` often 302s and used to leave orphan `fetching` rows.
+    if seed_kind == PAGE_TYPE_HOME:
+        home_seed = seed_normalized
+    elif market_prefix:
+        home_seed = f"{seed_parsed.scheme}://{seed_host}{market_prefix}"
+    else:
+        home_seed = origin_home
 
     if on_progress:
         on_progress(CRAWL_STAGE_START)
@@ -446,24 +503,25 @@ def start_crawl(
         product_candidates = 1 if preferred_product_url else 0
         # Success target (how many PDPs we want). Few candidates only.
         max_products = max(1, int(limits.get("max_product_pages", 1)))
-        max_product_candidates = max(max_products * 2, 3)
+        # Keep candidate count tight — protected stores 429 every PDP and stall the audit.
+        max_product_candidates = max(max_products + 1, 2)
+        max_product_failures = 2
 
         fetched = 0
         failed = 0
         homepage_ok = False
         cart_ok = False
         products_fetched = 0
+        product_failures = 0
         stored_files = 0
         timed_out = False
         coverage_extended = False
         max_seen = int(limits["max_pages"]) + 4
         crawl_deadline = time.monotonic() + float(limits.get("max_seconds", 75.0))
 
-        def _drop_extra_product_urls() -> None:
-            """Only after successful PDP(s) — never on 429 alone."""
+        def _drop_product_urls() -> None:
+            """Remove queued PDPs (after success or repeated 429s)."""
             nonlocal queue
-            if products_fetched < max_products:
-                return
             kept: deque[tuple[str, int]] = deque()
             while queue:
                 url, depth = queue.popleft()
@@ -472,30 +530,48 @@ def start_crawl(
                 kept.append((url, depth))
             queue = kept
 
+        def _drop_extra_product_urls() -> None:
+            """Only after successful PDP(s)."""
+            if products_fetched < max_products:
+                return
+            _drop_product_urls()
+
         def _coverage_ready() -> bool:
             return homepage_ok and cart_ok and products_fetched >= 1
+
+        def _products_unreachable() -> bool:
+            return product_failures >= max_product_failures and products_fetched < 1
 
         def _ensure_coverage_window() -> None:
             """After home, keep enough wall time for ≥1 PDP + cart (Shopify home is slow)."""
             nonlocal crawl_deadline
-            if _coverage_ready():
+            if _coverage_ready() or _products_unreachable():
                 return
             reserve = float(limits.get("coverage_seconds", 45.0))
             crawl_deadline = max(crawl_deadline, time.monotonic() + reserve)
 
         def _emergency_extend_once() -> bool:
-            """One extra window if the deadline hits with PDP/cart still queued."""
+            """One extra window if cart is still missing — not for endless PDP 429 loops."""
             nonlocal crawl_deadline, coverage_extended
             if coverage_extended or _coverage_ready():
                 return False
+            if _products_unreachable() and cart_ok:
+                return False
+            # If PDPs are dead and only more products remain, don't extend.
+            if _products_unreachable():
+                has_cart_queued = any(
+                    classify_page_type(url) == PAGE_TYPE_CART for url, _depth in queue
+                )
+                if not has_cart_queued:
+                    return False
             coverage_extended = True
-            reserve = float(limits.get("coverage_seconds", 45.0))
+            reserve = min(20.0, float(limits.get("coverage_seconds", 45.0)))
             crawl_deadline = time.monotonic() + reserve
             return True
 
         def _process_result(url: str, depth: int, result: FetchResult) -> AuditPage:
             nonlocal fetched, failed, homepage_ok, cart_ok, stored_files, products_fetched
-            nonlocal product_candidates, preferred_product_url
+            nonlocal product_candidates, preferred_product_url, product_failures
             page = _apply_fetch_to_page(
                 db,
                 audit_id=audit.id,
@@ -518,6 +594,10 @@ def start_crawl(
                     _ensure_coverage_window()
             else:
                 failed += 1
+                if page_kind == PAGE_TYPE_PRODUCT:
+                    product_failures += 1
+                    if _products_unreachable():
+                        _drop_product_urls()
                 if depth == 0 and result.error_code in HOMEPAGE_FATAL_CODES:
                     raise ValueError(
                         format_error(result.error_code, result.error_message)
@@ -529,28 +609,37 @@ def start_crawl(
                     (CRAWL_STAGE_LINKS - CRAWL_STAGE_HOMEPAGE) * ratio
                 )
                 on_progress(progress)
-            product_candidates = _enqueue_discovered_links(
-                page=page,
-                seed_host=seed_host,
-                depth=depth,
-                max_depth=limits["max_depth"],
-                seen=seen,
-                queue=queue,
-                max_seen=max_seen,
-                disallows=disallows,
-                product_candidates=product_candidates,
-                max_product_candidates=max_product_candidates,
-            )
-            if products_fetched < max_products and (depth == 0 or page_kind == PAGE_TYPE_HOME):
+            if not _products_unreachable():
+                product_candidates = _enqueue_discovered_links(
+                    page=page,
+                    seed_host=seed_host,
+                    depth=depth,
+                    max_depth=limits["max_depth"],
+                    seen=seen,
+                    queue=queue,
+                    max_seen=max_seen,
+                    disallows=disallows,
+                    product_candidates=product_candidates,
+                    max_product_candidates=max_product_candidates,
+                )
+            if (
+                products_fetched < max_products
+                and product_failures == 0
+                and (depth == 0 or page_kind == PAGE_TYPE_HOME)
+            ):
                 parsed = urlparse(page.normalized_url or page.url or url)
                 if parsed.scheme and parsed.netloc:
                     origin = f"{parsed.scheme}://{parsed.netloc}"
-                    catalog_pdp = product_url_from_catalog_json(
+                    catalog_pdps = product_urls_from_catalog_json(
                         session,
                         origin,
                         seed_host=seed_host,
+                        market_prefix=market_prefix or market_path_prefix(
+                            page.normalized_url or page.url or url
+                        ),
+                        limit=2,
                     )
-                    if catalog_pdp:
+                    for catalog_pdp in reversed(catalog_pdps[:2]):
                         preferred_product_url = preferred_product_url or catalog_pdp
                         _push_url(
                             url=catalog_pdp,
@@ -570,8 +659,8 @@ def start_crawl(
                     disallows=disallows,
                     preferred_product_url=preferred_product_url,
                 )
-            if products_fetched >= max_products:
-                _drop_extra_product_urls()
+            if products_fetched >= max_products or _products_unreachable():
+                _drop_product_urls()
             return page
 
         while queue and fetched + failed < int(limits["max_pages"]):
@@ -579,7 +668,14 @@ def start_crawl(
             # Checklist crawl: home + cart + ≥1 product is enough — stop early.
             if _coverage_ready():
                 break
-            # Never abandon a queued PDP/cart solely because home was slow.
+            # Protected stores: after a couple PDP 429s, finish with home+cart instead of looping.
+            if homepage_ok and cart_ok and _products_unreachable():
+                break
+            if homepage_ok and _products_unreachable():
+                _drop_product_urls()
+                if not queue:
+                    break
+            # Never abandon a queued cart solely because home was slow.
             if time.monotonic() >= crawl_deadline:
                 if homepage_ok and not _coverage_ready() and queue and _emergency_extend_once():
                     continue
@@ -678,10 +774,20 @@ def start_crawl(
                 f"crawl_budget: stopped after {int(limits.get('max_seconds', 45))}s; "
                 f"{fetched} fetched, {failed} failed"
             )
-        elif failed > 0 and fetched > 0:
+        elif products_fetched < 1 and product_failures > 0 and homepage_ok:
             warning_message = (
-                f"completed_with_warnings: {failed} page(s) failed; {fetched} fetched"
+                f"completed_with_warnings: product pages blocked (HTTP 429); "
+                f"{fetched} fetched"
             )
+        elif failed > 0 and fetched > 0:
+            # Soft warning only when checklist coverage is incomplete.
+            # Extra PDP 429s after we already have home+product+cart are noise.
+            if homepage_ok and cart_ok and products_fetched >= 1:
+                warning_message = None
+            else:
+                warning_message = (
+                    f"completed_with_warnings: {failed} page(s) failed; {fetched} fetched"
+                )
 
         return {
             "pages": count_pages(db, audit.id),

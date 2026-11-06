@@ -10,25 +10,25 @@ export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = [
     key: "urgency",
     label: "Urgency",
     weight: "22%",
-    description: "Countdown, limited offers, low stock, quantity deals, sticky ATC",
+    description: "Countdown, Limited Offers, Low Stock, Quantity Deals, Sticky ATC",
   },
   {
     key: "trust",
     label: "Trust",
     weight: "30%",
-    description: "Reviews, photo reviews, payment logos, ratings, brand proof, trust benefits",
+    description: "Reviews, Photo Reviews, Payment Logos, Ratings, Brand Proof, Trust Benefits",
   },
   {
     key: "pdp",
     label: "Product Page",
     weight: "29%",
-    description: "PDP basics, FAQ, benefits, variants, comparison, how-to-use",
+    description: "PDP Basics, FAQ, Benefits, Variants, Comparison, How-To-Use",
   },
   {
     key: "cart",
     label: "Site & Cart",
     weight: "19%",
-    description: "Cart layout, footer FAQ, related products, wishlist, express pay",
+    description: "Cart Layout, Footer FAQ, Related Products, Wishlist, Express Pay",
   },
 ];
 

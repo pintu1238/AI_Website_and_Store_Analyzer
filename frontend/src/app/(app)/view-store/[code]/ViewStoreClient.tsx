@@ -87,7 +87,7 @@ export function ViewStoreClient({
       description={
         entry.links.length === 1
           ? `${entry.links[0].templateName} demo — scrolls to this missing point.`
-          : "Pulse, Velora, and Auraflow demos for this checklist point — opens scrolled to the match."
+          : "Creatine, Ladies Clothes, and Earbuds demos for this checklist point — opens scrolled to the match."
       }
     >
       <div className="flex min-h-[calc(100dvh-8.5rem)] flex-col gap-3">

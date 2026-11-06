@@ -2,6 +2,7 @@ const ACRONYMS = new Set([
   "AI",
   "UI/UX",
   "FAQ",
+  "ATC",
   "WCAG",
   "OWASP",
   "LCP",

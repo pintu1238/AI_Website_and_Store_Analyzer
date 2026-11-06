@@ -43,6 +43,10 @@ def detect_present_codes(audit: Audit, pages: list[AuditPage]) -> set[str]:
     for code, detector in DETECTORS.items():
         if detector(audit, pages):
             present.add(code)
+    # Layer 2 — OR-merge Playwright behavior probes (attached once in run_engines).
+    extra = getattr(audit, "_behavioral_present", None)
+    if extra:
+        present |= set(extra)
     return present
 
 

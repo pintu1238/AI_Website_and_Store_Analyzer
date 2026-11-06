@@ -16,6 +16,7 @@ from modules.engines.scoring import (
     build_summary,
     compute_overall_score,
 )
+from modules.engines.behavioral import run_behavioral_probes
 from modules.engines.shopify_conversion import shopify_engines
 from modules.engines.shopify_detect import assess_store_scan
 
@@ -40,6 +41,10 @@ def run_engines(
     pages = list(
         db.scalars(select(AuditPage).where(AuditPage.audit_id == audit.id)).all()
     )
+
+    # Layer 2 — one Playwright pass; OR-merged inside detect_present_codes.
+    behavioral_present = run_behavioral_probes(audit, pages)
+    setattr(audit, "_behavioral_present", behavioral_present)
 
     db.execute(delete(AuditFinding).where(AuditFinding.audit_id == audit.id))
     db.flush()
@@ -105,6 +110,7 @@ def run_engines(
         "category_scores": scores,
         "overall_score": float(overall) if overall is not None else None,
         "audit_id": str(audit.id),
+        "behavioral_present": sorted(behavioral_present),
         "store_assessment": {
             "looks_like_shopify": assessment.looks_like_shopify,
             "confidence": assessment.confidence,

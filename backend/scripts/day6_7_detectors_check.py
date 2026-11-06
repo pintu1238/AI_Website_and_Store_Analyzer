@@ -110,8 +110,13 @@ PRODUCT_RICH = """
   <section id="reviews" class="customer-reviews">
     <h2>Customer reviews</h2>
     <div class="rating-breakdown">5 star (80%) 4 star (15%)</div>
-    <div class="review verified-buyer">Great product</div>
-    <div class="review">Works well</div>
+    <div class="review verified-buyer">Great product
+      <img class="review-photo" alt="Customer photo" src="/ugc-photo-1.jpg"/>
+    </div>
+    <div class="review">Works well
+      <img class="review-image" alt="Buyer photo" src="/ugc-photo-2.jpg"/>
+    </div>
+    <button aria-label="Photo reviews">With photos</button>
   </section>
   <section class="video-reviews">
     <h3>Customer review videos</h3>
@@ -119,6 +124,10 @@ PRODUCT_RICH = """
     <video src="/ugc1.mp4"></video>
   </section>
   <div class="payment-icons">We accept Visa Mastercard Shop Pay</div>
+  <div class="shopify-payment-button additional-checkout-buttons" data-shopify="payment-button">
+    <button aria-label="Shop Pay">Shop Pay</button>
+    <button aria-label="Apple Pay">Apple Pay</button>
+  </div>
   <section class="related-products you-may-also-like">
     <h2>You may also like</h2>
     <a href="/products/hat">Hat</a>
@@ -136,6 +145,10 @@ CART_RICH = """
     </div>
     <div class="cart-subtotal">Subtotal $40</div>
     <a class="checkout" href="/checkout">Checkout</a>
+    <div class="additional-checkout-buttons shopify-payment-button">
+      <button aria-label="Shop Pay">Buy with Shop Pay</button>
+      <button aria-label="Google Pay">Google Pay</button>
+    </div>
   </div>
 </body></html>
 """
@@ -159,8 +172,8 @@ def _page(*, url: str, page_type: str, html: str, depth: int = 0) -> SimpleNames
 
 def main() -> None:
     assert len(PDP_DETECTORS) == 6
-    assert len(SITE_CART_DETECTORS) == 4
-    assert len(ACTIVE_DETECTORS) == CHECKLIST_TOTAL_POINTS == 21
+    assert len(SITE_CART_DETECTORS) == 5
+    assert len(ACTIVE_DETECTORS) == CHECKLIST_TOTAL_POINTS == 23
     for code, fn in ACTIVE_DETECTORS.items():
         assert DETECTORS[code] is fn or DETECTORS[code].__name__ == fn.__name__
         assert DETECTORS[code].__name__ != "_stub_missing", code
@@ -207,7 +220,7 @@ def main() -> None:
     present = detect_present_codes(audit, rich_pages)  # type: ignore[arg-type]
     missing = sorted(set(ACTIVE_DETECTORS) - present)
     assert not missing, f"missed: {missing}; got={sorted(present)}"
-    assert len(present) == 21
+    assert len(present) == 23
 
     scores = {}
     findings_total = 0
@@ -227,7 +240,7 @@ def main() -> None:
 
     print(
         "day6_7 detectors OK",
-        "all_21_present",
+        "all_23_present",
         sorted(present),
         "scores",
         scores,

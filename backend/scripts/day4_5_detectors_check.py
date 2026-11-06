@@ -83,8 +83,13 @@ PRODUCT_RICH = """
   <section id="reviews" class="customer-reviews">
     <h2>Customer reviews</h2>
     <div class="rating-breakdown">5 star (80%) 4 star (15%)</div>
-    <div class="review verified-buyer">Great product</div>
-    <div class="review">Works well</div>
+    <div class="review verified-buyer">Great product
+      <img class="review-photo" alt="Customer photo" src="/ugc-photo-1.jpg"/>
+    </div>
+    <div class="review">Works well
+      <img class="review-image" alt="Buyer photo" src="/ugc-photo-2.jpg"/>
+    </div>
+    <button aria-label="Photo reviews">With photos</button>
   </section>
   <section class="video-reviews">
     <h3>Customer review videos</h3>
@@ -110,6 +115,7 @@ def main() -> None:
         "review_videos",
         "payment_logos",
         "reviews_section",
+        "photo_reviews",
         "rating_above_title",
         "brand_marquee",
         "trust_benefits",
@@ -147,7 +153,7 @@ def main() -> None:
     missing = [c for c in day45 if c not in present]
     assert not missing, f"detectors missed: {missing}; got={sorted(present)}"
 
-    # Engine scores: urgency 5/5, trust 6/6 on this fixture
+    # Engine scores: urgency 5/5, trust 7/7 on this fixture
     engines = default_engines()
     scores = {}
     for engine in engines:
@@ -158,7 +164,7 @@ def main() -> None:
 
     day45_present = {c for c in present if c in day45}
     overall = float(compute_checklist_score(day45_present))
-    assert abs(overall - round(11 * 100 / 21, 2)) < 0.01, overall
+    assert abs(overall - round(12 * 100 / 23, 2)) < 0.01, overall
 
     print(
         "day4_5 detectors OK",

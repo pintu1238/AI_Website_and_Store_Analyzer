@@ -1,4 +1,4 @@
-"""Day 7 — Site & cart checklist detectors."""
+"""Day 7 — Site & cart checklist detectors (Layer 1 pattern pack)."""
 
 from __future__ import annotations
 
@@ -17,38 +17,50 @@ from modules.engines.detectors.common import (
 
 _CART_QTY = re.compile(
     r"quantity|qty|cart[-_ ]?quantity|update\s+cart|\bminus\b|\bplus\b|"
-    r"name=[\"']updates|updates\[\]|cart-qty|js-qty",
+    r"name=[\"']updates|updates\[\]|cart-qty|js-qty|"
+    r"quantity[-_ ]?selector|qty[-_ ]?input|cart__qty",
     re.I,
 )
 _CART_SUBTOTAL = re.compile(
-    r"subtotal|cart\s+total|estimated\s+total|order\s+summary",
+    r"subtotal|cart\s+total|estimated\s+total|order\s+summary|"
+    r"total\s+price|cart[-_ ]?subtotal|grand\s+total",
     re.I,
 )
 _CART_CHECKOUT = re.compile(
-    r"check\s*out|checkout|proceed\s+to\s+checkout|buy\s+it\s+now",
+    r"check\s*out|checkout|proceed\s+to\s+checkout|buy\s+it\s+now|"
+    r"go\s+to\s+checkout|secure\s+checkout|complete\s+purchase",
     re.I,
 )
 _EMPTY_CART = re.compile(
     r"cart\s+is\s+empty|empty[-_ ]?cart|your\s+bag\s+is\s+empty|"
-    r"no\s+items?\s+in\s+(?:your\s+)?cart",
+    r"no\s+items?\s+in\s+(?:your\s+)?cart|cart\s+empty|"
+    r"nothing\s+in\s+(?:your\s+)?(?:cart|bag)",
     re.I,
 )
 _FOOTER_FAQ = re.compile(
-    r"faq|frequently\s+asked\s+questions?",
+    r"faq|frequently\s+asked\s+questions?|help\s+center|"
+    r"common\s+questions?|customer\s+care\s+faq",
     re.I,
 )
 _RELATED = re.compile(
     r"you\s+may\s+also\s+like|frequently\s+bought\s+together|"
-    r"complete\s+your\s+look|related\s+products|recommended\s+products|"
-    r"customers\s+also\s+(?:bought|viewed)|pair\s+it\s+with",
+    r"complete\s+(?:the|your)\s+look|related\s+products|"
+    r"recommended\s+(?:products|for\s+you)|"
+    r"customers\s+also\s+(?:bought|viewed|liked)|"
+    r"pair\s+it\s+with|similar\s+products|more\s+like\s+this|"
+    r"you\s+might\s+(?:also\s+)?(?:like|love)|"
+    r"bought\s+together|complementary\s+products|"
+    r"rebuy|cross[-_ ]?sell|upsell",
     re.I,
 )
 _WISHLIST = re.compile(
     r"wishlist|wish\s*list|save\s+for\s+later|add\s+to\s+wishlist|"
-    r"favorite|favourite|swym|growave",
+    r"add\s+to\s+(?:favorites?|favourites?)|"
+    r"favorite|favourite|swym|growave|wishlist[-_ ]?hero|"
+    r"heo[-_ ]?wishlist|smart[-_ ]?wishlist|"
+    r"save\s+item|heart[-_ ]?(?:icon|button)",
     re.I,
 )
-# Express / accelerated checkout wallets (not Visa/Mastercard logo strips).
 _EXPRESS_PAY = re.compile(
     r"shop\s*pay|shopify[-_\s]?pay|apple\s*pay|google\s*pay|\bgpay\b|"
     r"paypal|pay\s*pal|amazon\s*pay|samsung\s*pay|"
@@ -56,7 +68,9 @@ _EXPRESS_PAY = re.compile(
     r"dynamic[-_\s]?checkout|accelerated[-_\s]?checkout|"
     r"express[-_\s]?checkout|wallet[-_\s]?button|"
     r"payment[-_\s]?request[-_\s]?button|"
-    r"shopify-payment-button|more[-_\s]?payment[-_\s]?options",
+    r"shopify-payment-button|more[-_\s]?payment[-_\s]?options|"
+    r"buy\s+with\s+(?:apple|google|paypal|shop)|"
+    r"checkout\s+with\s+(?:apple|google|paypal|shop)",
     re.I,
 )
 _EXPRESS_SELECTORS = (
@@ -69,16 +83,17 @@ _EXPRESS_SELECTORS = (
     "[class*='apple-pay'],[class*='apple_pay'],[id*='apple-pay'],"
     "[class*='google-pay'],[class*='google_pay'],[class*='gpay'],"
     "[class*='paypal'],[id*='paypal'],"
+    "[class*='amazon-pay'],[class*='express-checkout'],"
     "[data-testid*='apple-pay'],[data-testid*='google-pay'],"
     "[aria-label*='Shop Pay'],[aria-label*='Apple Pay'],"
-    "[aria-label*='Google Pay'],[aria-label*='PayPal']"
+    "[aria-label*='Google Pay'],[aria-label*='PayPal'],"
+    "[name*='payment-request']"
 )
 
 
 def detect_cart_layout(audit: Audit, pages: list[AuditPage]) -> bool:
     targets = cart_pages(pages)
     html = join_html(targets) if targets else ""
-    # Fallback: cart drawer markup embedded on home/product
     if not html.strip():
         html = join_html(pages)
     soup, text = soup_and_text(html)
@@ -88,47 +103,62 @@ def detect_cart_layout(audit: Audit, pages: list[AuditPage]) -> bool:
     has_qty = search_any(_CART_QTY, text, attrs, html) or bool(
         soup.select_one(
             "input[name^='updates'],input[name*='quantity'],"
-            "[class*='quantity'],[class*='cart-qty'],[data-quantity]"
+            "[class*='quantity'],[class*='cart-qty'],[data-quantity],"
+            "[class*='qty-']"
         )
     )
     has_subtotal = search_any(_CART_SUBTOTAL, text, attrs, html)
     has_checkout = search_any(_CART_CHECKOUT, text, attrs, html) or bool(
-        soup.select_one("button[name='checkout'],input[name='checkout'],[href*='/checkout']")
+        soup.select_one(
+            "button[name='checkout'],input[name='checkout'],"
+            "[href*='/checkout'],[class*='checkout']"
+        )
     )
     has_line_item = bool(
-        re.search(r"/products/|cart[-_ ]?item|line[-_ ]?item|cart__product", html, re.I)
-    ) or bool(soup.select_one("[class*='cart-item'],[class*='line-item']"))
-    empty_state = bool(_EMPTY_CART.search(text) or _EMPTY_CART.search(attrs) or _EMPTY_CART.search(html))
-    # Full layout when cart has items.
+        re.search(
+            r"/products/|cart[-_ ]?item|line[-_ ]?item|cart__product|cart-drawer",
+            html,
+            re.I,
+        )
+    ) or bool(
+        soup.select_one(
+            "[class*='cart-item'],[class*='line-item'],"
+            "[class*='cart__item'],[id*='CartItem']"
+        )
+    )
+    empty_state = bool(
+        _EMPTY_CART.search(text)
+        or _EMPTY_CART.search(attrs)
+        or _EMPTY_CART.search(html)
+    )
     if has_qty and has_subtotal and has_checkout and has_line_item:
         return True
-    # Empty carts still expose checkout chrome + empty-state copy.
     if empty_state and has_checkout and (has_subtotal or has_qty or has_line_item):
         return True
     return False
 
 
 def detect_footer_faq(audit: Audit, pages: list[AuditPage]) -> bool:
-    # Site-wide FAQ — prefer home; accept any page with footer + FAQ pairing.
     targets = home_pages(pages) or pages
     html = join_html(targets)
     soup, text = soup_and_text(html)
     if not soup:
         return False
     attrs = html_attrs_blob(soup)
-    if not search_any(_FOOTER_FAQ, text, attrs):
+    if not search_any(_FOOTER_FAQ, text, attrs, html):
         return False
     footer = soup.find("footer") or soup.select_one(
         "[class*='footer'],[id*='footer'],[role='contentinfo']"
     )
-    faq_nodes = soup.select("[class*='faq'],[id*='faq']")
+    faq_nodes = soup.select(
+        "[class*='faq'],[id*='faq'],[href*='faq'],[href*='/pages/faq']"
+    )
     if footer and faq_nodes:
         return True
-    # FAQ copy near footer keywords
     if footer and _FOOTER_FAQ.search(footer.get_text(" ", strip=True)):
         return True
     return bool(faq_nodes) and bool(
-        re.search(r"shipping|returns?|orders?|delivery", text, re.I)
+        re.search(r"shipping|returns?|orders?|delivery|refund", text, re.I)
     )
 
 
@@ -139,12 +169,15 @@ def detect_related_products(audit: Audit, pages: list[AuditPage]) -> bool:
     if not soup:
         return False
     attrs = html_attrs_blob(soup)
-    if not search_any(_RELATED, text, attrs):
+    if not search_any(_RELATED, text, attrs, html):
         return False
     product_links = soup.select("[href*='/products/']")
     related_nodes = soup.select(
         "[class*='related'],[class*='recommend'],[class*='also-like'],"
-        "[class*='bought-together'],[id*='related']"
+        "[class*='also_like'],[class*='bought-together'],"
+        "[class*='complementary'],[id*='related'],"
+        "[class*='product-recommendations'],[class*='upsell'],"
+        "[class*='cross-sell']"
     )
     return len(product_links) >= 2 or len(related_nodes) >= 1
 
@@ -158,6 +191,13 @@ def detect_wishlist(audit: Audit, pages: list[AuditPage]) -> bool:
     attrs = html_attrs_blob(soup)
     if search_any(_WISHLIST, text, attrs, html):
         return True
+    if soup.select_one(
+        "[class*='wishlist'],[id*='wishlist'],"
+        "[aria-label*='wishlist'],[aria-label*='favorite'],"
+        "[aria-label*='favourite'],[data-wishlist],"
+        "[class*='swym'],[class*='growave']"
+    ):
+        return True
     for tag in soup.find_all(["button", "a", "span", "svg"]):
         blob = " ".join(
             [
@@ -165,6 +205,7 @@ def detect_wishlist(audit: Audit, pages: list[AuditPage]) -> bool:
                 str(tag.get("id") or ""),
                 str(tag.get("aria-label") or ""),
                 str(tag.get("name") or ""),
+                str(tag.get("title") or ""),
                 tag.get_text(" ", strip=True),
             ]
         ).lower()
@@ -185,7 +226,6 @@ def detect_express_pay(audit: Audit, pages: list[AuditPage]) -> bool:
         return True
     if search_any(_EXPRESS_PAY, text, attrs, html):
         return True
-    # Script / iframe wallet bootstraps often appear without visible copy.
     for tag in soup.find_all(["script", "iframe", "button", "div", "a"]):
         blob = " ".join(
             [

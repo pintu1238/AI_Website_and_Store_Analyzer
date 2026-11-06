@@ -934,11 +934,27 @@ export default function AuditOverviewClient() {
         <section className="app-lower-surface dash-in p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
                 <h3 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                   {toHeadingCase("Recommendations")}
                 </h3>
+                {recommendations?.source ? (
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                      recommendations.source === "ollama"
+                        ? "bg-[#c4f542] text-black"
+                        : "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]",
+                    )}
+                  >
+                    {recommendations.source === "ollama"
+                      ? `AI · ${recommendations.model ?? "ollama"}`
+                      : recommendations.source === "template_fallback"
+                        ? "Template fallback"
+                        : recommendations.source}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-1 text-sm leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
                 Explain-only guidance — official checklist scores stay deterministic.

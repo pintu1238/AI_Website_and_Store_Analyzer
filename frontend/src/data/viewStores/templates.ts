@@ -6,26 +6,42 @@ export type ViewTemplateMeta = {
   niche: string;
   /** Public HTML entry */
   path: string;
+  /** When false, hidden from View Store template picker until launch-ready. */
+  published?: boolean;
 };
 
 export const VIEW_TEMPLATES: Record<ViewTemplateId, ViewTemplateMeta> = {
   pulse: {
     id: "pulse",
-    name: "Pulse Nutrition",
+    name: "Creatine Website",
     niche: "Creatine / supplements",
     path: "/view-templates/pulse/index.html",
   },
   soundwave: {
     id: "soundwave",
-    name: "Auraflow",
+    name: "Earbuds Website",
     niche: "Earbuds / premium audio",
     path: "/view-templates/soundwave/index.html",
   },
   velora: {
     id: "velora",
-    name: "Velora",
-    niche: "Women's western wear",
+    name: "Ladies Clothes Website",
+    niche: "Dresses, hoodies & jackets",
     path: "/view-templates/velora/index.html",
+  },
+  girlspurse: {
+    id: "girlspurse",
+    name: "Girls Purse Website",
+    niche: "Handbags, totes & crossbody",
+    path: "/view-templates/girlspurse/index.html",
+    published: false,
+  },
+  girlsfootwear: {
+    id: "girlsfootwear",
+    name: "Girls FootWear Website",
+    niche: "Footwear, sneakers & sandals",
+    path: "/view-templates/girlsfootwear/index.html",
+    published: false,
   },
   ironfit: {
     id: "ironfit",
@@ -51,4 +67,8 @@ export const VIEW_TEMPLATE_LIST = Object.values(VIEW_TEMPLATES);
 
 export function isViewTemplateId(raw: string): raw is ViewTemplateId {
   return raw in VIEW_TEMPLATES;
+}
+
+export function isViewTemplatePublished(id: ViewTemplateId): boolean {
+  return VIEW_TEMPLATES[id].published !== false;
 }

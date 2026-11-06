@@ -30,7 +30,17 @@ Password: Admin@Analyzer2026!
 Login pehle /login se karo, phir /admin open hoga.
 Normal users ko /admin pe redirect dashboard pe milta hai.
 
-6) Auth (email + Google)
+6) Ollama AI tips (optional — recommendations on audit page)
+
+# Install/start Ollama, then:
+ollama pull qwen3.5:9b
+# backend/.env already has:
+# OLLAMA_ENABLED=true
+# OLLAMA_MODEL=qwen3.5:9b
+# OLLAMA_TIMEOUT_SECONDS=180
+# API + worker restart after .env change. Naya scan → audit Recommendations badge "AI · qwen3.5:9b"
+
+7) Auth (email + Google)
 
 Google Cloud Console → Credentials → OAuth 2.0 Client:
 - Authorized redirect URI: http://localhost:8000/auth/google/callback

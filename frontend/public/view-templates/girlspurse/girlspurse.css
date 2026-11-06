@@ -1,0 +1,3560 @@
+/* Velora — women's western wear (scoped vl-) */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Outfit:wght@400;500;600;700;800&display=swap");
+
+body.vs-body[data-vs-template="girlspurse"] {
+  --vs-bg: #ffffff;
+  --vs-surface: #ffffff;
+  --vs-ink: #25364b;
+  --vs-muted: #6b7d92;
+  --vs-line: #e8e4dc;
+  --vs-accent: #c9a227;
+  --vs-accent-soft: #f5ecd4;
+  --vs-gold: #c9a227;
+  --vs-gold-dark: #a8861e;
+  --vs-header-bg: #fdf8f5;
+  --gp-header-ink: #4a2c3a;
+  --gp-sale-orange: #ff4d14;
+  --vs-font: "Outfit", system-ui, -apple-system, sans-serif;
+  --vs-display: "Outfit", system-ui, sans-serif;
+  --vs-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --vs-script: "Great Vibes", "Segoe Script", cursive;
+  --vs-radius: 10px;
+  --vs-max: 1240px;
+  --vs-pad: clamp(1rem, 3vw, 1.75rem);
+  background: var(--vs-bg);
+  color: var(--vs-ink);
+  font-family: var(--vs-font);
+}
+
+body.vs-body[data-vs-template="girlspurse"]::before {
+  display: none;
+}
+
+/* ——— Private sale countdown (matches live Girls Purse storefront) ——— */
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer.vs-section,
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer.vs-section.is-target {
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  scroll-margin-top: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 66px;
+  min-height: 66px;
+  max-height: 66px;
+  padding: 0;
+  background: #000000;
+  color: #f5f3f0;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 16px 10px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff4d14;
+  font-size: clamp(1.05rem, 2.4vw, 1.42rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__clock {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  color: #f5f3f0;
+  font-size: clamp(0.9rem, 1.8vw, 1.028rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__label {
+  opacity: 0.88;
+  text-transform: lowercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__time {
+  color: #ff4d14;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media screen and (max-width: 749px) {
+  body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer {
+    height: 66px;
+    min-height: 66px;
+    max-height: 66px;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__inner {
+    padding: 7px 12px 9px;
+    gap: 1px;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__heading {
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-sale-timer__clock {
+    font-size: 0.9rem;
+  }
+}
+
+/* ——— Brand marquee (black bar, white type) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-marquee.vs-section {
+  padding: 0.65rem 0;
+  margin: 0;
+  border-radius: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-marquee {
+  background: #000000;
+  border-block: 0;
+  padding: 0.65rem 0;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: vl-marquee 32s linear infinite;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-marquee__track span {
+  color: #ffffff;
+}
+
+@keyframes vl-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ——— Sticky Shopify-style header (cream bar + center nav) ——— */
+body.vs-body[data-vs-template="girlspurse"] .gp-header.vl-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--vs-header-bg);
+  color: var(--gp-header-ink);
+  border-bottom: 0;
+  padding: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header .gp-header__bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.45rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 66px;
+  box-sizing: border-box;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__logo {
+  grid-column: 2;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-width: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__logo img {
+  display: block;
+  width: auto;
+  height: clamp(30px, 4.2vw, 39px);
+  max-width: min(200px, 58vw);
+  object-fit: contain;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header .vl-brand span {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-announce__slide--single {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-announce__track:has(.vl-announce__slide--single:only-child) {
+  justify-content: center;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-menu {
+  grid-column: 1;
+  justify-self: start;
+  margin-left: 0;
+  width: 2.45rem;
+  height: 2.45rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgb(74 44 58 / 28%);
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--gp-header-ink);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-menu span {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-header.is-menu-open .vl-menu span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-header.is-menu-open .vl-menu span:nth-child(2) {
+  opacity: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-header.is-menu-open .vl-menu span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-menu:hover {
+  background: rgb(74 44 58 / 6%);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__actions {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--gp-header-ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__action svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__action:hover {
+  opacity: 0.72;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__cart {
+  position: relative;
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__cart-bubble {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: #4a2c3a;
+  color: #fdf8f5;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.05rem;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__nav {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-header__nav .gp-nav__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.4vw, 1.1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #000;
+  font-family: var(--vs-font);
+  font-size: clamp(0.58rem, 0.54rem + 0.18vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.08em, 0.06em + 0.06vw, 0.12em);
+  line-height: 1.25;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__link:hover,
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__link[aria-current="page"] {
+  opacity: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__item--bags {
+  position: relative;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-trigger-text {
+  margin-inline-end: -0.05em;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-chevron {
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.2s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-trigger.is-open .gp-nav__bags-chevron,
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-trigger[aria-expanded="true"] .gp-nav__bags-chevron {
+  transform: rotate(-135deg) translateY(1px);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-trigger:hover,
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-trigger:focus-visible,
+body.vs-body[data-vs-template="girlspurse"] .gp-nav__bags-trigger[aria-expanded="true"],
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-dropdown.is-open .gp-nav__bags-trigger {
+  background-color: var(--gp-sale-orange);
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 120;
+  width: max-content;
+  min-width: clamp(200px, 34vw, 260px);
+  max-width: min(92vw, 300px);
+  transform: translateX(-50%);
+  padding: 10px 14px 12px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 10%);
+  text-align: start;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-panel[hidden] {
+  display: none !important;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-categories__heading {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  color: #000;
+  font-size: clamp(0.62rem, 0.58rem + 0.2vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.12em, 0.1em + 0.06vw, 0.18em);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-categories__list {
+  display: grid;
+  gap: clamp(3px, 0.45vw, 6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-categories__link {
+  display: inline-block;
+  max-width: 100%;
+  color: #000;
+  font-size: clamp(0.58rem, 0.54rem + 0.18vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: clamp(0.08em, 0.06em + 0.06vw, 0.12em);
+  line-height: 1.25;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-categories__link:hover,
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-categories__link:focus-visible {
+  color: #ffaa7d;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bags-categories__link--view-all {
+  margin-top: 2px;
+  font-weight: 700;
+  letter-spacing: clamp(0.12em, 0.1em + 0.06vw, 0.18em);
+}
+
+@media screen and (min-width: 750px) {
+  body.vs-body[data-vs-template="girlspurse"] .gp-header .gp-header__bar {
+    grid-template-columns: minmax(140px, 1fr) auto minmax(140px, 1fr);
+    gap: 1rem;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header__logo {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header__nav {
+    grid-column: 2;
+    display: block;
+    justify-self: center;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header__actions {
+    grid-column: 3;
+    gap: 0.05rem;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header .vl-menu {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  body.vs-body[data-vs-template="girlspurse"] .gp-header__actions .gp-header__action:not(.gp-header__cart) {
+    display: none;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header.is-menu-open .gp-header__nav {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 80;
+    padding: 0.75rem 1rem 1rem;
+    background: var(--vs-header-bg);
+    border-bottom: 1px solid rgb(74 44 58 / 12%);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 8%);
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header.is-menu-open .gp-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header.is-menu-open .gp-nav__link {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-header.is-menu-open .gp-bags-panel {
+    position: static;
+    transform: none;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    margin-top: 0.35rem;
+    box-shadow: none;
+    border: 1px solid var(--vs-line);
+  }
+}
+
+
+/* ——— Buttons ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--vs-ink);
+  color: #fff;
+  transition: background 0.15s, transform 0.12s;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-btn:hover {
+  background: #1a2a3d;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-btn--gold {
+  background: var(--vs-gold);
+  color: #1a1205;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-btn--gold:hover {
+  background: var(--vs-gold-dark);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-btn--outline {
+  background: transparent;
+  border: 1px solid var(--vs-ink);
+  color: var(--vs-ink);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-btn--light {
+  background: #fff;
+  color: var(--vs-ink);
+}
+
+/* ——— Section heads ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-section-head {
+  margin-bottom: 1.15rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-section-head--center {
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--vs-muted);
+  max-width: 42ch;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-section-head--center .vl-sub {
+  margin-inline: auto;
+}
+
+/* ——— Hero slider (650px, full-bleed images + per-slide copy alignment) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-hero {
+  position: relative;
+  background: #111;
+  height: 650px;
+  min-height: 650px;
+  max-height: 650px;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slides {
+  position: relative;
+  height: 100%;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  isolation: isolate;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-left .vl-hero__shade {
+  background: linear-gradient(
+    105deg,
+    rgb(13 13 13 / 72%) 0%,
+    rgb(13 13 13 / 28%) 48%,
+    rgb(13 13 13 / 12%) 100%
+  );
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-right .vl-hero__shade {
+  background: linear-gradient(
+    255deg,
+    rgb(13 13 13 / 72%) 0%,
+    rgb(13 13 13 / 28%) 48%,
+    rgb(13 13 13 / 12%) 100%
+  );
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-center .vl-hero__shade {
+  background: linear-gradient(
+    180deg,
+    rgb(13 13 13 / 55%) 0%,
+    rgb(13 13 13 / 22%) 42%,
+    rgb(13 13 13 / 58%) 100%
+  );
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__content {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(520px, 88vw);
+  padding: 1.5rem var(--vs-pad) 2.25rem;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-left .vl-hero__content {
+  left: 0;
+  align-items: flex-start;
+  text-align: left;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-right .vl-hero__content {
+  right: 0;
+  left: auto;
+  align-items: flex-end;
+  text-align: right;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-center .vl-hero__content {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  align-items: center;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-center .vl-hero__copy {
+  margin-inline: auto;
+}
+
+@media screen and (max-width: 749px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-hero {
+    height: 650px;
+    min-height: 650px;
+    max-height: 650px;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-right .vl-hero__content,
+  body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-center .vl-hero__content {
+    left: 0;
+    right: auto;
+    transform: none;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-right .vl-hero__shade,
+  body.vs-body[data-vs-template="girlspurse"] .vl-hero__slide--align-center .vl-hero__shade {
+    background: linear-gradient(
+      105deg,
+      rgb(13 13 13 / 72%) 0%,
+      rgb(13 13 13 / 28%) 48%,
+      rgb(13 13 13 / 12%) 100%
+    );
+  }
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.45rem, 4vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__copy {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__nav--prev { left: 0.75rem; }
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__nav--next { right: 0.75rem; }
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+  z-index: 5;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-hero__dots button.is-active {
+  background: var(--vs-gold);
+  width: 22px;
+  border-radius: 999px;
+}
+
+/* ——— Home bestsellers carousel (live Shopify gw-bs) ——— */
+body.vs-body[data-vs-template="girlspurse"] .gp-bs.vs-section {
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 clamp(1.35rem, 3vw, 2rem);
+  margin: 0;
+  background: #ffffff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__title {
+  margin: 0 0 clamp(1.1rem, 2.4vw, 1.65rem);
+  padding: 0 var(--vs-pad);
+  font-family: var(--vs-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: #1c1c1c;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 clamp(0.35rem, 1.6vw, 0.75rem);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__viewport {
+  min-width: 0;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__track {
+  gap: clamp(0.65rem, 1.4vw, 1rem);
+  padding-inline: clamp(0.5rem, 2vw, 1.25rem);
+  list-style: none;
+  margin: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__card {
+  flex: 0 0 clamp(220px, 22vw, 267px);
+  scroll-snap-align: start;
+  list-style: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f5f2ee;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  margin: 0;
+  padding: 0.28rem 0.45rem;
+  background: #ffaa7d;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 82%);
+  color: #1c1c1c;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__heart svg {
+  width: 15px;
+  height: 15px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__photo--wear {
+  opacity: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__stage:hover .gp-bs__photo--wear,
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__stage:focus-within .gp-bs__photo--wear {
+  opacity: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__add {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 5;
+  transform: translateX(-50%) translateY(6px);
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 4px;
+  background: #1c1c1c;
+  color: #fff;
+  font-family: var(--vs-font);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__stage:hover .gp-bs__add,
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__stage:focus-within .gp-bs__add {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__meta {
+  padding: 0.7rem 0.15rem 0;
+  text-align: left;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__name {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__price {
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__compare {
+  color: #8a8a8a;
+  font-size: 0.78rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__off {
+  color: #8a8a8a;
+  font-size: 0.78rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__lowest {
+  display: inline-block;
+  margin: 0;
+  padding: 0.22rem 0.4rem;
+  background: #ffe8dc;
+  color: #c45a2c;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 1px solid #ddd8d2;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1c1c;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__nav:hover {
+  border-color: #1c1c1c;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__meter {
+  width: min(9rem, 42vw);
+  height: 3px;
+  margin: 1.1rem auto 0;
+  border-radius: 999px;
+  background: #ebe6e0;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-bs__meter-bar {
+  display: block;
+  height: 100%;
+  width: 22%;
+  border-radius: inherit;
+  background: #1c1c1c;
+  transition: width 0.2s ease;
+}
+
+@media screen and (max-width: 749px) {
+  body.vs-body[data-vs-template="girlspurse"] .gp-bs__nav {
+    display: none;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-bs__shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+}
+
+/* Home New Arrival — same carousel shell, no bestseller badge */
+body.vs-body[data-vs-template="girlspurse"] .gp-bs.gp-na.vs-section {
+  padding-top: clamp(1.35rem, 2.8vw, 2rem);
+}
+
+/* ——— Carousel tracks ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__nav {
+  display: flex;
+  gap: 0.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__nav button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--vs-line);
+  background: var(--vs-surface);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--vs-ink);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__track {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 0.35rem;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ——— Category cards ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-cat {
+  flex: 0 0 clamp(140px, 28vw, 200px);
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cat__img {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--vs-radius);
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cat__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(37, 54, 75, 0.65), transparent 55%);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cat__label {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ——— Duo cards (live: centered title + underlined SHOP NOW) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-duo {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-duo::-webkit-scrollbar {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-duo__card {
+  position: relative;
+  flex: 0 0 min(48%, 520px);
+  aspect-ratio: 4 / 5;
+  min-height: 220px;
+  scroll-snap-align: start;
+  border-radius: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.5rem 1rem 1.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-duo__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-duo__copy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-duo__copy h3 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-duo__copy p {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 800px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-duo__card {
+    flex-basis: 82%;
+    min-height: 240px;
+  }
+}
+
+/* ——— Product cards ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard {
+  flex: 0 0 clamp(160px, 42vw, 220px);
+  scroll-snap-align: start;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background-size: cover;
+  background-position: center top;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__badge {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  z-index: 2;
+  background: #fff;
+  color: #111;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0.22rem 0.45rem;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__body {
+  padding: 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__name {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__name a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__price {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__price s {
+  color: var(--vs-muted);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__stars {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--vs-gold, #c9a227);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__save {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b42318;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__btn {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  padding: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: #0d0d0d;
+  color: #fff;
+  border-radius: 6px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__btn:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection .vl-pcard {
+  flex: none;
+  width: 100%;
+  max-width: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__row .vl-pcard__price {
+  text-align: right;
+  flex: none;
+  line-height: 1.25;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pcard__row .vl-pcard__price s {
+  display: block;
+  margin-left: 0;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 1100px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— Pick your bag / limited offer (live gw-pick) ——— */
+body.vs-body[data-vs-template="girlspurse"] .gp-pick.vs-section {
+  --gp-pick-bg: #f6f1eb;
+  --gp-pick-ink: #111111;
+  --gp-pick-gold: #ffaa7d;
+  --gp-pick-accent: var(--gp-pick-gold);
+  padding: 56px 4vw 64px;
+  margin: 0;
+  background: var(--gp-pick-bg);
+  color: var(--gp-pick-ink);
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__inner {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgb(255 170 125 / 55%);
+  color: var(--gp-pick-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px #f0c56e40;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__heading {
+  margin: 0 auto 10px;
+  max-width: 16ch;
+  font-family: var(--vs-serif);
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--gp-pick-ink);
+  text-wrap: balance;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__sub {
+  margin: 0 auto 28px;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--gp-pick-accent);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__card {
+  background: #fff;
+  border: 1px solid rgb(17 17 17 / 8%);
+  border-radius: 18px;
+  padding: 22px 22px 24px;
+  box-shadow: 0 16px 40px #1111110f;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__looks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  scrollbar-color: var(--gp-pick-accent) transparent;
+  scrollbar-width: thin;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__looks::-webkit-scrollbar {
+  height: 3px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__looks::-webkit-scrollbar-thumb {
+  background: var(--gp-pick-accent);
+  border-radius: 999px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__look {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__frame {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgb(17 17 17 / 8%);
+  background: #f7f7f7;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f7f7f7;
+  display: block;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__name {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__name::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: var(--gp-pick-accent);
+  border-radius: 1px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__ends {
+  margin: 26px 0 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gp-pick-accent);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__unit {
+  background: #ff4d14;
+  border-radius: 10px;
+  padding: 10px 6px 8px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__unit strong {
+  display: block;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__unit span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #000;
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-pick__cta:hover {
+  filter: brightness(1.06);
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-flash__sub {
+  margin: 0 auto;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+@media (max-width: 749px) {
+  body.vs-body[data-vs-template="girlspurse"] .gp-pick.vs-section {
+    padding: 36px 16px 40px;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-pick__card {
+    padding: 14px 12px 16px;
+    border-radius: 14px;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-pick__looks {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    margin-inline: -4px;
+    padding-inline: 4px;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-pick__look {
+    flex: 0 0 42vw;
+    width: 42vw;
+    min-width: 42vw;
+    max-width: 42vw;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-pick__heading {
+    font-size: clamp(1.7rem, 9vw, 2.3rem);
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .gp-pick__cta {
+    min-height: 48px;
+    width: 100%;
+  }
+}
+
+/* ——— Colour image cards ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-rail {
+  position: relative;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-rail__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(13, 13, 13, 0.55);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-rail__btn:hover {
+  background: rgba(13, 13, 13, 0.78);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-rail__btn--prev {
+  left: 0.55rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-rail__btn--next {
+  right: 0.55rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card {
+  flex: 0 0 clamp(200px, 55vw, 260px);
+  scroll-snap-align: start;
+  min-height: 320px;
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  position: relative;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(13, 13, 13, 0.78), rgba(13, 13, 13, 0.15) 55%);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card__count {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0.15rem 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card span:not(.vl-colour-card__count) {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-colour-card em {
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  margin-top: 0.45rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-carousel__nav--center {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ——— Full sale banner (live: text on right wall) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(48vw, 380px);
+  border-radius: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: #111;
+  background-size: cover;
+  background-position: center left;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem);
+  padding-left: 48%;
+  position: relative;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full::before {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__sale {
+  font-family: var(--vs-serif);
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__mid {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.55rem 0 0.45rem;
+  font-family: var(--vs-serif);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 500;
+  font-style: italic;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__mid::before,
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__mid::after {
+  content: "";
+  width: clamp(2.25rem, 6vw, 3.5rem);
+  height: 1px;
+  background: #111;
+  opacity: 0.85;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__off {
+  font-family: var(--vs-serif);
+  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #111;
+}
+
+@media (max-width: 700px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full {
+    min-height: 280px;
+    padding: 1.5rem;
+    padding-left: 1.5rem;
+    align-items: flex-end;
+    background-position: 20% center;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__sale,
+  body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__mid,
+  body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner-full__off {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* ——— What customers are saying (live avatar picker) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-say {
+  text-align: center;
+  padding: 0.5rem 0 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__head {
+  margin-bottom: 1.5rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__title {
+  margin: 0;
+  font-family: var(--vs-script);
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #111;
+  letter-spacing: 0.01em;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__sub {
+  margin: 0.65rem auto 0;
+  max-width: 18rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.55;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatars {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.85rem;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 1.15rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-y;
+  cursor: pointer;
+  scrollbar-width: none;
+  padding: 0.7rem 0;
+  box-sizing: border-box;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatars.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatars::-webkit-scrollbar {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatars .vl-say__avatar {
+  flex: 0 0 auto;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatar {
+  flex: 0 0 auto;
+  width: 3.35rem;
+  height: 3.35rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.78;
+  filter: grayscale(0.12);
+  transform: scale(0.9);
+  transform-origin: center center;
+  transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatar.is-active {
+  width: 3.35rem;
+  height: 3.35rem;
+  opacity: 1;
+  filter: none;
+  border-color: #111;
+  transform: scale(1.28);
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__avatar:hover {
+  opacity: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__stars {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  color: #c9a227;
+  line-height: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__quote {
+  margin: 0 auto;
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  line-height: 1.55;
+  color: #222;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say__name {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  color: #555;
+}
+
+@media (max-width: 640px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-say__title {
+    font-size: 2.15rem;
+    padding-inline: 0.5rem;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-say__quote {
+    padding-inline: 0.35rem;
+  }
+}
+
+/* ——— FAQ dark (live centered) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-faq-dark {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  color: #fff;
+  background: #14110f;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--vl-faq-left), var(--vl-faq-right);
+  background-position: left center, right center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+  opacity: 0.38;
+  filter: brightness(0.55) saturate(0.85);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq-dark__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(12, 10, 8, 0.55) 0%, rgba(12, 10, 8, 0.82) 35%, rgba(12, 10, 8, 0.82) 65%, rgba(12, 10, 8, 0.55) 100%),
+    linear-gradient(180deg, rgba(12, 10, 8, 0.35), rgba(12, 10, 8, 0.55));
+  pointer-events: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq-dark__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 38rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq-dark__kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c4a574;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq-dark__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-trust a.vl-trust__item {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ——— Colour / style swatches (legacy) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-swatch-card {
+  flex: 0 0 120px;
+  scroll-snap-align: start;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-swatch-card__dot {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 0.45rem;
+  border: 2px solid var(--vs-line);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+/* ——— Shop by style (live: 5 + 3 + 2 grid) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row {
+  display: grid;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  cursor: grab;
+  scrollbar-width: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row::-webkit-scrollbar {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--all,
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--5 {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(168px, 22vw);
+  grid-template-columns: none;
+  scroll-snap-type: x mandatory;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--3 {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 1fr);
+  grid-template-columns: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--2 {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 1fr);
+  grid-template-columns: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-card {
+  position: relative;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  background-size: cover;
+  background-position: center top;
+  padding: 0.85rem 0.9rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--3 .vl-style-card,
+body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--2 .vl-style-card {
+  aspect-ratio: 4 / 5;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.2) 42%, transparent 65%);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-style-card span {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--all,
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--5 {
+    grid-auto-columns: minmax(160px, 46vw);
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--3 {
+    grid-auto-columns: minmax(170px, 48vw);
+  }
+}
+
+@media (max-width: 560px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--all,
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--5,
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--3,
+  body.vs-body[data-vs-template="girlspurse"] .vl-style-grid__row--2 {
+    grid-auto-columns: minmax(150px, 70vw);
+  }
+}
+
+/* ——— Sale banner ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  border: 1px solid var(--vs-line);
+  min-height: 240px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner__copy {
+  padding: 1.75rem;
+  background: var(--vs-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner__img {
+  background-size: cover;
+  background-position: center top;
+  min-height: 200px;
+}
+
+@media (max-width: 640px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-sale-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— Testimonials ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-testimonials {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-testimonial {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  padding: 1.1rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-testimonial__stars {
+  color: var(--vs-gold);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+/* ——— FAQ ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-faq details {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark {
+  text-align: left;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark details {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  padding: 0.95rem 0;
+  margin: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark details:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark summary::-webkit-details-marker {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark details[open] summary::after {
+  content: "−";
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-faq--dark details p {
+  margin: 0.65rem 0 0;
+  max-width: 36rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+}
+
+/* ——— Trust / confidence ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-trust {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-trust__item {
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  padding: 1rem;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-trust__item strong {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-trust__item span {
+  font-size: 0.78rem;
+  color: var(--vs-muted);
+}
+
+/* ——— Footer (live 4-col) ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-footer {
+  margin-top: 0;
+  background: #0d0d0d;
+  color: rgba(255, 255, 255, 0.9);
+  padding: clamp(2.25rem, 5vw, 3.25rem) 0 1.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer .vs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer a:hover {
+  color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__top {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(120px, 1fr));
+  align-items: start;
+  padding-bottom: 1.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--vs-gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__tag {
+  margin: 0.75rem 0 1rem;
+  max-width: 18rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__sub {
+  display: flex;
+  gap: 0;
+  max-width: 22rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__sub input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 2px 0 0 2px;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  font-size: 0.84rem;
+  background: #fff;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__sub button {
+  flex: none;
+  border: none;
+  border-radius: 0 2px 2px 0;
+  padding: 0.7rem 0.95rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #a8861e;
+  color: #fff;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__sub button:hover {
+  background: #c9a227;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__col h3 {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__copy,
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__powered {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-footer__powered {
+  text-align: right;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-pay img {
+  display: block;
+  height: 24px;
+  width: auto;
+  background: #fff;
+  border-radius: 3px;
+  padding: 2px 4px;
+}
+
+@media (max-width: 900px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-footer__bottom {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-footer__powered {
+    text-align: center;
+  }
+}
+
+/* ——— Collection layout ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-collection {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection__head {
+  margin-bottom: 1.15rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection__head h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection__head p {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--vs-muted);
+}
+
+@media (max-width: 860px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-collection {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  position: static;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__sort {
+  display: block;
+  margin-bottom: 1.15rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters select {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--vs-line);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  background: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group {
+  border-top: 1px solid var(--vs-line);
+  padding: 0.85rem 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 0.65rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group summary::-webkit-details-marker {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group summary::after {
+  content: "▾";
+  font-size: 0.75rem;
+  color: #666;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group label em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--vs-muted);
+  font-size: 0.78rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__price-range {
+  margin: 0 0 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__group input[type="range"] {
+  width: 100%;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__clear {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--vs-line);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters__clear:hover {
+  border-color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection__empty {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px dashed var(--vs-line);
+  border-radius: 8px;
+  color: var(--vs-muted);
+  font-size: 0.9rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters label,
+body.vs-body[data-vs-template="girlspurse"] .vl-filters fieldset {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+  border: none;
+  padding: 0;
+  margin-inline: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filters legend {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection {
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection .vl-pcard {
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  min-height: 168px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection .vl-pcard__media {
+  width: min(44%, 230px);
+  height: auto;
+  flex: none;
+  aspect-ratio: 3 / 4;
+  min-height: 188px;
+  align-self: stretch;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection .vl-pcard__body {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  padding: 0.85rem 0.95rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection .vl-pcard__name {
+  font-size: 0.98rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection .vl-pcard__btn {
+  margin-top: 0.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.35rem 0.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection__head p {
+  grid-column: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection.is-filter-closed {
+  grid-template-columns: 1fr;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection.is-filter-closed .vl-filters {
+  display: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-filter-toggle {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-collection:not(.is-filter-closed) .vl-filter-toggle {
+  background: #111;
+  color: #fff;
+}
+
+@media (min-width: 981px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-filters {
+    position: sticky;
+    top: 4.5rem;
+  }
+}
+
+@media (max-width: 980px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-collection {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-collection__main {
+    display: contents;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-collection__head {
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-filters {
+    order: 2;
+    position: static;
+    top: auto;
+    background: #fff;
+    border: 1px solid var(--vs-line);
+    border-radius: 14px;
+    padding: 0.95rem 1rem 0.35rem;
+    box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-collection.is-filter-closed .vl-filters {
+    display: none;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-collection__empty {
+    order: 3;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-grid--collection {
+    order: 4;
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ——— PDP overrides ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-why {
+  margin: 1rem 0 1.25rem;
+  border: 1px solid var(--vs-line);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: #f7f7f7;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__title {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #444;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__list strong {
+  display: inline;
+  color: #111;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #e8e8e8;
+  position: relative;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__icon::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid #111;
+  border-radius: 2px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  color: #1f7a3a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-stock i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f7a3a;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-rating a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-bundle__sizes {
+  display: block;
+  width: 100%;
+  margin-top: 0.65rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-size-guide-link {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-size-guide-link a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-details__table {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-details__table > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) 1fr;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--vs-line);
+  font-size: 0.9rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-details__table dt {
+  margin: 0;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-details__table dd {
+  margin: 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-size-guide ul {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-size-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-size-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 520px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-size-table th,
+body.vs-body[data-vs-template="girlspurse"] .vl-size-table td {
+  border: 1px solid var(--vs-line);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-size-table thead th span {
+  display: block;
+  font-weight: 500;
+  color: #777;
+  font-size: 0.72rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-size-note {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-card figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-card__tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.35rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-card {
+  flex: 0 0 clamp(220px, 42vw, 300px);
+  scroll-snap-align: start;
+  margin: 0;
+  border: 1px solid var(--vs-line);
+  overflow: hidden;
+  background: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-reviews__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-reviews__score {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-testimonial {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--vs-line);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sticky-atc__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sticky-atc__meta img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-why__card {
+  background: var(--vs-accent-soft);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say-card {
+  flex: 0 0 clamp(260px, 70vw, 320px);
+  scroll-snap-align: start;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-line);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-say-card__body {
+  padding: 0.85rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-card {
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  border: 1px solid var(--vs-line);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-look-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sticky-atc {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem var(--vs-pad);
+  background: var(--vs-surface);
+  border-top: 1px solid var(--vs-line);
+  box-shadow: 0 -8px 24px rgba(37, 54, 75, 0.12);
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-sticky-atc.is-visible {
+  transform: translateY(0);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-badge {
+  background: var(--vs-accent-soft);
+  color: var(--vs-gold-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-express {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-express button {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--vs-line);
+  font-weight: 700;
+  font-size: 0.75rem;
+  cursor: pointer;
+  background: #fff;
+}
+
+/* ——— Cart ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cart-table th,
+body.vs-body[data-vs-template="girlspurse"] .vl-cart-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--vs-line);
+  text-align: left;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cart-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cart-line img {
+  width: 56px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-cart-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr minmax(220px, 320px);
+}
+
+@media (max-width: 720px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-cart-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ——— About ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-about {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: minmax(240px, 1.05fr) minmax(260px, 1fr);
+  align-items: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__media {
+  min-height: 320px;
+  border-radius: 0;
+  background-color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__copy h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__copy p {
+  margin: 0 0 0.85rem;
+  color: var(--vs-muted, #5c5c5c);
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__copy a:not(.vl-btn) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-points {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-points h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-points p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--vs-muted, #5c5c5c);
+}
+
+@media (max-width: 820px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-about {
+    grid-template-columns: 1fr;
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-about-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vs-gold-dark, #a8861e);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__kicker--center {
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about__section-title {
+  margin: 0 auto 1.25rem;
+  max-width: 18rem;
+  text-align: center;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-stats {
+  padding-top: 0;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-stats__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-stats__grid article {
+  min-width: 0;
+  padding: 1rem 0.9rem;
+  border: 1px solid var(--vs-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-stats__grid strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-stats__grid span {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--vs-muted, #5c5c5c);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-steps li {
+  min-width: 0;
+  padding: 1rem 1rem 1.05rem;
+  border-radius: 14px;
+  background: #f7f5f1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-steps span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--vs-gold-dark, #a8861e);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-steps h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-steps p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5c5c5c;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-promise {
+  margin: 0.5rem 0 0;
+  padding: 2.4rem 1.25rem;
+  background: #111;
+  color: #fff;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-promise__line {
+  margin: 0 auto;
+  max-width: 22rem;
+  font-family: var(--vs-serif);
+  font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 210px;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.62));
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop__card span,
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop__card strong {
+  position: relative;
+  z-index: 1;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop__card span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3e2a8;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-about-shop__card strong {
+  margin-top: 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (min-width: 720px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-about-stats__grid,
+  body.vs-body[data-vs-template="girlspurse"] .vl-about-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-about-stats__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.vs-body[data-vs-template="girlspurse"] .vl-about-shop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ——— Contact ——— */
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-layout {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  align-items: start;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact label {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact input,
+body.vs-body[data-vs-template="girlspurse"] .vl-contact textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--vs-line);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside p,
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--vs-muted, #5c5c5c);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside ul {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside strong {
+  color: #111;
+  font-weight: 700;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-contact-aside__note {
+  margin-top: 1rem;
+}
+
+@media (max-width: 820px) {
+  body.vs-body[data-vs-template="girlspurse"] .vl-contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-page-hero {
+  padding: 2rem 0 1rem;
+  text-align: center;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-page-hero h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vl-media-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center top;
+}
+
+body.vs-body[data-vs-template="girlspurse"][data-vs-page="product"] {
+  overflow-x: clip;
+}
+
+body.vs-body[data-vs-template="girlspurse"][data-vs-page="product"] .vs-pdp,
+body.vs-body[data-vs-template="girlspurse"][data-vs-page="product"] .vs-pdp .vs-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.vs-body[data-vs-template="girlspurse"][data-vs-page="product"] .vs-pdp__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  body.vs-body[data-vs-template="girlspurse"][data-vs-page="product"] .vs-pdp__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-gallery__stage {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--vs-radius);
+  border: 1px solid var(--vs-line);
+  overflow: hidden;
+  background: var(--vs-surface);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-gallery__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-gallery__track {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  touch-action: pan-x pan-y;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-gallery__thumb {
+  flex: 0 0 72px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-gallery__thumb.is-active {
+  border-color: var(--vs-gold);
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-pdp-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .vs-pdp__buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+/* Style in Motion — review videos */
+body.vs-body[data-vs-template="girlspurse"] .gp-motion__card {
+  flex: 0 0 clamp(10rem, 28vw, 14rem);
+  scroll-snap-align: start;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-motion__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+body.vs-body[data-vs-template="girlspurse"] .gp-motion__label {
+  position: absolute;
+  left: 0.55rem;
+  bottom: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}

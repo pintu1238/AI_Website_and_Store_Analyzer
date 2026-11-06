@@ -10,6 +10,7 @@ from urllib.parse import urldefrag, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
+from modules.crawl.page_types import market_path_prefix, with_market_prefix
 from utils.url_validation import UrlSecurityError, validate_public_url
 
 if TYPE_CHECKING:
@@ -58,6 +59,7 @@ def extract_shopify_product_urls(html: str, base_url: str, *, seed_host: str) ->
         return []
     parsed_base = urlparse(base_url)
     origin = f"{parsed_base.scheme}://{parsed_base.netloc}"
+    prefix = market_path_prefix(base_url)
     found: list[str] = []
     seen: set[str] = set()
 
@@ -72,7 +74,7 @@ def extract_shopify_product_urls(html: str, base_url: str, *, seed_host: str) ->
             handles.append(handle)
 
     for handle in handles:
-        absolute = f"{origin}/products/{handle}"
+        absolute = with_market_prefix(origin, f"/products/{handle}", prefix=prefix)
         normalized = _normalize_same_host(absolute, seed_host=seed_host)
         if not normalized or normalized in seen:
             continue
@@ -85,6 +87,9 @@ def extract_same_host_links(html: str, base_url: str, *, seed_host: str) -> list
     soup = BeautifulSoup(html, "html.parser")
     found: list[str] = []
     seen: set[str] = set()
+    prefix = market_path_prefix(base_url)
+    parsed_base = urlparse(base_url)
+    origin = f"{parsed_base.scheme}://{parsed_base.netloc}"
 
     for tag in soup.find_all("a", href=True):
         href = tag.get("href")
@@ -95,6 +100,12 @@ def extract_same_host_links(html: str, base_url: str, *, seed_host: str) -> list
             continue
 
         absolute = urljoin(base_url, href)
+        # Root `/products/...` links on market homes should stay under /en-in/…
+        if prefix and "/products/" in (urlparse(absolute).path or ""):
+            link_prefix = market_path_prefix(absolute)
+            if not link_prefix:
+                path = urlparse(absolute).path or ""
+                absolute = with_market_prefix(origin, path, prefix=prefix)
         normalized = _normalize_same_host(absolute, seed_host=seed_host)
         if not normalized or normalized in seen:
             continue
@@ -111,34 +122,68 @@ def extract_same_host_links(html: str, base_url: str, *, seed_host: str) -> list
     return found
 
 
+def product_urls_from_catalog_json(
+    session: "CrawlSession",
+    origin: str,
+    *,
+    seed_host: str,
+    market_prefix: str = "",
+    limit: int = 3,
+) -> list[str]:
+    """
+    Shopify /products.json — a few PDP candidates (first product often 429s).
+    """
+    catalog_url = f"{origin.rstrip('/')}/products.json?limit={max(1, min(limit, 5))}"
+    result = session.fetch(catalog_url)
+    if result.status_code != 200 or not result.html_body:
+        return []
+    try:
+        payload = json.loads(result.html_body)
+    except json.JSONDecodeError:
+        return []
+    products = payload.get("products")
+    if not isinstance(products, list) or not products:
+        return []
+
+    found: list[str] = []
+    seen: set[str] = set()
+    for item in products:
+        if not isinstance(item, dict):
+            continue
+        handle = item.get("handle")
+        if not handle or not isinstance(handle, str):
+            continue
+        cleaned = handle.strip().lower()
+        if not cleaned or cleaned in _SKIP_HANDLES:
+            continue
+        absolute = with_market_prefix(
+            origin.rstrip("/"),
+            f"/products/{cleaned}",
+            prefix=market_prefix,
+        )
+        normalized = _normalize_same_host(absolute, seed_host=seed_host)
+        if not normalized or normalized in seen:
+            continue
+        seen.add(normalized)
+        found.append(normalized)
+    return found
+
+
 def product_url_from_catalog_json(
     session: "CrawlSession",
     origin: str,
     *,
     seed_host: str,
+    market_prefix: str = "",
 ) -> str | None:
-    """
-    Shopify /products.json — reliable when homepage PDP fetches hit 429.
-    """
-    catalog_url = f"{origin.rstrip('/')}/products.json?limit=1"
-    result = session.fetch(catalog_url)
-    if result.status_code != 200 or not result.html_body:
-        return None
-    try:
-        payload = json.loads(result.html_body)
-    except json.JSONDecodeError:
-        return None
-    products = payload.get("products")
-    if not isinstance(products, list) or not products:
-        return None
-    first = products[0]
-    if not isinstance(first, dict):
-        return None
-    handle = first.get("handle")
-    if not handle or not isinstance(handle, str):
-        return None
-    absolute = f"{origin.rstrip('/')}/products/{handle.strip().lower()}"
-    return _normalize_same_host(absolute, seed_host=seed_host)
+    urls = product_urls_from_catalog_json(
+        session,
+        origin,
+        seed_host=seed_host,
+        market_prefix=market_prefix,
+        limit=3,
+    )
+    return urls[0] if urls else None
 
 
 def parse_robots_disallows(robots_text: str) -> list[str]:
