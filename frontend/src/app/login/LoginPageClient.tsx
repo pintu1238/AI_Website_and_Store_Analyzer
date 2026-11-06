@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 
+import { ContinueWithGoogleButton, OrContinueWithEmail } from "@/components/auth/ContinueWithGoogleButton";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
@@ -43,6 +44,11 @@ function LoginForm() {
           Password updated. Sign in with your new password.
         </p>
       )}
+
+      <div className="mb-5 space-y-5">
+        <ContinueWithGoogleButton nextPath={searchParams.get("next")} />
+        <OrContinueWithEmail />
+      </div>
 
       <form onSubmit={onSubmit} className="space-y-4">
         <Input

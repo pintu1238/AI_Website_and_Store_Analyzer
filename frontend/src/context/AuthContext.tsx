@@ -15,13 +15,14 @@ import {
   bootstrapSession,
   fetchMe,
   loginUser,
+  loginWithTokens as loginWithTokensRequest,
   logoutUser,
   registerUser,
   type LoginPayload,
   type RegisterPayload,
   type User,
 } from "@/api/auth";
-import { clearAuthTokens } from "@/api/client";
+import { clearAuthTokens, getAccessToken, getRefreshToken } from "@/api/client";
 import { ROUTES } from "@/constants/routes";
 
 type AuthContextValue = {
@@ -29,6 +30,7 @@ type AuthContextValue = {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (payload: LoginPayload) => Promise<User>;
+  loginWithTokens: (accessToken: string, refreshToken: string) => Promise<User>;
   register: (payload: RegisterPayload) => Promise<User>;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -45,7 +47,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let alive = true;
     void (async () => {
       try {
-        const me = await bootstrapSession();
+        let me = await bootstrapSession();
+        if (!me && (getAccessToken() || getRefreshToken())) {
+          me = await fetchMe();
+        }
         if (alive) setUser(me);
       } catch {
         clearAuthTokens();
@@ -63,6 +68,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = await loginUser(payload);
     setUser(data.user);
     return data.user;
+  }, []);
+
+  const loginWithTokens = useCallback(async (accessToken: string, refreshToken: string) => {
+    const me = await loginWithTokensRequest(accessToken, refreshToken);
+    setUser(me);
+    return me;
   }, []);
 
   const register = useCallback(async (payload: RegisterPayload) => {
@@ -88,11 +99,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isLoading,
       isAuthenticated: Boolean(user),
       login,
+      loginWithTokens,
       register,
       logout,
       refreshProfile,
     }),
-    [user, isLoading, login, register, logout, refreshProfile],
+    [user, isLoading, login, loginWithTokens, register, logout, refreshProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

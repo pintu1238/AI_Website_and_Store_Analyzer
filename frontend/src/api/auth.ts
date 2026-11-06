@@ -125,6 +125,23 @@ export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
   return data;
 }
 
+/** Store a Google handoff, then load the same user login would set from `/auth/me`. */
+export async function loginWithTokens(accessToken: string, refreshToken: string): Promise<User> {
+  const access = accessToken.trim();
+  const refresh = refreshToken.trim();
+  if (!access || !refresh) {
+    throw new Error("Missing Google sign-in tokens");
+  }
+  setAccessToken(access);
+  setRefreshToken(refresh);
+  try {
+    return await fetchMe();
+  } catch (error) {
+    clearAuthTokens();
+    throw error;
+  }
+}
+
 export async function refreshSession(): Promise<boolean> {
   return ensureAuthSession();
 }
