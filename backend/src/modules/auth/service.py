@@ -25,6 +25,11 @@ def get_user_by_email(db: Session, email: str) -> User | None:
     return db.scalar(statement)
 
 
+def get_user_by_google_id(db: Session, google_id: str) -> User | None:
+    statement = select(User).where(User.google_id == google_id)
+    return db.scalar(statement)
+
+
 def get_user_by_id(db: Session, user_id: UUID) -> User | None:
     return db.get(User, user_id)
 
@@ -192,3 +197,114 @@ def change_password(
         user.auth_provider = "both"
     db.commit()
     db.refresh(user)
+
+
+_AVATAR_MAX_LENGTH = 512
+_NAME_MAX_LENGTH = 120
+_GOOGLE_ID_MAX_LENGTH = 255
+
+
+def _reject_inactive(user: User) -> None:
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Account is inactive",
+        )
+
+
+def _google_display_name(full_name: str | None, email: str) -> str:
+    candidate = (full_name or "").strip()
+    if len(candidate) < 2:
+        local = email.split("@", 1)[0].strip() or "user"
+        candidate = local if len(local) >= 2 else f"{local} user"
+    return candidate[:_NAME_MAX_LENGTH]
+
+
+def _google_avatar(avatar_url: str | None) -> str | None:
+    if not avatar_url:
+        return None
+    cleaned = avatar_url.strip()
+    if not cleaned or len(cleaned) > _AVATAR_MAX_LENGTH:
+        return None
+    return cleaned
+
+
+def upsert_google_user(
+    db: Session,
+    *,
+    google_id: str,
+    email: str,
+    full_name: str | None,
+    avatar_url: str | None,
+    email_verified: bool | None,
+) -> User:
+    """Find or create the user behind a Google profile.
+
+    Lookup is by ``google_id`` first, then email. An email account that already
+    has a password becomes ``auth_provider=both``. A brand-new account is
+    ``google`` with no password hash. ``email_verified`` is enforced only when
+    Google actually sent the flag.
+    """
+    if email_verified is False:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google email is not verified",
+        )
+
+    google_sub = google_id.strip()
+    if not google_sub or len(google_sub) > _GOOGLE_ID_MAX_LENGTH:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google account did not provide an id",
+        )
+
+    email_norm = email.strip().lower()
+    if "@" not in email_norm or len(email_norm) > 255:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google account did not provide an email",
+        )
+
+    existing_google = get_user_by_google_id(db, google_sub)
+    if existing_google is not None:
+        _reject_inactive(existing_google)
+        return existing_google
+
+    existing = get_user_by_email(db, email_norm)
+    if existing is not None:
+        _reject_inactive(existing)
+        if existing.google_id and existing.google_id != google_sub:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="This email is already linked to another Google account",
+            )
+        existing.google_id = google_sub
+        if existing.password_hash is not None or existing.auth_provider in {
+            "password",
+            "both",
+        }:
+            existing.auth_provider = "both"
+        avatar = _google_avatar(avatar_url)
+        if avatar and not existing.avatar_url:
+            existing.avatar_url = avatar
+        if email_verified is True:
+            existing.is_verified = True
+        db.commit()
+        db.refresh(existing)
+        return existing
+
+    user = User(
+        email=email_norm,
+        full_name=_google_display_name(full_name, email_norm),
+        password_hash=None,
+        google_id=google_sub,
+        auth_provider="google",
+        avatar_url=_google_avatar(avatar_url),
+        role="user",
+        is_active=True,
+        is_verified=True,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user

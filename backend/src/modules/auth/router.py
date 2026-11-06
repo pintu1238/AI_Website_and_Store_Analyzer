@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from db.session import get_db
 from middlewares.login_rate_limit import _client_key, record_login_attempt
+from modules.auth import google_oauth
 from modules.auth.dependencies import get_current_user
 from modules.auth.forgot_rate_limit import (
     is_forgot_password_rate_limited,
@@ -28,6 +30,7 @@ from modules.auth.service import (
     register_user,
     request_password_reset,
     reset_password as apply_password_reset,
+    upsert_google_user,
 )
 from modules.auth.session_service import (
     create_user_session,
@@ -185,3 +188,69 @@ def reset_password(
 ) -> MessageResponse:
     apply_password_reset(db, payload.token, payload.new_password)
     return MessageResponse(message="Password updated")
+
+
+@router.get("/google", response_model=None)
+def google_start() -> RedirectResponse:
+    if not google_oauth.google_oauth_configured():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=google_oauth.NOT_CONFIGURED_DETAIL,
+        )
+    state = google_oauth.issue_oauth_state()
+    return RedirectResponse(
+        google_oauth.build_google_authorize_url(state),
+        status_code=status.HTTP_302_FOUND,
+    )
+
+
+@router.get("/google/callback", response_model=None)
+def google_callback(
+    request: Request,
+    code: str | None = None,
+    state: str | None = None,
+    error: str | None = None,
+    db: Session = Depends(get_db),
+) -> RedirectResponse:
+    if not google_oauth.google_oauth_configured():
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=google_oauth.NOT_CONFIGURED_DETAIL,
+        )
+    if not google_oauth.consume_oauth_state(state):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired Google sign-in state",
+        )
+    if error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google sign-in was cancelled",
+        )
+    if not code or not code.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Missing Google authorization code",
+        )
+
+    google_access_token = google_oauth.exchange_code_for_tokens(code.strip())
+    profile = google_oauth.fetch_google_profile(google_access_token)
+    user = upsert_google_user(
+        db,
+        google_id=profile.sub,
+        email=profile.email,
+        full_name=profile.full_name,
+        avatar_url=profile.avatar_url,
+        email_verified=profile.email_verified,
+    )
+    user_agent, ip_address = _request_meta(request)
+    access_token, refresh_token = create_user_session(
+        db,
+        user=user,
+        user_agent=user_agent,
+        ip_address=ip_address,
+    )
+    return RedirectResponse(
+        google_oauth.frontend_callback_url(access_token, refresh_token),
+        status_code=status.HTTP_302_FOUND,
+    )
