@@ -64,6 +64,7 @@ class ResetPasswordRequest(BaseModel):
 class ChangePasswordRequest(BaseModel):
     current_password: str | None = Field(default=None, max_length=PASSWORD_MAX_LENGTH)
     new_password: str = Field(min_length=PASSWORD_MIN_LENGTH, max_length=PASSWORD_MAX_LENGTH)
+    refresh_token: str | None = Field(default=None, max_length=512)
 
     @field_validator("current_password")
     @classmethod
@@ -71,6 +72,13 @@ class ChangePasswordRequest(BaseModel):
         if value is None or value.strip() == "":
             return None
         return value
+
+    @field_validator("refresh_token")
+    @classmethod
+    def blank_refresh_to_none(cls, value: str | None) -> str | None:
+        if value is None or value.strip() == "":
+            return None
+        return value.strip()
 
     @field_validator("new_password")
     @classmethod

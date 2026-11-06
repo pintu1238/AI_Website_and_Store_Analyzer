@@ -30,3 +30,29 @@ Password: Admin@Analyzer2026!
 Login pehle /login se karo, phir /admin open hoga.
 Normal users ko /admin pe redirect dashboard pe milta hai.
 
+6) Auth (email + Google)
+
+Google Cloud Console → Credentials → OAuth 2.0 Client:
+- Authorized redirect URI: http://localhost:8000/auth/google/callback
+- Authorized JavaScript origin: http://localhost:3000
+
+backend/.env keys:
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
+FRONTEND_ORIGIN=http://localhost:3000
+SMTP_HOST
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER
+SMTP_PASS
+SMTP_FROM
+
+Pages:
+- Continue with Google: http://localhost:3000/login and http://localhost:3000/signup
+- Forgot password: http://localhost:3000/forgot-password
+- Reset password: http://localhost:3000/reset-password
+- Profile change password: http://localhost:3000/profile (signed in)
+
+Production: add the live origin and redirect URI in Google Console, then set
+GOOGLE_REDIRECT_URI, FRONTEND_ORIGIN, and SMTP_FROM to those hosts.

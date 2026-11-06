@@ -11,6 +11,10 @@ from sqlalchemy.orm import Session
 from config.settings import get_settings
 from modules.auth.models import PasswordResetToken, User
 from modules.auth.schemas import LoginRequest, RegisterRequest
+from modules.auth.session_service import (
+    revoke_all_user_sessions,
+    revoke_other_user_sessions,
+)
 from utils.email import password_reset_email, send_email
 from utils.security import hash_password, verify_password
 
@@ -90,6 +94,8 @@ def _hash_reset_token(raw_token: str) -> str:
 
 
 def _can_request_password_reset(user: User) -> bool:
+    if not user.is_active:
+        return False
     if user.password_hash is not None:
         return True
     return user.auth_provider in {"password", "both"}
@@ -108,9 +114,9 @@ def _deliver_password_reset_email(email: str, raw_token: str) -> None:
 def request_password_reset(db: Session, email: str) -> None:
     """Create a one-hour reset token when the account can set a password.
 
-    Always safe to call for unknown or Google-only emails: those cases return
-    without creating a token or sending mail. SMTP failures are logged and
-    swallowed so the route can still answer with a generic 200.
+    Unknown emails, Google-only accounts, and inactive accounts return without
+    creating a token or sending mail. SMTP failures are logged and swallowed
+    so the route can still answer with a generic 200.
     """
     user = get_user_by_email(db, email)
     if user is None or not _can_request_password_reset(user):
@@ -154,7 +160,7 @@ def reset_password(db: Session, raw_token: str, new_password: str) -> None:
         )
 
     user = get_user_by_id(db, row.user_id)
-    if user is None:
+    if user is None or not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=INVALID_RESET_DETAIL,
@@ -164,7 +170,9 @@ def reset_password(db: Session, raw_token: str, new_password: str) -> None:
     if user.auth_provider == "google":
         user.auth_provider = "both"
     row.used_at = now
+    user_id = user.id
     db.commit()
+    revoke_all_user_sessions(db, user_id)
 
 
 def change_password(
@@ -173,12 +181,17 @@ def change_password(
     *,
     current_password: str | None,
     new_password: str,
+    keep_refresh_token: str | None = None,
 ) -> None:
     """Set a new password for the signed-in user.
 
     Accounts that already have a password hash must send the current password.
     Google-only accounts (no hash) can set one without it, and move from
     ``google`` to ``both`` so email sign-in works afterward.
+
+    After the new hash is stored, every other refresh session is revoked.
+    ``keep_refresh_token`` keeps the caller's current session when it belongs
+    to this user. A missing token revokes all of them.
     """
     if user.password_hash is not None:
         if not current_password:
@@ -195,8 +208,14 @@ def change_password(
     user.password_hash = hash_password(new_password)
     if user.auth_provider == "google":
         user.auth_provider = "both"
+    user_id = user.id
     db.commit()
     db.refresh(user)
+    revoke_other_user_sessions(
+        db,
+        user_id,
+        keep_refresh_token=keep_refresh_token,
+    )
 
 
 _AVATAR_MAX_LENGTH = 512

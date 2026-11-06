@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef, useState, type MouseEvent } from "react";
+
 import { getApiBaseUrl } from "@/api/client";
 import { googleAuthorizeUrl, rememberAuthNext } from "@/lib/googleContinue";
 
@@ -30,23 +32,42 @@ function GoogleMark() {
   );
 }
 
+const googleButtonClass =
+  "inline-flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#111111] bg-white px-5 text-sm font-medium text-[#111111] shadow-[0_8px_18px_rgba(17,17,17,0.06)] transition-[transform,box-shadow,background-color,border-color,color,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#9bcf1a] hover:bg-[#c4f542] hover:shadow-[0_14px_28px_rgba(196,245,66,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4f542] active:translate-y-0 dark:border-[#c4f542] dark:bg-[#111111] dark:text-[#fafafa] dark:hover:bg-[#c4f542] dark:hover:text-[#111111]";
+
 export function ContinueWithGoogleButton({ nextPath }: ContinueWithGoogleButtonProps) {
   const href = googleAuthorizeUrl(getApiBaseUrl());
+  const pendingRef = useRef(false);
+  const [pending, setPending] = useState(false);
+
+  function onClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (pendingRef.current) {
+      event.preventDefault();
+      return;
+    }
+    try {
+      rememberAuthNext(window.sessionStorage, nextPath);
+    } catch {
+      // Private mode can block session storage. Google sign-in still starts.
+    }
+    const opensElsewhere =
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+    if (opensElsewhere) return;
+    pendingRef.current = true;
+    setPending(true);
+  }
 
   return (
     <a
       href={href}
-      className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#111111] bg-white px-5 text-sm font-medium text-[#111111] shadow-[0_8px_18px_rgba(17,17,17,0.06)] transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#9bcf1a] hover:bg-[#c4f542] hover:shadow-[0_14px_28px_rgba(196,245,66,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4f542] active:translate-y-0 dark:border-[#c4f542] dark:bg-[#111111] dark:text-[#fafafa] dark:hover:bg-[#c4f542] dark:hover:text-[#111111]"
-      onClick={() => {
-        try {
-          rememberAuthNext(window.sessionStorage, nextPath);
-        } catch {
-          // Private mode can block session storage. Google sign-in still starts.
-        }
-      }}
+      aria-disabled={pending || undefined}
+      aria-busy={pending || undefined}
+      tabIndex={pending ? -1 : undefined}
+      className={pending ? `${googleButtonClass} pointer-events-none opacity-60` : googleButtonClass}
+      onClick={onClick}
     >
       <GoogleMark />
-      Continue with Google
+      {pending ? "Continuing…" : "Continue with Google"}
     </a>
   );
 }

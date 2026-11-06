@@ -160,8 +160,11 @@ def change_password(
         current_user,
         current_password=payload.current_password,
         new_password=payload.new_password,
+        keep_refresh_token=payload.refresh_token,
     )
-    return MessageResponse(message="Password updated")
+    return MessageResponse(
+        message="Password updated. Other signed-in devices were signed out.",
+    )
 
 
 @router.post("/forgot-password", response_model=MessageResponse)

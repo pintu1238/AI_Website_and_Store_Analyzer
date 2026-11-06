@@ -109,10 +109,14 @@ export async function resetPassword(
 export async function changePassword(
   payload: ChangePasswordPayload,
 ): Promise<MessageResponse> {
+  const refreshToken = getRefreshToken();
   return apiFetch<MessageResponse>("/auth/change-password", {
     method: "POST",
     auth: true,
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      ...payload,
+      ...(refreshToken ? { refresh_token: refreshToken } : {}),
+    }),
   });
 }
 
