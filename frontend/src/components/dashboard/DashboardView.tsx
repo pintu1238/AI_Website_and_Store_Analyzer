@@ -37,8 +37,6 @@ import {
   ScanSearch,
 } from "lucide-react";
 
-import "./dashboard-responsive.css";
-
 function score100(value: number | null | undefined): number | null {
   if (value == null || Number.isNaN(Number(value))) return null;
   const n = Number(value);

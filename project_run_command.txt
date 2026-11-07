@@ -20,6 +20,13 @@ cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
 cd C:\Users\pintu\Desktop\AI-website-analyzer\frontend
 npm run dev
 → http://localhost:3000
+(Uses webpack so Tailwind/globals.css load correctly — hard-refresh if UI looks unstyled.)
+
+Agar "Another next dev server is already running" aaye:
+- Option A: browser me http://localhost:3000 kholo (server pehle se chal raha hai).
+- Option B: purana band karke dubara start:
+  taskkill /PID <PID from message> /F
+  npm run dev
 
 5) Admin dashboard (ops console)
 
