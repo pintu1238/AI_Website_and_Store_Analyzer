@@ -717,7 +717,7 @@ export default function AuditOverviewClient() {
                     {hasScore ? (
                       <Link
                         href={categoryPath(audit.id, category.key)}
-                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] transition-[gap] duration-300 group-hover:gap-2.5"
+                        className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/35 underline-offset-[5px] transition-[gap,text-decoration-color] duration-300 hover:decoration-[#c4f542] group-hover:gap-2.5 dark:text-[#fafafa] dark:decoration-[#fafafa]/45 dark:hover:decoration-[#c4f542]"
                       >
                         {toHeadingCase(`Open ${category.label}`)}
                         <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
