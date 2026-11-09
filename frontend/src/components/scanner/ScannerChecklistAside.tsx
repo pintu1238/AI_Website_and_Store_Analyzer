@@ -75,7 +75,7 @@ export function ScannerChecklistAside({
           {toHeadingCase("Preview report")}
         </p>
         <p className="relative mt-1 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
-          Example layout — not your live score
+          {toHeadingCase("Example layout — not your live score")}
         </p>
 
         {/* Tablet (stacked): ring + bars side by side. Desktop aside: stacked. */}
@@ -108,7 +108,10 @@ export function ScannerChecklistAside({
                     </span>
                     <span className="shrink-0 tabular-nums text-[#505b3b] dark:text-[#a1a1aa]">
                       {pct}
-                      <span className="text-[#9ca3af]"> · wt {weight}%</span>
+                      <span className="text-[#9ca3af]">
+                        {" "}
+                        · {toHeadingCase(`wt ${weight}%`)}
+                      </span>
                     </span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-[#e5e7eb]/80 dark:bg-[#27272a]">
@@ -125,7 +128,7 @@ export function ScannerChecklistAside({
       </div>
 
       <div className="min-h-0">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
+        <p className="text-[10px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
           {toHeadingCase("Checklist groups")}
         </p>
         <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-1">
@@ -158,7 +161,7 @@ export function ScannerChecklistAside({
                       {group.label}
                     </span>
                     <span className="block text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
-                      {items.length} checks · {group.weight}
+                      {toHeadingCase(`${items.length} checks · ${group.weight}`)}
                     </span>
                   </span>
                   <ChevronDown
@@ -177,7 +180,7 @@ export function ScannerChecklistAside({
                           {toHeadingCase(item.label)}
                         </p>
                         <p className="mt-0.5 text-[12px] leading-snug text-[#6b7280] dark:text-[#a1a1aa]">
-                          {item.description}
+                          {toHeadingCase(item.description)}
                         </p>
                       </li>
                     ))}

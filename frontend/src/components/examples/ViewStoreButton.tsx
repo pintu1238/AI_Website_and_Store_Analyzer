@@ -33,7 +33,7 @@ export function ViewStoreButton({
   return (
     <button
       type="button"
-      aria-label={`View store: ${entry.label}`}
+      aria-label={`View Store: ${entry.label}`}
       onClick={(e) => {
         if (stopPropagation) {
           e.stopPropagation();
@@ -44,11 +44,11 @@ export function ViewStoreButton({
         );
       }}
       className={cn(
-        "inline-flex w-fit max-w-full shrink-0 cursor-pointer items-center self-start rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)] transition hover:border-[#111111] hover:bg-[#111111] hover:text-[var(--lime)]",
+        "inline-flex h-9 min-h-9 w-fit max-w-full shrink-0 cursor-pointer items-center self-start rounded-full border border-[var(--border)] bg-[var(--background)] px-4 py-2 text-[13px] font-semibold leading-none text-[var(--foreground)] transition hover:border-[#111111] hover:bg-[#111111] hover:text-[var(--lime)]",
         className,
       )}
     >
-      View store
+      View Store
     </button>
   );
 }

@@ -116,7 +116,7 @@ function ScoreTrendChart({
   if (points.length === 0) {
     return (
       <div className="flex h-[260px] w-full items-center justify-center rounded-[12px] border border-dashed border-[#d4d8cc] bg-[#fafaf9] text-sm text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#a1a1aa]">
-        Run completed scans to see your score trend.
+        {toHeadingCase("Run completed scans to see your score trend.")}
       </div>
     );
   }
@@ -463,7 +463,7 @@ export function DashboardHealthInsightsSection({
                 onClick={() => setRangeOpen((o) => !o)}
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#fafaf9] px-3 text-[12px] font-semibold text-[#374151] transition hover:border-[#c4f542]/50 hover:bg-white dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f]"
               >
-                {RANGE_LABEL[range]}
+                {toHeadingCase(RANGE_LABEL[range])}
                 <ChevronDown
                   className={cn("h-3.5 w-3.5 transition", rangeOpen && "rotate-180")}
                   {...lucideDefaults}
@@ -491,7 +491,7 @@ export function DashboardHealthInsightsSection({
                           setRangeOpen(false);
                         }}
                       >
-                        {RANGE_LABEL[key]}
+                        {toHeadingCase(RANGE_LABEL[key])}
                       </button>
                     </li>
                   ))}
@@ -503,15 +503,15 @@ export function DashboardHealthInsightsSection({
           <div className="relative mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff6ff] px-3 py-1 text-[11px] font-semibold text-[#1d4ed8] dark:bg-[rgba(37,99,235,0.15)] dark:text-[#93c5fd]">
               <span className="h-2 w-2 rounded-full bg-[#2563eb]" aria-hidden />
-              Score
+              {toHeadingCase("Score")}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff7ed] px-3 py-1 text-[11px] font-semibold text-[#9a3412] dark:bg-[rgba(245,158,11,0.14)] dark:text-[#fcd34d]">
               <span className="h-2 w-2 rounded-full bg-[#f59e0b]" aria-hidden />
-              Urgency
+              {toHeadingCase("Urgency")}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7fee7] px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:bg-[rgba(132,204,22,0.12)] dark:text-[#bef264]">
               <span className="h-2 w-2 rounded-full bg-[#84cc16]" aria-hidden />
-              Trust
+              {toHeadingCase("Trust")}
             </span>
           </div>
 
@@ -536,7 +536,7 @@ export function DashboardHealthInsightsSection({
               {toHeadingCase("Score by category")}
             </h3>
             <p className="mt-1 text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
-              Latest completed audit across checklist groups.
+              {toHeadingCase("Latest completed audit across checklist groups.")}
             </p>
           </header>
 

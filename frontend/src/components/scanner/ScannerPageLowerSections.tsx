@@ -176,13 +176,16 @@ export function ScannerPageLowerSections() {
         )}
         aria-labelledby="scanner-vs-tools-heading"
       >
-        <p className={scannerTheme.eyebrow}>Compare</p>
+        <p className={cn(scannerTheme.eyebrow, "normal-case tracking-normal")}>
+          {toHeadingCase("Compare")}
+        </p>
         <h2 id="scanner-vs-tools-heading" className={cn("mt-1 text-2xl", scannerTheme.title)}>
           {toHeadingCase("Store scanner vs single-page tools")}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6b7280]">
-          Use the scanner for holistic Shopify conversion readiness. Use marketing tools when you only
-          need one URL diagnosed for search, speed, accessibility, or UX.
+          {toHeadingCase(
+            "Use the scanner for holistic Shopify conversion readiness. Use marketing tools when you only need one URL diagnosed for search, speed, accessibility, or UX.",
+          )}
         </p>
         <div className="mt-6 overflow-x-auto rounded-[10px] border-0 bg-[#fafaf9]">
           <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
@@ -203,8 +206,8 @@ export function ScannerPageLowerSections() {
               ].map(([cap, scanner, tools]) => (
                 <tr key={cap} className="border-b border-[#e5e7eb] bg-white last:border-0">
                   <td className={cn("px-4 py-3 font-medium", scannerTheme.title)}>{toHeadingCase(cap)}</td>
-                  <td className="px-4 py-3">{scanner}</td>
-                  <td className="px-4 py-3">{tools}</td>
+                  <td className="px-4 py-3">{toHeadingCase(scanner)}</td>
+                  <td className="px-4 py-3">{toHeadingCase(tools)}</td>
                 </tr>
               ))}
             </tbody>
@@ -227,7 +230,9 @@ export function ScannerPageLowerSections() {
               {toHeadingCase("When to run another scan")}
             </h2>
             <p className={cn("mt-2 max-w-2xl text-sm leading-6", scannerTheme.body)}>
-              Stores change constantly. Book these moments so scores reflect what shoppers actually see.
+              {toHeadingCase(
+                "Stores change constantly. Book these moments so scores reflect what shoppers actually see.",
+              )}
             </p>
           </div>
         </div>
@@ -238,7 +243,9 @@ export function ScannerPageLowerSections() {
               className="rounded-[10px] border-0 bg-[#fafaf9] px-4 py-4 transition-colors hover:bg-[#eef6c4]/50"
             >
               <h3 className={cn("text-sm", scannerTheme.title)}>{toHeadingCase(item.title)}</h3>
-              <p className={cn("mt-2 text-sm leading-6", scannerTheme.body)}>{item.body}</p>
+              <p className={cn("mt-2 text-sm leading-6", scannerTheme.body)}>
+                {toHeadingCase(item.body)}
+              </p>
             </div>
           ))}
         </div>

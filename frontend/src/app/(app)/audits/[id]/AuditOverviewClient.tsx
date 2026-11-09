@@ -51,7 +51,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { impactAccent } from "@/lib/impactLevelStyles";
-import { toHeadingCase } from "@/lib/headingCase";
+import { checklistCodeToLabel, toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { cn } from "@/lib/utils";
 
@@ -66,6 +66,12 @@ function checklistCodeFromFinding(finding: AuditFinding): string | null {
   if (!code) return null;
   if (code.startsWith("missing_")) return code.slice("missing_".length);
   return code;
+}
+
+function recommendationSourceBadge(source: string): string {
+  if (source === "ollama") return "AI Guided";
+  if (source === "template_fallback") return "Template Tips";
+  return toHeadingCase(source.replace(/_/g, " "));
 }
 
 const SCORE_RANK_FACE = [
@@ -195,7 +201,7 @@ function bannerBlurb(
   const missing: string[] = [];
   if (/no product page/i.test(raw)) missing.push("product page");
   if (/no cart page/i.test(raw)) missing.push("cart");
-  const lead = `${overall == null ? "Scored" : `${overall}/100`} across urgency, trust, product page, and cart.`;
+  const lead = `${overall == null ? "Scored" : `${overall}/100`} across Urgency, Trust, Product Page, and Cart.`;
   if (missing.length === 0) return lead;
   const tail =
     missing.length === 2
@@ -412,7 +418,7 @@ export default function AuditOverviewClient() {
           BadgeIcon={FileText}
           title={
             <>
-              {displayName} — your{" "}
+              {displayName} — Your{" "}
               <BannerAccent>{toHeadingCase("checklist report")}</BannerAccent>
             </>
           }
@@ -474,7 +480,7 @@ export default function AuditOverviewClient() {
               <p className="mt-2 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
                 {overall == null
                   ? toHeadingCase("Score pending")
-                  : `${overall}/100 · ${findingsTotalCount} findings · ${Object.keys(categoryScores).length}/4 groups`}
+                  : `${overall}/100 · ${findingsTotalCount} Findings · ${Object.keys(categoryScores).length}/4 Groups`}
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
@@ -651,7 +657,7 @@ export default function AuditOverviewClient() {
                   {toHeadingCase("Checklist groups")}
                 </h2>
                 <p className="text-xs text-[#6b7280]">
-                  Equal-weight score out of 100
+                  {toHeadingCase("Equal-weight score out of 100")}
                 </p>
               </div>
             </div>
@@ -748,7 +754,7 @@ export default function AuditOverviewClient() {
                 <p className="text-xs text-[#6b7280]">
                   {strengths.length === 0
                     ? toHeadingCase("Waiting on scored modules")
-                    : `${strengths.length} present signals`}
+                    : toHeadingCase(`${strengths.length} present signals`)}
                 </p>
               </div>
             </div>
@@ -764,7 +770,7 @@ export default function AuditOverviewClient() {
                     className="flex items-start gap-2.5 rounded-[10px] border border-[#d9f99d] bg-[#f7fee7]/70 px-3 py-2.5 text-sm text-[#111111] dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#e7f5c8]"
                   >
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#65a30d]" {...lucideDefaults} />
-                    <span>{item}</span>
+                    <span>{toHeadingCase(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -782,7 +788,7 @@ export default function AuditOverviewClient() {
                 <p className="text-xs text-[#6b7280]">
                   {weaknesses.length === 0
                     ? toHeadingCase("No missing points yet")
-                    : `${weaknesses.length} open gaps`}
+                    : toHeadingCase(`${weaknesses.length} open gaps`)}
                 </p>
               </div>
             </div>
@@ -798,7 +804,7 @@ export default function AuditOverviewClient() {
                     className="flex items-start gap-2.5 rounded-[10px] border border-[#fed7aa] bg-[#fff7ed]/70 px-3 py-2.5 text-sm text-[#111111] dark:border-[#5c3a22] dark:bg-[#2a1c14] dark:text-[#f6e6d6]"
                   >
                     <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#ea580c]" {...lucideDefaults} />
-                    <span>{item}</span>
+                    <span>{toHeadingCase(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -816,7 +822,9 @@ export default function AuditOverviewClient() {
                 </h3>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                What the engines recorded as missing on this audit. Titles use checklist wording.
+                {toHeadingCase(
+                  "What the engines recorded as missing on this audit. Titles use checklist wording.",
+                )}
               </p>
             </div>
             <div className="flex flex-col items-stretch gap-2 sm:items-end">
@@ -826,12 +834,16 @@ export default function AuditOverviewClient() {
                 label="Top findings view"
               />
               <p className="max-w-xs text-xs leading-relaxed text-[#6b7280] sm:text-right dark:text-[#a1a1aa]">
-                Crawl facts — top {TOP_FINDINGS_LIMIT} by severity (not implementation tips)
+                {toHeadingCase(
+                  `Crawl facts — top ${TOP_FINDINGS_LIMIT} by severity (not implementation tips)`,
+                )}
               </p>
             </div>
           </div>
           {topFindingsRows.length === 0 ? (
-            <p className="mt-4 text-sm text-[#6b7280] dark:text-[#a1a1aa]">No findings recorded for this audit.</p>
+            <p className="mt-4 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+              {toHeadingCase("No findings recorded for this audit.")}
+            </p>
           ) : findingsView === "list" ? (
             <ul className="mt-5 space-y-2.5">
               {topFindingsRows.map((finding, index) => {
@@ -849,17 +861,17 @@ export default function AuditOverviewClient() {
                         <div className="flex flex-wrap items-center gap-2">
                           <ImpactLevelBadge label={finding.severity} surface="tinted" />
                           {checklistCode ? (
-                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4b5563]">
-                              {checklistCode}
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                              {checklistCodeToLabel(checklistCode)}
                             </span>
                           ) : null}
                         </div>
                         <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111]">
-                          {finding.title}
+                          {toHeadingCase(finding.title)}
                         </h4>
                         {finding.detail ? (
                           <p className="mt-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                            {finding.detail}
+                            {toHeadingCase(finding.detail)}
                           </p>
                         ) : null}
                       </div>
@@ -896,17 +908,17 @@ export default function AuditOverviewClient() {
                       <div className="flex flex-wrap items-center gap-2">
                         <ImpactLevelBadge label={finding.severity} surface="tinted" />
                         {checklistCode ? (
-                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4b5563]">
-                            {checklistCode}
+                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                            {checklistCodeToLabel(checklistCode)}
                           </span>
                         ) : null}
                       </div>
                       <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
-                        {finding.title}
+                        {toHeadingCase(finding.title)}
                       </h4>
                       {finding.detail ? (
                         <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                          {finding.detail}
+                          {toHeadingCase(finding.detail)}
                         </p>
                       ) : (
                         <span className="mt-2 flex-1" aria-hidden />
@@ -925,8 +937,9 @@ export default function AuditOverviewClient() {
           )}
           {findingsTotalCount > TOP_FINDINGS_LIMIT ? (
             <p className="mt-3 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-              Showing {TOP_FINDINGS_LIMIT} of {findingsTotalCount} findings. Extra checklist gaps
-              get fix guides in Recommendations when they are not covered above.
+              {toHeadingCase(
+                `Showing ${TOP_FINDINGS_LIMIT} of ${findingsTotalCount} findings. Extra checklist gaps get fix guides in Recommendations when they are not covered above.`,
+              )}
             </p>
           ) : null}
         </section>
@@ -942,22 +955,20 @@ export default function AuditOverviewClient() {
                 {recommendations?.source ? (
                   <span
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                      "rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none",
                       recommendations.source === "ollama"
                         ? "bg-[#c4f542] text-black"
                         : "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]",
                     )}
                   >
-                    {recommendations.source === "ollama"
-                      ? `AI · ${recommendations.model ?? "ollama"}`
-                      : recommendations.source === "template_fallback"
-                        ? "Template fallback"
-                        : recommendations.source}
+                    {recommendationSourceBadge(recommendations.source)}
                   </span>
                 ) : null}
               </div>
               <p className="mt-1 text-sm leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                Explain-only guidance — official checklist scores stay deterministic.
+                {toHeadingCase(
+                  "Explain-only guidance — official checklist scores stay deterministic.",
+                )}
               </p>
             </div>
             <ViewToggle
@@ -969,8 +980,10 @@ export default function AuditOverviewClient() {
           {recommendationRows.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
               {recommendations?.items?.length
-                ? "Every guided tip matches a code already in Top findings. Open those cards for Examples, or open checklist groups above."
-                : "No recommendations yet for this audit."}
+                ? toHeadingCase(
+                    "Every guided tip matches a code already in Top findings. Open those cards for Examples, or open checklist groups above.",
+                  )
+                : toHeadingCase("No recommendations yet for this audit.")}
             </p>
           ) : recsView === "list" ? (
             <ul className="mt-5 space-y-2.5">
@@ -990,17 +1003,17 @@ export default function AuditOverviewClient() {
                         <div className="flex flex-wrap items-center gap-2">
                           <ImpactLevelBadge label={impact} surface="tinted" />
                           {item.checklist_code ? (
-                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4b5563]">
-                              {item.checklist_code}
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                              {checklistCodeToLabel(item.checklist_code)}
                             </span>
                           ) : null}
                         </div>
                         <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111]">
-                          {item.title}
+                          {toHeadingCase(item.title)}
                         </h4>
                         {item.detail ? (
                           <p className="mt-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                            {item.detail}
+                            {toHeadingCase(item.detail)}
                           </p>
                         ) : null}
                       </div>
@@ -1038,17 +1051,17 @@ export default function AuditOverviewClient() {
                       <div className="flex flex-wrap items-center gap-2">
                         <ImpactLevelBadge label={impact} surface="tinted" />
                         {item.checklist_code ? (
-                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4b5563]">
-                            {item.checklist_code}
+                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                            {checklistCodeToLabel(item.checklist_code)}
                           </span>
                         ) : null}
                       </div>
                       <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
-                        {item.title}
+                        {toHeadingCase(item.title)}
                       </h4>
                       {item.detail ? (
                         <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                          {item.detail}
+                          {toHeadingCase(item.detail)}
                         </p>
                       ) : (
                         <span className="mt-2 flex-1" aria-hidden />

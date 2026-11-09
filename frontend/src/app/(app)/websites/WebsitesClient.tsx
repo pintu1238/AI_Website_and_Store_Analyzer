@@ -172,7 +172,10 @@ export default function WebsitesClient() {
   }
 
   return (
-    <AppShell title="Reports" description="Tracked storefronts in your workspace">
+    <AppShell
+      title="Reports"
+      description={toHeadingCase("Tracked storefronts in your workspace")}
+    >
       <div className="websites-page">
         <AppPageBanner
           badge="Report"
@@ -182,10 +185,14 @@ export default function WebsitesClient() {
               Download <BannerAccent>{toHeadingCase("detailed reports")}</BannerAccent>
             </>
           }
-          description="Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
+          description={toHeadingCase(
+            "Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace.",
+          )}
           imageSrc="/images/app-banners/reports.jpg"
           darkImageSrc="/images/app-banners/reports-user-dark.jpg"
-          imageAlt="Website audit report preview with score and download"
+          imageAlt={toHeadingCase(
+            "Website audit report preview with score and download",
+          )}
           primaryCta={{ href: ROUTES.scanner, label: "New scan" }}
           secondaryCta={{ href: ROUTES.history, label: "View history" }}
           className="app-page-banner--reports mb-4"
@@ -212,7 +219,7 @@ export default function WebsitesClient() {
                 <ScanLine className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
                 <span>
                   {loading ? (
-                    "Loading scan coverage…"
+                    toHeadingCase("Loading scan coverage…")
                   ) : stats.stale > 0 ? (
                     <>
                       <span className="font-semibold text-[#111111]">{stats.stale}</span>{" "}
@@ -227,7 +234,7 @@ export default function WebsitesClient() {
                 <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
                 <span>
                   {loading ? (
-                    "Checking active runs…"
+                    toHeadingCase("Checking active runs…")
                   ) : stats.activeRuns > 0 ? (
                     <>
                       <span className="font-semibold text-[#111111]">{stats.activeRuns}</span>{" "}
@@ -287,7 +294,7 @@ export default function WebsitesClient() {
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by name or domain…"
+                  placeholder={toHeadingCase("Search by name or domain…")}
                   className="h-11 w-full rounded-full border border-transparent bg-[#f4f5f3] pl-10 pr-4 text-sm text-[#111111] outline-none transition focus:border-[#e5e7eb] focus:bg-white focus:shadow-sm dark:bg-[#141416] dark:text-[#fafafa] dark:focus:border-[#3f3f46] dark:focus:bg-[#171717]"
                 />
               </div>
@@ -317,8 +324,10 @@ export default function WebsitesClient() {
             </div>
             <p className="mt-2 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
               {loading
-                ? "Loading stores…"
-                : `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`}
+                ? toHeadingCase("Loading stores…")
+                : toHeadingCase(
+                    `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`,
+                  )}
             </p>
           </div>
 
@@ -335,16 +344,20 @@ export default function WebsitesClient() {
                   <Store className="h-7 w-7 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
                 </span>
                 <p className="mt-4 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
-                  {items.length === 0 ? "No stores saved yet" : "No results"}
+                  {items.length === 0
+                    ? toHeadingCase("No stores saved yet")
+                    : toHeadingCase("No results")}
                 </p>
                 <p className="mt-2 max-w-sm text-sm text-[#6b7280] dark:text-[#a1a1aa]">
                   {items.length === 0
-                    ? "Run a scan from Analyze to save a storefront in your workspace."
-                    : "Try another search term."}
+                    ? toHeadingCase(
+                        "Run a scan from Analyze to save a storefront in your workspace.",
+                      )
+                    : toHeadingCase("Try another search term.")}
                 </p>
                 {items.length === 0 && (
                   <Button href={ROUTES.scanner} className="mt-6">
-                    Scan without saving
+                    {toHeadingCase("Scan without saving")}
                   </Button>
                 )}
               </div>
@@ -447,22 +460,24 @@ function StoreCard({
             {latest ? (
               <StatusBadge status={latest.status} />
             ) : (
-              <span className="inline-flex rounded-full bg-[#fff7ed] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#c2410c]">
-                Needs scan
+              <span className="inline-flex rounded-full bg-[#fff7ed] px-2 py-0.5 text-[10px] font-semibold text-[#c2410c]">
+                {toHeadingCase("Needs scan")}
               </span>
             )}
             <p className="mt-2 text-[11px] text-[#9ca3af]">
               {latest
-                ? `Last run ${new Date(latest.created_at).toLocaleDateString()}`
-                : `Added ${formatAdded(site.created_at)}`}
+                ? toHeadingCase(
+                    `Last run ${new Date(latest.created_at).toLocaleDateString()}`,
+                  )
+                : toHeadingCase(`Added ${formatAdded(site.created_at)}`)}
             </p>
           </div>
           <p className="text-right">
             <span className="block text-2xl font-semibold tabular-nums leading-none text-[#111111]">
               {score != null ? score : "—"}
             </span>
-            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280]">
-              Score
+            <span className="mt-1 block text-[10px] font-semibold text-[#6b7280]">
+              {toHeadingCase("Score")}
             </span>
           </p>
         </div>
@@ -475,14 +490,14 @@ function StoreCard({
             className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-2 text-xs font-semibold text-[#f4f5f3] transition hover:bg-[#222] disabled:opacity-60"
           >
             <ScanLine className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
-            {scanning ? "Starting…" : "Scan"}
+            {scanning ? toHeadingCase("Starting…") : toHeadingCase("Scan")}
           </button>
           {reportHref ? (
             <Link
               href={reportHref}
               className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20"
             >
-              Report
+              {toHeadingCase("Report")}
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
             </Link>
           ) : null}
@@ -510,7 +525,7 @@ function StoreCardMenu({
           className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
         >
           <Settings2 className="h-4 w-4" {...lucideDefaults} />
-          Manage
+          {toHeadingCase("Manage")}
         </Link>
         <a
           href={site.url}
@@ -519,7 +534,7 @@ function StoreCardMenu({
           className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
         >
           <ExternalLink className="h-4 w-4" {...lucideDefaults} />
-          Visit site
+          {toHeadingCase("Visit site")}
         </a>
         <button
           type="button"
@@ -527,7 +542,7 @@ function StoreCardMenu({
           className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
         >
           <Trash2 className="h-4 w-4" {...lucideDefaults} />
-          Archive
+          {toHeadingCase("Archive")}
         </button>
       </div>
     </details>

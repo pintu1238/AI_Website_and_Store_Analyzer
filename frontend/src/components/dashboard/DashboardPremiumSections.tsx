@@ -235,15 +235,17 @@ export function DashboardOnboardingSection({
         <article className="dash-in dash-d5 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#171717]">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280]">
+              <p className="text-[11px] font-semibold text-[#6b7280]">
                 {toHeadingCase("Workspace setup")}
               </p>
               <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#111111]">
                 {toHeadingCase("Getting started")}
               </h3>
               <p className="mt-1 text-sm text-[#6b7280]">
-                {completedSteps} of {steps.length} steps complete — follow the checklist once, then
-                rescan when you ship fixes.
+                {completedSteps} of {steps.length}{" "}
+                {toHeadingCase(
+                  "steps complete — follow the checklist once, then rescan when you ship fixes.",
+                )}
               </p>
             </div>
             <span className="rounded-full border border-[#c4f542]/40 bg-[#c4f542] px-3 py-1 text-xs font-bold tabular-nums text-[#0a0a0a] dark:border-transparent">
@@ -286,7 +288,7 @@ export function DashboardOnboardingSection({
                     {toHeadingCase(step.title)}
                   </p>
                   <p className="mt-0.5 text-xs leading-5 text-[#6b7280] dark:text-[#d4d4d8]">
-                    {step.description}
+                    {toHeadingCase(step.description)}
                   </p>
                   {!step.done && (
                     <Link
@@ -306,14 +308,14 @@ export function DashboardOnboardingSection({
           <div className="relative">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#d4d4d8]">
+                <p className="text-[11px] font-semibold text-[#6b7280] dark:text-[#d4d4d8]">
                   {toHeadingCase("Suggested next step")}
                 </p>
                 <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
                   {toHeadingCase(nextStep.title)}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
-                  {nextStep.description}
+                  {toHeadingCase(nextStep.description)}
                 </p>
               </div>
               <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-[#111111] text-[#c4f542] shadow-[0_10px_24px_rgba(17,17,17,0.2)] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a] dark:text-[#c4f542] dark:shadow-none">
@@ -324,8 +326,8 @@ export function DashboardOnboardingSection({
             <div className="mt-5 overflow-hidden rounded-[10px] border border-[#c4f542]/35 bg-gradient-to-br from-[#eef6c4]/90 via-white to-[#f4f5f3] p-3.5 dark:border-[rgba(196,245,66,0.22)] dark:bg-[#141416] dark:bg-none">
               <div className="flex items-center gap-2.5">
                 <div className="flex min-w-0 flex-1 flex-col items-center rounded-[8px] border border-[#e5e7eb] bg-white/90 px-2.5 py-2.5 shadow-sm dark:border-[#333338] dark:bg-[#1c1c1f] dark:shadow-none">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#6b7280] dark:text-[#a1a1aa]">
-                    Before
+                  <p className="text-[9px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
+                    {toHeadingCase("Before")}
                   </p>
                   <p className="mt-1 text-xl font-semibold tabular-nums text-[#6b7280] dark:text-[#d4d4d8]">
                     {nextVisual.before}
@@ -335,8 +337,8 @@ export function DashboardOnboardingSection({
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col items-center rounded-[8px] border border-[#c4f542]/50 bg-[#111111] px-2.5 py-2.5 shadow-sm dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a]">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#c4f542]/80]">
-                    After
+                  <p className="text-[9px] font-semibold text-[#c4f542]/80">
+                    {toHeadingCase("After")}
                   </p>
                   <p className="mt-1 text-xl font-semibold tabular-nums text-[#c4f542]">
                     {nextVisual.after}
@@ -360,7 +362,7 @@ export function DashboardOnboardingSection({
               {toHeadingCase(nextStep.cta)}
             </Button>
             <p className="text-center text-[11px] leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-              Tip: {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
+              {toHeadingCase("Tip")}: {toHeadingCase(DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length])}
             </p>
           </div>
         </article>
@@ -391,7 +393,9 @@ export function DashboardInsightsSection({
                 {toHeadingCase("Top missing features")}
               </h3>
               <p className="mt-0.5 text-xs text-[#6b7280]">
-                From your latest completed scan — fix these before polish work.
+                {toHeadingCase(
+                  "From your latest completed scan — fix these before polish work.",
+                )}
               </p>
             </div>
             {latest && (
@@ -421,10 +425,16 @@ export function DashboardInsightsSection({
               </p>
               <p className="mt-1 text-xs text-[#6b7280]">
                 {latest?.status === "completed"
-                  ? "Your latest scan passed all checklist items we detected — or open the full report for details."
+                  ? toHeadingCase(
+                      "Your latest scan passed all checklist items we detected — or open the full report for details.",
+                    )
                   : latest
-                    ? `Latest scan is ${latest.status}. When it completes, top missing items show here.`
-                    : "Run a scan from the scanner — missing checklist items will show up here."}
+                    ? toHeadingCase(
+                        `Latest scan is ${latest.status}. When it completes, top missing items show here.`,
+                      )
+                    : toHeadingCase(
+                        "Run a scan from the scanner — missing checklist items will show up here.",
+                      )}
               </p>
               <Button
                 href={
@@ -455,12 +465,17 @@ export function DashboardInsightsSection({
                       {index + 1}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold leading-snug">{finding.title}</p>
+                      <p className="text-sm font-semibold leading-snug">
+                        {toHeadingCase(finding.title)}
+                      </p>
                       {finding.detail ? (
-                        <p className="mt-1 text-xs leading-5 opacity-80">{finding.detail}</p>
+                        <p className="mt-1 text-xs leading-5 opacity-80">
+                          {toHeadingCase(finding.detail)}
+                        </p>
                       ) : null}
-                      <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-wide opacity-70">
-                        {finding.category.replaceAll("_", " ")} · {finding.severity}
+                      <p className="mt-1.5 text-[10px] font-semibold opacity-70">
+                        {toHeadingCase(finding.category.replaceAll("_", " "))} ·{" "}
+                        {toHeadingCase(finding.severity)}
                       </p>
                     </div>
                   </div>
@@ -477,7 +492,7 @@ export function DashboardInsightsSection({
                 {toHeadingCase("Recent activity")}
               </h3>
               <p className="mt-0.5 text-xs text-[#6b7280]">
-                Stores saved and scans across your workspace
+                {toHeadingCase("Stores saved and scans across your workspace")}
               </p>
             </div>
           </div>
@@ -490,7 +505,7 @@ export function DashboardInsightsSection({
             </div>
           ) : activity.length === 0 ? (
             <p className="mt-6 text-sm text-[#6b7280]">
-              Activity appears when you save stores or run scans.
+              {toHeadingCase("Activity appears when you save stores or run scans.")}
             </p>
           ) : (
             <ul className="mt-5 space-y-1">
@@ -507,7 +522,9 @@ export function DashboardInsightsSection({
                     <p className="text-sm font-medium text-[#111111] dark:text-[#fafafa]">
                       {toHeadingCase(event.label)}
                     </p>
-                    <p className="truncate text-xs text-[#6b7280]">{event.detail}</p>
+                    <p className="truncate text-xs text-[#6b7280]">
+                      {toHeadingCase(event.detail)}
+                    </p>
                   </div>
                   <time className="shrink-0 text-[10px] tabular-nums text-[#6b7280]">
                     {relativeTime(event.time)}
@@ -532,10 +549,10 @@ export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
     <>
       <section className="dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:bg-none sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
         <p className="text-sm font-semibold text-[#111111] dark:text-[#f4f4f5]">
-          <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">
+          <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">
             {toHeadingCase("Pro tip")}
           </span>
-          {DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length]}
+          {toHeadingCase(DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length])}
         </p>
         <Link
           href={ROUTES.scanner}

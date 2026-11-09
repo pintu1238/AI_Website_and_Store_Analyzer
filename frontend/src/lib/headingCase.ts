@@ -55,3 +55,8 @@ export function toHeadingCase(input: string): string {
     .map(capitalizeToken)
     .join(" ");
 }
+
+/** Checklist engine codes (`brand_marquee`) → display labels (`Brand Marquee`). */
+export function checklistCodeToLabel(code: string): string {
+  return toHeadingCase(code.trim().replace(/_/g, " "));
+}

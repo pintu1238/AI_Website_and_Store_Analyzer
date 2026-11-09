@@ -162,7 +162,7 @@ export function DashboardView() {
       <div className="dashboard-page dash-sharp">
       {highlighted && (
         <p className="dash-in mb-4 rounded-full border border-[#c4f542]/20 bg-[#c4f542] px-4 py-2 text-sm font-medium text-[#111111]">
-          Latest audit is saved in your workspace.
+          {toHeadingCase("Latest audit is saved in your workspace.")}
         </p>
       )}
 
@@ -175,15 +175,21 @@ export function DashboardView() {
             <BannerAccent>{toHeadingCase("analytics dashboard")}</BannerAccent>
           </>
         }
-        description="Get a complete overview of your storefront performance with powerful insights, live checklist scores, and the next fix to ship. Paste a URL to run a conversion audit."
+        description={toHeadingCase(
+          "Get a complete overview of your storefront performance with powerful insights, live checklist scores, and the next fix to ship. Paste a URL to run a conversion audit.",
+        )}
         imageSrc="/images/app-banners/dashboard.jpg"
         darkImageSrc="/images/app-banners/dashboard-dark.jpg"
-        imageAlt="Analytics dashboard preview with health score and growth chart"
+        imageAlt={toHeadingCase(
+          "Analytics dashboard preview with health score and growth chart",
+        )}
       >
         <div className="max-w-xl">
           <HeroScanForm compact />
           <p className="mt-3 text-xs leading-5 text-[#5f6b62] dark:!text-[#d4d4d8]">
-            Scores, missing features, and the next fix land in this workspace as soon as the scan finishes.
+            {toHeadingCase(
+              "Scores, missing features, and the next fix land in this workspace as soon as the scan finishes.",
+            )}
           </p>
         </div>
       </AppPageBanner>
@@ -207,7 +213,7 @@ export function DashboardView() {
               />
               <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
+                  <p className="text-xs font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
                     {toHeadingCase(stat.label)}
                   </p>
                   <p className="mt-3 text-3xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
@@ -280,7 +286,9 @@ export function DashboardView() {
             <h3 className="mt-4 font-semibold text-[#111111] dark:text-[#fafafa]">
               {toHeadingCase(item.title)}
             </h3>
-            <p className="mt-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">{item.description}</p>
+            <p className="mt-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+              {toHeadingCase(item.description)}
+            </p>
             <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5 dark:text-[#e4e4e7]">
               {toHeadingCase("Open")} →
             </span>

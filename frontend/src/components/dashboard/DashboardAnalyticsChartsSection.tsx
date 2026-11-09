@@ -40,7 +40,7 @@ function ScoreMixDonut({ slices }: { slices: Slice[] }) {
   if (total <= 0) {
     return (
       <div className="flex h-[168px] w-full items-center justify-center rounded-[12px] bg-[#fafaf9] text-sm text-[#6b7280] dark:bg-[#141416] dark:text-[#a1a1aa]">
-        No scored audits yet.
+        {toHeadingCase("No scored audits yet.")}
       </div>
     );
   }
@@ -86,8 +86,8 @@ function ScoreMixDonut({ slices }: { slices: Slice[] }) {
         <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#111111] dark:text-[#fafafa]">
           {total}
         </span>
-        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#9ca3af]">
-          Audits
+        <span className="text-[10px] font-semibold text-[#9ca3af]">
+          {toHeadingCase("Audits")}
         </span>
       </div>
     </div>
@@ -124,24 +124,24 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
     <div className="flex w-full flex-col">
       <div className="mb-3 grid shrink-0 grid-cols-3 gap-1.5 sm:mb-4 sm:gap-2">
         <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
-          <p className="truncate text-[9px] font-semibold uppercase tracking-wider text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
-            Total
+          <p className="truncate text-[9px] font-semibold text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
+            {toHeadingCase("Total")}
           </p>
           <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
             {total}
           </p>
         </div>
         <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
-          <p className="truncate text-[9px] font-semibold uppercase tracking-wider text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
-            Peak
+          <p className="truncate text-[9px] font-semibold text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
+            {toHeadingCase("Peak")}
           </p>
           <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
             {max}
           </p>
         </div>
         <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
-          <p className="truncate text-[9px] font-semibold uppercase tracking-wider text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
-            Daily avg
+          <p className="truncate text-[9px] font-semibold text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
+            {toHeadingCase("Daily avg")}
           </p>
           <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
             {avg}
@@ -232,9 +232,11 @@ function IssuesSeverityPanel({ audits }: { audits: Audit[] }) {
   return (
     <div className="flex flex-col">
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <p className="text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">From recent audit previews</p>
+        <p className="text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
+          {toHeadingCase("From recent audit previews")}
+        </p>
         <p className="text-[12px] font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
-          {total} total
+          {total} {toHeadingCase("total")}
         </p>
       </div>
       <ul className="flex flex-col gap-2.5">
@@ -261,7 +263,9 @@ function IssuesSeverityPanel({ audits }: { audits: Audit[] }) {
                     <p className="text-[13px] font-semibold text-[#111111] dark:text-[#f4f4f5]">
                       {toHeadingCase(row.label)}
                     </p>
-                    <p className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">{pct}% of findings</p>
+                    <p className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
+                      {pct}% of {toHeadingCase("findings")}
+                    </p>
                   </div>
                 </div>
                 <span className="text-[13px] font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
@@ -312,7 +316,7 @@ function CardHeader({
         </h3>
         {subtitle ? (
           <p className="mt-0.5 text-[11px] leading-4 text-[#6b7280] sm:text-[12px] sm:leading-5 dark:text-[#a1a1aa]">
-            {subtitle}
+            {toHeadingCase(subtitle)}
           </p>
         ) : null}
       </div>
@@ -372,8 +376,8 @@ export function DashboardAnalyticsChartsSection({
     <section className="mt-5 dash-in" aria-label="Analytics charts">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
-            Analytics
+          <p className="text-[11px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
+            {toHeadingCase("Analytics")}
           </p>
           <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
             {toHeadingCase("Workspace performance signals")}
@@ -418,7 +422,9 @@ export function DashboardAnalyticsChartsSection({
                         <p className="text-[13px] font-semibold text-[#111111] dark:text-[#f4f4f5]">
                           {toHeadingCase(band.label)}
                         </p>
-                        <p className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">{band.hint}</p>
+                        <p className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
+                          {toHeadingCase(band.hint)}
+                        </p>
                       </div>
                     </div>
                     <div className="text-right">

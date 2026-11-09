@@ -10,6 +10,7 @@ import {
   TONE_CLASS,
   type AnnotationMarker,
 } from "@/lib/screenshotAnnotations";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 type AnnotatedScreenshotProps = {
@@ -102,14 +103,18 @@ export function AnnotatedScreenshot({
           <div>
             <h3 className="text-sm font-semibold text-[#111111]">{title}</h3>
             <p className="mt-0.5 text-xs text-[#6b7280]">
-              Sticky markers on missing conversion cues
-              {showPhoto ? " · live capture" : " · teardown frame"}
+              {toHeadingCase(
+                `Sticky markers on missing conversion cues${
+                  showPhoto ? " · live capture" : " · teardown frame"
+                }`,
+              )}
             </p>
           </div>
         </div>
         {markers.length > 0 ? (
           <p className="rounded-full bg-[#f4f5f3] px-3 py-1 text-xs font-semibold tabular-nums text-[#1c1c1c] dark:bg-[#27272a] dark:text-[#f4f4f5]">
-            {markers.length} callout{markers.length === 1 ? "" : "s"}
+            {markers.length}{" "}
+            {toHeadingCase(markers.length === 1 ? "callout" : "callouts")}
           </p>
         ) : null}
       </div>

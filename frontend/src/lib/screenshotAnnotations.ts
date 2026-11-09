@@ -3,6 +3,8 @@
  * Positions are % of the viewport mock (not pixel-perfect DOM — creative teardown).
  */
 
+import { toHeadingCase } from "@/lib/headingCase";
+
 export type AnnotationMarker = {
   id: string;
   code: string;
@@ -176,7 +178,7 @@ export function buildScreenshotAnnotations(
   return ranked.map((def) => ({
     id: def.code,
     code: def.code,
-    label: def.label,
+    label: toHeadingCase(def.label),
     x: def.x,
     y: def.y,
     tone: def.tone,

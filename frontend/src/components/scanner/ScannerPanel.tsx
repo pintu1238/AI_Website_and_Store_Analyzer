@@ -99,12 +99,14 @@ export function ScannerPanel({
               {toHeadingCase("Shopify store scanner")}
             </h2>
             <p className="mt-1 text-sm leading-5 text-[#6b7280] dark:text-[#a1a1aa]">
-              Queue a conversion checklist. Progress updates live, then open the full report.
+              {toHeadingCase(
+                "Queue a conversion checklist. Progress updates live, then open the full report.",
+              )}
             </p>
           </div>
           <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111111] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7]">
             <Globe className="h-3.5 w-3.5" {...lucideDefaults} />
-            ~2–5 min typical
+            {toHeadingCase("~2–5 min typical")}
           </span>
         </div>
       </div>
@@ -114,7 +116,9 @@ export function ScannerPanel({
           <div className="flex min-w-0 items-start gap-2">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#111111] dark:text-[#e4e4e7]" {...lucideDefaults} />
             <span className="min-w-0 leading-5">
-              URL pre-filled from your link — edit if needed, then start the scan.
+              {toHeadingCase(
+                "URL pre-filled from your link — edit if needed, then start the scan.",
+              )}
             </span>
           </div>
           <button
@@ -122,7 +126,7 @@ export function ScannerPanel({
             className="self-start text-xs font-semibold text-[#111111] underline underline-offset-2 dark:text-[#fafafa] sm:ml-auto sm:self-center"
             onClick={() => setPrefilled(false)}
           >
-            Dismiss
+            {toHeadingCase("Dismiss")}
           </button>
         </div>
       )}
@@ -136,13 +140,13 @@ export function ScannerPanel({
         <div className="flex items-start gap-2.5">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#6b7280] dark:text-[#a1a1aa]" {...lucideDefaults} />
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
+            <p className="text-[10px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
               {toHeadingCase("Before you scan")}
             </p>
             <ul className={cn("mt-2 space-y-1.5 text-[13px] leading-5 sm:text-sm sm:leading-6", scannerTheme.body)}>
               {eligibility.map((line) => (
                 <li key={line} className="break-words">
-                  {line}
+                  {toHeadingCase(line)}
                 </li>
               ))}
             </ul>
@@ -175,11 +179,11 @@ export function ScannerPanel({
           className="min-w-0"
         />
 
-        <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center min-[480px]:gap-3">
+        <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-stretch min-[480px]:gap-3">
           <Button
             type="submit"
-            size="md"
-            className="h-12 w-full min-h-[3rem] min-[480px]:h-auto min-[480px]:min-h-0 min-[480px]:w-auto min-[480px]:min-w-[10.5rem]"
+            size="lg"
+            className="h-12 min-h-12 w-full min-[480px]:w-auto min-[480px]:min-w-[10.5rem]"
             disabled={loading}
           >
             {loading ? "Starting scan…" : "Start store scan"}
@@ -187,16 +191,16 @@ export function ScannerPanel({
           <Button
             href={ROUTES.websites}
             variant="secondary"
-            size="md"
-            className="h-12 w-full min-h-[3rem] min-[480px]:h-auto min-[480px]:min-h-0 min-[480px]:w-auto"
+            size="lg"
+            className="h-12 min-h-12 w-full min-[480px]:w-auto"
           >
             Manage stores
           </Button>
           <Button
             href={ROUTES.tools}
-            variant="ghost"
-            size="sm"
-            className="w-full justify-center text-[#6b7280] dark:text-[#a1a1aa] min-[480px]:w-auto"
+            variant="secondary"
+            size="lg"
+            className="h-12 min-h-12 w-full justify-center px-5 min-[480px]:w-auto"
           >
             Single-page tools
           </Button>
@@ -204,8 +208,8 @@ export function ScannerPanel({
 
         <p className="text-xs leading-5 text-[#6b7280] dark:text-[#a1a1aa]" aria-live="polite">
           {loading
-            ? "Queuing audit — checklist checks across 4 groups."
-            : "We save the store to your workspace when you submit."}
+            ? toHeadingCase("Queuing audit — checklist checks across 4 groups.")
+            : toHeadingCase("We save the store to your workspace when you submit.")}
         </p>
       </form>
 

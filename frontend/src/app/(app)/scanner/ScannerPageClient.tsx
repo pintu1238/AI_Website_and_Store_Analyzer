@@ -21,20 +21,27 @@ export default function ScannerPageClient() {
   return (
     <AppShell
       title="Store scanner"
-      description="Submit a public Shopify store URL for a conversion checklist audit"
+      description={toHeadingCase(
+        "Submit a public Shopify store URL for a conversion checklist audit",
+      )}
     >
       <AppPageBanner
         badge="Analyze"
         BadgeIcon={ScanSearch}
         title={
           <>
-            <BannerAccent>{toHeadingCase("Analyze your")}</BannerAccent> website
+            <BannerAccent>{toHeadingCase("Analyze your")}</BannerAccent>{" "}
+            {toHeadingCase("website")}
           </>
         }
-        description="Enter your storefront URL and let AI run the conversion checklist — urgency, trust, product page, and cart — with ranked recommendations."
+        description={toHeadingCase(
+          "Enter your storefront URL and let AI run the conversion checklist — urgency, trust, product page, and cart — with ranked recommendations.",
+        )}
         imageSrc="/images/app-banners/scanner.jpg"
         darkImageSrc="/images/app-banners/scanner-user-dark.jpg"
-        imageAlt="Website analysis preview with URL bar and magnifying glass"
+        imageAlt={toHeadingCase(
+          "Website analysis preview with URL bar and magnifying glass",
+        )}
         primaryCta={{ href: "#scanner-panel", label: "Start analysis" }}
         secondaryCta={{ href: ROUTES.history, label: "View history" }}
       >
@@ -53,7 +60,7 @@ export default function ScannerPageClient() {
       <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 lg:grid-cols-4">
         <AppSummaryStat label="Checklist" value="Full" icon={ListChecks} accent />
         <AppSummaryStat label="Groups" value="4" icon={Layers3} />
-        <AppSummaryStat label="Typical run" value="2–5m" icon={Clock3} />
+        <AppSummaryStat label="Typical run" value="2–5 min" icon={Clock3} />
         <AppSummaryStat label="Progress" value="Live" icon={Activity} accent />
       </div>
 
@@ -74,7 +81,7 @@ export default function ScannerPageClient() {
             <Suspense
               fallback={
                 <div className="app-scanner-inner p-4 text-sm text-[#6b7280] sm:p-6">
-                  Loading scanner…
+                  {toHeadingCase("Loading scanner…")}
                 </div>
               }
             >

@@ -7,6 +7,8 @@ import { useAuth } from "@/hooks/useAuth";
 import {
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Gauge,
   History,
   LayoutGrid,
@@ -39,6 +41,7 @@ type SortKey = "newest" | "oldest" | "scoreHigh" | "scoreLow";
 type HistoryView = "cards" | "list";
 
 const ACTIVE = new Set(["pending", "queued", "running"]);
+const HISTORY_PAGE_SIZE = 24;
 
 function formatWhen(iso: string) {
   return new Date(iso).toLocaleString(undefined, {
@@ -52,8 +55,8 @@ function auditDuration(audit: Audit): string | null {
   const ms = new Date(audit.finished_at).getTime() - new Date(audit.started_at).getTime();
   if (ms < 0 || !Number.isFinite(ms)) return null;
   const min = Math.round(ms / 60_000);
-  if (min < 1) return "< 1 min";
-  return `${min} min`;
+  if (min < 1) return toHeadingCase("< 1 min");
+  return toHeadingCase(`${min} min`);
 }
 
 function openLabel(status: string) {
@@ -72,6 +75,8 @@ export default function HistoryPageClient() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("newest");
   const [view, setView] = useState<HistoryView>("cards");
+  const [listPage, setListPage] = useState(1);
+  const [activePage, setActivePage] = useState(1);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -159,8 +164,46 @@ export default function HistoryPageClient() {
     return filtered;
   }, [filtered, showActiveSection]);
 
+  useEffect(() => {
+    setListPage(1);
+    setActivePage(1);
+  }, [search, statusFilter, sortKey, view]);
+
+  const listPageCount = Math.max(1, Math.ceil(mainList.length / HISTORY_PAGE_SIZE));
+  const safeListPage = Math.min(listPage, listPageCount);
+  const paginatedMainList = useMemo(
+    () =>
+      mainList.slice(
+        (safeListPage - 1) * HISTORY_PAGE_SIZE,
+        safeListPage * HISTORY_PAGE_SIZE,
+      ),
+    [mainList, safeListPage],
+  );
+
+  const activePageCount = Math.max(1, Math.ceil(activeFiltered.length / HISTORY_PAGE_SIZE));
+  const safeActivePage = Math.min(activePage, activePageCount);
+  const paginatedActiveList = useMemo(
+    () =>
+      activeFiltered.slice(
+        (safeActivePage - 1) * HISTORY_PAGE_SIZE,
+        safeActivePage * HISTORY_PAGE_SIZE,
+      ),
+    [activeFiltered, safeActivePage],
+  );
+
+  useEffect(() => {
+    if (listPage > listPageCount) setListPage(listPageCount);
+  }, [listPage, listPageCount]);
+
+  useEffect(() => {
+    if (activePage > activePageCount) setActivePage(activePageCount);
+  }, [activePage, activePageCount]);
+
   return (
-    <AppShell title="History" description="Previous audit runs and scores">
+    <AppShell
+      title="History"
+      description={toHeadingCase("Previous audit runs and scores")}
+    >
       <div className="history-motion contents">
       <AppPageBanner
         className="app-page-banner--history"
@@ -171,10 +214,12 @@ export default function HistoryPageClient() {
             Track your <BannerAccent>{toHeadingCase("analysis history")}</BannerAccent>
           </>
         }
-        description="View your past scans, compare results, and keep track of storefront improvements after theme and merchandising updates."
+        description={toHeadingCase(
+          "View your past scans, compare results, and keep track of storefront improvements after theme and merchandising updates.",
+        )}
         imageSrc="/images/app-banners/history.jpg"
         darkImageSrc="/images/app-banners/history-user-dark.jpg"
-        imageAlt="Recent scans list with scores, clock, and calendar"
+        imageAlt={toHeadingCase("Recent scans list with scores, clock, and calendar")}
         primaryCta={{ href: ROUTES.scanner, label: "New store scan" }}
         secondaryCta={{ href: ROUTES.websites, label: "Saved stores" }}
       />
@@ -201,7 +246,11 @@ export default function HistoryPageClient() {
           value={loading ? "—" : String(stats.active)}
           icon={Loader2}
           accent={stats.active > 0}
-          sub={!loading && stats.failed > 0 ? `${stats.failed} failed` : undefined}
+          sub={
+            !loading && stats.failed > 0
+              ? toHeadingCase(`${stats.failed} failed`)
+              : undefined
+          }
         />
       </div>
 
@@ -216,7 +265,7 @@ export default function HistoryPageClient() {
               {toHeadingCase("Find an audit")}
             </h2>
             <p className="mt-0.5 text-xs leading-snug text-[#6b7280] dark:text-[#d4d4d8] md:mt-0">
-              Search, filter, and sort your runs
+              {toHeadingCase("Search, filter, and sort your runs")}
             </p>
           </div>
         </div>
@@ -230,7 +279,7 @@ export default function HistoryPageClient() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search domain or URL…"
+              placeholder={toHeadingCase("Search domain or URL…")}
               className="h-12 w-full rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-base text-[#111111] outline-none transition-[border-color,box-shadow] focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)] dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:bg-[#1c1c1f] sm:h-11 md:h-11 md:text-sm"
             />
           </div>
@@ -287,7 +336,7 @@ export default function HistoryPageClient() {
                 )}
               >
                 <LayoutGrid className="h-4 w-4" {...lucideDefaults} />
-                Cards
+                {toHeadingCase("Cards")}
               </button>
               <button
                 type="button"
@@ -301,15 +350,17 @@ export default function HistoryPageClient() {
                 )}
               >
                 <LayoutList className="h-4 w-4" {...lucideDefaults} />
-                List
+                {toHeadingCase("List")}
               </button>
             </div>
           </div>
         </div>
         <p className="mt-3 text-center text-xs text-[#6b7280] md:text-left">
           {loading
-            ? "Loading audits…"
-            : `${filtered.length} of ${total} audit${total === 1 ? "" : "s"} shown`}
+            ? toHeadingCase("Loading audits…")
+            : toHeadingCase(
+                `${filtered.length} of ${total} audit${total === 1 ? "" : "s"} shown`,
+              )}
         </p>
       </section>
       </Reveal>
@@ -343,7 +394,7 @@ export default function HistoryPageClient() {
             onClick={() => void load()}
             className="ml-2 font-semibold underline underline-offset-2"
           >
-            Retry
+            {toHeadingCase("Retry")}
           </button>
         </div>
         </Reveal>
@@ -351,7 +402,9 @@ export default function HistoryPageClient() {
         <Reveal className="mt-6 block" variant="scale">
           <EmptyState
             title="No audit history yet"
-            description="Run your first conversion checklist from the store scanner. Completed and in-progress runs will appear here."
+            description={toHeadingCase(
+              "Run your first conversion checklist from the store scanner. Completed and in-progress runs will appear here.",
+            )}
             actionLabel="Open store scanner"
             actionHref={ROUTES.scanner}
             icon={<History className="h-6 w-6" {...lucideDefaults} />}
@@ -377,7 +430,7 @@ export default function HistoryPageClient() {
                 </div>
               </Reveal>
               <ul className={auditListClass(view, "mt-4")}>
-                {activeFiltered.map((audit, index) => (
+                {paginatedActiveList.map((audit, index) => (
                   <AuditCard
                     key={audit.id}
                     audit={audit}
@@ -387,34 +440,54 @@ export default function HistoryPageClient() {
                   />
                 ))}
               </ul>
+              <HistoryListPagination
+                page={safeActivePage}
+                pageCount={activePageCount}
+                total={activeFiltered.length}
+                pageSize={HISTORY_PAGE_SIZE}
+                onPageChange={setActivePage}
+              />
             </section>
           )}
 
           <section aria-labelledby="history-all-heading">
             <Reveal delay={40}>
-              <h2 id="history-all-heading" className="text-sm font-semibold text-[#111111]">
+              <h2
+                id="history-all-heading"
+                className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]"
+              >
                 {toHeadingCase(statusFilter === "all" ? "All audits" : "Filtered audits")}
               </h2>
             </Reveal>
             {mainList.length === 0 && activeFiltered.length === 0 ? (
               <Reveal delay={80} className="mt-4 block">
                 <p className="app-lower-surface border-dashed px-5 py-8 text-center text-sm text-[#6b7280]">
-                  No audits match your search or filters. Try clearing the search box or choosing &quot;All
-                  statuses&quot;.
+                  {toHeadingCase(
+                    'No audits match your search or filters. Try clearing the search box or choosing "All statuses".',
+                  )}
                 </p>
               </Reveal>
             ) : mainList.length === 0 ? null : (
-              <ul className={auditListClass(view, "mt-3")}>
-                {mainList.map((audit, index) => (
-                  <AuditCard
-                    key={audit.id}
-                    audit={audit}
-                    variant={ACTIVE.has(audit.status) ? "active" : "default"}
-                    layout={view}
-                    index={index}
-                  />
-                ))}
-              </ul>
+              <>
+                <ul className={auditListClass(view, "mt-3")}>
+                  {paginatedMainList.map((audit, index) => (
+                    <AuditCard
+                      key={audit.id}
+                      audit={audit}
+                      variant={ACTIVE.has(audit.status) ? "active" : "default"}
+                      layout={view}
+                      index={index}
+                    />
+                  ))}
+                </ul>
+                <HistoryListPagination
+                  page={safeListPage}
+                  pageCount={listPageCount}
+                  total={mainList.length}
+                  pageSize={HISTORY_PAGE_SIZE}
+                  onPageChange={setListPage}
+                />
+              </>
             )}
           </section>
 
@@ -425,7 +498,9 @@ export default function HistoryPageClient() {
                   {toHeadingCase("Compare runs over time")}
                 </p>
                 <p className="mt-1 text-sm text-[#6b7280]">
-                  Rescan after fixes, then open each report to see category and checklist changes.
+                  {toHeadingCase(
+                    "Rescan after fixes, then open each report to see category and checklist changes.",
+                  )}
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
@@ -442,6 +517,59 @@ export default function HistoryPageClient() {
       )}
       </div>
     </AppShell>
+  );
+}
+
+function HistoryListPagination({
+  page,
+  pageCount,
+  total,
+  pageSize,
+  onPageChange,
+}: {
+  page: number;
+  pageCount: number;
+  total: number;
+  pageSize: number;
+  onPageChange: (page: number) => void;
+}) {
+  if (total <= pageSize) return null;
+
+  const start = (page - 1) * pageSize + 1;
+  const end = Math.min(page * pageSize, total);
+
+  return (
+    <nav
+      className="mt-5 flex flex-col items-stretch gap-3 border-t border-[#e5e7eb] pt-4 dark:border-[#333338] sm:flex-row sm:items-center sm:justify-between"
+      aria-label={toHeadingCase("Audit list pages")}
+    >
+      <p className="text-center text-xs text-[#6b7280] dark:text-[#a1a1aa] sm:text-left">
+        {toHeadingCase(`Showing ${start}–${end}`)} of {total}
+      </p>
+      <div className="flex items-center justify-center gap-2 sm:justify-end">
+        <button
+          type="button"
+          disabled={page <= 1}
+          onClick={() => onPageChange(page - 1)}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] transition hover:border-[#111111]/20 hover:bg-[#f4f5f3] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:bg-[#1c1c1f]"
+        >
+          <ChevronLeft className="h-4 w-4" {...lucideDefaults} />
+          {toHeadingCase("Previous")}
+        </button>
+        <span className="min-w-[5.5rem] text-center text-xs font-medium text-[#6b7280] dark:text-[#a1a1aa]">
+          Page {page} of {pageCount}
+        </span>
+        <button
+          type="button"
+          disabled={page >= pageCount}
+          onClick={() => onPageChange(page + 1)}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] transition hover:border-[#111111]/20 hover:bg-[#f4f5f3] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:bg-[#1c1c1f]"
+        >
+          {toHeadingCase("Next")}
+          <ChevronRight className="h-4 w-4" {...lucideDefaults} />
+        </button>
+      </div>
+    </nav>
   );
 }
 
@@ -489,7 +617,9 @@ function AuditCard({
   const metaParts = [
     formatWhen(audit.created_at),
     duration,
-    typeof audit.pages_count === "number" ? `${audit.pages_count} pages` : null,
+    typeof audit.pages_count === "number"
+      ? toHeadingCase(`${audit.pages_count} pages`)
+      : null,
     !isActive && audit.overall_score == null ? `${audit.progress}%` : null,
   ].filter(Boolean);
 
@@ -528,8 +658,8 @@ function AuditCard({
                 <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] dark:text-[#fafafa]">
                   {Math.round(audit.overall_score!)}
                 </span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
-                  Score
+                <span className="mt-1 block text-[10px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
+                  {toHeadingCase("Score")}
                 </span>
               </p>
             ) : isActive ? (
@@ -537,8 +667,8 @@ function AuditCard({
                 <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] dark:text-[#fafafa]">
                   {audit.progress}%
                 </span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
-                  Progress
+                <span className="mt-1 block text-[10px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
+                  {toHeadingCase("Progress")}
                 </span>
               </p>
             ) : null}
@@ -610,7 +740,7 @@ function AuditCard({
                 <p className="text-xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                   {audit.progress}%
                 </p>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+                <p className="text-[9px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
                   {toHeadingCase("Progress")}
                 </p>
               </div>
@@ -620,7 +750,7 @@ function AuditCard({
                 <p className="text-xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                   {Math.round(audit.overall_score!)}
                 </p>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+                <p className="text-[9px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
                   {toHeadingCase("Score")}
                 </p>
               </div>
@@ -659,7 +789,7 @@ function AuditCard({
               <p className="text-3xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                 {audit.progress}%
               </p>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+              <p className="text-[11px] font-medium text-[#6b7280] dark:text-[#a1a1aa]">
                 {toHeadingCase("Progress")}
               </p>
             </div>

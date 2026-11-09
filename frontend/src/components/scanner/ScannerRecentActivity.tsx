@@ -105,16 +105,17 @@ export function ScannerRecentActivity({
           </div>
         ) : error === "Not authenticated" ? (
           <p className="text-sm leading-6 text-[#6b7280]">
-            Sign in to see saved stores and scan history.{" "}
+            {toHeadingCase("Sign in to see saved stores and scan history.")}{" "}
             <Link href={ROUTES.login} className="font-medium text-[#3f6212] underline underline-offset-2">
-              Sign in
+              {toHeadingCase("Sign in")}
             </Link>
           </p>
         ) : showEmpty || error ? (
           <div className="flex flex-col">
             <p className="text-sm leading-6 text-[#6b7280] dark:text-[#a1a1aa]">
-              No scans yet. Start your first checklist run with the form above — reports will show up
-              here and in{" "}
+              {toHeadingCase(
+                "No scans yet. Start your first checklist run with the form above — reports will show up here and in",
+              )}{" "}
               <Link
                 href={ROUTES.history}
                 className="font-medium text-[#3f6212] underline underline-offset-2 dark:text-[#c4f542]"
@@ -138,7 +139,7 @@ export function ScannerRecentActivity({
           <div className="flex min-h-0 flex-1 flex-col gap-0">
             {audits.length > 0 && (
               <div className="flex min-h-0 flex-1 flex-col">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+                <p className="text-[11px] font-semibold text-[#6b7280]">
                   {toHeadingCase("Latest audits")}
                 </p>
                 <ul className="mt-3 flex flex-col gap-2.5 sm:gap-2">
@@ -165,7 +166,7 @@ export function ScannerRecentActivity({
                               <StatusBadge status={audit.status} />
                               {typeof audit.overall_score === "number" ? (
                                 <span className="rounded-full bg-[#f4f5f3] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[#505b3b] sm:bg-transparent sm:px-0 sm:text-[12px] sm:text-[#6b7280]">
-                                  Score {Math.round(audit.overall_score)}
+                                  {toHeadingCase(`Score ${Math.round(audit.overall_score)}`)}
                                 </span>
                               ) : null}
                             </div>
@@ -192,7 +193,7 @@ export function ScannerRecentActivity({
                 </ul>
                 {auditTotal > RECENT_AUDIT_LIMIT ? (
                   <p className="mt-3 text-center text-xs text-[#6b7280]">
-                    {auditTotal - RECENT_AUDIT_LIMIT} more in{" "}
+                    {toHeadingCase(`${auditTotal - RECENT_AUDIT_LIMIT} more in`)}{" "}
                     <Link
                       href={ROUTES.history}
                       className="font-semibold text-[#3f6212] underline underline-offset-2"
