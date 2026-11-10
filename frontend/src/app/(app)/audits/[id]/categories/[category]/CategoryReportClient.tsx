@@ -598,8 +598,10 @@ export default function CategoryReportClient() {
                       )}
                     >
                       {active
-                        ? toHeadingCase("Viewing this group")
-                        : itemPreview?.description ?? "Open checklist group"}
+                        ? formatAuditNarrative("Viewing this group")
+                        : itemPreview?.description
+                          ? formatCategoryPreviewList(itemPreview.description)
+                          : formatAuditNarrative("Open checklist group")}
                     </p>
                   </div>
                 </Link>

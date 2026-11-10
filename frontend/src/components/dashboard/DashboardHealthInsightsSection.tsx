@@ -17,6 +17,14 @@ const RANGE_LABEL: Record<RangeKey, string> = {
   "30d": "Last 30 days",
 };
 
+const SCORE_TREND_Y_TICKS = [0, 20, 40, 50, 60, 70, 80, 90, 100] as const;
+const SCORE_TREND_TICK_GAP_PX = 45;
+const SCORE_TREND_PAD = { t: 16, r: 12, b: 34, l: 38 } as const;
+const SCORE_TREND_INNER_H =
+  (SCORE_TREND_Y_TICKS.length - 1) * SCORE_TREND_TICK_GAP_PX;
+const SCORE_TREND_CHART_HEIGHT =
+  SCORE_TREND_PAD.t + SCORE_TREND_INNER_H + SCORE_TREND_PAD.b;
+
 const GROUP_HEX: Record<string, string> = {
   sale_urgency: "#e11d48",
   stock_pressure: "#f59e0b",
@@ -125,14 +133,35 @@ function ScoreTrendChart({
   gradientId: string;
 }) {
   const w = 720;
-  const h = 260;
-  const pad = { t: 16, r: 12, b: 34, l: 34 };
+  const h = SCORE_TREND_CHART_HEIGHT;
+  const pad = SCORE_TREND_PAD;
   const innerW = w - pad.l - pad.r;
-  const innerH = h - pad.t - pad.b;
+  const innerH = SCORE_TREND_INNER_H;
+  const yTickSpan = SCORE_TREND_Y_TICKS.length - 1;
+  const yForTickIndex = (index: number) =>
+    pad.t + innerH - index * SCORE_TREND_TICK_GAP_PX;
+  const yForScore = (value: number) => {
+    const min = SCORE_TREND_Y_TICKS[0]!;
+    const max = SCORE_TREND_Y_TICKS[SCORE_TREND_Y_TICKS.length - 1]!;
+    const v = Math.max(min, Math.min(max, value));
+    for (let i = 0; i < yTickSpan; i++) {
+      const lo = SCORE_TREND_Y_TICKS[i]!;
+      const hi = SCORE_TREND_Y_TICKS[i + 1]!;
+      if (v <= hi || i === yTickSpan - 1) {
+        const span = hi - lo || 1;
+        const frac = (v - lo) / span;
+        return yForTickIndex(i) - frac * SCORE_TREND_TICK_GAP_PX;
+      }
+    }
+    return pad.t + innerH;
+  };
 
   if (points.length === 0) {
     return (
-      <div className="flex h-[260px] w-full items-center justify-center rounded-[12px] border border-dashed border-[#d4d8cc] bg-[#fafaf9] text-sm text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#a1a1aa]">
+      <div
+        className="flex w-full items-center justify-center rounded-[12px] border border-dashed border-[#d4d8cc] bg-[#fafaf9] text-sm text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#a1a1aa]"
+        style={{ height: SCORE_TREND_CHART_HEIGHT }}
+      >
         {toHeadingCase("Run completed scans to see your score trend.")}
       </div>
     );
@@ -141,9 +170,13 @@ function ScoreTrendChart({
   const xs = points.map((_, i) =>
     points.length === 1 ? pad.l + innerW / 2 : pad.l + (i / (points.length - 1)) * innerW,
   );
-  const yFor = (v: number) => pad.t + innerH - (v / 100) * innerH;
   const line = (vals: number[]) =>
-    vals.map((v, i) => `${i === 0 ? "M" : "L"} ${xs[i]!.toFixed(1)} ${yFor(v).toFixed(1)}`).join(" ");
+    vals
+      .map(
+        (v, i) =>
+          `${i === 0 ? "M" : "L"} ${xs[i]!.toFixed(1)} ${yForScore(v).toFixed(1)}`,
+      )
+      .join(" ");
 
   const areaPath = `${line(points.map((p) => p.overall))} L ${xs[xs.length - 1]} ${pad.t + innerH} L ${xs[0]} ${pad.t + innerH} Z`;
   const showSocial = points.some((p) => p.social_proof != null);
@@ -160,7 +193,8 @@ function ScoreTrendChart({
     <div className="w-full">
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className="h-[260px] w-full overflow-visible"
+        className="w-full overflow-visible"
+        style={{ height: SCORE_TREND_CHART_HEIGHT }}
         role="img"
         aria-label="Score trend chart"
         preserveAspectRatio="none"
@@ -189,8 +223,8 @@ function ScoreTrendChart({
           );
         })}
 
-        {[0, 25, 50, 75, 100].map((tick) => {
-          const y = yFor(tick);
+        {SCORE_TREND_Y_TICKS.map((tick, index) => {
+          const y = yForTickIndex(index);
           return (
             <g key={tick}>
               <line
@@ -254,7 +288,7 @@ function ScoreTrendChart({
           <g key={`${p.label}-${i}`} className="dash-in" style={{ animationDelay: `${0.08 + i * 0.04}s` }}>
             <circle
               cx={xs[i]}
-              cy={yFor(p.overall)}
+              cy={yForScore(p.overall)}
               r="4.5"
               fill="#ffffff"
               stroke="#2563eb"
@@ -263,7 +297,7 @@ function ScoreTrendChart({
             {showSocial && p.social_proof != null ? (
               <circle
                 cx={xs[i]}
-                cy={yFor(p.social_proof)}
+                cy={yForScore(p.social_proof)}
                 r="3.5"
                 fill="#ffffff"
                 stroke="#2563eb"
@@ -273,7 +307,7 @@ function ScoreTrendChart({
             {showCheckout && p.checkout_ease != null ? (
               <circle
                 cx={xs[i]}
-                cy={yFor(p.checkout_ease)}
+                cy={yForScore(p.checkout_ease)}
                 r="3.25"
                 fill="#ffffff"
                 stroke="#637a1c"
@@ -536,7 +570,10 @@ export function DashboardHealthInsightsSection({
             {ready ? (
               <ScoreTrendChart points={trendPoints} gradientId={gradientId} />
             ) : (
-              <div className="h-[260px] w-full animate-pulse rounded-[12px] bg-[#f4f5f3] dash-shimmer dark:bg-[#141416]" />
+              <div
+                className="w-full animate-pulse rounded-[12px] bg-[#f4f5f3] dash-shimmer dark:bg-[#141416]"
+                style={{ height: SCORE_TREND_CHART_HEIGHT }}
+              />
             )}
           </div>
         </article>
@@ -557,8 +594,8 @@ export function DashboardHealthInsightsSection({
             </p>
           </header>
 
-          <div className="relative mt-5 flex min-h-0 flex-1 flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex justify-center sm:justify-start">
+          <div className="relative mt-4 flex min-h-0 flex-col gap-3">
+            <div className="flex shrink-0 justify-center">
               {ready ? (
                 <CategoryDonut rows={categoryRows} overall={overallScore} />
               ) : (
@@ -566,12 +603,12 @@ export function DashboardHealthInsightsSection({
               )}
             </div>
 
-            <ul className="flex min-h-0 min-w-0 flex-1 flex-col justify-evenly divide-y divide-[#eef0ea] dark:divide-[#2a2a2a]">
+            <ul className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2">
               {categoryRows.map((row, index) => (
                 <li
                   key={row.key}
                   className={cn(
-                    "flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0",
+                    "flex items-center justify-between gap-2 py-1.5",
                     "dash-in",
                     `dash-d${Math.min(index + 1, 6)}`,
                   )}

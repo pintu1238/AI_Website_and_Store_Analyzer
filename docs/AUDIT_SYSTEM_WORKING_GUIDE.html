@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Shopify Store Analyzer — System &amp; Tools Guide</title>
+  <style>
+    :root { --ink: #0f172a; --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 11pt;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 12mm 0;
+    }
+    h1 { font-size: 22pt; margin: 0 0 8px; color: var(--accent); }
+    h2 { font-size: 14pt; margin: 28px 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px; }
+    h3 { font-size: 12pt; margin: 18px 0 8px; color: #1e293b; }
+    p { margin: 8px 0; }
+    .meta { color: var(--muted); font-size: 10pt; margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; }
+  code, .path { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f8fafc; padding: 1px 4px; border-radius: 3px; }
+  ul, ol { margin: 8px 0 8px 20px; }
+    li { margin: 4px 0; }
+  .callout {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      margin: 16px 0;
+      font-size: 10.5pt;
+    }
+  .diagram {
+      font-family: Consolas, monospace;
+      font-size: 9pt;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 14px;
+      white-space: pre;
+      line-height: 1.35;
+      margin: 12px 0;
+    }
+  .page-break { break-before: page; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+
+<h1>Shopify Store Analyzer</h1>
+<p class="meta">
+  <strong>System &amp; Tools Guide</strong> (submission / presentation)<br />
+  Project: AI Website Analyzer · Version: 0.5.0-shopify-checklist · November 2026
+</p>
+
+<div class="callout">
+  <strong>Purpose.</strong> This document explains <em>every major tool and module</em> in the project:
+  what it is, why it is used, and how it fits into crawling, screenshots, analysis, and the user interface.
+  Official audit scores are <strong>rule-based (HTML + probes)</strong>; optional AI only writes text recommendations.
+</div>
+
+<h2>1. Executive summary</h2>
+<p>
+  The application is a full-stack SaaS that audits Shopify storefronts against a <strong>21-point conversion checklist</strong>.
+  The user submits a store URL; a background worker crawls key pages, runs detectors, stores findings and scores,
+  captures an optional homepage screenshot for the UI, and may call Ollama for explanatory tips.
+</p>
+<p><strong>Overall score:</strong> (present checklist points ÷ 21) × 100, with four group scores: Urgency, Trust, PDP, Site &amp; Cart.</p>
+
+<h2>2. Runtime architecture (four processes)</h2>
+<table>
+  <tr><th>Process</th><th>Command / location</th><th>Role</th></tr>
+  <tr>
+    <td><strong>Redis</strong></td>
+    <td><code>backend/start_redis.ps1</code> (port 6380)</td>
+    <td>Message broker for Celery task queue</td>
+  </tr>
+  <tr>
+    <td><strong>FastAPI API</strong></td>
+    <td><code>python run.py</code> → :8000</td>
+    <td>HTTP API, auth, audit CRUD, serve screenshot bytes</td>
+  </tr>
+  <tr>
+    <td><strong>Celery worker</strong></td>
+    <td><code>python run_worker.py</code></td>
+    <td>Runs crawl + engines + recommendations (required for real scans)</td>
+  </tr>
+  <tr>
+    <td><strong>Next.js frontend</strong></td>
+    <td><code>npm run dev</code> → :3000</td>
+    <td>Dashboard, progress, checklist UI, annotated screenshot</td>
+  </tr>
+</table>
+
+<div class="diagram">User (browser :3000)
+    → FastAPI (:8000) → PostgreSQL (audits, pages, findings)
+    → enqueue Celery task → Redis
+    → Worker: start_crawl → run_engines → Ollama (optional) → completed
+    → User polls GET /audits/{id} and views results</div>
+
+<h2>3. External tools &amp; libraries (what each one does)</h2>
+
+<h3>3.1 Frontend stack</h3>
+<table>
+  <tr><th>Tool</th><th>What it is</th><th>Used for in this project</th></tr>
+  <tr>
+    <td><strong>Next.js 16</strong></td>
+    <td>React framework (App Router)</td>
+    <td>Pages: login, dashboard, audit detail, progress, admin. Routes under <code>frontend/src/app/</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>React 19</strong></td>
+    <td>UI library</td>
+    <td>Components for audit overview, checklist panel, screenshot with markers.</td>
+  </tr>
+  <tr>
+    <td><strong>TypeScript</strong></td>
+    <td>Typed JavaScript</td>
+    <td>Type-safe API client (<code>frontend/src/api/audits.ts</code>), props for UI components.</td>
+  </tr>
+  <tr>
+    <td><strong>Tailwind CSS 4</strong></td>
+    <td>Utility-first CSS</td>
+    <td>Layout, typography, colors across marketing and app shells.</td>
+  </tr>
+  <tr>
+    <td><strong>Lucide React</strong></td>
+    <td>Icon set</td>
+    <td>Icons in dashboard and audit views.</td>
+  </tr>
+</table>
+<p>
+  The frontend <strong>does not crawl stores</strong>. It calls the backend REST API and displays
+  <code>GET /audits/{id}/home-screenshot</code> when <code>screenshot_path</code> exists on a page record.
+  Markers on the image come from <code>frontend/src/lib/screenshotAnnotations.ts</code> (fixed % positions, not computer vision).
+</p>
+
+<h3>3.2 Backend API stack</h3>
+<table>
+  <tr><th>Tool</th><th>What it is</th><th>Used for in this project</th></tr>
+  <tr>
+    <td><strong>FastAPI</strong></td>
+    <td>Python async web framework</td>
+    <td>REST routers: auth, websites, audits, admin, health. Entry: <code>backend/src/main.py</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Uvicorn</strong></td>
+    <td>ASGI server</td>
+    <td>Serves FastAPI in <code>run.py</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Pydantic / pydantic-settings</strong></td>
+    <td>Validation &amp; config</td>
+    <td>Request/response schemas; <code>.env</code> loaded in <code>backend/src/config/settings.py</code> (crawl limits, Ollama, JWT).</td>
+  </tr>
+  <tr>
+    <td><strong>SQLAlchemy 2</strong></td>
+    <td>ORM</td>
+    <td>Models: User, Website, Audit, AuditPage, AuditFinding, etc.</td>
+  </tr>
+  <tr>
+    <td><strong>Alembic</strong></td>
+    <td>DB migrations</td>
+    <td>Schema evolution under <code>backend/migrations/</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>PostgreSQL (Supabase)</strong></td>
+    <td>Relational database</td>
+    <td>Persistent storage; connection via <code>DATABASE_URL</code> in <code>.env</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>psycopg</strong></td>
+    <td>Postgres driver</td>
+    <td>SQLAlchemy connection to PostgreSQL.</td>
+  </tr>
+</table>
+
+<h3>3.3 Auth &amp; email tools</h3>
+<table>
+  <tr><th>Tool</th><th>What it is</th><th>Used for in this project</th></tr>
+  <tr>
+    <td><strong>argon2-cffi</strong></td>
+    <td>Password hashing</td>
+    <td>Secure storage of user passwords (not plain text).</td>
+  </tr>
+  <tr>
+    <td><strong>python-jose</strong></td>
+    <td>JWT</td>
+    <td>Session tokens after login; protected audit routes.</td>
+  </tr>
+  <tr>
+    <td><strong>Google OAuth 2.0</strong></td>
+    <td>External identity</td>
+    <td>“Continue with Google”; <code>GOOGLE_CLIENT_ID</code> / callback URL in <code>.env</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>SMTP (e.g. Gmail)</strong></td>
+    <td>Email delivery</td>
+    <td>Forgot password, reset links; <code>SMTP_*</code> in <code>.env</code>.</td>
+  </tr>
+</table>
+
+<h3>3.4 Background jobs</h3>
+<table>
+  <tr><th>Tool</th><th>What it is</th><th>Used for in this project</th></tr>
+  <tr>
+    <td><strong>Redis 5</strong></td>
+    <td>In-memory broker</td>
+    <td>Celery queue; local build under <code>tools/redis/</code>, port 6380.</td>
+  </tr>
+  <tr>
+    <td><strong>Celery 5.3</strong></td>
+    <td>Distributed task queue</td>
+    <td>Task <code>audits.run_audit_job</code> in <code>backend/src/tasks/audit_jobs.py</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Kombu</strong></td>
+    <td>Celery messaging</td>
+    <td>Transport to Redis (pinned versions for Windows Redis 5).</td>
+  </tr>
+</table>
+<p>In development, audits can run inline in a thread if Celery is disabled; production expects worker + Redis.</p>
+
+<h3>3.5 Crawl &amp; fetch tools</h3>
+<table>
+  <tr><th>Tool</th><th>What it is</th><th>Used for in this project</th></tr>
+  <tr>
+    <td><strong>httpx</strong></td>
+    <td>HTTP client</td>
+    <td><code>CrawlSession</code> and <code>fetch_url</code> download HTML. Browser-like User-Agent, cookies, delay between requests, short retry on HTTP 429. File: <code>backend/src/modules/crawl/fetch.py</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>BeautifulSoup4</strong></td>
+    <td>HTML parser</td>
+    <td>Detectors parse page HTML: find tags, classes, text. Used in <code>backend/src/modules/engines/detectors/</code> and link extraction.</td>
+  </tr>
+  <tr>
+    <td><strong>Playwright</strong></td>
+    <td>Browser automation</td>
+    <td>(1) Homepage PNG screenshot. (2) Behavioral probes on live pages. Chromium: <code>playwright install chromium</code>.</td>
+  </tr>
+</table>
+
+<h3>3.6 Optional AI tool</h3>
+<table>
+  <tr><th>Tool</th><th>What it is</th><th>Used for in this project</th></tr>
+  <tr>
+    <td><strong>Ollama</strong></td>
+    <td>Local LLM server</td>
+    <td>Model e.g. <code>qwen3.5:9b</code> generates JSON text recommendations from findings/scores. <strong>Does not</strong> change scores or read screenshots. <code>backend/src/modules/ai/ollama_client.py</code>.</td>
+  </tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. Internal modules (project-specific “tools”)</h2>
+
+<h3>4.1 Crawl orchestration — <code>start_crawl</code></h3>
+<p><strong>File:</strong> <code>backend/src/modules/crawl/service.py</code></p>
+<ul>
+  <li>Validates seed URL (SSRF protection).</li>
+  <li>BFS queue: discovers same-host links from fetched HTML.</li>
+  <li><strong>Priority:</strong> product → cart → home → other (<code>page_types.py</code>).</li>
+  <li><strong>Goal:</strong> home + ≥1 product page + cart, then often stops early.</li>
+  <li>Stores HTML on disk + excerpt in <code>audit_pages</code>; classifies <code>page_type</code>.</li>
+  <li>Limits: <code>crawl_max_pages</code>, <code>crawl_max_seconds</code>, <code>crawl_max_depth</code>, etc.</li>
+  <li>After HTTP crawl: calls screenshot capture for homepage.</li>
+</ul>
+
+<h3>4.2 Link discovery — <code>extract_same_host_links</code></h3>
+<p><strong>File:</strong> <code>backend/src/modules/crawl/links.py</code></p>
+<p> Parses anchors from HTML, normalizes URLs, filters external hosts, respects disallow rules when enabled.</p>
+
+<h3>4.3 Page typing — <code>classify_page_type</code></h3>
+<p><strong>File:</strong> <code>backend/src/modules/crawl/page_types.py</code></p>
+<p> Labels URLs as <code>home</code>, <code>product</code>, <code>cart</code>, or <code>other</code> so the crawler and checklist engines know which HTML to use.</p>
+
+<h3>4.4 HTML storage</h3>
+<p><strong>File:</strong> <code>backend/src/modules/crawl/storage.py</code></p>
+<p> Writes full HTML under <code>backend/storage/</code> (configurable). Enables re-analysis without re-fetching.</p>
+
+<h3>4.5 URL security — <code>validate_public_url</code></h3>
+<p><strong>File:</strong> <code>backend/src/utils/url_validation.py</code></p>
+<p> Blocks localhost, private IPs, and unsafe targets (SSRF). Applied at audit start and on crawl/screenshot URLs.</p>
+
+<h3>4.6 Screenshot tool — <code>capture_desktop_screenshot</code></h3>
+<p><strong>File:</strong> <code>backend/src/modules/crawl/screenshots.py</code></p>
+<table>
+  <tr><th>Setting</th><th>Default</th></tr>
+  <tr><td>Browser</td><td>Playwright Chromium headless</td></tr>
+  <tr><td>Viewport</td><td>1440 × 900</td></tr>
+  <tr><td>Mode</td><td>Viewport only (<code>full_page=False</code>)</td></tr>
+  <tr><td>Wait</td><td><code>domcontentloaded</code></td></tr>
+  <tr><td>Output</td><td>PNG on disk + bytes in DB (<code>screenshot_bytes</code>)</td></tr>
+</table>
+<p>Failures are <strong>non-fatal</strong>: audit continues without image.</p>
+<p><strong>Important:</strong> No vision AI analyzes this PNG for scoring.</p>
+
+<h3>4.7 Checklist engines — <code>run_engines</code></h3>
+<p><strong>File:</strong> <code>backend/src/modules/engines/runner.py</code></p>
+<ol>
+  <li>Load all <code>AuditPage</code> rows for the audit.</li>
+  <li>Run <code>run_behavioral_probes</code> (Playwright, Layer 2).</li>
+  <li>Run <code>shopify_engines()</code> — one engine per checklist group.</li>
+  <li>Each engine uses <code>detect_present_codes</code> → missing items become findings.</li>
+  <li>Persist <code>AuditFinding</code>, category scores, overall score, summary.</li>
+  <li><code>assess_store_scan</code> — Shopify confidence and coverage notes.</li>
+</ol>
+
+<h3>4.8 HTML detectors (Layer 1)</h3>
+<p><strong>Package:</strong> <code>backend/src/modules/engines/detectors/</code></p>
+<table>
+  <tr><th>Module file</th><th>Group</th><th>Role</th></tr>
+  <tr><td><code>urgency.py</code></td><td>Urgency</td><td>Countdown, offers, low stock, qty discount, etc. (regex + DOM)</td></tr>
+  <tr><td><code>trust.py</code></td><td>Trust</td><td>Reviews, ratings, payment logos, <strong>review_videos</strong>, marquee, trust benefits</td></tr>
+  <tr><td><code>pdp.py</code></td><td>Product page</td><td>FAQ, benefits, variants, comparison, how-to-use</td></tr>
+  <tr><td><code>site_cart.py</code></td><td>Site &amp; cart</td><td>Cart layout, footer FAQ, related products, wishlist</td></tr>
+  <tr><td><code>common.py</code></td><td>Shared</td><td>Join HTML from pages, soup helpers, search helpers</td></tr>
+</table>
+<p>Exported map: <code>ACTIVE_DETECTORS</code> in <code>detectors/__init__.py</code>.</p>
+
+<h3>4.9 Behavioral probes (Layer 2)</h3>
+<p><strong>File:</strong> <code>backend/src/modules/engines/behavioral.py</code></p>
+<p>Playwright opens up to <code>crawl_behavioral_max_pages</code> URLs and runs in-page JavaScript to detect:</p>
+<ul>
+  <li><code>sticky_atc</code> — fixed/sticky add-to-cart bar</li>
+  <li><code>product_faq</code> / <code>footer_faq</code> — accordions after click</li>
+  <li><code>express_pay</code> — Shop Pay, Apple Pay, PayPal widgets</li>
+  <li><code>reviews_section</code> — Yotpo, Judge.me, Okendo, etc.</li>
+</ul>
+<p>Results are OR-merged with HTML detectors. If Playwright fails, Layer 1 still applies.</p>
+
+<h3>4.10 Recommendations (Layer 3, optional)</h3>
+<p><strong>File:</strong> <code>backend/src/modules/ai/service.py</code></p>
+<ul>
+  <li>Builds text “evidence pack” from scores and findings (no images).</li>
+  <li>If <code>OLLAMA_ENABLED=true</code>, calls Ollama for structured tips.</li>
+  <li>On failure or disabled: <code>template_recommendations</code> fallback.</li>
+</ul>
+
+<h3>4.11 Worker job — <code>run_audit_job</code></h3>
+<p><strong>File:</strong> <code>backend/src/tasks/audit_jobs.py</code></p>
+<p>Order: crawl → engines → recommendations → mark completed. Updates <code>audit.progress</code> for UI stages.</p>
+
+<h2>5. How crawling visits pages (step-by-step)</h2>
+<ol>
+  <li>User starts audit → row in <code>audits</code> + Celery task queued.</li>
+  <li>Worker loads website URL, creates/cleans storage folder for audit id.</li>
+  <li>Queue seeded with home URL (handles market locale paths).</li>
+  <li>Loop: pop URL → HTTP GET → save page → extract links → enqueue with priority.</li>
+  <li>May inject Shopify targets (cart URL, product from catalog JSON on home).</li>
+  <li>Stop when home + cart + 1 product OK, or budget/timeout, or too many product 429s.</li>
+  <li>Playwright screenshot of home page.</li>
+  <li>Engines read stored HTML (+ behavioral probes).</li>
+</ol>
+<p>This is <strong>not</strong> a full-site spider; it optimizes for checklist coverage.</p>
+
+<h2>6. Screenshots vs analysis (clear separation)</h2>
+<table>
+  <tr><th>Question</th><th>Answer</th></tr>
+  <tr><td>What captures the screenshot?</td><td>Playwright Chromium</td></tr>
+  <tr><td>What analyzes the screenshot for score?</td><td><strong>Nothing</strong> — scores use HTML + behavioral rules</td></tr>
+  <tr><td>What is the screenshot for?</td><td>UI proof + annotated markers from missing checklist codes</td></tr>
+  <tr><td>Does Ollama see the image?</td><td>No — text-only evidence pack</td></tr>
+</table>
+
+<h2>7. When the store has video</h2>
+<p><strong>Checklist code:</strong> <code>review_videos</code> (detector in <code>trust.py</code>).</p>
+<ul>
+  <li>Scans HTML text for phrases: review video, UGC, Loox, video-reviews, TikTok embed, etc.</li>
+  <li>Looks for <code>&lt;video&gt;</code> and <code>&lt;iframe&gt;</code> tags combined with review-related text.</li>
+</ul>
+<p><strong>The system does not:</strong> play videos, analyze frames, transcribe audio, or use vision models on video content. Hero/background videos unrelated to reviews usually do not satisfy this checklist point.</p>
+
+<div class="page-break"></div>
+
+<h2>8. Progress stages (user-visible)</h2>
+<table>
+  <tr><th>Progress % (approx.)</th><th>Stage</th><th>What is happening</th></tr>
+  <tr><td>5–25</td><td>starting / crawling</td><td>HTTP fetch, homepage and links</td></tr>
+  <tr><td>55–65</td><td>screenshots</td><td>Playwright homepage PNG</td></tr>
+  <tr><td>80–85</td><td>extracting</td><td>Crawl finalize</td></tr>
+  <tr><td>85–92</td><td>analyzing</td><td>Detectors + behavioral probes</td></tr>
+  <tr><td>92–98</td><td>recommending</td><td>Ollama or template tips</td></tr>
+  <tr><td>100</td><td>done</td><td>Audit completed</td></tr>
+</table>
+<p>Labels: <code>backend/src/constants/progress.py</code></p>
+
+<h2>9. Key API endpoints</h2>
+<table>
+  <tr><th>Method</th><th>Path</th><th>Purpose</th></tr>
+  <tr><td>GET</td><td><code>/audits/{id}</code></td><td>Status, scores, summary</td></tr>
+  <tr><td>GET</td><td><code>/audits/{id}/pages</code></td><td>All crawled pages</td></tr>
+  <tr><td>GET</td><td><code>/audits/{id}/findings</code></td><td>Missing/present issues</td></tr>
+  <tr><td>GET</td><td><code>/audits/{id}/categories/{category}</code></td><td>Group checklist detail</td></tr>
+  <tr><td>GET</td><td><code>/audits/{id}/recommendations</code></td><td>AI or template tips</td></tr>
+  <tr><td>GET</td><td><code>/audits/{id}/home-screenshot</code></td><td>PNG image</td></tr>
+  <tr><td>POST</td><td><code>/audits/{id}/retry</code></td><td>Retry failed audit</td></tr>
+  <tr><td>POST</td><td><code>/audits/{id}/cancel</code></td><td>Cancel running audit</td></tr>
+</table>
+
+<h2>10. Environment variables (tools configuration)</h2>
+<table>
+  <tr><th>Variable (examples)</th><th>Controls</th></tr>
+  <tr><td><code>DATABASE_URL</code></td><td>PostgreSQL connection</td></tr>
+  <tr><td><code>REDIS_URL</code></td><td>Celery broker (e.g. redis://localhost:6380/0)</td></tr>
+  <tr><td><code>JWT_SECRET</code></td><td>Auth tokens</td></tr>
+  <tr><td><code>CRAWL_MAX_PAGES</code>, <code>CRAWL_MAX_SECONDS</code></td><td>Crawl budget</td></tr>
+  <tr><td><code>CRAWL_SCREENSHOTS_ENABLED</code></td><td>Toggle Playwright screenshot</td></tr>
+  <tr><td><code>CRAWL_BEHAVIORAL_PROBES_ENABLED</code></td><td>Toggle Layer 2 Playwright probes</td></tr>
+  <tr><td><code>OLLAMA_ENABLED</code>, <code>OLLAMA_MODEL</code></td><td>Optional AI recommendations</td></tr>
+  <tr><td><code>GOOGLE_CLIENT_*</code>, <code>SMTP_*</code></td><td>OAuth and email</td></tr>
+</table>
+<p>Full defaults: <code>backend/src/config/settings.py</code> and <code>backend/.env</code>.</p>
+
+<h2>11. Local setup checklist</h2>
+<ol>
+  <li>Start Redis (<code>start_redis.ps1</code>).</li>
+  <li>Run API (<code>run.py</code>).</li>
+  <li>Run worker (<code>run_worker.py</code>) — required for audits.</li>
+  <li>Run frontend (<code>npm run dev</code>).</li>
+  <li>Install Playwright browser: <code>playwright install chromium</code>.</li>
+  <li>Optional: <code>ollama pull qwen3.5:9b</code> and enable Ollama in <code>.env</code>.</li>
+</ol>
+<p>See also <code>project_run_command.txt</code> at repository root.</p>
+
+<h2>12. FAQ for viva / presentation</h2>
+<p><strong>Q: Is this an AI vision website analyzer?</strong><br />
+A: No. “AI” here is optional text recommendations; core analysis is HTML rule engines + limited Playwright JS probes.</p>
+<p><strong>Q: Which tool crawls pages?</strong><br />
+A: httpx (HTTP), not Playwright — Playwright is for screenshot and behavioral checks only.</p>
+<p><strong>Q: How many pages does it crawl?</strong><br />
+A: Until checklist coverage or limits; default max pages ~40, but often stops earlier when home+product+cart are found.</p>
+<p><strong>Q: Who analyzes screenshots?</strong><br />
+A: Nobody for scoring; the UI overlays educational markers from checklist results.</p>
+
+<h2>13. Source index</h2>
+<ul>
+  <li>Crawl: <code>backend/src/modules/crawl/</code></li>
+  <li>Engines: <code>backend/src/modules/engines/</code></li>
+  <li>AI: <code>backend/src/modules/ai/</code></li>
+  <li>Worker: <code>backend/src/tasks/audit_jobs.py</code></li>
+  <li>Frontend audit UI: <code>frontend/src/app/(app)/audits/</code></li>
+  <li>Architecture summary: <code>docs/SHOPIFY_STORE_ANALYZER.md</code></li>
+</ul>
+
+<p class="meta" style="margin-top: 32px;">
+  Generated for submission — Shopify Store Analyzer (AI Website Analyzer).<br />
+  PDF produced by <code>docs/generate_audit_system_pdf.py</code> using Playwright print-to-PDF.
+</p>
+
+</body>
+</html>
