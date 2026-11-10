@@ -24,13 +24,14 @@ export function AppSummaryStat({
   return (
     <div
       className={cn(
-        "relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white px-3.5 py-3 shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:shadow-none sm:px-4 sm:py-3.5",
-        accent && "border-[#c4f542]/45 bg-[#eef6c4]/55 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
+        "app-summary-stat relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white px-3.5 py-3 shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:shadow-none sm:px-4 sm:py-3.5",
+        accent &&
+          "border-[#c4f542]/45 bg-[#eef6c4]/55 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
         className,
       )}
     >
       <div
-        className="pointer-events-none absolute -right-6 -top-8 h-20 w-20 rounded-full bg-[#c4f542]/15 blur-2xl"
+        className="app-summary-stat__glow pointer-events-none absolute -right-6 -top-8 h-20 w-20 rounded-full bg-[#c4f542]/15 blur-2xl"
         aria-hidden
       />
       <div className="relative min-w-0">
@@ -46,7 +47,7 @@ export function AppSummaryStat({
       </div>
       <span
         className={cn(
-          "relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] sm:h-10 sm:w-10",
+          "app-summary-stat__icon relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] sm:h-10 sm:w-10",
           accent
             ? "bg-[#111111] text-[#c4f542] shadow-[0_6px_16px_rgba(17,17,17,0.18)]"
             : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:!text-[#fafafa]",

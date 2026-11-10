@@ -9,7 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { auditOpenPath, type Audit, type AuditFinding } from "@/api/audits";
+import { auditDetailPath, auditOpenPath, type Audit, type AuditFinding } from "@/api/audits";
 import type { Website } from "@/api/websites";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
@@ -381,6 +381,13 @@ export function DashboardInsightsSection({
 }) {
   const activity = buildActivityFeed(audits, websites);
   const topFindings: AuditFinding[] = (latest?.findings_preview ?? []).slice(0, 3);
+  const storeName = latest?.website?.display_name ?? latest?.website?.domain ?? null;
+  const fullReportHref =
+    latest && (latest.status === "completed" || latest.status === "failed")
+      ? auditDetailPath(latest.id)
+      : latest
+        ? auditOpenPath(latest)
+        : ROUTES.scanner;
 
   return (
       <section className="dash-pair-grid dash-pair-grid--insights mt-6">
@@ -391,12 +398,14 @@ export function DashboardInsightsSection({
                 {toHeadingCase("Top missing features")}
               </h3>
               <p className="mt-0.5 text-xs text-[#6b7280]">
-                From your latest completed scan — fix these before polish work.
+                {storeName
+                  ? `From the latest completed scan of ${storeName} — fix these before polish work.`
+                  : "From your latest completed scan — fix these before polish work."}
               </p>
             </div>
             {latest && (
               <Link
-                href={auditOpenPath(latest)}
+                href={fullReportHref}
                 className="text-xs font-semibold text-[#111111] hover:underline"
               >
                 {toHeadingCase("Full report")} →
@@ -427,11 +436,7 @@ export function DashboardInsightsSection({
                     : "Run a scan from the scanner — missing checklist items will show up here."}
               </p>
               <Button
-                href={
-                  latest?.status === "completed" && latest
-                    ? auditOpenPath(latest)
-                    : ROUTES.scanner
-                }
+                href={latest?.status === "completed" ? fullReportHref : ROUTES.scanner}
                 size="sm"
                 className="mt-4"
               >

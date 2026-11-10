@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
-import { fetchAudits, type Audit } from "@/api/audits";
+import { fetchAuditById, fetchAudits, type Audit } from "@/api/audits";
 import { fetchWebsites, type Website } from "@/api/websites";
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { DashboardAnalyticsChartsSection } from "@/components/dashboard/DashboardAnalyticsChartsSection";
@@ -104,6 +104,11 @@ export function DashboardView() {
   }, []);
 
   const latest = audits[0];
+  const latestCompletedScan = useMemo(
+    () => audits.find((item) => item.status === "completed"),
+    [audits],
+  );
+  const [fullReportAudit, setFullReportAudit] = useState<Audit | undefined>(undefined);
   const latestCompleted = useMemo(() => {
     const scoreOf = (value: number | null | undefined) => {
       if (value == null || Number.isNaN(Number(value))) return null;
@@ -129,6 +134,28 @@ export function DashboardView() {
     const completed = audits.filter((item) => item.status === "completed");
     return completed.find((item) => item.overall_score != null) ?? completed[0] ?? latest;
   }, [audits, latest]);
+
+  useEffect(() => {
+    const scan = latestCompletedScan;
+    if (!scan) {
+      setFullReportAudit(undefined);
+      return;
+    }
+    setFullReportAudit(scan);
+    if ((scan.findings_preview?.length ?? 0) > 0) return;
+    let alive = true;
+    fetchAuditById(scan.id)
+      .then((full) => {
+        if (alive) setFullReportAudit(full);
+      })
+      .catch(() => {
+        if (alive) setFullReportAudit(scan);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [latestCompletedScan]);
+
   const scored = audits.filter((item) => item.overall_score != null);
   const avgScore =
     scored.length > 0
@@ -262,7 +289,7 @@ export function DashboardView() {
       <DashboardInsightsSection
         audits={audits}
         websites={websites}
-        latest={latestCompleted}
+        latest={fullReportAudit ?? latestCompletedScan}
         ready={ready}
       />
 

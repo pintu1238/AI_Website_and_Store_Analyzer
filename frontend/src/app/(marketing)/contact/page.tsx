@@ -166,7 +166,7 @@ export default function ContactPage() {
 
       <section className="contact-next mkt-band--black relative overflow-hidden">
         <div className="contact-hero__grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-        <Container size="wide" className="relative z-10">
+        <Container className="relative z-10">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="contact-pill contact-pill--muted">After you send it</p>
             <h2 className="contact-section-title">{toHeadingCase("What happens next")}</h2>

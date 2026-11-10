@@ -13,13 +13,13 @@ import {
 const teasers = [
   {
     href: ROUTES.compareLighthouse,
-    title: "Analyzer vs Google Lighthouse",
-    body: "Compare DevTools lab audits with a unified 5-pillar analysis and ranked fixes.",
+    title: "SignalCart vs Google Lighthouse",
+    body: "Lighthouse profiles one page in Chrome. SignalCart scores urgency, trust, product page, and cart.",
   },
   {
     href: ROUTES.compareWave,
-    title: "Analyzer vs WebAIM WAVE",
-    body: "Compare visual overlays with automated accessibility checks plus search visibility and speed.",
+    title: "SignalCart vs WebAIM WAVE",
+    body: "WAVE flags contrast and structure. SignalCart turns the public storefront into a ranked checklist.",
   },
 ];
 

@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { APP_NAME } from "@/constants/app";
 import { ROUTES } from "@/constants/routes";
 import type { CompareGuide } from "@/data/compareGuides";
 import { COMPARE_GUIDE_LIST } from "@/data/compareGuides";
@@ -52,7 +53,7 @@ export function CompareGuidePage({ guide }: CompareGuidePageProps) {
               Side by side
             </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
-              {toHeadingCase(`How Analyzer differs from ${guide.competitor}`)}
+              {toHeadingCase(`How ${APP_NAME} differs from ${guide.competitor}`)}
             </h2>
             <p className="mt-3 text-[#6b7280]">{guide.summary}</p>
           </Reveal>
@@ -61,7 +62,7 @@ export function CompareGuidePage({ guide }: CompareGuidePageProps) {
             <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)] bg-[#f4f5f3] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6b7280] dark:bg-[#141416] sm:px-5">
               <span>Capability</span>
               <span>{guide.competitor}</span>
-              <span>Analyzer</span>
+              <span>{APP_NAME}</span>
             </div>
             <ul className="divide-y divide-[#e5e7eb] dark:divide-[#333338]">
               {guide.rows.map((row) => (
