@@ -73,3 +73,5 @@ Pages:
 
 Production: add the live origin and redirect URI in Google Console, then set
 GOOGLE_REDIRECT_URI, FRONTEND_ORIGIN, and SMTP_FROM to those hosts.
+
+Smoke tests + troubleshooting: docs/AUTH_RUNBOOK.md
