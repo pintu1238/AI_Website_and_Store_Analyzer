@@ -72,7 +72,7 @@ const QUICK_ACTIONS = [
 ] as const;
 
 export function DashboardView() {
-  const { user } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const searchParams = useSearchParams();
   const [websiteCount, setWebsiteCount] = useState(0);
   const [websites, setWebsites] = useState<Website[]>([]);
@@ -82,6 +82,9 @@ export function DashboardView() {
   const highlighted = searchParams.get("audit");
 
   useEffect(() => {
+    if (authLoading || !isAuthenticated) {
+      return;
+    }
     let alive = true;
     Promise.all([
       fetchWebsites().catch(() => ({ total: 0, items: [] })),
@@ -99,7 +102,7 @@ export function DashboardView() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [authLoading, isAuthenticated]);
 
   const latest = audits[0];
   const latestCompleted = useMemo(() => {
