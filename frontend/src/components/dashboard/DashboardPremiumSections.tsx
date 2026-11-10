@@ -29,7 +29,7 @@ const NEXT_STEP_VISUAL: Record<
   },
   scan: {
     icon: ScanSearch,
-    chips: ["Checklist", "4 groups", "Live"],
+    chips: ["Checklist", "9 groups", "Live"],
     before: "—",
     after: "Run",
   },

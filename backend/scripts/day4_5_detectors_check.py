@@ -153,14 +153,17 @@ def main() -> None:
     missing = [c for c in day45 if c not in present]
     assert not missing, f"detectors missed: {missing}; got={sorted(present)}"
 
-    # Engine scores: urgency 5/5, trust 7/7 on this fixture
+    # Engine scores: sale/stock/buy + social/brand groups full on this fixture
     engines = default_engines()
     scores = {}
     for engine in engines:
         result = engine.run(audit, rich_pages)  # type: ignore[arg-type]
         scores[result.category] = result.score
-    assert scores["urgency"] == 100.0, scores
-    assert scores["trust"] == 100.0, scores
+    assert scores["sale_urgency"] == 100.0, scores
+    assert scores["stock_pressure"] == 100.0, scores
+    assert scores["buy_bar"] == 100.0, scores
+    assert scores["social_proof"] == 100.0, scores
+    assert scores["brand_trust"] == 100.0, scores
 
     day45_present = {c for c in present if c in day45}
     overall = float(compute_checklist_score(day45_present))

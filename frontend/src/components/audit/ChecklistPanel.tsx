@@ -4,7 +4,7 @@ import { LayoutGrid, List } from "lucide-react";
 import { useState } from "react";
 
 import { FindingActions } from "@/components/examples/FindingActions";
-import { toHeadingCase } from "@/lib/headingCase";
+import { formatAuditNarrative } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 export type ChecklistRow = {
@@ -132,21 +132,25 @@ export function ChecklistPanel({
                 <div className="flex flex-wrap items-center gap-2">
                   <StatusChip present={item.present} />
                   <h3 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
-                    {toHeadingCase(item.label)}
+                    {formatAuditNarrative(item.label)}
                   </h3>
-                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280] sm:ml-auto">
-                    {item.marks.toFixed(1)} pts
-                  </span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
                   <span className="font-mono text-[10px] text-[#9ca3af] dark:text-[#71717a]">
                     {item.code}
                   </span>
                   {" · "}
-                  {item.present ? item.description : item.detail || item.description}
+                  {formatAuditNarrative(
+                    item.present ? item.description : item.detail || item.description,
+                  )}
                 </p>
               </div>
-              <FindingActions code={item.code} className="shrink-0 self-start sm:self-auto" />
+              <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:justify-start sm:gap-3">
+                <span className="text-[11px] font-semibold tabular-nums text-[#6b7280] dark:text-[#a1a1aa]">
+                  {item.marks.toFixed(1)} pts
+                </span>
+                <FindingActions code={item.code} className="self-center" />
+              </div>
             </li>
           ))}
         </ul>
@@ -165,13 +169,15 @@ export function ChecklistPanel({
                   </span>
                 </div>
                 <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
-                  {toHeadingCase(item.label)}
+                  {formatAuditNarrative(item.label)}
                 </h3>
                 <span className="mt-2 w-fit rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
                   {item.code}
                 </span>
                 <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
-                  {item.present ? item.description : item.detail || item.description}
+                  {formatAuditNarrative(
+                    item.present ? item.description : item.detail || item.description,
+                  )}
                 </p>
                 <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
                   <FindingActions code={item.code} />

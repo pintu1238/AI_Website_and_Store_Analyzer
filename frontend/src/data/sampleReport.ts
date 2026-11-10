@@ -81,10 +81,15 @@ export function sampleGroupScore(group: ChecklistGroup): number {
 }
 
 export const SAMPLE_GROUP_SCORES: Record<ChecklistGroup, number> = {
-  urgency: sampleGroupScore("urgency"),
-  trust: sampleGroupScore("trust"),
-  pdp: sampleGroupScore("pdp"),
-  cart: sampleGroupScore("cart"),
+  sale_urgency: sampleGroupScore("sale_urgency"),
+  stock_pressure: sampleGroupScore("stock_pressure"),
+  buy_bar: sampleGroupScore("buy_bar"),
+  social_proof: sampleGroupScore("social_proof"),
+  brand_trust: sampleGroupScore("brand_trust"),
+  product_clarity: sampleGroupScore("product_clarity"),
+  product_education: sampleGroupScore("product_education"),
+  discovery: sampleGroupScore("discovery"),
+  checkout_ease: sampleGroupScore("checkout_ease"),
 };
 
 export const SAMPLE_PRESENT_COUNT = SAMPLE_REPORT.presentCodes.length;

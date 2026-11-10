@@ -18,11 +18,28 @@ const RANGE_LABEL: Record<RangeKey, string> = {
 };
 
 const GROUP_HEX: Record<string, string> = {
-  urgency: "#f59e0b",
-  trust: "#2563eb",
-  pdp: "#84cc16",
-  cart: "#637a1c",
+  sale_urgency: "#e11d48",
+  stock_pressure: "#f59e0b",
+  buy_bar: "#f97316",
+  social_proof: "#2563eb",
+  brand_trust: "#6366f1",
+  product_clarity: "#84cc16",
+  product_education: "#65a30d",
+  discovery: "#0d9488",
+  checkout_ease: "#637a1c",
 };
+
+const SCORE_KEYS = [
+  "sale_urgency",
+  "stock_pressure",
+  "buy_bar",
+  "social_proof",
+  "brand_trust",
+  "product_clarity",
+  "product_education",
+  "discovery",
+  "checkout_ease",
+] as const;
 
 function score100(value: number | null | undefined): number | null {
   if (value == null || Number.isNaN(Number(value))) return null;
@@ -37,7 +54,7 @@ function categoryScoreTotal(audit: Audit): number {
   const raw = audit.category_scores;
   if (!raw || typeof raw !== "object") return 0;
   let sum = 0;
-  for (const key of ["urgency", "trust", "pdp", "cart"] as const) {
+  for (const key of SCORE_KEYS) {
     const scored = score100(raw[key] ?? null);
     if (scored != null) sum += scored;
   }
@@ -66,8 +83,8 @@ function pickScoredAudit(audits: Audit[], fallback?: Audit): Audit | undefined {
 type TrendPoint = {
   label: string;
   overall: number;
-  urgency: number | null;
-  trust: number | null;
+  social_proof: number | null;
+  checkout_ease: number | null;
 };
 
 function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
@@ -94,8 +111,8 @@ function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
     return {
       label,
       overall: score100(audit.overall_score) ?? 0,
-      urgency: score100(scores.urgency ?? null),
-      trust: score100(scores.trust ?? null),
+      social_proof: score100(scores.social_proof ?? null),
+      checkout_ease: score100(scores.checkout_ease ?? null),
     };
   });
 }
@@ -129,8 +146,8 @@ function ScoreTrendChart({
     vals.map((v, i) => `${i === 0 ? "M" : "L"} ${xs[i]!.toFixed(1)} ${yFor(v).toFixed(1)}`).join(" ");
 
   const areaPath = `${line(points.map((p) => p.overall))} L ${xs[xs.length - 1]} ${pad.t + innerH} L ${xs[0]} ${pad.t + innerH} Z`;
-  const showUrgency = points.some((p) => p.urgency != null);
-  const showTrust = points.some((p) => p.trust != null);
+  const showSocial = points.some((p) => p.social_proof != null);
+  const showCheckout = points.some((p) => p.checkout_ease != null);
 
   const xTicks =
     points.length <= 8
@@ -199,11 +216,11 @@ function ScoreTrendChart({
 
         <path d={areaPath} fill={`url(#${gradientId})`} className="dash-in dash-d2" />
 
-        {showUrgency ? (
+        {showSocial ? (
           <path
-            d={line(points.map((p) => p.urgency ?? 0))}
+            d={line(points.map((p) => p.social_proof ?? 0))}
             fill="none"
-            stroke="#f59e0b"
+            stroke="#2563eb"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -211,11 +228,11 @@ function ScoreTrendChart({
           />
         ) : null}
 
-        {showTrust ? (
+        {showCheckout ? (
           <path
-            d={line(points.map((p) => p.trust ?? 0))}
+            d={line(points.map((p) => p.checkout_ease ?? 0))}
             fill="none"
-            stroke="#84cc16"
+            stroke="#637a1c"
             strokeWidth="2.25"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -243,23 +260,23 @@ function ScoreTrendChart({
               stroke="#2563eb"
               strokeWidth="2.5"
             />
-            {showUrgency && p.urgency != null ? (
+            {showSocial && p.social_proof != null ? (
               <circle
                 cx={xs[i]}
-                cy={yFor(p.urgency)}
+                cy={yFor(p.social_proof)}
                 r="3.5"
                 fill="#ffffff"
-                stroke="#f59e0b"
+                stroke="#2563eb"
                 strokeWidth="2"
               />
             ) : null}
-            {showTrust && p.trust != null ? (
+            {showCheckout && p.checkout_ease != null ? (
               <circle
                 cx={xs[i]}
-                cy={yFor(p.trust)}
+                cy={yFor(p.checkout_ease)}
                 r="3.25"
                 fill="#ffffff"
-                stroke="#84cc16"
+                stroke="#637a1c"
                 strokeWidth="2"
               />
             ) : null}
@@ -505,13 +522,13 @@ export function DashboardHealthInsightsSection({
               <span className="h-2 w-2 rounded-full bg-[#2563eb]" aria-hidden />
               {toHeadingCase("Score")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff7ed] px-3 py-1 text-[11px] font-semibold text-[#9a3412] dark:bg-[rgba(245,158,11,0.14)] dark:text-[#fcd34d]">
-              <span className="h-2 w-2 rounded-full bg-[#f59e0b]" aria-hidden />
-              {toHeadingCase("Urgency")}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff6ff] px-3 py-1 text-[11px] font-semibold text-[#1d4ed8] dark:bg-[rgba(37,99,235,0.15)] dark:text-[#93c5fd]">
+              <span className="h-2 w-2 rounded-full bg-[#2563eb]" aria-hidden />
+              {toHeadingCase("Social Proof")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7fee7] px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:bg-[rgba(132,204,22,0.12)] dark:text-[#bef264]">
-              <span className="h-2 w-2 rounded-full bg-[#84cc16]" aria-hidden />
-              {toHeadingCase("Trust")}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7fee7] px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:bg-[rgba(99,122,28,0.14)] dark:text-[#bef264]">
+              <span className="h-2 w-2 rounded-full bg-[#637a1c]" aria-hidden />
+              {toHeadingCase("Checkout Ease")}
             </span>
           </div>
 

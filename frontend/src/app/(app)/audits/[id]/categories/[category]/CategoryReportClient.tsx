@@ -37,7 +37,11 @@ import {
 } from "@/constants/shopifyChecklist";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { useTheme } from "@/context/ThemeContext";
-import { toHeadingCase } from "@/lib/headingCase";
+import {
+  checklistCodeToLabel,
+  formatAuditNarrative,
+  formatCategoryPreviewList,
+} from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_BANNER: Record<
@@ -52,38 +56,83 @@ const CATEGORY_BANNER: Record<
     toneClass: string;
   }
 > = {
-  urgency: {
+  sale_urgency: {
     imageSrc: "/images/app-banners/urgency-v3.jpg",
     darkImageSrc: "/images/app-banners/urgency-user-dark.jpg",
-    imageAlt: "Giant countdown clock with limited offer and low stock tags",
-    accent: "urgency signals",
+    imageAlt: "Giant countdown clock with limited offer tags",
+    accent: "sale urgency",
     BadgeIcon: Timer,
     titleLead: "Drive action with",
     toneClass: "app-page-banner--urgency",
   },
-  trust: {
+  stock_pressure: {
+    imageSrc: "/images/app-banners/urgency-v3.jpg",
+    darkImageSrc: "/images/app-banners/urgency-user-dark.jpg",
+    imageAlt: "Low stock and quantity deal signals",
+    accent: "stock pressure",
+    BadgeIcon: Timer,
+    titleLead: "Create scarcity with",
+    toneClass: "app-page-banner--urgency",
+  },
+  buy_bar: {
+    imageSrc: "/images/app-banners/urgency-v3.jpg",
+    darkImageSrc: "/images/app-banners/urgency-user-dark.jpg",
+    imageAlt: "Sticky add to cart bar on a product page",
+    accent: "buy bar",
+    BadgeIcon: Timer,
+    titleLead: "Keep the CTA visible with",
+    toneClass: "app-page-banner--urgency",
+  },
+  social_proof: {
     imageSrc: "/images/app-banners/trust-v3.jpg",
     darkImageSrc: "/images/app-banners/trust-user-dark.jpg",
-    imageAlt: "Trust shield with star rating, reviews, and payment logos",
-    accent: "trust proof",
+    imageAlt: "Star rating, reviews, and photo proof",
+    accent: "social proof",
     BadgeIcon: ShieldCheck,
     titleLead: "Build confidence with",
     toneClass: "app-page-banner--trust",
   },
-  pdp: {
+  brand_trust: {
+    imageSrc: "/images/app-banners/trust-v3.jpg",
+    darkImageSrc: "/images/app-banners/trust-user-dark.jpg",
+    imageAlt: "Brand logos, payment badges, and trust benefits",
+    accent: "brand trust",
+    BadgeIcon: ShieldCheck,
+    titleLead: "Signal reliability with",
+    toneClass: "app-page-banner--trust",
+  },
+  product_clarity: {
     imageSrc: "/images/app-banners/pdp-v3.jpg",
     darkImageSrc: "/images/app-banners/pdp-user-dark.jpg",
-    imageAlt: "Smartphone product page with FAQ and variant swatches",
-    accent: "product page",
+    imageAlt: "Product page basics, benefits, and variants",
+    accent: "product clarity",
     BadgeIcon: ClipboardList,
-    titleLead: "Convert on the",
+    titleLead: "Clarify the offer with",
     toneClass: "app-page-banner--pdp",
   },
-  cart: {
+  product_education: {
+    imageSrc: "/images/app-banners/pdp-v3.jpg",
+    darkImageSrc: "/images/app-banners/pdp-user-dark.jpg",
+    imageAlt: "FAQ, comparison, and how-to-use sections",
+    accent: "product education",
+    BadgeIcon: ClipboardList,
+    titleLead: "Educate buyers with",
+    toneClass: "app-page-banner--pdp",
+  },
+  discovery: {
     imageSrc: "/images/app-banners/cart-v3.jpg",
     darkImageSrc: "/images/app-banners/cart-user-dark.jpg",
-    imageAlt: "Shopping cart basket with express checkout and wishlist",
-    accent: "site & cart",
+    imageAlt: "Related products and wishlist controls",
+    accent: "discovery",
+    BadgeIcon: ShoppingCart,
+    titleLead: "Grow basket size with",
+    toneClass: "app-page-banner--cart",
+  },
+  checkout_ease: {
+    imageSrc: "/images/app-banners/cart-v3.jpg",
+    darkImageSrc: "/images/app-banners/cart-user-dark.jpg",
+    imageAlt: "Cart layout and express pay wallets",
+    accent: "checkout ease",
     BadgeIcon: ShoppingCart,
     titleLead: "Close the sale with",
     toneClass: "app-page-banner--cart",
@@ -119,12 +168,16 @@ function fallbackChecklist(
     const present = !missingCodes.has(point.code);
     return {
       code: point.code,
-      label: point.label,
+      label: formatAuditNarrative(point.label),
       present,
-      description: point.description,
+      description: formatAuditNarrative(point.description),
       marks: point.marks,
       finding_code: present ? null : `missing_${point.code}`,
-      detail: present ? null : detailByCode.get(point.code) ?? point.description,
+      detail: present
+        ? null
+        : formatAuditNarrative(
+            detailByCode.get(point.code) ?? point.description,
+          ),
     };
   });
 }
@@ -147,51 +200,61 @@ type CategoryTheme = {
   ring: string;
 };
 
+const URGENCY_THEME: CategoryTheme = {
+  rail: "bg-[#e11d48]",
+  glow: "bg-[#e11d48]/12 dark:bg-[#e11d48]/20",
+  chip: "border-[#fecdd3] bg-[#fff1f2] dark:border-[#5c2433] dark:bg-[#2a1218]",
+  chipText: "text-[#be123c] dark:text-[#fda4af]",
+  tabActive:
+    "border-[#fecdd3] bg-[#fff1f2] text-[#9f1239] shadow-sm dark:border-[#5c2433] dark:bg-[#2a1218] dark:text-[#fecdd3] dark:shadow-none",
+  dot: "bg-[#e11d48]",
+  bar: "bg-[#e11d48]",
+  ring: "ring-[#fecdd3] dark:ring-[#5c2433]",
+};
+const TRUST_THEME: CategoryTheme = {
+  rail: "bg-[#2563eb]",
+  glow: "bg-[#2563eb]/12 dark:bg-[#2563eb]/20",
+  chip: "border-[#bfdbfe] bg-[#eff6ff] dark:border-[#1e3a5f] dark:bg-[#0f1c33]",
+  chipText: "text-[#1d4ed8] dark:text-[#93c5fd]",
+  tabActive:
+    "border-[#bfdbfe] bg-[#eff6ff] text-[#1e3a8a] shadow-sm dark:border-[#1e3a5f] dark:bg-[#0f1c33] dark:text-[#bfdbfe] dark:shadow-none",
+  dot: "bg-[#2563eb]",
+  bar: "bg-[#2563eb]",
+  ring: "ring-[#bfdbfe] dark:ring-[#1e3a5f]",
+};
+const PDP_THEME: CategoryTheme = {
+  rail: "bg-[#84cc16]",
+  glow: "bg-[#c4f542]/25",
+  chip: "border-[#d9f99d] bg-[#f7fee7] dark:border-[#3d4f22] dark:bg-[#1a220f]",
+  chipText: "text-[#3f6212] dark:text-[#d9f99d]",
+  tabActive:
+    "border-[#d9f99d] bg-[#f7fee7] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#d9f99d] dark:shadow-none",
+  dot: "bg-[#65a30d]",
+  bar: "bg-[#84cc16]",
+  ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
+};
+const CART_THEME: CategoryTheme = {
+  rail: "bg-[#4d7c0f]",
+  glow: "bg-[#4d7c0f]/14 dark:bg-[#4d7c0f]/25",
+  chip: "border-[#d9f99d] bg-[#f7fee7] dark:border-[#3d4f22] dark:bg-[#161d0e]",
+  chipText: "text-[#3f6212] dark:text-[#d9f99d]",
+  tabActive:
+    "border-[#bef264] bg-[#ecfccb] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#161d0e] dark:text-[#d9f99d] dark:shadow-none",
+  dot: "bg-[#4d7c0f]",
+  bar: "bg-[#4d7c0f]",
+  ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
+};
+
 const CATEGORY_THEME: Record<string, CategoryTheme> = {
-  urgency: {
-    rail: "bg-[#e11d48]",
-    glow: "bg-[#e11d48]/12 dark:bg-[#e11d48]/20",
-    chip: "border-[#fecdd3] bg-[#fff1f2] dark:border-[#5c2433] dark:bg-[#2a1218]",
-    chipText: "text-[#be123c] dark:text-[#fda4af]",
-    tabActive:
-      "border-[#fecdd3] bg-[#fff1f2] text-[#9f1239] shadow-sm dark:border-[#5c2433] dark:bg-[#2a1218] dark:text-[#fecdd3] dark:shadow-none",
-    dot: "bg-[#e11d48]",
-    bar: "bg-[#e11d48]",
-    ring: "ring-[#fecdd3] dark:ring-[#5c2433]",
-  },
-  trust: {
-    rail: "bg-[#2563eb]",
-    glow: "bg-[#2563eb]/12 dark:bg-[#2563eb]/20",
-    chip: "border-[#bfdbfe] bg-[#eff6ff] dark:border-[#1e3a5f] dark:bg-[#0f1c33]",
-    chipText: "text-[#1d4ed8] dark:text-[#93c5fd]",
-    tabActive:
-      "border-[#bfdbfe] bg-[#eff6ff] text-[#1e3a8a] shadow-sm dark:border-[#1e3a5f] dark:bg-[#0f1c33] dark:text-[#bfdbfe] dark:shadow-none",
-    dot: "bg-[#2563eb]",
-    bar: "bg-[#2563eb]",
-    ring: "ring-[#bfdbfe] dark:ring-[#1e3a5f]",
-  },
-  pdp: {
-    rail: "bg-[#84cc16]",
-    glow: "bg-[#c4f542]/25",
-    chip: "border-[#d9f99d] bg-[#f7fee7] dark:border-[#3d4f22] dark:bg-[#1a220f]",
-    chipText: "text-[#3f6212] dark:text-[#d9f99d]",
-    tabActive:
-      "border-[#d9f99d] bg-[#f7fee7] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#d9f99d] dark:shadow-none",
-    dot: "bg-[#65a30d]",
-    bar: "bg-[#84cc16]",
-    ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
-  },
-  cart: {
-    rail: "bg-[#4d7c0f]",
-    glow: "bg-[#4d7c0f]/14 dark:bg-[#4d7c0f]/25",
-    chip: "border-[#d9f99d] bg-[#f7fee7] dark:border-[#3d4f22] dark:bg-[#161d0e]",
-    chipText: "text-[#3f6212] dark:text-[#d9f99d]",
-    tabActive:
-      "border-[#bef264] bg-[#ecfccb] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#161d0e] dark:text-[#d9f99d] dark:shadow-none",
-    dot: "bg-[#4d7c0f]",
-    bar: "bg-[#4d7c0f]",
-    ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
-  },
+  sale_urgency: URGENCY_THEME,
+  stock_pressure: URGENCY_THEME,
+  buy_bar: URGENCY_THEME,
+  social_proof: TRUST_THEME,
+  brand_trust: TRUST_THEME,
+  product_clarity: PDP_THEME,
+  product_education: PDP_THEME,
+  discovery: CART_THEME,
+  checkout_ease: CART_THEME,
 };
 
 function themeFor(key: string): CategoryTheme {
@@ -283,8 +346,16 @@ export default function CategoryReportClient() {
 
   return (
     <ReportShell
-      title={report?.label ?? toHeadingCase("Category report")}
-      description={preview?.description ?? "Shopify checklist group score"}
+      title={
+        report?.label
+          ? formatAuditNarrative(report.label)
+          : formatAuditNarrative("Category report")
+      }
+      description={
+        preview?.description
+          ? formatCategoryPreviewList(preview.description)
+          : formatAuditNarrative("Shopify checklist group score")
+      }
     >
       {loading ? (
         <div className="space-y-6">
@@ -302,18 +373,21 @@ export default function CategoryReportClient() {
         <div className="space-y-5">
           <AppPageBanner
             className={banner.toneClass}
-            badge={report.label}
+            badge={formatAuditNarrative(report.label)}
             BadgeIcon={BannerBadgeIcon}
             title={
               <>
-                {toHeadingCase(banner.titleLead)}{" "}
-                <BannerAccent>{toHeadingCase(banner.accent)}</BannerAccent>
+                {formatAuditNarrative(banner.titleLead)}{" "}
+                <BannerAccent>{formatAuditNarrative(banner.accent)}</BannerAccent>
               </>
             }
             description={
-              preview?.description ??
-              report.how_scored ??
-              "Shopify checklist group score and missing features."
+              preview?.description
+                ? formatCategoryPreviewList(preview.description)
+                : formatAuditNarrative(
+                    report.how_scored ??
+                      "Shopify checklist group score and missing features.",
+                  )
             }
             imageSrc={banner.imageSrc}
             darkImageSrc={banner.darkImageSrc}
@@ -350,8 +424,13 @@ export default function CategoryReportClient() {
                   label="Score"
                   onDark={colorMode === "dark"}
                 />
-                <p className={cn("mt-1 text-[10px] font-bold uppercase tracking-[0.14em]", theme.chipText)}>
-                  {toHeadingCase(report.label)}
+                <p
+                  className={cn(
+                    "mt-1 text-[10px] font-bold tracking-[0.08em]",
+                    theme.chipText,
+                  )}
+                >
+                  {formatAuditNarrative(report.label)}
                 </p>
               </div>
 
@@ -362,16 +441,16 @@ export default function CategoryReportClient() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
-                      {toHeadingCase("How this group scores")}
+                      {formatAuditNarrative("How this group scores")}
                     </p>
                     <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
-                      {presentCount} present · {missingCount} missing · weight{" "}
+                      {presentCount} Present · {missingCount} Missing · Weight{" "}
                       {(report.weight * 100).toFixed(0)}%
                     </p>
                   </div>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[#6b7280] line-clamp-3 dark:text-[#a1a1aa] sm:line-clamp-4">
-                  {report.how_scored}
+                  {formatAuditNarrative(report.how_scored)}
                 </p>
                 <div className="mt-3 flex items-center gap-3">
                   <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
@@ -469,7 +548,7 @@ export default function CategoryReportClient() {
                   aria-current={active ? "page" : undefined}
                 >
                   <span className={cn("h-2 w-2 shrink-0 rounded-full", itemTheme.dot)} aria-hidden />
-                  {toHeadingCase(item.label)}
+                  {formatAuditNarrative(item.label)}
                 </Link>
               );
             })}
@@ -483,15 +562,17 @@ export default function CategoryReportClient() {
                 </span>
                 <div>
                   <h2 className="text-base font-semibold text-[#111111]">
-                    {toHeadingCase("Conversion checklist")}
+                    {formatAuditNarrative("Conversion checklist")}
                   </h2>
                   <p className="text-xs text-[#6b7280]">
-                    Present vs missing · Example mocks on each row
+                    {formatAuditNarrative(
+                      "Present vs Missing · Example mocks on each row",
+                    )}
                   </p>
                 </div>
               </div>
               <p className="rounded-full bg-[#f4f5f3] px-3 py-1 text-xs font-semibold tabular-nums text-[#1c1c1c] dark:bg-[#27272a] dark:text-[#f4f4f5]">
-                {presentCount}/{totalCount} present
+                {presentCount}/{totalCount} Present
               </p>
             </div>
             <div className="mt-5">
@@ -509,7 +590,9 @@ export default function CategoryReportClient() {
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
                 <h2 className="text-base font-semibold text-[#111111]">
-                  {toHeadingCase(`Missing findings (${report.findings_total})`)}
+                  {formatAuditNarrative(
+                    `Missing findings (${report.findings_total})`,
+                  )}
                 </h2>
               </div>
               {report.findings.length > 0 ? (
@@ -517,11 +600,13 @@ export default function CategoryReportClient() {
               ) : null}
             </div>
             <p className="mt-1 text-sm text-[#6b7280]">
-              Only gaps detected in this group.
+              {formatAuditNarrative("Only gaps detected in this group.")}
             </p>
             {report.findings.length === 0 ? (
               <p className="mt-4 rounded-[10px] border border-dashed border-[#c4f542]/40 bg-[#eef6c4]/30 px-4 py-6 text-center text-sm text-[#3f6212] dark:!border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] dark:!text-[#d9f99d]">
-                All checklist points present in this group.
+                {formatAuditNarrative(
+                  "All checklist points present in this group.",
+                )}
               </p>
             ) : findingsView === "list" ? (
               <ul className="mt-5 overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white dark:border-[#2a2a2a] dark:bg-[#141414]">
@@ -537,16 +622,16 @@ export default function CategoryReportClient() {
                           <ImpactLevelBadge label={finding.severity} surface="tinted" />
                           {checklistCode ? (
                             <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
-                              {checklistCode}
+                              {checklistCodeToLabel(checklistCode)}
                             </span>
                           ) : null}
                         </div>
                         <h3 className="mt-2 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
-                          {finding.title}
+                          {formatAuditNarrative(finding.title)}
                         </h3>
                         {finding.detail ? (
                           <p className="mt-1 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                            {finding.detail}
+                            {formatAuditNarrative(finding.detail)}
                           </p>
                         ) : null}
                       </div>
@@ -572,16 +657,16 @@ export default function CategoryReportClient() {
                           <ImpactLevelBadge label={finding.severity} surface="tinted" />
                           {checklistCode ? (
                             <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
-                              {checklistCode}
+                              {checklistCodeToLabel(checklistCode)}
                             </span>
                           ) : null}
                         </div>
                         <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
-                          {finding.title}
+                          {formatAuditNarrative(finding.title)}
                         </h3>
                         {finding.detail ? (
                           <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
-                            {finding.detail}
+                            {formatAuditNarrative(finding.detail)}
                           </p>
                         ) : (
                           <span className="mt-2 flex-1" aria-hidden />

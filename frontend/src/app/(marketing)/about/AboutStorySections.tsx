@@ -80,8 +80,8 @@ const VALUES = [
 const HABITS = [
   {
     n: "01",
-    title: "One scan, four groups",
-    body: "A change in how cart or trust is scored lands in one checklist. Every surface that reads it stays in step.",
+    title: "One scan, nine groups",
+    body: "A change in how checkout or trust is scored lands in one checklist. Every surface that reads it stays in step.",
   },
   {
     n: "02",
@@ -122,7 +122,7 @@ const ROLES = [
     points: ["Checklist codes", "Missing items", "Group weight"],
     preview: [
       { k: "Missing", v: "14" },
-      { k: "Groups", v: "4/4" },
+      { k: "Groups", v: "9/9" },
     ],
     tabs: ["Codes", "Missing", "Weight"],
   },
@@ -149,19 +149,19 @@ export function AboutStorySections() {
               <span className="about-note about-note--solid">
                 One scan,
                 <br />
-                four groups
+                nine groups
               </span>
               <span className="about-chip about-chip--a">
                 <ScanLine className="h-3.5 w-3.5" {...lucideDefaults} />
-                Urgency
+                Sale urgency
               </span>
               <span className="about-chip about-chip--b">
                 <ShieldCheck className="h-3.5 w-3.5" {...lucideDefaults} />
-                Trust
+                Social proof
               </span>
               <span className="about-chip about-chip--c">
                 <Store className="h-3.5 w-3.5" {...lucideDefaults} />
-                Product page
+                Checkout ease
               </span>
               <span className="about-chip about-chip--d">
                 <ClipboardList className="h-3.5 w-3.5" {...lucideDefaults} />
@@ -234,7 +234,7 @@ export function AboutStorySections() {
                   already disagree.
                 </p>
                 <p>
-                  {APP_NAME} was built the other way. There is one scan, and the four groups are
+                  {APP_NAME} was built the other way. There is one scan, and the nine groups are
                   four ways of reading it — so the number on the overview and the gaps in urgency,
                   trust, product, and cart are the same record.
                 </p>

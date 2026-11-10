@@ -51,7 +51,11 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { impactAccent } from "@/lib/impactLevelStyles";
-import { checklistCodeToLabel, toHeadingCase } from "@/lib/headingCase";
+import {
+  checklistCodeToLabel,
+  formatAuditNarrative,
+  toHeadingCase,
+} from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { cn } from "@/lib/utils";
 
@@ -144,7 +148,7 @@ function ViewToggle({
         )}
       >
         <List className="h-3.5 w-3.5" aria-hidden />
-        List
+        {toHeadingCase("List")}
       </button>
       <button
         type="button"
@@ -158,7 +162,7 @@ function ViewToggle({
         )}
       >
         <LayoutGrid className="h-3.5 w-3.5" aria-hidden />
-        Cards
+        {toHeadingCase("Cards")}
       </button>
     </div>
   );
@@ -480,7 +484,7 @@ export default function AuditOverviewClient() {
               <p className="mt-2 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
                 {overall == null
                   ? toHeadingCase("Score pending")
-                  : `${overall}/100 · ${findingsTotalCount} Findings · ${Object.keys(categoryScores).length}/4 Groups`}
+                  : `${overall}/100 · ${findingsTotalCount} Findings · ${Object.keys(categoryScores).length}/9 Groups`}
               </p>
               <div className="mt-3 flex items-center gap-3">
                 <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
@@ -572,7 +576,7 @@ export default function AuditOverviewClient() {
                     Groups
                   </p>
                   <p className="text-base font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
-                    {Object.keys(categoryScores).length}/4
+                    {Object.keys(categoryScores).length}/9
                   </p>
                 </div>
               </li>
@@ -599,7 +603,7 @@ export default function AuditOverviewClient() {
           />
           <AppSummaryStat
             label="Groups scored"
-            value={`${Object.keys(categoryScores).length}/4`}
+            value={`${Object.keys(categoryScores).length}/9`}
             icon={Layers}
             accent
           />
@@ -662,7 +666,7 @@ export default function AuditOverviewClient() {
               </div>
             </div>
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {(() => {
               const uniqueScores = [
                 ...new Set(
@@ -822,7 +826,7 @@ export default function AuditOverviewClient() {
                 </h3>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                {toHeadingCase(
+                {formatAuditNarrative(
                   "What the engines recorded as missing on this audit. Titles use checklist wording.",
                 )}
               </p>
@@ -834,7 +838,7 @@ export default function AuditOverviewClient() {
                 label="Top findings view"
               />
               <p className="max-w-xs text-xs leading-relaxed text-[#6b7280] sm:text-right dark:text-[#a1a1aa]">
-                {toHeadingCase(
+                {formatAuditNarrative(
                   `Crawl facts — top ${TOP_FINDINGS_LIMIT} by severity (not implementation tips)`,
                 )}
               </p>
@@ -867,11 +871,11 @@ export default function AuditOverviewClient() {
                           ) : null}
                         </div>
                         <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111]">
-                          {toHeadingCase(finding.title)}
+                          {formatAuditNarrative(finding.title)}
                         </h4>
                         {finding.detail ? (
                           <p className="mt-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                            {toHeadingCase(finding.detail)}
+                            {formatAuditNarrative(finding.detail)}
                           </p>
                         ) : null}
                       </div>
@@ -914,11 +918,11 @@ export default function AuditOverviewClient() {
                         ) : null}
                       </div>
                       <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
-                        {toHeadingCase(finding.title)}
+                        {formatAuditNarrative(finding.title)}
                       </h4>
                       {finding.detail ? (
                         <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                          {toHeadingCase(finding.detail)}
+                          {formatAuditNarrative(finding.detail)}
                         </p>
                       ) : (
                         <span className="mt-2 flex-1" aria-hidden />
@@ -937,8 +941,9 @@ export default function AuditOverviewClient() {
           )}
           {findingsTotalCount > TOP_FINDINGS_LIMIT ? (
             <p className="mt-3 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+              {toHeadingCase(`Showing ${TOP_FINDINGS_LIMIT}`)} of {findingsTotalCount}{" "}
               {toHeadingCase(
-                `Showing ${TOP_FINDINGS_LIMIT} of ${findingsTotalCount} findings. Extra checklist gaps get fix guides in Recommendations when they are not covered above.`,
+                "findings. Extra checklist gaps get fix guides in Recommendations when they are not covered above.",
               )}
             </p>
           ) : null}
@@ -966,7 +971,7 @@ export default function AuditOverviewClient() {
                 ) : null}
               </div>
               <p className="mt-1 text-sm leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                {toHeadingCase(
+                {formatAuditNarrative(
                   "Explain-only guidance — official checklist scores stay deterministic.",
                 )}
               </p>
@@ -980,10 +985,10 @@ export default function AuditOverviewClient() {
           {recommendationRows.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
               {recommendations?.items?.length
-                ? toHeadingCase(
+                ? formatAuditNarrative(
                     "Every guided tip matches a code already in Top findings. Open those cards for Examples, or open checklist groups above.",
                   )
-                : toHeadingCase("No recommendations yet for this audit.")}
+                : formatAuditNarrative("No recommendations yet for this audit.")}
             </p>
           ) : recsView === "list" ? (
             <ul className="mt-5 space-y-2.5">
@@ -1009,11 +1014,11 @@ export default function AuditOverviewClient() {
                           ) : null}
                         </div>
                         <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111]">
-                          {toHeadingCase(item.title)}
+                          {formatAuditNarrative(item.title)}
                         </h4>
                         {item.detail ? (
                           <p className="mt-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                            {toHeadingCase(item.detail)}
+                            {formatAuditNarrative(item.detail)}
                           </p>
                         ) : null}
                       </div>
@@ -1057,11 +1062,11 @@ export default function AuditOverviewClient() {
                         ) : null}
                       </div>
                       <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
-                        {toHeadingCase(item.title)}
+                        {formatAuditNarrative(item.title)}
                       </h4>
                       {item.detail ? (
                         <p className="mt-2 flex-1 text-xs leading-relaxed text-[#4b5563] dark:text-white">
-                          {toHeadingCase(item.detail)}
+                          {formatAuditNarrative(item.detail)}
                         </p>
                       ) : (
                         <span className="mt-2 flex-1" aria-hidden />

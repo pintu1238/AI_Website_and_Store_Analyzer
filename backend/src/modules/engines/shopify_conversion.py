@@ -86,7 +86,7 @@ def score_group(category: str, present: set[str]) -> float:
 
 
 class ShopifyGroupEngine:
-    """One engine instance per checklist group (urgency / trust / pdp / cart)."""
+    """One engine instance per checklist overview group (9 groups)."""
 
     def __init__(self, category: str) -> None:
         if category not in AUDIT_CATEGORY_KEYS:

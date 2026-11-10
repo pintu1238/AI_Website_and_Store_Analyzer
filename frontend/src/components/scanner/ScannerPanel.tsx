@@ -208,7 +208,7 @@ export function ScannerPanel({
 
         <p className="text-xs leading-5 text-[#6b7280] dark:text-[#a1a1aa]" aria-live="polite">
           {loading
-            ? toHeadingCase("Queuing audit — checklist checks across 4 groups.")
+            ? toHeadingCase("Queuing audit — checklist checks across 9 groups.")
             : toHeadingCase("We save the store to your workspace when you submit.")}
         </p>
       </form>

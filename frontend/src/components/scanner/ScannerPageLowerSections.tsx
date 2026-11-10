@@ -32,7 +32,7 @@ const reportDeliverables = [
   },
   {
     title: "Four category scores",
-    body: "Urgency, trust, product page, and cart — each with its own breakdown and weight.",
+    body: "Nine checklist groups — each with its own breakdown and weight.",
     Icon: Layers,
   },
   {
@@ -109,7 +109,17 @@ const scannerFaqs = [
   },
 ];
 
-const GROUP_ORDER: ChecklistGroup[] = ["urgency", "trust", "pdp", "cart"];
+const GROUP_ORDER: ChecklistGroup[] = [
+  "sale_urgency",
+  "stock_pressure",
+  "buy_bar",
+  "social_proof",
+  "brand_trust",
+  "product_clarity",
+  "product_education",
+  "discovery",
+  "checkout_ease",
+];
 
 export function ScannerPageLowerSections() {
   return (

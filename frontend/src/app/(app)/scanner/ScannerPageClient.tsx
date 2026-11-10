@@ -35,7 +35,7 @@ export default function ScannerPageClient() {
           </>
         }
         description={toHeadingCase(
-          "Enter your storefront URL and let AI run the conversion checklist — urgency, trust, product page, and cart — with ranked recommendations.",
+          "Enter your storefront URL and let AI run the conversion checklist — nine groups across urgency, proof, product, and checkout — with ranked recommendations.",
         )}
         imageSrc="/images/app-banners/scanner.jpg"
         darkImageSrc="/images/app-banners/scanner-user-dark.jpg"

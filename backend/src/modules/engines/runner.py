@@ -19,6 +19,7 @@ from modules.engines.scoring import (
 from modules.engines.behavioral import run_behavioral_probes
 from modules.engines.shopify_conversion import shopify_engines
 from modules.engines.shopify_detect import assess_store_scan
+from utils.heading_case import format_audit_narrative
 
 
 def default_engines() -> list[AuditEngine]:
@@ -74,8 +75,8 @@ def run_engines(
                 category=item.category,
                 code=item.code,
                 severity=item.severity,
-                title=item.title,
-                detail=item.detail,
+                title=format_audit_narrative(item.title) or item.title,
+                detail=format_audit_narrative(item.detail) if item.detail else item.detail,
                 evidence=item.evidence,
                 score_impact=item.score_impact,
             )

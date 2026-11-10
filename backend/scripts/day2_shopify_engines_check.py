@@ -33,8 +33,8 @@ def main() -> None:
     engines = default_engines()
     cats = [e.category for e in engines]
     assert cats == list(AUDIT_CATEGORY_KEYS), cats
-    assert set(cats) == {"urgency", "trust", "pdp", "cart"}
-    assert len(engines) == 4
+    assert set(cats) == set(AUDIT_CATEGORY_KEYS)
+    assert len(engines) == 9
 
     # Old SEO stack must not be the default path anymore
     assert "seo" not in cats
@@ -79,7 +79,7 @@ def main() -> None:
     assert len(all_findings) == CHECKLIST_TOTAL_POINTS, len(all_findings)
     overall = compute_overall_score(scores)
     assert overall is not None and float(overall) == 0.0, overall
-    assert FORMULA_VERSION.startswith("0.5."), FORMULA_VERSION
+    assert FORMULA_VERSION.startswith("0.6."), FORMULA_VERSION
 
     # Wiring check: flip one stub → group score moves off zero
     from modules.engines import shopify_conversion as sc
@@ -87,13 +87,13 @@ def main() -> None:
     original = sc.DETECTORS["sticky_atc"]
     sc.DETECTORS["sticky_atc"] = lambda _a, _p: True
     try:
-        urgency = next(e for e in engines if e.category == "urgency")
-        partial = urgency.run(audit, [page])  # type: ignore[arg-type]
-        assert partial.score == round(100 / 5, 2), partial.score
+        buy_bar = next(e for e in engines if e.category == "buy_bar")
+        partial = buy_bar.run(audit, [page])  # type: ignore[arg-type]
+        assert partial.score == 100.0, partial.score
         assert all(
             f.evidence.get("checklist_code") != "sticky_atc" for f in partial.findings
         )
-        assert len(partial.findings) == 4
+        assert len(partial.findings) == 0
     finally:
         sc.DETECTORS["sticky_atc"] = original
 

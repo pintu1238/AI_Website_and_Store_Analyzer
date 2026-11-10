@@ -1,4 +1,10 @@
 import { apiFetch, getAccessToken, getApiBaseUrl } from "@/api/client";
+import {
+  normalizeAuditCategoryReport,
+  normalizeAuditFindings,
+  normalizeAuditFindingsPreview,
+  normalizeRecommendationsResponse,
+} from "@/lib/auditNarrative";
 
 export type AuditStatus =
   | "pending"
@@ -164,10 +170,11 @@ export type RecommendationsResponse = {
 export async function fetchAuditRecommendations(
   auditId: string,
 ): Promise<RecommendationsResponse> {
-  return apiFetch<RecommendationsResponse>(
+  const data = await apiFetch<RecommendationsResponse>(
     `/audits/${auditId}/recommendations`,
     { auth: true },
   );
+  return normalizeRecommendationsResponse(data);
 }
 
 export async function startWebsiteAudit(websiteId: string): Promise<Audit> {
@@ -187,17 +194,19 @@ export async function fetchAudits(limit?: number): Promise<AuditListResponse> {
 }
 
 export async function fetchAuditById(id: string): Promise<Audit> {
-  return apiFetch<Audit>(`/audits/${id}`, { auth: true });
+  const data = await apiFetch<Audit>(`/audits/${id}`, { auth: true });
+  return normalizeAuditFindingsPreview(data);
 }
 
 export async function fetchAuditCategory(
   auditId: string,
   category: string,
 ): Promise<AuditCategoryReport> {
-  return apiFetch<AuditCategoryReport>(
+  const data = await apiFetch<AuditCategoryReport>(
     `/audits/${auditId}/categories/${category}`,
     { auth: true },
   );
+  return normalizeAuditCategoryReport(data);
 }
 
 export async function fetchAuditFindings(
@@ -205,9 +214,14 @@ export async function fetchAuditFindings(
   category?: string,
 ): Promise<AuditFindingListResponse> {
   const qs = category ? `?category=${encodeURIComponent(category)}` : "";
-  return apiFetch<AuditFindingListResponse>(`/audits/${auditId}/findings${qs}`, {
-    auth: true,
-  });
+  const data = await apiFetch<AuditFindingListResponse>(
+    `/audits/${auditId}/findings${qs}`,
+    { auth: true },
+  );
+  return {
+    ...data,
+    items: normalizeAuditFindings(data.items),
+  };
 }
 
 export async function fetchAuditPages(auditId: string): Promise<AuditPageListResponse> {

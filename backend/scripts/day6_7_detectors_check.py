@@ -229,10 +229,15 @@ def main() -> None:
         scores[result.category] = result.score
         findings_total += len(result.findings)
     assert scores == {
-        "urgency": 100.0,
-        "trust": 100.0,
-        "pdp": 100.0,
-        "cart": 100.0,
+        "sale_urgency": 100.0,
+        "stock_pressure": 100.0,
+        "buy_bar": 100.0,
+        "social_proof": 100.0,
+        "brand_trust": 100.0,
+        "product_clarity": 100.0,
+        "product_education": 100.0,
+        "discovery": 100.0,
+        "checkout_ease": 100.0,
     }, scores
     assert findings_total == 0
     assert float(compute_checklist_score(present)) == 100.0

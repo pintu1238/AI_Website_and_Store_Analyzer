@@ -15,7 +15,7 @@ const steps = [
   {
     step: "02",
     title: "Watch live progress",
-    body: "21 checklist detectors run across home, product, and cart templates.",
+    body: "23 checklist detectors run across home, product, and cart templates.",
     Icon: Loader,
   },
   {

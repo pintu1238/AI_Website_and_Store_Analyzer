@@ -3,7 +3,9 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-from pydantic import BaseModel, HttpUrl, model_validator
+from pydantic import BaseModel, HttpUrl, field_validator, model_validator
+
+from utils.heading_case import format_audit_narrative
 
 from constants.errors import parse_error_code
 from constants.progress import progress_stage_label
@@ -58,6 +60,14 @@ class AuditFindingItem(BaseModel):
 
     model_config = {"from_attributes": True}
 
+    @field_validator("title", "detail", mode="before")
+    @classmethod
+    def _title_case_narrative(cls, value: object) -> object:
+        if value is None or not isinstance(value, str):
+            return value
+        formatted = format_audit_narrative(value)
+        return formatted if formatted is not None else value
+
 
 class AuditFindingListResponse(BaseModel):
     items: list[AuditFindingItem]
@@ -74,6 +84,14 @@ class ChecklistItem(BaseModel):
     finding_code: str | None = None
     detail: str | None = None
 
+    @field_validator("label", "description", "detail", mode="before")
+    @classmethod
+    def _title_case_narrative(cls, value: object) -> object:
+        if value is None or not isinstance(value, str):
+            return value
+        formatted = format_audit_narrative(value)
+        return formatted if formatted is not None else value
+
 
 class AuditCategoryReport(BaseModel):
     audit_id: UUID
@@ -88,6 +106,14 @@ class AuditCategoryReport(BaseModel):
     checklist: list[ChecklistItem] = []
     checklist_present: int = 0
     checklist_total: int = 0
+
+    @field_validator("label", "how_scored", mode="before")
+    @classmethod
+    def _title_case_category_copy(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        formatted = format_audit_narrative(value)
+        return formatted if formatted is not None else value
 
 
 class AuditResponse(BaseModel):
