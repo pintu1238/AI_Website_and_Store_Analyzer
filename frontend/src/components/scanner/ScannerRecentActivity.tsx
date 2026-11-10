@@ -13,7 +13,7 @@ import { toHeadingCase } from "@/lib/headingCase";
 import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 
-const RECENT_AUDIT_LIMIT = 5;
+const RECENT_AUDIT_LIMIT = 9;
 
 export function ScannerRecentActivity({
   className,

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -50,6 +51,7 @@ import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
+import { useTheme } from "@/context/ThemeContext";
 import { impactAccent } from "@/lib/impactLevelStyles";
 import {
   checklistCodeToLabel,
@@ -217,6 +219,7 @@ function bannerBlurb(
 export default function AuditOverviewClient() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const { theme } = useTheme();
   const auditId = params.id;
   const { admin, pagesPath, categoryPath, listPath, listLabel } = useReportChrome();
   const leavingForAdmin = useSendAdminToAdminReport();
@@ -653,7 +656,7 @@ export default function AuditOverviewClient() {
         <section className="app-lower-surface dash-in p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e7eb] pb-4">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542]">
+              <span className="icon-chip inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a]">
                 <Layers className="h-4 w-4" {...lucideDefaults} />
               </span>
               <div>
@@ -685,59 +688,100 @@ export default function AuditOverviewClient() {
               const face = hasScore
                 ? SCORE_RANK_FACE[scoreRankIndex(Math.round(score), uniqueScores)]
                 : null;
-              return (
-                <article
-                  key={category.key}
-                  className={cn("checklist-card group relative flex h-full flex-col overflow-hidden", auditCard)}
-                  style={{ animationDelay: `${index * 70}ms` }}
-                >
-                  <div className="flex h-full flex-col p-4 sm:p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#111111]">
-                          {toHeadingCase(category.label)}
-                        </p>
-                        {preview ? (
-                          <p className="mt-1 text-xs leading-5 text-[#6b7280]">
-                            {preview.description}
+              const cardClassName = cn(
+                "checklist-card group relative flex h-full flex-col overflow-hidden",
+                auditCard,
+                hasScore &&
+                  "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/50 hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f542]/50 dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)]",
+              );
+              const cardBody = (
+                  <div className="grid h-full grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11rem]">
+                    <div className="flex min-w-0 flex-col p-4 sm:p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-[#111111]">
+                            {toHeadingCase(category.label)}
                           </p>
-                        ) : null}
+                          {preview ? (
+                            <p className="mt-1 text-xs leading-5 text-[#6b7280]">
+                              {preview.description}
+                            </p>
+                          ) : null}
+                        </div>
+                        <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold", face?.chip ?? "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]")}>
+                          {preview?.weight ?? "—"}
+                        </span>
                       </div>
-                      <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold", face?.chip ?? "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]")}>
-                        {preview?.weight ?? "—"}
-                      </span>
+                      <div className="mt-4 flex items-end justify-between gap-3">
+                        <p className={cn("text-4xl font-semibold tabular-nums tracking-tight", face?.score ?? "text-[#9ca3af]")}>
+                          {hasScore ? Math.round(score) : "—"}
+                        </p>
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1 text-xs font-medium",
+                            hasScore
+                              ? "text-[#111111] transition-transform duration-300 group-hover:translate-x-0.5"
+                              : "text-[#6b7280]",
+                          )}
+                        >
+                          {hasScore ? toHeadingCase("Scored") : toHeadingCase("Pending")}
+                          {hasScore ? (
+                            <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100" {...lucideDefaults} />
+                          ) : null}
+                        </span>
+                      </div>
+                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
+                        <div
+                          className={cn(
+                            "h-full rounded-full transition-[width] duration-700",
+                            face?.bar ?? "bg-[#d4d4d8]",
+                          )}
+                          style={{ width: hasScore ? `${barValue}%` : "0%" }}
+                        />
+                      </div>
+                      {!hasScore ? (
+                        <span className="mt-4 text-xs font-medium text-[#9ca3af]">
+                          {toHeadingCase("Checklist pending")}
+                        </span>
+                      ) : null}
                     </div>
-                    <div className="mt-4 flex items-end justify-between gap-3">
-                      <p className={cn("text-4xl font-semibold tabular-nums tracking-tight", face?.score ?? "text-[#9ca3af]")}>
-                        {hasScore ? Math.round(score) : "—"}
-                      </p>
-                      <span className="text-xs font-medium text-[#6b7280]">
-                        {hasScore ? toHeadingCase("Scored") : toHeadingCase("Pending")}
-                      </span>
-                    </div>
-                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
-                      <div
-                        className={cn(
-                          "h-full rounded-full transition-[width] duration-700",
-                          face?.bar ?? "bg-[#d4d4d8]",
-                        )}
-                        style={{ width: hasScore ? `${barValue}%` : "0%" }}
+                    <div className="checklist-card-preview relative isolate aspect-square w-full overflow-hidden border-t border-[#e5e7eb] bg-[#f4f5f3] sm:aspect-auto sm:h-full sm:min-h-[12rem] sm:w-[11rem] sm:shrink-0 sm:border-l sm:border-t-0 dark:border-[#333338] dark:bg-[#141416]">
+                      <Image
+                        key={theme === "dark" ? category.darkImageSrc : category.imageSrc}
+                        src={theme === "dark" ? category.darkImageSrc : category.imageSrc}
+                        alt={`${category.label} checklist preview`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 176px"
+                        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                        priority={index < 2}
                       />
                     </div>
-                    {hasScore ? (
-                      <Link
-                        href={categoryPath(audit.id, category.key)}
-                        className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/35 underline-offset-[5px] transition-[gap,text-decoration-color] duration-300 hover:decoration-[#c4f542] group-hover:gap-2.5 dark:text-[#fafafa] dark:decoration-[#fafafa]/45 dark:hover:decoration-[#c4f542]"
-                      >
-                        {toHeadingCase(`Open ${category.label}`)}
-                        <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
-                      </Link>
-                    ) : (
-                      <span className="mt-4 text-xs font-medium text-[#9ca3af]">
-                        {toHeadingCase("Checklist pending")}
-                      </span>
-                    )}
+                      {hasScore ? (
+                        <p className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/35 underline-offset-[5px] transition-[gap,text-decoration-color] duration-300 group-hover:gap-2 group-hover:decoration-[#c4f542] dark:text-[#fafafa] dark:decoration-[#fafafa]/45 dark:group-hover:decoration-[#c4f542]">
+                          {toHeadingCase(`Open ${category.label}`)}
+                          <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
+                        </p>
+                      ) : null}
                   </div>
+              );
+
+              return hasScore ? (
+                <Link
+                  key={category.key}
+                  href={categoryPath(audit.id, category.key)}
+                  className={cardClassName}
+                  style={{ animationDelay: `${index * 70}ms` }}
+                  aria-label={`Open ${category.label} checklist`}
+                >
+                  {cardBody}
+                </Link>
+              ) : (
+                <article
+                  key={category.key}
+                  className={cardClassName}
+                  style={{ animationDelay: `${index * 70}ms` }}
+                >
+                  {cardBody}
                 </article>
               );
             });

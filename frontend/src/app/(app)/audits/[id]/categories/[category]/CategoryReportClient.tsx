@@ -529,26 +529,79 @@ export default function CategoryReportClient() {
           </section>
 
           <nav
-            className="dash-in dash-d1 flex flex-wrap gap-2 rounded-[10px] border border-[#e5e7eb] bg-white p-2 shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:shadow-none"
+            className="dash-in dash-d1 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4"
             aria-label="Category groups"
           >
             {AUDIT_CATEGORIES.map((item) => {
               const active = item.key === category;
               const itemTheme = themeFor(item.key);
+              const itemPreview = AUDIT_CATEGORY_PREVIEWS.find((p) => p.key === item.key);
+              const bannerMeta = CATEGORY_BANNER[item.key];
+              const Icon = bannerMeta?.BadgeIcon ?? Layers;
               return (
                 <Link
                   key={item.key}
                   href={categoryPath(auditId, item.key)}
-                  className={cn(
-                    "inline-flex w-fit max-w-full items-center gap-2 rounded-full border px-3 py-2 text-sm font-semibold transition-colors",
-                    active
-                      ? itemTheme.tabActive
-                      : "border-transparent text-zinc-500 hover:bg-[#f4f5f3] hover:text-[#1c1c1c] dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#f4f4f5]",
-                  )}
                   aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "group relative flex min-h-[5.75rem] flex-col justify-between overflow-hidden rounded-[12px] border px-3.5 py-3.5 transition-[transform,border-color,box-shadow,background-color] duration-300 sm:min-h-[6.25rem] sm:px-4 sm:py-4",
+                    active
+                      ? cn(
+                          "shadow-[0_10px_28px_rgba(17,17,17,0.08)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.35)]",
+                          itemTheme.tabActive,
+                        )
+                      : "border-[#e5e7eb] bg-white text-[#111111] shadow-sm hover:-translate-y-0.5 hover:border-[#d4d4d8] hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#171717] dark:text-[#fafafa] dark:shadow-none dark:hover:border-[#3f3f46] dark:hover:bg-[#1c1c1f]",
+                  )}
                 >
-                  <span className={cn("h-2 w-2 shrink-0 rounded-full", itemTheme.dot)} aria-hidden />
-                  {formatAuditNarrative(item.label)}
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute -right-5 -top-6 h-16 w-16 rounded-full blur-2xl transition-opacity",
+                      itemTheme.glow,
+                      active ? "opacity-100" : "opacity-0 group-hover:opacity-70",
+                    )}
+                    aria-hidden
+                  />
+                  <div className="relative flex items-start justify-between gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] transition-colors",
+                        active
+                          ? "bg-[#c4f542] text-[#0a0a0a]"
+                          : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#0a0a0a] dark:text-[#fafafa]",
+                      )}
+                      aria-hidden
+                    >
+                      <Icon className="h-4 w-4" {...lucideDefaults} />
+                    </span>
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums tracking-wide",
+                        active
+                          ? "bg-[#0a0a0a]/90 text-[#c4f542] dark:bg-[#0a0a0a] dark:text-[#c4f542]"
+                          : "bg-[#f4f5f3] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]",
+                      )}
+                    >
+                      {itemPreview?.weight ?? "—"}
+                    </span>
+                  </div>
+                  <div className="relative mt-3 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", itemTheme.dot)} aria-hidden />
+                      <p className="truncate text-sm font-semibold tracking-tight">
+                        {formatAuditNarrative(item.label)}
+                      </p>
+                    </div>
+                    <p
+                      className={cn(
+                        "mt-1 line-clamp-2 text-[11px] leading-4",
+                        active ? "opacity-80" : "text-[#6b7280] dark:text-[#a1a1aa]",
+                      )}
+                    >
+                      {active
+                        ? toHeadingCase("Viewing this group")
+                        : itemPreview?.description ?? "Open checklist group"}
+                    </p>
+                  </div>
                 </Link>
               );
             })}

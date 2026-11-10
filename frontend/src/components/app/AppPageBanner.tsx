@@ -22,6 +22,8 @@ export type AppPageBannerProps = {
   imageAlt: string;
   primaryCta?: { href: string; label: string };
   secondaryCta?: { href: string; label: string };
+  /** Replaces the primary CTA button when set (e.g. analyze URL form). */
+  primarySlot?: ReactNode;
   children?: ReactNode;
   className?: string;
 };
@@ -36,12 +38,14 @@ export function AppPageBanner({
   imageAlt,
   primaryCta,
   secondaryCta,
+  primarySlot,
   children,
   className,
 }: AppPageBannerProps) {
   const { theme } = useTheme();
   const resolvedSrc = theme === "dark" && darkImageSrc ? darkImageSrc : imageSrc;
   const hasDarkArt = Boolean(darkImageSrc);
+  const showActions = Boolean(primarySlot || primaryCta || secondaryCta);
 
   return (
     <section
@@ -68,9 +72,13 @@ export function AppPageBanner({
 
           <p className="app-page-banner__lede">{description}</p>
 
-          {(primaryCta || secondaryCta) && (
+          {showActions ? (
             <div className="app-page-banner__actions">
-              {primaryCta ? (
+              {primarySlot ? (
+                <div className="app-page-banner__primary-slot min-w-0 flex-1">
+                  {primarySlot}
+                </div>
+              ) : primaryCta ? (
                 <Button href={primaryCta.href} size="lg" className="app-page-banner__cta gap-2 px-6">
                   {toHeadingCase(primaryCta.label)}
                   <ArrowRight className="h-4 w-4" {...lucideDefaults} />
@@ -81,13 +89,13 @@ export function AppPageBanner({
                   href={secondaryCta.href}
                   variant="secondary"
                   size="lg"
-                  className="app-page-banner__cta-secondary px-6"
+                  className="app-page-banner__cta-secondary shrink-0 px-6"
                 >
                   {toHeadingCase(secondaryCta.label)}
                 </Button>
               ) : null}
             </div>
-          )}
+          ) : null}
 
           {children ? <div className="app-page-banner__extra">{children}</div> : null}
         </div>

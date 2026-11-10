@@ -6,6 +6,7 @@ import { Activity, Clock3, Layers3, ListChecks, ScanSearch } from "lucide-react"
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { AppShell } from "@/components/layout/AppShell";
+import { ScannerAnalyzeForm } from "@/components/scanner/ScannerAnalyzeForm";
 import { ScannerChartsSection } from "@/components/scanner/ScannerChartsSection";
 import { ScannerChecklistAside } from "@/components/scanner/ScannerChecklistAside";
 import { ScannerHowItWorks } from "@/components/scanner/ScannerHowItWorks";
@@ -13,7 +14,6 @@ import { ScannerPanel } from "@/components/scanner/ScannerPanel";
 import { ScannerPageLowerSections } from "@/components/scanner/ScannerPageLowerSections";
 import { ScannerRecentActivity } from "@/components/scanner/ScannerRecentActivity";
 import { scannerTheme } from "@/components/scanner/scannerTheme";
-import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -39,17 +39,22 @@ export default function ScannerPageClient() {
         )}
         imageSrc="/images/app-banners/scanner.jpg"
         darkImageSrc="/images/app-banners/scanner-user-dark.jpg"
-        imageAlt={toHeadingCase(
-          "Website analysis preview with URL bar and magnifying glass",
-        )}
-        primaryCta={{ href: "#scanner-panel", label: "Start analysis" }}
-        secondaryCta={{ href: ROUTES.history, label: "View history" }}
+        imageAlt="Website analysis preview with URL bar and magnifying glass"
+        primarySlot={
+          <Suspense
+            fallback={
+              <div className="h-12 w-full max-w-[34rem] animate-pulse rounded-[2px] bg-[#e5e7eb] dark:bg-[#27272a]" />
+            }
+          >
+            <ScannerAnalyzeForm variant="banner" />
+          </Suspense>
+        }
       >
         <ul className="flex flex-wrap gap-2">
           {["Fast analysis", "AI-powered insights", "Detailed report"].map((chip) => (
             <li
               key={chip}
-              className="rounded-full border border-[#c4f542]/45 bg-white/80 px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.1)] dark:text-[#d9f99d]"
+              className="rounded-[2px] border border-[#c4f542]/40 bg-[#c4f542]/10 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.08)] dark:text-[#d9f99d]"
             >
               {toHeadingCase(chip)}
             </li>
@@ -59,7 +64,7 @@ export default function ScannerPageClient() {
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-3 lg:grid-cols-4">
         <AppSummaryStat label="Checklist" value="Full" icon={ListChecks} accent />
-        <AppSummaryStat label="Groups" value="4" icon={Layers3} />
+        <AppSummaryStat label="Groups" value="9" icon={Layers3} />
         <AppSummaryStat label="Typical run" value="2–5 min" icon={Clock3} />
         <AppSummaryStat label="Progress" value="Live" icon={Activity} accent />
       </div>
