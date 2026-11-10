@@ -215,15 +215,9 @@ html.dark .theme-marketing .tool-card-icon svg {
   stroke: #111111 !important;
 }
 
-/* Tools card hover arrow — lime chip + black glyph */
-.tool-hover-arrow {
-  color: #6b7280;
-}
-
-html.dark .theme-marketing .tool-hover-arrow {
-  color: #a1a1aa;
-}
-
+/* Tools card hover arrow — lime chip + black glyph, including while it fades in */
+.tool-hover-arrow,
+html.dark .theme-marketing .tool-hover-arrow,
 .group:hover .tool-hover-arrow,
 html.dark .theme-marketing .group:hover .tool-hover-arrow {
   background-color: #c4f542 !important;
@@ -231,6 +225,8 @@ html.dark .theme-marketing .group:hover .tool-hover-arrow {
   color: #0a0a0a !important;
 }
 
+.tool-hover-arrow svg,
+html.dark .theme-marketing .tool-hover-arrow svg,
 .group:hover .tool-hover-arrow svg,
 html.dark .theme-marketing .group:hover .tool-hover-arrow svg {
   color: #0a0a0a !important;
@@ -2679,12 +2675,214 @@ html.dark .theme-marketing .contact-topic-option--active * {
   gap: 0.65rem;
 }
 
+.app-page-banner__primary-slot {
+  width: 100%;
+}
+
 @media (min-width: 640px) {
   .app-page-banner__actions {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
   }
+
+  .app-page-banner__primary-slot {
+    width: auto;
+    min-width: min(100%, 22rem);
+    max-width: 32rem;
+    flex: 1 1 20rem;
+  }
+}
+
+/* Premium scanner banner URL form */
+.scanner-banner-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.scanner-banner-form__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.scanner-banner-form__shell {
+  display: flex;
+  align-items: stretch;
+  min-height: 3.25rem;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 14px 36px rgba(17, 17, 17, 0.08);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.scanner-banner-form__shell:focus-within {
+  border-color: rgba(196, 245, 66, 0.85);
+  box-shadow:
+    0 0 0 4px rgba(196, 245, 66, 0.2),
+    0 16px 40px rgba(196, 245, 66, 0.16);
+}
+
+.scanner-banner-form__field {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.85rem 0 0.95rem;
+}
+
+.scanner-banner-form__icon {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.55rem;
+  background: #f4f5f3;
+  color: #3f6212;
+  border: 1px solid rgba(196, 245, 66, 0.35);
+}
+
+.scanner-banner-form__input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #111111;
+  outline: none;
+}
+
+.scanner-banner-form__input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.scanner-banner-form__submit {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 8.5rem;
+  padding: 0 1.05rem;
+  border: 0;
+  background: #c4f542;
+  color: #0a0a0a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.2s ease, filter 0.2s ease;
+}
+
+.scanner-banner-form__submit:hover:not(:disabled) {
+  background: #d4ff6a;
+  filter: brightness(1.02);
+}
+
+.scanner-banner-form__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.scanner-banner-form__submit-text {
+  display: inline;
+}
+
+.scanner-banner-form__hint {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+.scanner-banner-form__error {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #dc2626;
+}
+
+@media (min-width: 480px) {
+  .scanner-banner-form__submit {
+    min-width: 9.75rem;
+    padding-inline: 1.15rem;
+  }
+
+  .scanner-banner-form__submit-text {
+    display: inline;
+  }
+}
+
+html.dark .app-shell .scanner-banner-form__label {
+  color: #a1a1aa;
+}
+
+html.dark .app-shell .scanner-banner-form__shell {
+  border-color: rgba(196, 245, 66, 0.18);
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 28, 0.96) 0%,
+    rgba(10, 10, 10, 0.98) 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 16px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(196, 245, 66, 0.06);
+}
+
+html.dark .app-shell .scanner-banner-form__shell:focus-within {
+  border-color: rgba(196, 245, 66, 0.65);
+  box-shadow:
+    0 0 0 4px rgba(196, 245, 66, 0.14),
+    0 18px 44px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(196, 245, 66, 0.12);
+}
+
+html.dark .app-shell .scanner-banner-form__icon {
+  background: rgba(196, 245, 66, 0.12);
+  border-color: rgba(196, 245, 66, 0.35);
+  color: #c4f542;
+}
+
+html.dark .app-shell .scanner-banner-form__input {
+  color: #fafafa;
+}
+
+html.dark .app-shell .scanner-banner-form__input::placeholder {
+  color: #71717a;
+}
+
+html.dark .app-shell .scanner-banner-form__submit {
+  background: #c4f542;
+  color: #0a0a0a;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .app-shell .scanner-banner-form__submit:hover:not(:disabled) {
+  background: #d4ff6a;
+}
+
+html.dark .app-shell .scanner-banner-form__hint {
+  color: #a1a1aa;
+}
+
+html.dark .app-shell .scanner-banner-form__error {
+  color: #fca5a5;
 }
 
 .app-page-banner__cta {

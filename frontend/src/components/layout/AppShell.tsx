@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { LogOut, Menu, Radar, User, X } from "lucide-react";
+import { LogOut, Menu, PanelLeft, Radar, User, X } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import {
@@ -33,6 +33,24 @@ function isNavActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+const NEW_SCAN_HASH = "analyze";
+const NEW_SCAN_HREF = `${ROUTES.scanner}#${NEW_SCAN_HASH}`;
+
+function focusScannerNewScanField() {
+  const input =
+    document.getElementById("scanner-banner-url") ??
+    document.getElementById("analyze");
+  if (!input) return false;
+  input.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (input instanceof HTMLInputElement) {
+    window.setTimeout(() => {
+      input.focus({ preventScroll: true });
+      input.select();
+    }, 280);
+  }
+  return true;
+}
+
 function initialsFor(name: string | undefined) {
   const parts = (name ?? "A").trim().split(/\s+/).filter(Boolean);
   return ((parts[0]?.[0] ?? "A") + (parts[1]?.[0] ?? "")).toUpperCase();
@@ -47,6 +65,58 @@ const NAV_ICON_BY_KEY = {
 } as const;
 
 const SIDEBAR_ITEMS = APP_NAV_ITEMS.filter((item) => item.href !== ROUTES.profile);
+const SIDEBAR_RAIL = 68;
+const SIDEBAR_MIN = 275;
+const SIDEBAR_MAX = 400;
+const SIDEBAR_DEFAULT = 276;
+
+function SidebarTip({
+  label,
+  shortcut,
+  className,
+  children,
+}: {
+  label: string;
+  shortcut?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+
+  const show = (node: HTMLElement) => {
+    const rect = node.getBoundingClientRect();
+    setPos({ top: rect.top + rect.height / 2, left: rect.right + 10 });
+  };
+
+  return (
+    <span
+      className={cn("inline-flex", className)}
+      onMouseEnter={(event) => show(event.currentTarget)}
+      onMouseLeave={() => setPos(null)}
+      onFocus={(event) => show(event.currentTarget)}
+      onBlur={() => setPos(null)}
+    >
+      {children}
+      {pos && typeof document !== "undefined"
+        ? createPortal(
+            <span
+              role="tooltip"
+              className="pointer-events-none fixed z-[80] flex -translate-y-1/2 items-center gap-2 rounded-lg border border-white/10 bg-[#2a2a2a] px-2.5 py-1.5 text-xs font-medium text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+              style={{ top: pos.top, left: pos.left }}
+            >
+              {label}
+              {shortcut ? (
+                <kbd className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#d4d4d8]">
+                  {shortcut}
+                </kbd>
+              ) : null}
+            </span>,
+            document.body,
+          )
+        : null}
+    </span>
+  );
+}
 
 export function AppShell({ children, title, description }: AppShellProps) {
   const pathname = usePathname();
@@ -54,6 +124,13 @@ export function AppShell({ children, title, description }: AppShellProps) {
   const { theme } = useTheme();
   const logoTone = theme === "dark" ? "light" : "dark";
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT);
+  const [dragWidth, setDragWidth] = useState<number | null>(null);
+  const [resizing, setResizing] = useState(false);
+  const [sidebarReady, setSidebarReady] = useState(false);
+  const sidebarWidthRef = useRef(SIDEBAR_DEFAULT);
+  const sidebarOpenRef = useRef(true);
   const mobileNavId = useId();
   const showPageHeading =
     pathname !== ROUTES.dashboard &&
@@ -68,6 +145,117 @@ export function AppShell({ children, title, description }: AppShellProps) {
   useEffect(() => {
     setMobileNavOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem("app-sidebar-open");
+    const storedWidth = Number(window.localStorage.getItem("app-sidebar-width"));
+    if (stored === "0") setSidebarOpen(false);
+    if (storedWidth >= SIDEBAR_MIN && storedWidth <= SIDEBAR_MAX) {
+      sidebarWidthRef.current = storedWidth;
+      setSidebarWidth(storedWidth);
+    }
+    setSidebarReady(true);
+  }, []);
+
+  useEffect(() => {
+    sidebarOpenRef.current = sidebarOpen;
+  }, [sidebarOpen]);
+
+  useEffect(() => {
+    sidebarWidthRef.current = sidebarWidth;
+  }, [sidebarWidth]);
+
+  useEffect(() => {
+    if (!sidebarReady) return;
+    window.localStorage.setItem("app-sidebar-open", sidebarOpen ? "1" : "0");
+    window.localStorage.setItem("app-sidebar-width", String(sidebarWidth));
+  }, [sidebarOpen, sidebarWidth, sidebarReady]);
+
+  const beginResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const handle = event.currentTarget;
+    const startX = event.clientX;
+    const startWidth = sidebarOpenRef.current ? sidebarWidthRef.current : SIDEBAR_RAIL;
+    setResizing(true);
+    const previousCursor = document.body.style.cursor;
+    const previousSelect = document.body.style.userSelect;
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+
+    const widthAt = (clientX: number) => {
+      const raw = startWidth + clientX - startX;
+      if (!sidebarOpenRef.current) {
+        if (raw < SIDEBAR_MIN) return SIDEBAR_RAIL;
+        return Math.min(SIDEBAR_MAX, raw);
+      }
+      return Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, raw));
+    };
+
+    const finish = (clientX: number) => {
+      const next = widthAt(clientX);
+      if (!sidebarOpenRef.current && next < SIDEBAR_MIN) {
+        setSidebarOpen(false);
+      } else {
+        setSidebarWidth(Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, next)));
+        setSidebarOpen(true);
+      }
+      setDragWidth(null);
+      setResizing(false);
+      document.body.style.cursor = previousCursor;
+      document.body.style.userSelect = previousSelect;
+      handle.removeEventListener("pointermove", onMove);
+      handle.removeEventListener("pointerup", onUp);
+      handle.removeEventListener("pointercancel", onUp);
+    };
+    const onMove = (ev: PointerEvent) => setDragWidth(widthAt(ev.clientX));
+    const onUp = (ev: PointerEvent) => finish(ev.clientX);
+
+    try {
+      handle.setPointerCapture(event.pointerId);
+    } catch {
+      /* Ignore if the pointer is already gone. */
+    }
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener("pointerup", onUp);
+    handle.addEventListener("pointercancel", onUp);
+  };
+
+  const nudgeSidebar = (delta: number) => {
+    if (!sidebarOpenRef.current) {
+      if (delta > 0) {
+        setSidebarOpen(true);
+        setSidebarWidth(SIDEBAR_MIN);
+      }
+      return;
+    }
+    const next = sidebarWidthRef.current + delta;
+    setSidebarWidth(Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, next)));
+  };
+
+  const visualWidth = dragWidth ?? (sidebarOpen ? sidebarWidth : SIDEBAR_RAIL);
+  const wide = visualWidth >= 200;
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.altKey) return;
+      if (event.key.toLowerCase() !== "s") return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT")
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setSidebarOpen((open) => !open);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     if (!mobileNavOpen) return;
@@ -103,82 +291,207 @@ export function AppShell({ children, title, description }: AppShellProps) {
           : "bg-[#f4f7ee] dark:bg-[#171717]",
       )}
     >
-      <aside className="sticky top-0 hidden h-[100dvh] w-[17.25rem] shrink-0 flex-col border-r border-[#e8ebe4] bg-white shadow-[8px_0_32px_rgba(17,17,17,0.03)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none xl:flex">
-        <div className="px-5 pb-4 pt-5">
-          <BrandLogo href={ROUTES.dashboard} size="header" tone={logoTone} />
+      <aside
+        id="app-sidebar"
+        style={{ width: visualWidth }}
+        className={cn(
+          "relative sticky top-0 hidden h-[100dvh] shrink-0 flex-col overflow-hidden border-r border-[#e8ebe4] bg-white shadow-[8px_0_32px_rgba(17,17,17,0.03)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none xl:flex",
+          !resizing && "transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        )}
+      >
+        <div
+          className={cn(
+            "flex items-center pt-4",
+            wide ? "justify-between gap-2 px-4 pb-3" : "justify-center px-2 pb-3",
+          )}
+        >
+          {wide ? (
+            <div className="min-w-0 overflow-hidden">
+              <BrandLogo href={ROUTES.dashboard} size="header" tone={logoTone} />
+            </div>
+          ) : null}
+          <SidebarTip label={wide ? "Close sidebar" : "Open sidebar"} shortcut="Ctrl+Shift+S">
+            <div className={cn("relative h-9 w-9 shrink-0", !wide && "group/rail")}>
+              {wide ? null : (
+                <span className="absolute inset-0 flex items-center justify-center transition-opacity duration-150 group-hover/rail:pointer-events-none group-hover/rail:opacity-0 group-focus-within/rail:pointer-events-none group-focus-within/rail:opacity-0">
+                  <BrandLogo href={ROUTES.dashboard} size="compact" tone={logoTone} />
+                </span>
+              )}
+              <button
+                type="button"
+                aria-label={wide ? "Close sidebar" : "Open sidebar"}
+                aria-expanded={wide}
+                aria-controls="app-sidebar"
+                aria-keyshortcuts="Control+Shift+S"
+                onClick={() => setSidebarOpen((open) => !open)}
+                className={cn(
+                  "inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-[#111111] transition hover:bg-[#f4f5f3] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]",
+                  wide
+                    ? "relative"
+                    : "pointer-events-none absolute inset-0 opacity-0 group-hover/rail:pointer-events-auto group-hover/rail:opacity-100 group-focus-within/rail:pointer-events-auto group-focus-within/rail:opacity-100",
+                )}
+              >
+                <PanelLeft className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden />
+              </button>
+            </div>
+          </SidebarTip>
         </div>
-        <nav aria-label="Workspace" className="min-h-0 flex-1 overflow-y-auto px-3">
-          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9ca3af] dark:text-[#71717a]">
+        <nav aria-label="Workspace" className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-2">
+          <p
+            className={cn(
+              "overflow-hidden px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap text-[#9ca3af] transition-[opacity,max-height] duration-200 dark:text-[#71717a]",
+              wide ? "max-h-8 opacity-100" : "max-h-0 pb-0 opacity-0",
+            )}
+          >
             Workspace
           </p>
           <ul className="space-y-1">
             {SIDEBAR_ITEMS.map((item) => {
               const active = isNavActive(pathname, item.href);
               const Icon = NAV_ICON_BY_KEY[item.icon];
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
+              const link = (
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  aria-label={wide ? undefined : item.label}
+                  className={cn(
+                    "group flex items-center rounded-[10px] py-2 text-sm font-semibold transition-[transform,background-color,color,box-shadow] duration-300",
+                    wide ? "gap-3 px-2.5" : "justify-center px-1.5",
+                    active
+                      ? "bg-[#111111] text-white shadow-[0_8px_20px_rgba(17,17,17,0.12)] dark:bg-[#c4f542] dark:text-[#0a0a0a] dark:shadow-none"
+                      : "text-[#374151] hover:bg-[#f4f5f3] dark:text-[#e4e4e7] dark:hover:bg-[#27272a] dark:hover:text-[#fafafa]",
+                    wide && !active && "hover:translate-x-1",
+                  )}
+                >
+                  <span
                     className={cn(
-                      "group flex items-center gap-3 rounded-[10px] px-2.5 py-2 text-sm font-semibold transition-[transform,background-color,color,box-shadow] duration-300",
+                      "sidebar-nav-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition",
                       active
-                        ? "bg-[#111111] text-white shadow-[0_8px_20px_rgba(17,17,17,0.12)] dark:bg-[#c4f542] dark:text-[#0a0a0a] dark:shadow-none"
-                        : "text-[#374151] hover:translate-x-1 hover:bg-[#f4f5f3] dark:text-[#e4e4e7] dark:hover:bg-[#27272a] dark:hover:text-[#fafafa]",
+                        ? "bg-[#c4f542] text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#c4f542]"
+                        : "bg-[#eef0ea] text-[#111111] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-[#c4f542] dark:bg-[#27272a] dark:text-[#c4f542] dark:group-hover:scale-110 dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]",
                     )}
                   >
-                    <span
-                      className={cn(
-                        "sidebar-nav-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition",
-                        active
-                          ? "bg-[#c4f542] text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#c4f542]"
-                          : "bg-[#eef0ea] text-[#111111] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#111111] group-hover:text-[#c4f542] dark:bg-[#27272a] dark:text-[#c4f542] dark:group-hover:scale-110 dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]",
-                      )}
-                    >
-                      <Icon className="sidebar-nav-glyph h-4 w-4" strokeWidth={2} />
-                    </span>
+                    <Icon className="sidebar-nav-glyph h-4 w-4" strokeWidth={2} />
+                  </span>
+                  <span
+                    className={cn(
+                      "overflow-hidden whitespace-nowrap transition-[opacity,max-width] duration-200",
+                      wide ? "max-w-[18rem] opacity-100" : "max-w-0 opacity-0",
+                    )}
+                  >
                     {item.label}
-                  </Link>
+                  </span>
+                </Link>
+              );
+              return (
+                <li key={item.href}>
+                  {wide ? (
+                    link
+                  ) : (
+                    <SidebarTip className="flex w-full justify-center" label={item.label}>
+                      {link}
+                    </SidebarTip>
+                  )}
                 </li>
               );
             })}
           </ul>
         </nav>
-        <div className="mt-auto border-t border-[#e8ebe4] p-3 dark:border-[#2a2a2a]">
-          <div className="flex items-center gap-3 rounded-[10px] bg-[#f9faf8] px-3 py-3 dark:bg-[#1c1c1c]">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11px] font-semibold text-white dark:bg-[#c4f542] dark:text-[#0a0a0a]">
-              {initialsFor(user?.full_name)}
-            </span>
-            <span className="min-w-0">
+        <div className={cn("mt-auto border-t border-[#e8ebe4] dark:border-[#2a2a2a]", wide ? "p-3" : "p-2")}>
+          <div
+            className={cn(
+              "flex items-center",
+              wide
+                ? "gap-3 rounded-[10px] bg-[#f9faf8] px-3 py-3 dark:bg-[#1c1c1c]"
+                : "justify-center",
+            )}
+          >
+            <SidebarTip label="Profile">
+              <Link
+                href={ROUTES.profile}
+                aria-label="Profile"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11px] font-semibold text-white dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+              >
+                {initialsFor(user?.full_name)}
+              </Link>
+            </SidebarTip>
+            <span
+              className={cn(
+                "min-w-0 overflow-hidden transition-[opacity,max-width] duration-200",
+                wide ? "max-w-[16rem] opacity-100" : "max-w-0 opacity-0",
+              )}
+            >
               <p className="truncate text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                 {user?.full_name}
               </p>
               <p className="truncate text-xs text-[#6b7280] dark:text-[#a1a1aa]">{user?.email}</p>
             </span>
           </div>
-          <div className="mt-2 grid grid-cols-2 gap-1.5">
-            <Link
-              href={ROUTES.profile}
-              aria-current={isNavActive(pathname, ROUTES.profile) ? "page" : undefined}
-              className={cn(
-                "inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] text-xs font-semibold transition",
-                isNavActive(pathname, ROUTES.profile)
-                  ? "bg-[#111111] text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
-                  : "border border-[#e5e7eb] bg-white text-[#111111] hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]",
-              )}
-            >
-              <User className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Profile
-            </Link>
-            <button
-              type="button"
-              onClick={() => void logout()}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white text-xs font-semibold text-[#111111] transition hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]"
-            >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              Sign out
-            </button>
-          </div>
+          {wide ? (
+            <div className="mt-2 grid grid-cols-2 gap-1.5">
+              <Link
+                href={ROUTES.profile}
+                aria-current={isNavActive(pathname, ROUTES.profile) ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] text-xs font-semibold transition",
+                  isNavActive(pathname, ROUTES.profile)
+                    ? "bg-[#111111] text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+                    : "border border-[#e5e7eb] bg-white text-[#111111] hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]",
+                )}
+              >
+                <User className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+                Profile
+              </Link>
+              <button
+                type="button"
+                onClick={() => void logout()}
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white text-xs font-semibold text-[#111111] transition hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]"
+              >
+                <LogOut className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <div className="mt-2 flex justify-center">
+              <SidebarTip label="Sign out">
+                <button
+                  type="button"
+                  aria-label="Sign out"
+                  onClick={() => void logout()}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-white text-[#111111] transition hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]"
+                >
+                  <LogOut className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+                </button>
+              </SidebarTip>
+            </div>
+          )}
+        </div>
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize sidebar"
+          aria-valuemin={sidebarOpen ? SIDEBAR_MIN : SIDEBAR_RAIL}
+          aria-valuemax={SIDEBAR_MAX}
+          aria-valuenow={Math.round(visualWidth)}
+          tabIndex={0}
+          onPointerDown={beginResize}
+          onDoubleClick={() => {
+            setDragWidth(null);
+            setSidebarWidth(SIDEBAR_DEFAULT);
+            setSidebarOpen(true);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              nudgeSidebar(event.shiftKey ? -48 : -24);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              nudgeSidebar(event.shiftKey ? 48 : 24);
+            }
+          }}
+          className="group/resize absolute inset-y-0 right-0 z-30 w-2 cursor-col-resize touch-none"
+        >
+          <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-transparent transition group-hover/resize:w-0.5 group-hover/resize:bg-[#c4f542] group-focus-visible/resize:w-0.5 group-focus-visible/resize:bg-[#c4f542]" />
         </div>
       </aside>
 
@@ -232,8 +545,15 @@ export function AppShell({ children, title, description }: AppShellProps) {
         <div className="flex shrink-0 items-center gap-3">
           <ThemeToggle />
           <Link
-            href={ROUTES.scanner}
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#c4f542] px-4 text-sm font-semibold text-[#0a0a0a] transition hover:bg-[#b8eb38]"
+            href={NEW_SCAN_HREF}
+            onClick={(event) => {
+              if (!isNavActive(pathname, ROUTES.scanner)) return;
+              event.preventDefault();
+              if (!focusScannerNewScanField()) {
+                window.location.assign(NEW_SCAN_HREF);
+              }
+            }}
+            className="inline-flex h-10 items-center gap-2 rounded-[2px] bg-[#c4f542] px-4 text-sm font-semibold text-[#0a0a0a] transition hover:bg-[#b8eb38]"
           >
             <Radar className="h-4 w-4" strokeWidth={2} aria-hidden />
             {toHeadingCase("New scan")}

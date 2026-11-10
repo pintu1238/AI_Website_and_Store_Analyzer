@@ -68,8 +68,8 @@ export function MarketingToolsGrid() {
             <span className="tool-card-icon icon-chip inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c4f542] text-[#111111] ring-1 ring-[#c4f542]/35 transition-transform duration-500 group-hover:scale-105">
               <AuditModuleIcon name={tool.icon} className="h-7 w-7 text-[#111111]" />
             </span>
-            <span className="tool-hover-arrow inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] opacity-0 transition-all duration-300 group-hover:opacity-100 dark:border-[#3f3f46]">
-              <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} aria-hidden />
+            <span className="tool-hover-arrow icon-chip inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#c4f542] bg-[#c4f542] text-[#0a0a0a] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <ArrowUpRight className="h-4 w-4 text-[#0a0a0a]" strokeWidth={2.25} aria-hidden />
             </span>
           </div>
           <h2 className="relative mt-4 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
