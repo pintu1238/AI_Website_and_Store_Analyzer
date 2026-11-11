@@ -1,3 +1,9 @@
+const PRESERVE = new Map<string, string>([
+  ["signalcart", "SignalCart"],
+  ["pagespeed", "PageSpeed"],
+  ["webaim", "WebAIM"],
+]);
+
 const ACRONYMS = new Set([
   "AI",
   "UI/UX",
@@ -20,6 +26,8 @@ const ACRONYMS = new Set([
 ]);
 
 function capitalizeWord(word: string): string {
+  const preserved = PRESERVE.get(word.toLowerCase());
+  if (preserved) return preserved;
   const upper = word.toUpperCase();
   if (ACRONYMS.has(upper) || ACRONYMS.has(word)) {
     return upper;

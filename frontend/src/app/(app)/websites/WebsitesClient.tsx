@@ -190,9 +190,7 @@ export default function WebsitesClient() {
           )}
           imageSrc="/images/app-banners/reports.jpg"
           darkImageSrc="/images/app-banners/reports-user-dark.jpg"
-          imageAlt={toHeadingCase(
-            "Website audit report preview with score and download",
-          )}
+          imageAlt="Website audit report preview with score and download"
           primaryCta={{ href: ROUTES.scanner, label: "New scan" }}
           secondaryCta={{ href: ROUTES.history, label: "View history" }}
           className="app-page-banner--reports mb-4"

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { LogOut, Menu, PanelLeft, Radar, User, X } from "lucide-react";
 
@@ -70,6 +70,21 @@ const SIDEBAR_MIN = 275;
 const SIDEBAR_MAX = 400;
 const SIDEBAR_DEFAULT = 276;
 
+/** Survives page changes so a new shell does not flash open before storage is read. */
+let sidebarCache: { open: boolean; width: number } | null = null;
+
+function commitSidebar(open: boolean, width: number) {
+  const nextWidth = Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, width));
+  sidebarCache = { open, width: nextWidth };
+  try {
+    window.localStorage.setItem("app-sidebar-open", open ? "1" : "0");
+    window.localStorage.setItem("app-sidebar-width", String(nextWidth));
+  } catch {
+    /* Ignore private-mode storage failures. */
+  }
+  return nextWidth;
+}
+
 function SidebarTip({
   label,
   shortcut,
@@ -124,13 +139,13 @@ export function AppShell({ children, title, description }: AppShellProps) {
   const { theme } = useTheme();
   const logoTone = theme === "dark" ? "light" : "dark";
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [sidebarWidth, setSidebarWidth] = useState(SIDEBAR_DEFAULT);
+  const [sidebarOpen, setSidebarOpen] = useState(() => sidebarCache?.open ?? true);
+  const [sidebarWidth, setSidebarWidth] = useState(() => sidebarCache?.width ?? SIDEBAR_DEFAULT);
   const [dragWidth, setDragWidth] = useState<number | null>(null);
   const [resizing, setResizing] = useState(false);
   const [sidebarReady, setSidebarReady] = useState(false);
-  const sidebarWidthRef = useRef(SIDEBAR_DEFAULT);
-  const sidebarOpenRef = useRef(true);
+  const sidebarWidthRef = useRef(sidebarCache?.width ?? SIDEBAR_DEFAULT);
+  const sidebarOpenRef = useRef(sidebarCache?.open ?? true);
   const mobileNavId = useId();
   const showPageHeading =
     pathname !== ROUTES.dashboard &&
@@ -146,14 +161,19 @@ export function AppShell({ children, title, description }: AppShellProps) {
     setMobileNavOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem("app-sidebar-open");
-    const storedWidth = Number(window.localStorage.getItem("app-sidebar-width"));
-    if (stored === "0") setSidebarOpen(false);
-    if (storedWidth >= SIDEBAR_MIN && storedWidth <= SIDEBAR_MAX) {
-      sidebarWidthRef.current = storedWidth;
-      setSidebarWidth(storedWidth);
+  useLayoutEffect(() => {
+    if (!sidebarCache) {
+      const stored = window.localStorage.getItem("app-sidebar-open");
+      const storedWidth = Number(window.localStorage.getItem("app-sidebar-width"));
+      const open = stored !== "0";
+      const width =
+        storedWidth >= SIDEBAR_MIN && storedWidth <= SIDEBAR_MAX ? storedWidth : SIDEBAR_DEFAULT;
+      sidebarCache = { open, width };
     }
+    sidebarWidthRef.current = sidebarCache.width;
+    sidebarOpenRef.current = sidebarCache.open;
+    setSidebarOpen(sidebarCache.open);
+    setSidebarWidth(sidebarCache.width);
     setSidebarReady(true);
   }, []);
 
@@ -167,6 +187,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
 
   useEffect(() => {
     if (!sidebarReady) return;
+    sidebarCache = { open: sidebarOpen, width: sidebarWidth };
     window.localStorage.setItem("app-sidebar-open", sidebarOpen ? "1" : "0");
     window.localStorage.setItem("app-sidebar-width", String(sidebarWidth));
   }, [sidebarOpen, sidebarWidth, sidebarReady]);
@@ -176,7 +197,8 @@ export function AppShell({ children, title, description }: AppShellProps) {
     event.preventDefault();
     const handle = event.currentTarget;
     const startX = event.clientX;
-    const startWidth = sidebarOpenRef.current ? sidebarWidthRef.current : SIDEBAR_RAIL;
+    const startedOpen = sidebarOpenRef.current;
+    const startWidth = startedOpen ? sidebarWidthRef.current : SIDEBAR_RAIL;
     setResizing(true);
     const previousCursor = document.body.style.cursor;
     const previousSelect = document.body.style.userSelect;
@@ -185,7 +207,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
 
     const widthAt = (clientX: number) => {
       const raw = startWidth + clientX - startX;
-      if (!sidebarOpenRef.current) {
+      if (!startedOpen) {
         if (raw < SIDEBAR_MIN) return SIDEBAR_RAIL;
         return Math.min(SIDEBAR_MAX, raw);
       }
@@ -193,12 +215,20 @@ export function AppShell({ children, title, description }: AppShellProps) {
     };
 
     const finish = (clientX: number) => {
-      const next = widthAt(clientX);
-      if (!sidebarOpenRef.current && next < SIDEBAR_MIN) {
-        setSidebarOpen(false);
-      } else {
-        setSidebarWidth(Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, next)));
-        setSidebarOpen(true);
+      const moved = Math.abs(clientX - startX) >= 4;
+      if (moved) {
+        const next = widthAt(clientX);
+        if (!startedOpen && next < SIDEBAR_MIN) {
+          commitSidebar(false, sidebarWidthRef.current);
+          sidebarOpenRef.current = false;
+          setSidebarOpen(false);
+        } else {
+          const width = commitSidebar(true, Math.max(next, SIDEBAR_MIN));
+          sidebarWidthRef.current = width;
+          sidebarOpenRef.current = true;
+          setSidebarWidth(width);
+          setSidebarOpen(true);
+        }
       }
       setDragWidth(null);
       setResizing(false);
@@ -224,13 +254,17 @@ export function AppShell({ children, title, description }: AppShellProps) {
   const nudgeSidebar = (delta: number) => {
     if (!sidebarOpenRef.current) {
       if (delta > 0) {
+        const width = commitSidebar(true, SIDEBAR_MIN);
+        sidebarOpenRef.current = true;
+        sidebarWidthRef.current = width;
         setSidebarOpen(true);
-        setSidebarWidth(SIDEBAR_MIN);
+        setSidebarWidth(width);
       }
       return;
     }
-    const next = sidebarWidthRef.current + delta;
-    setSidebarWidth(Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, next)));
+    const width = commitSidebar(true, sidebarWidthRef.current + delta);
+    sidebarWidthRef.current = width;
+    setSidebarWidth(width);
   };
 
   const visualWidth = dragWidth ?? (sidebarOpen ? sidebarWidth : SIDEBAR_RAIL);
@@ -251,7 +285,12 @@ export function AppShell({ children, title, description }: AppShellProps) {
         return;
       }
       event.preventDefault();
-      setSidebarOpen((open) => !open);
+      const next = !sidebarOpenRef.current;
+      const width = commitSidebar(next, sidebarWidthRef.current);
+      sidebarOpenRef.current = next;
+      sidebarWidthRef.current = width;
+      setSidebarOpen(next);
+      setSidebarWidth(width);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -301,7 +340,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
       >
         <div
           className={cn(
-            "flex items-center pt-4",
+            "relative z-40 flex items-center pt-4",
             wide ? "justify-between gap-2 px-4 pb-3" : "justify-center px-2 pb-3",
           )}
         >
@@ -323,7 +362,14 @@ export function AppShell({ children, title, description }: AppShellProps) {
                 aria-expanded={wide}
                 aria-controls="app-sidebar"
                 aria-keyshortcuts="Control+Shift+S"
-                onClick={() => setSidebarOpen((open) => !open)}
+                onClick={() => {
+                  const next = !sidebarOpenRef.current;
+                  const width = commitSidebar(next, sidebarWidthRef.current);
+                  sidebarOpenRef.current = next;
+                  sidebarWidthRef.current = width;
+                  setSidebarOpen(next);
+                  setSidebarWidth(width);
+                }}
                 className={cn(
                   "inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-[#111111] transition hover:bg-[#f4f5f3] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]",
                   wide
@@ -336,7 +382,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
             </div>
           </SidebarTip>
         </div>
-        <nav aria-label="Workspace" className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-2">
+        <nav aria-label="Workspace" className="relative z-40 min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3">
           <p
             className={cn(
               "overflow-hidden px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap text-[#9ca3af] transition-[opacity,max-height] duration-200 dark:text-[#71717a]",
@@ -397,7 +443,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
             })}
           </ul>
         </nav>
-        <div className={cn("mt-auto border-t border-[#e8ebe4] dark:border-[#2a2a2a]", wide ? "p-3" : "p-2")}>
+        <div className={cn("relative z-40 mt-auto border-t border-[#e8ebe4] dark:border-[#2a2a2a]", wide ? "p-3" : "p-2")}>
           <div
             className={cn(
               "flex items-center",
@@ -476,8 +522,11 @@ export function AppShell({ children, title, description }: AppShellProps) {
           tabIndex={0}
           onPointerDown={beginResize}
           onDoubleClick={() => {
+            const width = commitSidebar(true, SIDEBAR_DEFAULT);
+            sidebarOpenRef.current = true;
+            sidebarWidthRef.current = width;
             setDragWidth(null);
-            setSidebarWidth(SIDEBAR_DEFAULT);
+            setSidebarWidth(width);
             setSidebarOpen(true);
           }}
           onKeyDown={(event) => {
@@ -489,9 +538,9 @@ export function AppShell({ children, title, description }: AppShellProps) {
               nudgeSidebar(event.shiftKey ? 48 : 24);
             }
           }}
-          className="group/resize absolute inset-y-0 right-0 z-30 w-2 cursor-col-resize touch-none"
+          className="group/resize absolute inset-y-0 right-0 z-50 w-3 cursor-col-resize touch-none"
         >
-          <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-transparent transition group-hover/resize:w-0.5 group-hover/resize:bg-[#c4f542] group-focus-visible/resize:w-0.5 group-focus-visible/resize:bg-[#c4f542]" />
+          <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#d4d4d8] transition group-hover/resize:w-0.5 group-hover/resize:bg-[#c4f542] group-focus-visible/resize:w-0.5 group-focus-visible/resize:bg-[#c4f542] dark:bg-[#3f3f46]" />
         </div>
       </aside>
 

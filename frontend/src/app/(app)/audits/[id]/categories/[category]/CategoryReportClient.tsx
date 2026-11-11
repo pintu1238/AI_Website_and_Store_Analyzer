@@ -195,6 +195,7 @@ type CategoryTheme = {
   chip: string;
   chipText: string;
   tabActive: string;
+  tabHover: string;
   dot: string;
   bar: string;
   ring: string;
@@ -207,6 +208,8 @@ const URGENCY_THEME: CategoryTheme = {
   chipText: "text-[#be123c] dark:text-[#fda4af]",
   tabActive:
     "border-[#fecdd3] bg-[#fff1f2] text-[#9f1239] shadow-sm dark:border-[#5c2433] dark:bg-[#2a1218] dark:text-[#fecdd3] dark:shadow-none",
+  tabHover:
+    "hover:border-[#fda4af] hover:bg-[#fff1f2]/80 hover:shadow-[0_16px_36px_rgba(225,29,72,0.16)] dark:hover:border-[#9f1239]/70 dark:hover:bg-[#2a1218]/90 dark:hover:shadow-[0_18px_40px_rgba(225,29,72,0.22)]",
   dot: "bg-[#e11d48]",
   bar: "bg-[#e11d48]",
   ring: "ring-[#fecdd3] dark:ring-[#5c2433]",
@@ -218,6 +221,8 @@ const TRUST_THEME: CategoryTheme = {
   chipText: "text-[#1d4ed8] dark:text-[#93c5fd]",
   tabActive:
     "border-[#bfdbfe] bg-[#eff6ff] text-[#1e3a8a] shadow-sm dark:border-[#1e3a5f] dark:bg-[#0f1c33] dark:text-[#bfdbfe] dark:shadow-none",
+  tabHover:
+    "hover:border-[#93c5fd] hover:bg-[#eff6ff]/80 hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:hover:border-[#2563eb]/65 dark:hover:bg-[#0f1c33]/95 dark:hover:shadow-[0_18px_40px_rgba(37,99,235,0.22)]",
   dot: "bg-[#2563eb]",
   bar: "bg-[#2563eb]",
   ring: "ring-[#bfdbfe] dark:ring-[#1e3a5f]",
@@ -229,6 +234,8 @@ const PDP_THEME: CategoryTheme = {
   chipText: "text-[#3f6212] dark:text-[#d9f99d]",
   tabActive:
     "border-[#d9f99d] bg-[#f7fee7] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#d9f99d] dark:shadow-none",
+  tabHover:
+    "hover:border-[#c4f542] hover:bg-[#f7fee7]/85 hover:shadow-[0_16px_36px_rgba(196,245,66,0.2)] dark:hover:border-[#84cc16]/70 dark:hover:bg-[#1a220f]/95 dark:hover:shadow-[0_18px_40px_rgba(196,245,66,0.18)]",
   dot: "bg-[#65a30d]",
   bar: "bg-[#84cc16]",
   ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
@@ -240,6 +247,8 @@ const CART_THEME: CategoryTheme = {
   chipText: "text-[#3f6212] dark:text-[#d9f99d]",
   tabActive:
     "border-[#bef264] bg-[#ecfccb] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#161d0e] dark:text-[#d9f99d] dark:shadow-none",
+  tabHover:
+    "hover:border-[#a3e635] hover:bg-[#ecfccb]/85 hover:shadow-[0_16px_36px_rgba(77,124,15,0.18)] dark:hover:border-[#4d7c0f]/75 dark:hover:bg-[#161d0e]/95 dark:hover:shadow-[0_18px_40px_rgba(77,124,15,0.22)]",
   dot: "bg-[#4d7c0f]",
   bar: "bg-[#4d7c0f]",
   ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
@@ -265,6 +274,8 @@ function themeFor(key: string): CategoryTheme {
       chip: "border-[#e5e7eb] bg-[#f4f5f3]",
       chipText: "text-[#111111]",
       tabActive: "border-[#111111] bg-[#111111] text-[#c4f542] shadow-sm",
+      tabHover:
+        "hover:border-[#c4f542]/55 hover:shadow-[0_16px_36px_rgba(196,245,66,0.14)]",
       dot: "bg-[#111111]",
       bar: "bg-[#111111]",
       ring: "ring-[#e5e7eb]",
@@ -544,57 +555,85 @@ export default function CategoryReportClient() {
                   href={categoryPath(auditId, item.key)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group relative flex min-h-[5.75rem] flex-col justify-between overflow-hidden rounded-[12px] border px-3.5 py-3.5 transition-[transform,border-color,box-shadow,background-color] duration-300 sm:min-h-[6.25rem] sm:px-4 sm:py-4",
+                    "group relative flex min-h-[5.75rem] flex-col justify-between overflow-hidden rounded-[12px] border px-3.5 py-3.5 sm:min-h-[6.25rem] sm:px-4 sm:py-4",
+                    "transition-[transform,border-color,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "hover:-translate-y-1.5 hover:scale-[1.015]",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f542]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0a0a0a]",
                     active
                       ? cn(
                           "shadow-[0_10px_28px_rgba(17,17,17,0.08)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.35)]",
+                          "hover:shadow-[0_18px_40px_rgba(17,17,17,0.12)] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.45)]",
                           itemTheme.tabActive,
                         )
-                      : "border-[#e5e7eb] bg-white text-[#111111] shadow-sm hover:-translate-y-0.5 hover:border-[#d4d4d8] hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#171717] dark:text-[#fafafa] dark:shadow-none dark:hover:border-[#3f3f46] dark:hover:bg-[#1c1c1f]",
+                      : cn(
+                          "border-[#e5e7eb] bg-white text-[#111111] shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:text-[#fafafa] dark:shadow-none",
+                          itemTheme.tabHover,
+                        ),
                   )}
                 >
                   <span
                     className={cn(
-                      "pointer-events-none absolute -right-5 -top-6 h-16 w-16 rounded-full blur-2xl transition-opacity",
+                      "pointer-events-none absolute -right-4 -top-5 h-20 w-20 rounded-full blur-2xl transition-all duration-500",
                       itemTheme.glow,
-                      active ? "opacity-100" : "opacity-0 group-hover:opacity-70",
+                      active
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-75 group-hover:opacity-90 group-hover:scale-110",
+                    )}
+                    aria-hidden
+                  />
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100",
+                      itemTheme.rail,
+                      active && "scale-x-100",
                     )}
                     aria-hidden
                   />
                   <div className="relative flex items-start justify-between gap-2">
                     <span
                       className={cn(
-                        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] transition-colors",
+                        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] transition-all duration-300",
                         active
-                          ? "bg-[#c4f542] text-[#0a0a0a]"
-                          : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#0a0a0a] dark:text-[#fafafa]",
+                          ? "bg-[#c4f542] text-[#0a0a0a] shadow-[0_6px_14px_rgba(196,245,66,0.35)]"
+                          : cn(
+                              "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#0a0a0a] dark:text-[#fafafa]",
+                              "group-hover:border-transparent group-hover:bg-[#c4f542] group-hover:text-[#0a0a0a] group-hover:shadow-[0_6px_14px_rgba(196,245,66,0.35)] group-hover:scale-105",
+                            ),
                       )}
                       aria-hidden
                     >
-                      <Icon className="h-4 w-4" {...lucideDefaults} />
+                      <Icon className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-3" {...lucideDefaults} />
                     </span>
                     <span
                       className={cn(
-                        "rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums tracking-wide",
+                        "rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums tracking-wide transition-colors duration-300",
                         active
                           ? "bg-[#0a0a0a]/90 text-[#c4f542] dark:bg-[#0a0a0a] dark:text-[#c4f542]"
-                          : "bg-[#f4f5f3] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]",
+                          : "bg-[#f4f5f3] text-[#6b7280] group-hover:bg-[#0a0a0a] group-hover:text-[#c4f542] dark:bg-[#27272a] dark:text-[#a1a1aa] dark:group-hover:bg-[#0a0a0a] dark:group-hover:text-[#c4f542]",
                       )}
                     >
                       {itemPreview?.weight ?? "—"}
                     </span>
                   </div>
-                  <div className="relative mt-3 min-w-0">
+                  <div className="relative mt-3 min-w-0 pb-0.5">
                     <div className="flex items-center gap-2">
-                      <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", itemTheme.dot)} aria-hidden />
-                      <p className="truncate text-sm font-semibold tracking-tight">
+                      <span
+                        className={cn(
+                          "h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125",
+                          itemTheme.dot,
+                        )}
+                        aria-hidden
+                      />
+                      <p className="truncate text-sm font-semibold tracking-tight transition-colors">
                         {formatAuditNarrative(item.label)}
                       </p>
                     </div>
                     <p
                       className={cn(
-                        "mt-1 line-clamp-2 text-[11px] leading-4",
-                        active ? "opacity-80" : "text-[#6b7280] dark:text-[#a1a1aa]",
+                        "mt-1 line-clamp-2 text-[11px] leading-4 transition-colors duration-300",
+                        active
+                          ? "opacity-80"
+                          : "text-[#6b7280] group-hover:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover:text-[#d4d4d8]",
                       )}
                     >
                       {active

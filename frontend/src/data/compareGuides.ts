@@ -18,125 +18,128 @@ export const COMPARE_GUIDES: Record<CompareGuideSlug, CompareGuide> = {
   lighthouse: {
     slug: "lighthouse",
     competitor: "Google Lighthouse",
-    title: "Analyzer vs Google Lighthouse",
-    eyebrow: "Chrome DevTools comparison",
+    title: "SignalCart vs Google Lighthouse",
+    eyebrow: "Lab audit vs storefront checklist",
     intro:
-      "Lighthouse is excellent for lab performance and accessibility snapshots inside Chrome. Analyzer wraps those signals into a 5-pillar storefront audit with ranked fixes you can save and rescan.",
+      "Lighthouse profiles one page inside Chrome: performance, accessibility, and best practices. SignalCart reads the public Shopify storefront and scores urgency, trust, product page, and cart, then ranks the next fix.",
     summary:
-      "Compare Chrome DevTools lab profiling with a unified 5-pillar audit, on-page search checks, and prioritized remediation.",
+      "Lighthouse profiles one page in Chrome. SignalCart scores the Shopify storefront on urgency, trust, product page, and cart.",
     points: [
-      "5-pillar scan vs isolated audit tabs",
-      "Canonical, robots, and metadata depth",
-      "Prioritized remediation instead of scores only",
+      "Four checklist groups, not isolated lab tabs",
+      "Shopper-facing gaps, not a score alone",
+      "A ranked next fix you can open again",
     ],
     rows: [
       {
         label: "Primary focus",
-        competitor: "Performance, a11y, best practices, SEO tabs",
-        analyzer: "Search, speed, a11y, UI/UX, and security together",
+        competitor: "Performance, accessibility, and best-practice tabs",
+        analyzer: "Urgency, trust, product page, and cart",
       },
       {
         label: "Workflow",
-        competitor: "DevTools / CI lab run",
-        analyzer: "Paste URL → scored report → ranked fixes",
+        competitor: "Run in Chrome DevTools on one page",
+        analyzer: "Paste a public store URL and open the checklist",
       },
       {
         label: "Storefront depth",
-        competitor: "Generic page audit",
-        analyzer: "On-page crawl readiness + conversion UX signals",
+        competitor: "A generic page audit",
+        analyzer: "What a shopper can actually see and act on",
       },
       {
         label: "Follow-up",
-        competitor: "Export / re-run locally",
-        analyzer: "Saved reports, history, and rescans in one workspace",
+        competitor: "Re-run the lab profile locally",
+        analyzer: "Saved report, history, and a rescan in the workspace",
       },
     ],
     bestFor:
-      "Teams that already use Lighthouse in DevTools but need one place for search visibility, UX, and security alongside speed scores.",
-    ctaTitle: "Run a Lighthouse-style audit — plus four more pillars",
-    ctaBody: "Paste a storefront URL and get a unified Analyzer report with ranked next steps.",
+      "Teams that already run Lighthouse, and still need one brief for the conversion gaps on a Shopify storefront.",
+    ctaTitle: "Score the storefront Lighthouse does not rank",
+    ctaBody:
+      "Paste a public Shopify URL. SignalCart returns urgency, trust, product page, and cart with the next fix ranked.",
   },
   pagespeed: {
     slug: "pagespeed",
     competitor: "Google PageSpeed Insights",
-    title: "Analyzer vs Google PageSpeed Insights",
-    eyebrow: "Field & lab speed comparison",
+    title: "SignalCart vs Google PageSpeed Insights",
+    eyebrow: "Speed score vs conversion checklist",
     intro:
-      "PageSpeed Insights is built around Core Web Vitals and field data. Analyzer adds search visibility, accessibility, UI/UX, and security so pre-launch checks are not speed-only.",
+      "PageSpeed Insights tells you how fast a URL loads, in the lab and in the field. SignalCart asks a different question: does the public storefront give a shopper a reason to trust it, feel the offer, and move through product page and cart.",
     summary:
-      "Compare field-style speed snapshots with an instant lab audit that also covers search visibility, accessibility, and security.",
+      "PageSpeed answers how fast the URL loads. SignalCart answers whether the storefront gives a shopper a reason to buy.",
     points: [
-      "Instant pre-deployment testing",
-      "Multi-pillar search and accessibility analysis",
-      "Saved reports in your workspace",
+      "A conversion checklist beside the speed score",
+      "Trust, urgency, and cart in one report",
+      "Scans saved in the workspace",
     ],
     rows: [
       {
         label: "Primary focus",
-        competitor: "Core Web Vitals + lab speed",
-        analyzer: "Speed plus four additional audit pillars",
+        competitor: "Core Web Vitals and lab speed",
+        analyzer: "Urgency, trust, product page, and cart",
       },
       {
         label: "Audience",
-        competitor: "SEO / performance specialists",
-        analyzer: "Product, growth, and engineering teams together",
+        competitor: "People tuning load time",
+        analyzer: "Founders, design, and engineering on one brief",
       },
       {
         label: "Output",
-        competitor: "Score + opportunity list for speed",
-        analyzer: "Cross-pillar findings ranked by impact",
+        competitor: "A speed score and a list of opportunities",
+        analyzer: "Checklist gaps ranked by what to ship next",
       },
       {
         label: "History",
-        competitor: "One-off URL checks",
-        analyzer: "Workspace history and rescan comparisons",
+        competitor: "A fresh check each time you open the URL",
+        analyzer: "Workspace history and a rescan you can compare",
       },
     ],
     bestFor:
-      "Release gates where speed matters, but you also need crawl, a11y, and UX checks before shipping a theme or campaign page.",
-    ctaTitle: "Go beyond a PageSpeed score",
-    ctaBody: "Run Analyzer for speed, search visibility, accessibility, UI/UX, and security in one pass.",
+      "Teams who already watch PageSpeed, and need to know if the product page and cart still fail the shopper.",
+    ctaTitle: "Keep the speed score. Add the checklist.",
+    ctaBody:
+      "Run SignalCart when the question is the storefront, not only how fast the first page arrives.",
   },
   wave: {
     slug: "wave",
     competitor: "WebAIM WAVE",
-    title: "Analyzer vs WebAIM WAVE",
-    eyebrow: "Accessibility overlay comparison",
+    title: "SignalCart vs WebAIM WAVE",
+    eyebrow: "Overlay vs ranked checklist",
     intro:
-      "WAVE is a strong visual accessibility overlay for spotting contrast and structure issues. Analyzer pairs automated a11y checks with Core Web Vitals, crawl readiness, and security so accessibility is not a silo.",
+      "WAVE is a visual pass for contrast, labels, and structure while you browse. SignalCart does not replace that review. It scores the public Shopify storefront on urgency, trust, product page, and cart so the rest of the buying path has a report too.",
     summary:
-      "Compare visual accessibility overlays with automated checks plus Core Web Vitals, technical crawl readiness, and security signals.",
+      "WAVE flags contrast and structure on the page you are viewing. SignalCart turns the public storefront into a ranked checklist.",
     points: [
-      "Accessibility plus four additional pillars",
-      "Issue list with category and severity",
-      "Workflow that lives next to your other audits",
+      "A scored report instead of an overlay",
+      "Four groups, not accessibility alone",
+      "A brief the whole team can open",
     ],
     rows: [
       {
         label: "Primary focus",
-        competitor: "Visual a11y overlays & icons",
-        analyzer: "Automated a11y plus search, speed, UX, security",
+        competitor: "Contrast, labels, and page structure",
+        analyzer: "Urgency, trust, product page, and cart",
       },
       {
         label: "Review style",
-        competitor: "Page overlay while browsing",
-        analyzer: "Scored report with prioritized findings",
+        competitor: "Icons on the page while you browse",
+        analyzer: "A checklist with the next fix written out",
       },
       {
         label: "Coverage",
-        competitor: "Accessibility-first",
-        analyzer: "Five pillars in a single storefront scan",
+        competitor: "The page open in the browser",
+        analyzer: "The public storefront a shopper can reach",
       },
       {
         label: "Team handoff",
-        competitor: "Manual notes from overlays",
-        analyzer: "Shareable report + history in the dashboard",
+        competitor: "Notes taken from the overlay",
+        analyzer: "One report in the workspace, ready to share",
       },
     ],
     bestFor:
-      "Accessibility-minded teams that still need performance, SEO, and security signals in the same audit workflow.",
-    ctaTitle: "Accessibility checks that ship with the rest of your audit",
-    ctaBody: "Scan a URL once and review a11y findings alongside search, speed, UI/UX, and security.",
+      "Teams who use WAVE for accessibility, and still need trust, urgency, and cart called out in the same pass.",
+    ctaTitle: "Keep the overlay. Add the storefront brief.",
+    ctaBody:
+      "Scan a public Shopify URL and read urgency, trust, product page, and cart without leaving the checklist.",
   },
 };
 

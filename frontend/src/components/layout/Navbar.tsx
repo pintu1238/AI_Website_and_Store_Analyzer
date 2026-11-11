@@ -150,11 +150,12 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                 className="relative"
                 onMouseEnter={() => setDesktopDropdown("tools")}
               >
-                <Link
-                  href={ROUTES.tools}
+                <button
+                  type="button"
                   aria-expanded={desktopDropdown === "tools"}
                   aria-haspopup="menu"
                   aria-controls="nav-menu-tools"
+                  onClick={() => setDesktopDropdown("tools")}
                   className={cn(
                     "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold",
                     desktopDropdown === "tools" || pathname.startsWith("/tools")
@@ -163,7 +164,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   )}
                 >
                   Tools <Chevron open={desktopDropdown === "tools"} />
-                </Link>
+                </button>
                 <DropdownPanel id="tools" items={NAV_TOOL_LINKS} open={desktopDropdown === "tools"} />
               </div>
 

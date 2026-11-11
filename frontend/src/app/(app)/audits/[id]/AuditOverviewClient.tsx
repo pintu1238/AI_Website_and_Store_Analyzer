@@ -692,14 +692,24 @@ export default function AuditOverviewClient() {
                 "checklist-card group relative flex h-full flex-col overflow-hidden",
                 auditCard,
                 hasScore &&
-                  "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/50 hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f542]/50 dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)]",
+                  cn(
+                    "cursor-pointer",
+                    "transition-[transform,box-shadow,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "hover:-translate-y-1.5 hover:border-[#c4f542] hover:bg-[#fcfef6]",
+                    "hover:shadow-[0_18px_40px_rgba(17,17,17,0.1),0_0_0_1px_rgba(196,245,66,0.35)]",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f542]/55 focus-visible:ring-offset-2",
+                    "dark:hover:border-[#c4f542] dark:hover:bg-[#1a1f14]",
+                    "dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.55),0_0_0_1px_rgba(196,245,66,0.45)]",
+                    "dark:focus-visible:ring-offset-[#0a0a0a]",
+                    "active:translate-y-0 active:scale-[0.995]",
+                  ),
               );
               const cardBody = (
                   <div className="grid h-full grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11rem]">
-                    <div className="flex min-w-0 flex-col p-4 sm:p-5">
+                    <div className="relative flex min-w-0 flex-col p-4 sm:p-5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#111111]">
+                          <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#c4f542]">
                             {toHeadingCase(category.label)}
                           </p>
                           {preview ? (
@@ -708,32 +718,32 @@ export default function AuditOverviewClient() {
                             </p>
                           ) : null}
                         </div>
-                        <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold", face?.chip ?? "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]")}>
+                        <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-[transform,box-shadow] duration-300 group-hover:scale-105", face?.chip ?? "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]")}>
                           {preview?.weight ?? "—"}
                         </span>
                       </div>
                       <div className="mt-4 flex items-end justify-between gap-3">
-                        <p className={cn("text-4xl font-semibold tabular-nums tracking-tight", face?.score ?? "text-[#9ca3af]")}>
+                        <p className={cn("text-4xl font-semibold tabular-nums tracking-tight transition-transform duration-300 group-hover:scale-[1.03] group-hover:origin-left", face?.score ?? "text-[#9ca3af]")}>
                           {hasScore ? Math.round(score) : "—"}
                         </p>
                         <span
                           className={cn(
-                            "inline-flex items-center gap-1 text-xs font-medium",
+                            "inline-flex items-center gap-1 text-xs font-semibold",
                             hasScore
-                              ? "text-[#111111] transition-transform duration-300 group-hover:translate-x-0.5"
+                              ? "text-[#111111] transition-[color,transform,gap] duration-300 group-hover:gap-1.5 group-hover:text-[#3f6212] dark:group-hover:text-[#c4f542]"
                               : "text-[#6b7280]",
                           )}
                         >
-                          {hasScore ? toHeadingCase("Scored") : toHeadingCase("Pending")}
+                          {hasScore ? toHeadingCase("Open") : toHeadingCase("Pending")}
                           {hasScore ? (
-                            <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-opacity group-hover:opacity-100" {...lucideDefaults} />
+                            <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" {...lucideDefaults} />
                           ) : null}
                         </span>
                       </div>
                       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
                         <div
                           className={cn(
-                            "h-full rounded-full transition-[width] duration-700",
+                            "h-full rounded-full transition-[width,box-shadow] duration-700 group-hover:shadow-[0_0_12px_rgba(196,245,66,0.45)]",
                             face?.bar ?? "bg-[#d4d4d8]",
                           )}
                           style={{ width: hasScore ? `${barValue}%` : "0%" }}
@@ -745,15 +755,19 @@ export default function AuditOverviewClient() {
                         </span>
                       ) : null}
                     </div>
-                    <div className="checklist-card-preview relative isolate aspect-square w-full overflow-hidden border-t border-[#e5e7eb] bg-[#f4f5f3] sm:aspect-auto sm:h-full sm:min-h-[12rem] sm:w-[11rem] sm:shrink-0 sm:border-l sm:border-t-0 dark:border-[#333338] dark:bg-[#141416]">
+                    <div className="checklist-card-preview relative isolate aspect-square w-full overflow-hidden border-t border-[#e5e7eb] bg-[#f4f5f3] transition-[border-color] duration-300 group-hover:border-[#c4f542]/40 sm:aspect-auto sm:h-full sm:min-h-[12rem] sm:w-[11rem] sm:shrink-0 sm:border-l sm:border-t-0 dark:border-[#333338] dark:bg-[#141416]">
                       <Image
                         key={theme === "dark" ? category.darkImageSrc : category.imageSrc}
                         src={theme === "dark" ? category.darkImageSrc : category.imageSrc}
                         alt={`${category.label} checklist preview`}
                         fill
                         sizes="(max-width: 640px) 100vw, 176px"
-                        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                         priority={index < 2}
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-[#c4f542]/0 transition-colors duration-300 group-hover:bg-[#c4f542]/10"
+                        aria-hidden
                       />
                     </div>
                       {hasScore ? (
