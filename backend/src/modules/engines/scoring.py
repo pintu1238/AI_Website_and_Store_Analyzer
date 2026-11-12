@@ -13,15 +13,20 @@ from constants.shopify_checklist import (
 )
 from modules.engines.base import EngineFinding
 
-# Weights match checklist group sizes: urgency 5, trust 7, pdp 6, cart 5.
+# Weights match checklist group sizes (23 equal-weight points → 9 overview groups).
 CATEGORY_WEIGHTS: dict[str, float] = {
-    "urgency": 5 / CHECKLIST_TOTAL_POINTS,
-    "trust": 7 / CHECKLIST_TOTAL_POINTS,
-    "pdp": 6 / CHECKLIST_TOTAL_POINTS,
-    "cart": 5 / CHECKLIST_TOTAL_POINTS,
+    "sale_urgency": 2 / CHECKLIST_TOTAL_POINTS,
+    "stock_pressure": 2 / CHECKLIST_TOTAL_POINTS,
+    "buy_bar": 1 / CHECKLIST_TOTAL_POINTS,
+    "social_proof": 4 / CHECKLIST_TOTAL_POINTS,
+    "brand_trust": 3 / CHECKLIST_TOTAL_POINTS,
+    "product_clarity": 3 / CHECKLIST_TOTAL_POINTS,
+    "product_education": 3 / CHECKLIST_TOTAL_POINTS,
+    "discovery": 2 / CHECKLIST_TOTAL_POINTS,
+    "checkout_ease": 3 / CHECKLIST_TOTAL_POINTS,
 }
 
-FORMULA_VERSION = "0.5.2-shopify-checklist"
+FORMULA_VERSION = "0.6.0-shopify-9groups"
 
 
 def _normalize_present_codes(present_codes: list[str] | set[str] | tuple[str, ...]) -> set[str]:

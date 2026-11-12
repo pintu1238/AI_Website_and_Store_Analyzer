@@ -46,7 +46,17 @@ def main() -> None:
         assert point.group in CHECKLIST_GROUPS
         assert point.marks == POINTS_PER_ITEM
 
-    assert AUDIT_CATEGORY_KEYS == ("urgency", "trust", "pdp", "cart")
+    assert AUDIT_CATEGORY_KEYS == (
+        "sale_urgency",
+        "stock_pressure",
+        "buy_bar",
+        "social_proof",
+        "brand_trust",
+        "product_clarity",
+        "product_education",
+        "discovery",
+        "checkout_ease",
+    )
     for key in AUDIT_CATEGORY_KEYS:
         assert key in AUDIT_CATEGORY_LABELS
         assert key in CATEGORY_WEIGHTS
@@ -54,15 +64,19 @@ def main() -> None:
     weight_sum = sum(CATEGORY_WEIGHTS[k] for k in AUDIT_CATEGORY_KEYS)
     assert abs(weight_sum - 1.0) < 1e-9, weight_sum
 
-    # Point counts drive category weights: 5, 7, 6, 5
-    assert len(group_point_codes("urgency")) == 5
-    assert len(group_point_codes("trust")) == 7
-    assert len(group_point_codes("pdp")) == 6
-    assert len(group_point_codes("cart")) == 5
-    assert abs(CATEGORY_WEIGHTS["urgency"] - 5 / n) < 1e-9
-    assert abs(CATEGORY_WEIGHTS["trust"] - 7 / n) < 1e-9
-    assert abs(CATEGORY_WEIGHTS["pdp"] - 6 / n) < 1e-9
-    assert abs(CATEGORY_WEIGHTS["cart"] - 5 / n) < 1e-9
+    # Point counts drive category weights: 2, 2, 1, 4, 3, 3, 3, 2, 3
+    assert len(group_point_codes("sale_urgency")) == 2
+    assert len(group_point_codes("stock_pressure")) == 2
+    assert len(group_point_codes("buy_bar")) == 1
+    assert len(group_point_codes("social_proof")) == 4
+    assert len(group_point_codes("brand_trust")) == 3
+    assert len(group_point_codes("product_clarity")) == 3
+    assert len(group_point_codes("product_education")) == 3
+    assert len(group_point_codes("discovery")) == 2
+    assert len(group_point_codes("checkout_ease")) == 3
+    assert abs(CATEGORY_WEIGHTS["sale_urgency"] - 2 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["social_proof"] - 4 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["checkout_ease"] - 3 / n) < 1e-9
 
     none_score = compute_checklist_score([])
     assert none_score == Decimal("0.00"), none_score

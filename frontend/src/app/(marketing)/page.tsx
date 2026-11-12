@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { CapabilityPillars } from "@/components/marketing/CapabilityPillars";
 import { HomeAuditModulesSection } from "@/components/marketing/HomeAuditModulesSection";
-import { HomeCompareTeasers } from "@/components/marketing/HomeCompareTeasers";
 import { HomeEnginesSection } from "@/components/marketing/HomeEnginesSection";
 import { HomeHowItWorksSection } from "@/components/marketing/HomeHowItWorksSection";
 import { HomeProblemSection } from "@/components/marketing/HomeProblemSection";
@@ -18,17 +17,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
-
-const comparison = [
-  ["Search, performance, accessibility & UI/UX in one scan", "Yes", "No", "Partial"],
-  ["AI-powered prioritized recommendations", "Yes", "No", "No"],
-  ["Automated multi-pillar analysis", "Yes", "No", "Partial"],
-  ["Core Web Vitals analysis", "Yes", "Partial", "Partial"],
-  ["WCAG accessibility checks", "Yes", "Partial", "No"],
-  ["No technical expertise required", "Yes", "No", "Yes"],
-  ["Actionable fix instructions", "Yes", "No", "Partial"],
-  ["Free to start", "Yes", "Yes", "Partial"],
-];
 
 const includeLeft = [
   "Comprehensive audits across all 6 diagnostic categories",
@@ -70,50 +58,6 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={100}>
             <HomeAuditBriefing />
-          </Reveal>
-        </Container>
-      </section>
-
-      <section id="comparison-heading" className="home-band--muted section-y">
-        <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#111111]">
-              {toHeadingCase("Analyzer vs. the alternatives")}
-            </h2>
-            <p className="mt-3 text-[#6b7280]">
-              See how an AI-powered audit stacks up against manual reviews and basic free tools.
-            </p>
-          </Reveal>
-          <Reveal delay={120} variant="scale">
-          <div className="home-surface mt-10 overflow-x-auto rounded-3xl border border-[#e5e7eb] bg-white">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-[#f4f5f3] text-[#111111]">
-                <tr>
-                  <th className="px-5 py-4 font-semibold">Feature</th>
-                  <th className="px-5 py-4 font-semibold">Analyzer</th>
-                  <th className="px-5 py-4 font-semibold">Manual audit</th>
-                  <th className="px-5 py-4 font-semibold">Basic tools</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.map((row) => (
-                  <tr key={row[0]} className="border-t border-[#e5e7eb]">
-                    {row.map((cell, index) => (
-                      <td
-                        key={`${row[0]}-${cell}-${index}`}
-                        className={`px-5 py-3 ${index === 1 ? "font-medium text-[#111111]" : "text-[#6b7280]"}`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <HomeCompareTeasers />
           </Reveal>
         </Container>
       </section>

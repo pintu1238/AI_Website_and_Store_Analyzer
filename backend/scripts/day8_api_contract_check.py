@@ -43,10 +43,20 @@ def _page(url: str, page_type: str, html: str, depth: int = 0) -> SimpleNamespac
 
 
 def _unit() -> None:
-    assert list(AUDIT_CATEGORY_KEYS) == ["urgency", "trust", "pdp", "cart"]
+    assert list(AUDIT_CATEGORY_KEYS) == [
+        "sale_urgency",
+        "stock_pressure",
+        "buy_bar",
+        "social_proof",
+        "brand_trust",
+        "product_clarity",
+        "product_education",
+        "discovery",
+        "checkout_ease",
+    ]
     assert set(CATEGORY_WEIGHTS) == set(AUDIT_CATEGORY_KEYS)
     assert abs(sum(CATEGORY_WEIGHTS[k] for k in AUDIT_CATEGORY_KEYS) - 1.0) < 1e-9
-    assert FORMULA_VERSION.startswith("0.5.0-shopify-checklist")
+    assert FORMULA_VERSION.startswith("0.6.0-shopify-9groups")
 
     audit = SimpleNamespace(id=uuid.uuid4())
     pages = [

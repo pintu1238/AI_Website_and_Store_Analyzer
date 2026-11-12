@@ -8,11 +8,29 @@ function groupBadgeClass(key: string) {
   const map: Record<string, string> = {
     urgency:
       "border-[#fbbf24]/50 bg-[#fffbeb] text-[#b45309] dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200",
+    sale_urgency:
+      "border-[#fbbf24]/50 bg-[#fffbeb] text-[#b45309] dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200",
+    stock_pressure:
+      "border-[#fbbf24]/50 bg-[#fffbeb] text-[#b45309] dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200",
+    buy_bar:
+      "border-[#fbbf24]/50 bg-[#fffbeb] text-[#b45309] dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-200",
     trust:
+      "border-[#111111]/12 bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:text-[#f4f4f5]",
+    social_proof:
+      "border-[#111111]/12 bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:text-[#f4f4f5]",
+    brand_trust:
       "border-[#111111]/12 bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#27272a] dark:text-[#f4f4f5]",
     pdp:
       "border-[#c4f542]/50 bg-[#eef6c4] text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#d9f99d]",
+    product_clarity:
+      "border-[#c4f542]/50 bg-[#eef6c4] text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#d9f99d]",
+    product_education:
+      "border-[#c4f542]/50 bg-[#eef6c4] text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#d9f99d]",
     cart:
+      "border-[#f59e0b]/35 bg-[#fff7ed] text-[#c2410c] dark:border-orange-400/35 dark:bg-orange-400/10 dark:text-orange-200",
+    discovery:
+      "border-[#f59e0b]/35 bg-[#fff7ed] text-[#c2410c] dark:border-orange-400/35 dark:bg-orange-400/10 dark:text-orange-200",
+    checkout_ease:
       "border-[#f59e0b]/35 bg-[#fff7ed] text-[#c2410c] dark:border-orange-400/35 dark:bg-orange-400/10 dark:text-orange-200",
   };
   return (

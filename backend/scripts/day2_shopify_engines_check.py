@@ -33,8 +33,8 @@ def main() -> None:
     engines = default_engines()
     cats = [e.category for e in engines]
     assert cats == list(AUDIT_CATEGORY_KEYS), cats
-    assert set(cats) == {"urgency", "trust", "pdp", "cart"}
-    assert len(engines) == 4
+    assert set(cats) == set(AUDIT_CATEGORY_KEYS)
+    assert len(engines) == 9
 
     # Old SEO stack must not be the default path anymore
     assert "seo" not in cats

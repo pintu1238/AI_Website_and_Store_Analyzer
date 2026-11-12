@@ -10,6 +10,7 @@ import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import {
+  CHECKLIST_GROUPS,
   CHECKLIST_POINTS,
   type ChecklistGroup,
 } from "@/constants/shopifyChecklist";
@@ -17,18 +18,28 @@ import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const GROUP_ICONS: Record<ChecklistGroup, LucideIcon> = {
-  urgency: Clock,
-  trust: Shield,
-  pdp: ShoppingBag,
-  cart: ShoppingCart,
+  sale_urgency: Clock,
+  stock_pressure: Clock,
+  buy_bar: Sparkles,
+  social_proof: Shield,
+  brand_trust: Shield,
+  product_clarity: ShoppingBag,
+  product_education: ShoppingBag,
+  discovery: ShoppingCart,
+  checkout_ease: ShoppingCart,
 };
 
 const EXAMPLE_SCORE = 74;
 const EXAMPLE_BREAKDOWN: Record<ChecklistGroup, number> = {
-  urgency: 72,
-  trust: 68,
-  pdp: 81,
-  cart: 65,
+  sale_urgency: 50,
+  stock_pressure: 50,
+  buy_bar: 100,
+  social_proof: 50,
+  brand_trust: 67,
+  product_clarity: 67,
+  product_education: 67,
+  discovery: 50,
+  checkout_ease: 67,
 };
 
 function parseWeightPercent(weight: string): number {
@@ -43,17 +54,15 @@ export function ScannerChecklistAside({
   className?: string;
   embedded?: boolean;
 }) {
-  const [openGroup, setOpenGroup] = useState<ChecklistGroup | null>("urgency");
+  const [openGroup, setOpenGroup] = useState<ChecklistGroup | null>("sale_urgency");
 
-  const pointsByGroup = useMemo(
-    () => ({
-      urgency: CHECKLIST_POINTS.filter((p) => p.group === "urgency"),
-      trust: CHECKLIST_POINTS.filter((p) => p.group === "trust"),
-      pdp: CHECKLIST_POINTS.filter((p) => p.group === "pdp"),
-      cart: CHECKLIST_POINTS.filter((p) => p.group === "cart"),
-    }),
-    [],
-  );
+  const pointsByGroup = useMemo(() => {
+    const next = {} as Record<ChecklistGroup, typeof CHECKLIST_POINTS>;
+    for (const group of CHECKLIST_GROUPS) {
+      next[group] = CHECKLIST_POINTS.filter((p) => p.group === group);
+    }
+    return next;
+  }, []);
 
   return (
     <aside

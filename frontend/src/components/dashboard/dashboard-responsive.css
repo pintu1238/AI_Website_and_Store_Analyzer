@@ -15,6 +15,10 @@
   gap: 1rem;
 }
 
+.dashboard-page .dash-pair-grid--health {
+  align-items: start;
+}
+
 /* Tiny Mobile */
 @media (max-width: 320px) {
   .dashboard-page .dash-kpi-grid,

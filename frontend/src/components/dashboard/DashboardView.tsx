@@ -119,7 +119,23 @@ export function DashboardView() {
     const categoryTotal = (item: Audit) => {
       const raw = item.category_scores;
       if (!raw || typeof raw !== "object") return 0;
-      return (["urgency", "trust", "pdp", "cart"] as const).reduce((sum, key) => {
+      return (
+        [
+          "sale_urgency",
+          "stock_pressure",
+          "buy_bar",
+          "social_proof",
+          "brand_trust",
+          "product_clarity",
+          "product_education",
+          "discovery",
+          "checkout_ease",
+          "urgency",
+          "trust",
+          "pdp",
+          "cart",
+        ] as const
+      ).reduce((sum, key) => {
         const scored = scoreOf(raw[key] ?? null);
         return sum + (scored ?? 0);
       }, 0);

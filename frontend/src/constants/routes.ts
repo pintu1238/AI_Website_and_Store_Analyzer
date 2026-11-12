@@ -46,7 +46,6 @@ export const PROTECTED_ROUTE_PREFIXES = [
 export const HOME_LINKS = [
   { label: "How It Works", href: "/#how-it-works-heading", hint: "See the process" },
   { label: "Features", href: "/#features", hint: "Everything you need" },
-  { label: "Comparison", href: "/#comparison-heading", hint: "Analyzer vs others" },
   { label: "Workflows", href: "/#workflows-heading", hint: "Built for web teams" },
   { label: "Pricing", href: "/#pricing", hint: "View access details" },
   { label: "FAQ", href: "/#faq-heading", hint: "Common questions" },

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -51,7 +50,6 @@ import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
-import { useTheme } from "@/context/ThemeContext";
 import { impactAccent } from "@/lib/impactLevelStyles";
 import { toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
@@ -70,39 +68,51 @@ function checklistCodeFromFinding(finding: AuditFinding): string | null {
   return code;
 }
 
-const SCORE_RANK_FACE = [
-  {
-    score: "text-[#e11d48] dark:text-[#fb7185]",
-    chip: "bg-[#fff1f2] text-[#9f1239] dark:bg-[#3f1220] dark:text-[#fecdd3]",
-    bar: "bg-[#e11d48]",
-  },
-  {
-    score: "text-[#ea580c] dark:text-[#fb923c]",
-    chip: "bg-[#fff7ed] text-[#9a3412] dark:bg-[#431407] dark:text-[#fdba74]",
-    bar: "bg-[#f97316]",
-  },
-  {
-    score: "text-[#1d4ed8] dark:text-[#60a5fa]",
-    chip: "bg-[#eff6ff] text-[#1e3a8a] dark:bg-[#172554] dark:text-[#bfdbfe]",
-    bar: "bg-[#3b82f6]",
-  },
-  {
+const SCORE_BAND_FACE = {
+  green: {
     score: "text-[#15803d] dark:text-[#4ade80]",
     chip: "bg-[#f0fdf4] text-[#166534] dark:bg-[#052e16] dark:text-[#86efac]",
     bar: "bg-[#22c55e]",
+    ring: "border-[#22c55e]",
   },
-] as const;
+  blue: {
+    score: "text-[#1d4ed8] dark:text-[#60a5fa]",
+    chip: "bg-[#eff6ff] text-[#1e3a8a] dark:bg-[#172554] dark:text-[#bfdbfe]",
+    bar: "bg-[#3b82f6]",
+    ring: "border-[#3b82f6]",
+  },
+  orange: {
+    score: "text-[#c2410c] dark:text-[#fdba74]",
+    chip: "bg-[#fff7ed] text-[#9a3412] dark:bg-[#431407] dark:text-[#fed7aa]",
+    bar: "bg-[#f97316]",
+    ring: "border-[#f97316]",
+  },
+  red: {
+    score: "text-[#b91c1c] dark:text-[#fca5a5]",
+    chip: "bg-[#fef2f2] text-[#991b1b] dark:bg-[#450a0a] dark:text-[#fecaca]",
+    bar: "bg-[#ef4444]",
+    ring: "border-[#ef4444]",
+  },
+} as const;
 
-function scoreRankIndex(score: number, uniqueAscending: number[]) {
-  const place = uniqueAscending.indexOf(score);
-  const last = uniqueAscending.length - 1;
-  if (last <= 0 || place < 0) return 3;
-  if (place === 0) return 0;
-  if (place === last) return 3;
-  if (last === 2) return 1;
-  if (place === 1) return 1;
-  if (place === last - 1) return 2;
-  return place * 2 < last ? 1 : 2;
+const CATEGORY_CORNER: Record<string, string> = {
+  sale_urgency: "/images/checklist-groups/sale-urgency-corner.jpg",
+  stock_pressure: "/images/checklist-groups/stock-pressure-corner.jpg",
+  buy_bar: "/images/checklist-groups/buy-bar-sticky.jpg",
+  social_proof: "/images/checklist-groups/social-proof-corner.jpg",
+  brand_trust: "/images/checklist-groups/brand-trust-corner.jpg",
+  product_clarity: "/images/checklist-groups/product-clarity-corner.jpg",
+  product_education: "/images/checklist-groups/product-education-corner.jpg",
+  discovery: "/images/checklist-groups/discovery-corner.jpg",
+  checkout_ease: "/images/checklist-groups/checkout-ease-corner.jpg",
+};
+
+function faceForScore(score: number) {
+  const value = Math.round(score);
+  if (value >= 76) return SCORE_BAND_FACE.green;
+  if (value >= 51) return SCORE_BAND_FACE.blue;
+  if (value >= 26) return SCORE_BAND_FACE.orange;
+  return SCORE_BAND_FACE.red;
 }
 
 const auditCard =
@@ -112,6 +122,27 @@ const auditListRow =
   "rounded-[10px] border border-[#e8ebe4] bg-white text-[#111111] dark:border-[#e5e7eb] dark:bg-white";
 
 const TOP_FINDINGS_LIMIT = 5;
+
+const LEGACY_GROUP_MAP: Record<string, readonly string[]> = {
+  urgency: ["sale_urgency", "stock_pressure", "buy_bar"],
+  trust: ["social_proof", "brand_trust"],
+  pdp: ["product_clarity", "product_education"],
+  cart: ["discovery", "checkout_ease"],
+};
+
+function expandCategoryScores(
+  raw: Record<string, number | null> | null | undefined,
+): Record<string, number | null> {
+  const source = raw ?? {};
+  const hasNew = AUDIT_CATEGORIES.some((item) => source[item.key] != null);
+  if (hasNew) return { ...source };
+  const next: Record<string, number | null> = {};
+  for (const [legacy, keys] of Object.entries(LEGACY_GROUP_MAP)) {
+    const value = source[legacy];
+    for (const key of keys) next[key] = value ?? null;
+  }
+  return next;
+}
 
 function ViewToggle({
   view,
@@ -197,7 +228,7 @@ function bannerBlurb(
   const missing: string[] = [];
   if (/no product page/i.test(raw)) missing.push("product page");
   if (/no cart page/i.test(raw)) missing.push("cart");
-  const lead = `${overall == null ? "Scored" : `${overall}/100`} across urgency, trust, product page, and cart.`;
+  const lead = `${overall == null ? "Scored" : `${overall}/100`} across 9 conversion groups.`;
   if (missing.length === 0) return lead;
   const tail =
     missing.length === 2
@@ -209,7 +240,6 @@ function bannerBlurb(
 export default function AuditOverviewClient() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
-  const { theme } = useTheme();
   const auditId = params.id;
   const { admin, pagesPath, categoryPath, listPath, listLabel } = useReportChrome();
   const leavingForAdmin = useSendAdminToAdminReport();
@@ -368,8 +398,8 @@ export default function AuditOverviewClient() {
       <ReportShell title="Audit report" description="Loading checklist results">
         <div className="mb-6 h-44 animate-pulse rounded-[10px] bg-[#111111]/10" />
         <h4 className="mb-4 h-4 w-48 animate-pulse rounded bg-[#e5e7eb]" />
-        <div className="grid gap-4 sm:grid-cols-2">
-          {[1, 2, 3, 4].map((i) => (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
             <div
               key={i}
               className="h-36 animate-pulse rounded-[10px] bg-[#f4f5f3]"
@@ -397,7 +427,7 @@ export default function AuditOverviewClient() {
   const isCompleted = audit.status === "completed";
   const strengths = audit.strengths ?? [];
   const weaknesses = audit.weaknesses ?? [];
-  const categoryScores = audit.category_scores ?? {};
+  const categoryScores = expandCategoryScores(audit.category_scores);
   const overall = score100(audit.overall_score);
   const displayName =
     audit.website?.display_name ?? audit.website?.domain ?? "Storefront";
@@ -654,30 +684,20 @@ export default function AuditOverviewClient() {
                   {toHeadingCase("Checklist groups")}
                 </h2>
                 <p className="text-xs text-[#6b7280]">
-                  Equal-weight score out of 100
+                  9 groups · equal-weight score out of 100
                 </p>
               </div>
             </div>
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {(() => {
-              const uniqueScores = [
-                ...new Set(
-                  AUDIT_CATEGORIES.map((item) => categoryScores[item.key])
-                    .filter((value): value is number => typeof value === "number")
-                    .map((value) => Math.round(value)),
-                ),
-              ].sort((a, b) => a - b);
-              return AUDIT_CATEGORIES.map((category, index) => {
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {AUDIT_CATEGORIES.map((category, index) => {
               const score = categoryScores[category.key];
               const hasScore = typeof score === "number";
               const preview = AUDIT_CATEGORY_PREVIEWS.find(
                 (item) => item.key === category.key,
               );
               const barValue = hasScore ? Math.min(Math.round(score), 100) : 0;
-              const face = hasScore
-                ? SCORE_RANK_FACE[scoreRankIndex(Math.round(score), uniqueScores)]
-                : null;
+              const face = hasScore ? faceForScore(score) : null;
               const cardClassName = cn(
                 "checklist-card group relative flex h-full flex-col overflow-hidden",
                 auditCard,
@@ -694,28 +714,46 @@ export default function AuditOverviewClient() {
                     "active:translate-y-0 active:scale-[0.995]",
                   ),
               );
+              const cornerSrc = CATEGORY_CORNER[category.key];
               const cardBody = (
-                  <div className="grid h-full grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11rem]">
-                    <div className="relative flex min-w-0 flex-col p-4 sm:p-5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#c4f542]">
-                            {toHeadingCase(category.label)}
-                          </p>
-                          {preview ? (
-                            <p className="mt-1 text-xs leading-5 text-[#6b7280]">
-                              {preview.description}
-                            </p>
-                          ) : null}
-                        </div>
-                        <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-[transform,box-shadow] duration-300 group-hover:scale-105", face?.chip ?? "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]")}>
-                          {preview?.weight ?? "—"}
+                  <div className="relative flex min-w-0 flex-col p-4 sm:p-5">
+                      {cornerSrc ? (
+                        <span
+                          className={cn(
+                            "pointer-events-none absolute right-3 top-3 h-[4.25rem] w-[4.25rem] overflow-hidden rounded-[12px] border-2 bg-[#0a0a0a] shadow-[0_10px_22px_rgba(0,0,0,0.35)]",
+                            face?.ring ?? "border-[#d4d4d8] dark:border-[#3f3f46]",
+                          )}
+                        >
+                          <img
+                            src={cornerSrc}
+                            alt=""
+                            className={cn(
+                              "h-full w-full object-cover transition duration-300 group-hover:scale-105",
+                              !hasScore && "opacity-40 grayscale",
+                              hasScore && Math.round(score) < 26 && "opacity-70 saturate-50",
+                            )}
+                          />
                         </span>
+                      ) : null}
+                      <div className="min-w-0 pr-[4.75rem]">
+                        <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#c4f542]">
+                          {toHeadingCase(category.label)}
+                        </p>
+                        {preview ? (
+                          <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#6b7280]">
+                            {preview.description}
+                          </p>
+                        ) : null}
                       </div>
                       <div className="mt-4 flex items-end justify-between gap-3">
-                        <p className={cn("text-4xl font-semibold tabular-nums tracking-tight transition-transform duration-300 group-hover:scale-[1.03] group-hover:origin-left", face?.score ?? "text-[#9ca3af]")}>
-                          {hasScore ? Math.round(score) : "—"}
-                        </p>
+                        <div className="flex items-end gap-2">
+                          <p className={cn("text-4xl font-semibold tabular-nums tracking-tight transition-transform duration-300 group-hover:scale-[1.03] group-hover:origin-left", face?.score ?? "text-[#9ca3af]")}>
+                            {hasScore ? Math.round(score) : "—"}
+                          </p>
+                          <span className={cn("mb-1 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums", face?.chip ?? "bg-[#f3f4f6] text-[#6b7280] dark:bg-[#27272a] dark:text-[#a1a1aa]")}>
+                            {preview?.weight ?? "—"}
+                          </span>
+                        </div>
                         <span
                           className={cn(
                             "inline-flex items-center gap-1 text-xs font-semibold",
@@ -736,7 +774,7 @@ export default function AuditOverviewClient() {
                             "h-full rounded-full transition-[width,box-shadow] duration-700 group-hover:shadow-[0_0_12px_rgba(196,245,66,0.45)]",
                             face?.bar ?? "bg-[#d4d4d8]",
                           )}
-                          style={{ width: hasScore ? `${barValue}%` : "0%" }}
+                          style={{ width: hasScore ? `${Math.max(barValue, 8)}%` : "0%" }}
                         />
                       </div>
                       {!hasScore ? (
@@ -744,22 +782,6 @@ export default function AuditOverviewClient() {
                           {toHeadingCase("Checklist pending")}
                         </span>
                       ) : null}
-                    </div>
-                    <div className="checklist-card-preview relative isolate aspect-square w-full overflow-hidden border-t border-[#e5e7eb] bg-[#f4f5f3] transition-[border-color] duration-300 group-hover:border-[#c4f542]/40 sm:aspect-auto sm:h-full sm:min-h-[12rem] sm:w-[11rem] sm:shrink-0 sm:border-l sm:border-t-0 dark:border-[#333338] dark:bg-[#141416]">
-                      <Image
-                        key={theme === "dark" ? category.darkImageSrc : category.imageSrc}
-                        src={theme === "dark" ? category.darkImageSrc : category.imageSrc}
-                        alt={`${category.label} checklist preview`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 176px"
-                        className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                        priority={index < 2}
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-[#c4f542]/0 transition-colors duration-300 group-hover:bg-[#c4f542]/10"
-                        aria-hidden
-                      />
-                    </div>
                   </div>
               );
 
@@ -782,8 +804,7 @@ export default function AuditOverviewClient() {
                   {cardBody}
                 </article>
               );
-            });
-            })()}
+            })}
           </div>
         </section>
 

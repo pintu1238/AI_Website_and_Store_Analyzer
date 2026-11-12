@@ -1509,6 +1509,24 @@ html.dark .app-shell .app-page-banner--themed-art .app-page-banner__img {
   opacity: 1;
 }
 
+/* Category art stays fully visible — no cover crop, no left mask. */
+.app-page-banner--contained .app-page-banner__img,
+html.dark .app-shell .app-page-banner--contained.app-page-banner--themed-art .app-page-banner__img {
+  object-fit: contain !important;
+  object-position: right center !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+html.dark .app-shell .app-page-banner--contained.app-page-banner--themed-art .app-page-banner__visual::after {
+  background: linear-gradient(
+    90deg,
+    #0a0a0a 0%,
+    rgba(10, 10, 10, 0.72) 10%,
+    transparent 24%
+  ) !important;
+}
+
 @media (min-width: 1024px) {
   html.dark .app-shell .app-page-banner--themed-art .app-page-banner__inner {
     padding: 2rem 2.25rem 2rem 2.25rem;

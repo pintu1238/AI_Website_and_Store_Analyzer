@@ -169,18 +169,6 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               </div>
 
               <Link
-                href={ROUTES.compare}
-                onMouseEnter={() => setDesktopDropdown(null)}
-                className={cn(
-                  "rounded-full px-3 py-2 text-sm font-bold",
-                  pathname.startsWith("/compare")
-                    ? "text-[#111111] dark:text-[#f3f4f0]"
-                    : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
-                )}
-              >
-                Compare
-              </Link>
-              <Link
                 href="/#pricing"
                 onMouseEnter={() => setDesktopDropdown(null)}
                 className="rounded-full px-3 py-2 text-sm font-bold text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]"
@@ -316,9 +304,6 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                     </ul>
                   ) : null}
 
-                  <Link href={ROUTES.compare} onClick={() => setOpen(false)} className={mobileNavItem}>
-                    Compare
-                  </Link>
                   <Link href="/#pricing" onClick={() => setOpen(false)} className={mobileNavItem}>
                     Pricing
                   </Link>
