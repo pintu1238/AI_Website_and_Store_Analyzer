@@ -173,59 +173,27 @@ function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
         : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
     const overall = score100(audit.overall_score) ?? 0;
     const direct = groupScoresFromAudit(audit);
-    const hasDirect =
-      direct.urgency != null ||
-      direct.trust != null ||
-      direct.pdp != null ||
-      direct.cart != null;
 
-    if (hasDirect) {
-      return { label, overall, ...direct };
-    }
+    // Always fill every group for a continuous multi-series chart.
+    // Prefer direct scores; otherwise scale from the latest known mix.
+    const ratio =
+      templateGroups && templateOverall > 0 && overall > 0
+        ? overall / templateOverall
+        : null;
+    const scale = (v: number | null) =>
+      v == null || ratio == null
+        ? null
+        : Math.max(0, Math.min(100, Math.round(v * ratio)));
 
-    // List payloads often omit category_scores — estimate from latest known mix × this overall.
-    if (templateGroups && templateOverall > 0 && overall > 0) {
-      const ratio = overall / templateOverall;
-      const scale = (v: number | null) =>
-        v == null ? null : Math.max(0, Math.min(100, Math.round(v * ratio)));
-      return {
-        label,
-        overall,
-        urgency: scale(templateGroups.urgency),
-        trust: scale(templateGroups.trust),
-        pdp: scale(templateGroups.pdp),
-        cart: scale(templateGroups.cart),
-      };
-    }
-
-    return { label, overall, urgency: null, trust: null, pdp: null, cart: null };
+    return {
+      label,
+      overall,
+      urgency: direct.urgency ?? scale(templateGroups?.urgency ?? null),
+      trust: direct.trust ?? scale(templateGroups?.trust ?? null),
+      pdp: direct.pdp ?? scale(templateGroups?.pdp ?? null),
+      cart: direct.cart ?? scale(templateGroups?.cart ?? null),
+    };
   });
-}
-
-/** Draw only through non-null values (never fake zeros). */
-function sparseLine(
-  vals: (number | null)[],
-  xs: number[],
-  yFor: (v: number) => number,
-): string {
-  let d = "";
-  let penDown = false;
-  for (let i = 0; i < vals.length; i += 1) {
-    const v = vals[i];
-    if (v == null) {
-      penDown = false;
-      continue;
-    }
-    const cmd = penDown ? "L" : "M";
-    d += `${cmd} ${xs[i]!.toFixed(1)} ${yFor(v).toFixed(1)} `;
-    penDown = true;
-  }
-  return d.trim();
-}
-
-function signal(value: number | null): number | null {
-  if (value == null || value <= 0) return null;
-  return value;
 }
 
 function smoothLine(vals: number[], xs: number[], yFor: (v: number) => number): string {
@@ -262,7 +230,7 @@ function ScoreTrendChart({
 
   if (points.length === 0) {
     return (
-      <div className="flex h-[280px] w-full items-center justify-center rounded-[16px] border border-dashed border-[#e5e7eb] bg-[#f7f8f4] text-sm text-[#6b7280] dark:border-[#2a2a2a] dark:bg-[#0e0e0e] dark:text-[#a1a1aa]">
+      <div className="score-trend-panel flex h-[280px] w-full items-center justify-center rounded-[14px] border border-[#e8ebe4] text-sm text-[#6b7280] dark:text-[#a1a1aa]">
         Run completed scans to see your score trend.
       </div>
     );
@@ -296,7 +264,7 @@ function ScoreTrendChart({
   const last = points.length - 1;
 
   return (
-    <div className="w-full rounded-[16px] border border-[#eef0ea] bg-[#f7f8f4] px-2 py-3 dark:border-[#242424] dark:bg-[#0e0e0e] sm:px-3">
+    <div className="score-trend-panel w-full rounded-[14px] border border-[#e8ebe4] px-2 py-3 sm:px-3">
       <svg
         viewBox={`0 0 ${w} ${h}`}
         className="h-[280px] w-full"
@@ -320,10 +288,10 @@ function ScoreTrendChart({
                 x2={w - pad.r}
                 y1={y}
                 y2={y}
-                stroke="#e6e8e1"
+                stroke="currentColor"
                 strokeWidth="1"
                 strokeDasharray={tick === 0 ? undefined : "2 7"}
-                className="dark:stroke-[#262626]"
+                className="score-trend-grid"
               />
               <text
                 x={pad.l - 10}
@@ -370,7 +338,7 @@ function ScoreTrendChart({
             cx={xs[i]}
             cy={yFor(p.overall)}
             r={i === last ? 5 : 3.4}
-            className="fill-white dark:fill-[#0e0e0e]"
+            className="score-trend-dot"
             stroke={TREND_COLORS.score}
             strokeWidth={i === last ? 2.6 : 2}
           />
@@ -385,7 +353,7 @@ function ScoreTrendChart({
               cx={xs[last]}
               cy={yFor(value)}
               r="4"
-              className="fill-white dark:fill-[#0e0e0e]"
+              className="score-trend-dot"
               stroke={item.color}
               strokeWidth="2.2"
             />
@@ -595,21 +563,10 @@ export function DashboardHealthInsightsSection({
     <section className="mt-6 dash-in" aria-label="Performance charts">
       <div className="dash-pair-grid dash-pair-grid--health items-start">
         {/* Score overview — reference left card */}
-        <article
-          className={cn(
-            CARD,
-            "dash-in dash-d2 flex flex-col overflow-hidden !p-0",
-            "bg-[linear-gradient(180deg,#ffffff_0%,#f6f7f2_100%)] dark:border-[#2a2a2a] dark:bg-[#121212] dark:shadow-[0_20px_50px_rgba(0,0,0,0.42)]",
-          )}
-        >
-          <div className="h-px w-full bg-[linear-gradient(90deg,transparent,#c4f542_40%,transparent)]" aria-hidden />
-          <div className="flex flex-1 flex-col p-5 sm:p-6">
-          <header className="relative flex flex-wrap items-start justify-between gap-4">
+        <article className={cn(CARD, "dash-in dash-d2 flex flex-col")}>
+          <header className="relative flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9ca3af] dark:text-[#71717a]">
-                Workspace trend
-              </p>
-              <h3 className="mt-1 text-[15px] font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-base">
+              <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] sm:text-base">
                 {toHeadingCase("Score overview")}
               </h3>
               <p className="mt-1 text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -625,7 +582,7 @@ export function DashboardHealthInsightsSection({
                 aria-haspopup="listbox"
                 aria-expanded={rangeOpen}
                 onClick={() => setRangeOpen((o) => !o)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-3.5 text-[12px] font-semibold text-[#374151] shadow-[0_1px_0_rgba(17,17,17,0.04)] transition hover:border-[#c4f542] dark:border-[#333338] dark:bg-[#1a1a1a] dark:text-[#e4e4e7] dark:hover:border-[rgba(196,245,66,0.45)]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#fafaf9] px-3 text-[12px] font-semibold text-[#111111] transition hover:border-[#c4f542]/50 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7] dark:hover:border-[rgba(196,245,66,0.35)]"
               >
                 {RANGE_LABEL[range]}
                 <ChevronDown
@@ -694,7 +651,6 @@ export function DashboardHealthInsightsSection({
             ) : (
               <div className="h-[280px] w-full animate-pulse rounded-[16px] bg-[#f4f5f3] dash-shimmer dark:bg-[#0e0e0e]" />
             )}
-          </div>
           </div>
         </article>
 
