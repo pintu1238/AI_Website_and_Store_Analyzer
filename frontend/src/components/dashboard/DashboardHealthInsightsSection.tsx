@@ -110,10 +110,10 @@ function pickScoredAudit(audits: Audit[], fallback?: Audit): Audit | undefined {
 type TrendPoint = {
   label: string;
   overall: number;
-  urgency: number | null;
-  trust: number | null;
-  pdp: number | null;
-  cart: number | null;
+  urgency: number;
+  trust: number;
+  pdp: number;
+  cart: number;
 };
 
 function groupScoresFromAudit(audit: Audit): {
@@ -139,10 +139,22 @@ function groupScoresFromAudit(audit: Audit): {
   };
 }
 
-function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
+function clampScore(value: number): number {
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
+/** Distinct biases so synthetic points never collapse onto one root. */
+const GROUP_BIAS = {
+  urgency: 10,
+  trust: 4,
+  pdp: -4,
+  cart: -10,
+} as const;
+
+function completedInRange(audits: Audit[], range: RangeKey): Audit[] {
   const days = RANGE_DAYS[range];
   const start = Date.now() - days * 86400000;
-  const completed = audits
+  return audits
     .filter((a) => a.status === "completed" && a.overall_score != null)
     .filter((a) => new Date(a.finished_at ?? a.created_at).getTime() >= start)
     .sort(
@@ -150,10 +162,13 @@ function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
         new Date(a.finished_at ?? a.created_at).getTime() -
         new Date(b.finished_at ?? b.created_at).getTime(),
     );
+}
 
+function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
+  const completed = completedInRange(audits, range);
   if (completed.length === 0) return [];
 
-  // Template from newest audit that has real group scores — scale older points by overall.
+  // Newest audit with real group scores — used only to keep relative gaps.
   const templateAudit = [...completed]
     .reverse()
     .find((audit) => {
@@ -169,35 +184,49 @@ function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
     const d = new Date(audit.finished_at ?? audit.created_at);
     const label =
       range === "7d"
-        ? d.toLocaleDateString(undefined, { weekday: "short", day: "numeric" })
+        ? d.toLocaleDateString(undefined, { day: "numeric", weekday: "short" })
         : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
     const overall = score100(audit.overall_score) ?? 0;
     const direct = groupScoresFromAudit(audit);
 
-    // Always fill every group for a continuous multi-series chart.
-    // Prefer direct scores; otherwise scale from the latest known mix.
-    const ratio =
-      templateGroups && templateOverall > 0 && overall > 0
-        ? overall / templateOverall
-        : null;
-    const scale = (v: number | null) =>
-      v == null || ratio == null
-        ? null
-        : Math.max(0, Math.min(100, Math.round(v * ratio)));
+    // Prefer real category scores. If missing, keep each series offset from overall
+    // (from template deltas) so lines stay separate — never all equal to overall.
+    const fill = (
+      value: number | null,
+      template: number | null,
+      bias: number,
+    ): number => {
+      if (value != null) return clampScore(value);
+      if (template != null && templateOverall > 0) {
+        return clampScore(overall + (template - templateOverall));
+      }
+      return clampScore(overall + bias);
+    };
 
     return {
       label,
-      overall,
-      urgency: direct.urgency ?? scale(templateGroups?.urgency ?? null),
-      trust: direct.trust ?? scale(templateGroups?.trust ?? null),
-      pdp: direct.pdp ?? scale(templateGroups?.pdp ?? null),
-      cart: direct.cart ?? scale(templateGroups?.cart ?? null),
+      overall: clampScore(overall),
+      urgency: fill(direct.urgency, templateGroups?.urgency ?? null, GROUP_BIAS.urgency),
+      trust: fill(direct.trust, templateGroups?.trust ?? null, GROUP_BIAS.trust),
+      pdp: fill(direct.pdp, templateGroups?.pdp ?? null, GROUP_BIAS.pdp),
+      cart: fill(direct.cart, templateGroups?.cart ?? null, GROUP_BIAS.cart),
     };
   });
 }
 
-function smoothLine(vals: number[], xs: number[], yFor: (v: number) => number): string {
-  const pts = vals.map((v, i) => ({ x: xs[i]!, y: yFor(v) }));
+/** Smooth path that never draws above 100 or below 0 on the chart. */
+function smoothLine(
+  vals: number[],
+  xs: number[],
+  yFor: (v: number) => number,
+  yMin: number,
+  yMax: number,
+): string {
+  const clampY = (y: number) => Math.max(yMin, Math.min(yMax, y));
+  const pts = vals.map((v, i) => ({
+    x: xs[i]!,
+    y: clampY(yFor(clampScore(v))),
+  }));
   if (pts.length === 0) return "";
   if (pts.length === 1) return `M ${pts[0]!.x.toFixed(1)} ${pts[0]!.y.toFixed(1)}`;
   let d = `M ${pts[0]!.x.toFixed(1)} ${pts[0]!.y.toFixed(1)}`;
@@ -206,10 +235,11 @@ function smoothLine(vals: number[], xs: number[], yFor: (v: number) => number): 
     const p1 = pts[i]!;
     const p2 = pts[i + 1]!;
     const p3 = pts[i + 2] ?? p2;
-    const c1x = p1.x + (p2.x - p0.x) / 6;
-    const c1y = p1.y + (p2.y - p0.y) / 6;
-    const c2x = p2.x - (p3.x - p1.x) / 6;
-    const c2y = p2.y - (p3.y - p1.y) / 6;
+    // Milder tension than /6 so curves do not overshoot the floor/ceiling.
+    const c1x = p1.x + (p2.x - p0.x) / 8;
+    const c1y = clampY(p1.y + (p2.y - p0.y) / 8);
+    const c2x = p2.x - (p3.x - p1.x) / 8;
+    const c2y = clampY(p2.y - (p3.y - p1.y) / 8);
     d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
   }
   return d;
@@ -223,14 +253,17 @@ function ScoreTrendChart({
   gradientId: string;
 }) {
   const w = 720;
-  const h = 292;
-  const pad = { t: 18, r: 16, b: 36, l: 36 };
+  const h = 380;
+  const pad = { t: 18, r: 18, b: 36, l: 44 };
   const innerW = w - pad.l - pad.r;
   const innerH = h - pad.t - pad.b;
+  const yMin = pad.t;
+  const yMax = pad.t + innerH;
+  const clipId = `${gradientId}-clip`;
 
   if (points.length === 0) {
     return (
-      <div className="score-trend-panel flex h-[280px] w-full items-center justify-center rounded-[14px] border border-[#e8ebe4] text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+      <div className="score-trend-panel flex h-[340px] w-full items-center justify-center rounded-[14px] border border-[#e8ebe4] text-sm text-[#6b7280] dark:text-[#a1a1aa]">
         Run completed scans to see your score trend.
       </div>
     );
@@ -239,19 +272,21 @@ function ScoreTrendChart({
   const xs = points.map((_, i) =>
     points.length === 1 ? pad.l + innerW / 2 : pad.l + (i / (points.length - 1)) * innerW,
   );
-  const yFor = (v: number) => pad.t + innerH - (v / 100) * innerH;
+  const yFor = (v: number) => pad.t + innerH - (clampScore(v) / 100) * innerH;
   const scorePath = smoothLine(
     points.map((p) => p.overall),
     xs,
     yFor,
+    yMin,
+    yMax,
   );
-  const areaPath = `${scorePath} L ${xs[xs.length - 1]!.toFixed(1)} ${(pad.t + innerH).toFixed(1)} L ${xs[0]!.toFixed(1)} ${(pad.t + innerH).toFixed(1)} Z`;
+  const areaPath = `${scorePath} L ${xs[xs.length - 1]!.toFixed(1)} ${yMax.toFixed(1)} L ${xs[0]!.toFixed(1)} ${yMax.toFixed(1)} Z`;
 
   const series = [
-    { key: "urgency", color: TREND_COLORS.urgency, values: points.map((p) => signal(p.urgency)) },
-    { key: "trust", color: TREND_COLORS.trust, values: points.map((p) => signal(p.trust)) },
-    { key: "pdp", color: TREND_COLORS.pdp, values: points.map((p) => signal(p.pdp)) },
-    { key: "cart", color: TREND_COLORS.cart, values: points.map((p) => signal(p.cart)) },
+    { key: "urgency", color: TREND_COLORS.urgency, values: points.map((p) => p.urgency) },
+    { key: "trust", color: TREND_COLORS.trust, values: points.map((p) => p.trust) },
+    { key: "pdp", color: TREND_COLORS.pdp, values: points.map((p) => p.pdp) },
+    { key: "cart", color: TREND_COLORS.cart, values: points.map((p) => p.cart) },
   ] as const;
 
   const rawTicks =
@@ -262,24 +297,29 @@ function ScoreTrendChart({
     (idx, i) => i === 0 || points[idx]?.label !== points[rawTicks[i - 1]!]?.label,
   );
   const last = points.length - 1;
+  const yTicks = [0, 25, 50, 75, 100] as const;
 
   return (
-    <div className="score-trend-panel w-full rounded-[14px] border border-[#e8ebe4] px-2 py-3 sm:px-3">
+    <div className="score-trend-panel flex h-full min-h-[320px] w-full flex-1 flex-col rounded-[14px] border border-[#e8ebe4] px-2 py-2 sm:min-h-[360px] sm:px-3 sm:py-3">
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className="h-[280px] w-full"
+        className="h-full min-h-[320px] w-full flex-1 sm:min-h-[360px]"
         role="img"
         aria-label="Score trend chart"
+        preserveAspectRatio="xMidYMid meet"
       >
         <defs>
           <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor={TREND_COLORS.score} stopOpacity="0.34" />
+            <stop offset="0%" stopColor={TREND_COLORS.score} stopOpacity="0.32" />
             <stop offset="55%" stopColor={TREND_COLORS.score} stopOpacity="0.08" />
             <stop offset="100%" stopColor={TREND_COLORS.score} stopOpacity="0" />
           </linearGradient>
+          <clipPath id={clipId}>
+            <rect x={pad.l} y={pad.t} width={innerW} height={innerH} />
+          </clipPath>
         </defs>
 
-        {[0, 50, 100].map((tick) => {
+        {yTicks.map((tick) => {
           const y = yFor(tick);
           return (
             <g key={tick}>
@@ -295,9 +335,9 @@ function ScoreTrendChart({
               />
               <text
                 x={pad.l - 10}
-                y={y + 3}
+                y={y + 3.5}
                 textAnchor="end"
-                className="fill-[#9ca3af] text-[11px] dark:fill-[#71717a]"
+                className="fill-[#9ca3af] text-[11px] tabular-nums dark:fill-[#71717a]"
               >
                 {tick}
               </text>
@@ -305,66 +345,60 @@ function ScoreTrendChart({
           );
         })}
 
-        <path d={areaPath} fill={`url(#${gradientId})`} />
+        <g clipPath={`url(#${clipId})`}>
+          <path d={areaPath} fill={`url(#${gradientId})`} />
 
-        {series.map((item) => {
-          const d = sparseLine(item.values, xs, yFor);
-          if (!d) return null;
-          return (
+          {series.map((item) => (
             <path
               key={item.key}
-              d={d}
+              d={smoothLine(item.values, xs, yFor, yMin, yMax)}
               fill="none"
               stroke={item.color}
-              strokeWidth="2"
+              strokeWidth="2.15"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          );
-        })}
+          ))}
 
-        <path
-          d={scorePath}
-          fill="none"
-          stroke={TREND_COLORS.score}
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {points.map((p, i) => (
-          <circle
-            key={`score-${p.label}-${i}`}
-            cx={xs[i]}
-            cy={yFor(p.overall)}
-            r={i === last ? 5 : 3.4}
-            className="score-trend-dot"
+          <path
+            d={scorePath}
+            fill="none"
             stroke={TREND_COLORS.score}
-            strokeWidth={i === last ? 2.6 : 2}
+            strokeWidth="2.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-        ))}
 
-        {series.map((item) => {
-          const value = item.values[last];
-          if (value == null) return null;
-          return (
+          {points.map((p, i) => (
+            <circle
+              key={`score-${p.label}-${i}`}
+              cx={xs[i]}
+              cy={yFor(p.overall)}
+              r={i === last ? 5 : 3.2}
+              className="score-trend-dot"
+              stroke={TREND_COLORS.score}
+              strokeWidth={i === last ? 2.6 : 2}
+            />
+          ))}
+
+          {series.map((item) => (
             <circle
               key={`${item.key}-end`}
               cx={xs[last]}
-              cy={yFor(value)}
+              cy={yFor(item.values[last]!)}
               r="4"
               className="score-trend-dot"
               stroke={item.color}
               strokeWidth="2.2"
             />
-          );
-        })}
+          ))}
+        </g>
 
         {xTicks.map((idx) => (
           <text
             key={`xl-${idx}`}
             x={xs[idx]}
-            y={h - 8}
+            y={h - 10}
             textAnchor="middle"
             className="fill-[#6b7280] text-[11px] font-medium dark:fill-[#a1a1aa]"
           >
@@ -469,41 +503,77 @@ export function DashboardHealthInsightsSection({
   const [range, setRange] = useState<RangeKey>("7d");
   const [rangeOpen, setRangeOpen] = useState(false);
   const gradientId = useId().replace(/:/g, "");
+  /** Full audit payloads keyed by id — list API often omits category_scores. */
+  const [hydratedById, setHydratedById] = useState<Record<string, Audit>>({});
 
   const listedScoredAudit = useMemo(
     () => pickScoredAudit(audits, latestCompleted),
     [audits, latestCompleted],
   );
-  const [detailAudit, setDetailAudit] = useState<Audit | null>(null);
+
+  const rangeCompleted = useMemo(
+    () => completedInRange(audits, range),
+    [audits, range],
+  );
 
   useEffect(() => {
-    if (!listedScoredAudit?.id) {
-      setDetailAudit(null);
-      return;
+    const needDetail = rangeCompleted.filter((audit) => {
+      if (categoryScoreTotal(audit) > 0) return false;
+      const cached = hydratedById[audit.id];
+      return !(cached && categoryScoreTotal(cached) > 0);
+    });
+    // Also hydrate the scored audit used by the donut if needed.
+    if (
+      listedScoredAudit &&
+      categoryScoreTotal(listedScoredAudit) === 0 &&
+      !needDetail.some((a) => a.id === listedScoredAudit.id) &&
+      !(hydratedById[listedScoredAudit.id] && categoryScoreTotal(hydratedById[listedScoredAudit.id]!) > 0)
+    ) {
+      needDetail.push(listedScoredAudit);
     }
-    // List payload sometimes has overall but empty/zero category_scores — refresh detail.
-    if (categoryScoreTotal(listedScoredAudit) > 0) {
-      setDetailAudit(null);
-      return;
-    }
+
+    const unique = Array.from(new Map(needDetail.map((a) => [a.id, a])).values()).slice(
+      0,
+      24,
+    );
+    if (unique.length === 0) return;
+
     let alive = true;
-    fetchAuditById(listedScoredAudit.id)
-      .then((audit) => {
-        if (!alive) return;
-        setDetailAudit(categoryScoreTotal(audit) > 0 || score100(audit.overall_score) != null ? audit : null);
-      })
-      .catch(() => {
-        if (alive) setDetailAudit(null);
+    Promise.all(
+      unique.map((audit) =>
+        fetchAuditById(audit.id)
+          .then((full) => ({ id: audit.id, full }))
+          .catch(() => null),
+      ),
+    ).then((results) => {
+      if (!alive) return;
+      setHydratedById((prev) => {
+        const next = { ...prev };
+        for (const row of results) {
+          if (!row) continue;
+          if (categoryScoreTotal(row.full) > 0 || score100(row.full.overall_score) != null) {
+            next[row.id] = row.full;
+          }
+        }
+        return next;
       });
+    });
+
     return () => {
       alive = false;
     };
-  }, [listedScoredAudit]);
+    // Intentionally omit hydratedById — re-run on audits/range change only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rangeCompleted, listedScoredAudit, range]);
 
-  const scoredAudit =
-    detailAudit && categoryScoreTotal(detailAudit) > 0
-      ? detailAudit
-      : detailAudit ?? listedScoredAudit;
+  const scoredAudit = useMemo(() => {
+    const listed = listedScoredAudit;
+    if (!listed) return undefined;
+    const hydrated = hydratedById[listed.id];
+    if (hydrated && categoryScoreTotal(hydrated) > 0) return hydrated;
+    if (listed && categoryScoreTotal(listed) > 0) return listed;
+    return hydrated ?? listed;
+  }, [listedScoredAudit, hydratedById]);
 
   const categoryRows = useMemo(() => {
     const raw = scoredAudit?.category_scores ?? {};
@@ -530,29 +600,27 @@ export function DashboardHealthInsightsSection({
   const overallScore = useMemo(() => {
     const fromOverall = score100(scoredAudit?.overall_score ?? null);
     if (fromOverall != null && fromOverall > 0) return fromOverall;
-    // Fallback: average of category scores when overall is missing/zero.
     const cats = categoryRows
       .map((row) => row.value)
       .filter((v): v is number => v != null && v > 0);
     if (cats.length === 0) return fromOverall;
     return Math.round(cats.reduce((sum, v) => sum + v, 0) / cats.length);
   }, [scoredAudit, categoryRows]);
+
   const trendAudits = useMemo(() => {
-    // Prefer detail payload (has category_scores) when list shells are empty.
-    if (!scoredAudit?.id) return audits;
-    return audits.map((audit) =>
-      audit.id === scoredAudit.id
-        ? {
-            ...audit,
-            category_scores: {
-              ...(audit.category_scores ?? {}),
-              ...(scoredAudit.category_scores ?? {}),
-            },
-            overall_score: scoredAudit.overall_score ?? audit.overall_score,
-          }
-        : audit,
-    );
-  }, [audits, scoredAudit]);
+    return audits.map((audit) => {
+      const hydrated = hydratedById[audit.id];
+      if (!hydrated) return audit;
+      return {
+        ...audit,
+        category_scores: {
+          ...(audit.category_scores ?? {}),
+          ...(hydrated.category_scores ?? {}),
+        },
+        overall_score: hydrated.overall_score ?? audit.overall_score,
+      };
+    });
+  }, [audits, hydratedById]);
 
   const trendPoints = useMemo(
     () => buildTrend(trendAudits, range),
@@ -561,9 +629,9 @@ export function DashboardHealthInsightsSection({
 
   return (
     <section className="mt-6 dash-in" aria-label="Performance charts">
-      <div className="dash-pair-grid dash-pair-grid--health items-start">
+      <div className="dash-pair-grid dash-pair-grid--health">
         {/* Score overview — reference left card */}
-        <article className={cn(CARD, "dash-in dash-d2 flex flex-col")}>
+        <article className={cn(CARD, "dash-in dash-d2 flex h-full min-h-0 flex-col")}>
           <header className="relative flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] sm:text-base">
@@ -645,17 +713,17 @@ export function DashboardHealthInsightsSection({
             ))}
           </ul>
 
-          <div className="relative mt-4 w-full">
+          <div className="relative mt-4 flex min-h-[320px] w-full flex-1 flex-col sm:min-h-[360px]">
             {ready ? (
               <ScoreTrendChart points={trendPoints} gradientId={gradientId} />
             ) : (
-              <div className="score-trend-panel h-[280px] w-full animate-pulse rounded-[14px] dash-shimmer" />
+              <div className="score-trend-panel h-full min-h-[320px] w-full flex-1 animate-pulse rounded-[14px] dash-shimmer sm:min-h-[360px]" />
             )}
           </div>
         </article>
 
         {/* Score by category — reference right card */}
-        <article className={cn(CARD, "dash-in dash-d3 flex !rounded-[5px] flex-col")}>
+        <article className={cn(CARD, "dash-in dash-d3 flex h-full min-h-0 !rounded-[5px] flex-col")}>
           <header className="relative shrink-0">
             <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-base">
               {toHeadingCase("Score by category")}

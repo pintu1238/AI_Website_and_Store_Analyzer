@@ -53,8 +53,8 @@ const CATEGORY_BANNER: Record<
   }
 > = {
   sale_urgency: {
-    imageSrc: "/images/app-banners/banner-sale-urgency-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-sale-urgency-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-sale-urgency-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-sale-urgency-dark-v4.jpg",
     imageAlt: "Countdown clock with a limited offer and sale box",
     accent: "sale urgency",
     BadgeIcon: Timer,
@@ -62,8 +62,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--urgency",
   },
   stock_pressure: {
-    imageSrc: "/images/app-banners/banner-stock-pressure-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-stock-pressure-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-stock-pressure-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-stock-pressure-dark-v4.jpg",
     imageAlt: "Only 3 left badge with buy 1, 2, and 3 deal cards",
     accent: "stock pressure",
     BadgeIcon: Timer,
@@ -71,8 +71,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--urgency",
   },
   buy_bar: {
-    imageSrc: "/images/app-banners/banner-buy-bar-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-buy-bar-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-buy-bar-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-buy-bar-dark-v4.jpg",
     imageAlt: "Sticky add to cart bar pinned while the page scrolls",
     accent: "buy bar",
     BadgeIcon: Timer,
@@ -80,8 +80,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--urgency",
   },
   social_proof: {
-    imageSrc: "/images/app-banners/banner-social-proof-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-social-proof-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-social-proof-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-social-proof-dark-v4.jpg",
     imageAlt: "Star rating, written reviews, photo reviews, and a review video",
     accent: "social proof",
     BadgeIcon: ShieldCheck,
@@ -89,8 +89,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--trust",
   },
   brand_trust: {
-    imageSrc: "/images/app-banners/banner-brand-trust-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-brand-trust-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-brand-trust-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-brand-trust-dark-v4.jpg",
     imageAlt: "Payment methods, brand marquee, and trust benefit icons",
     accent: "brand trust",
     BadgeIcon: ShieldCheck,
@@ -98,8 +98,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--trust",
   },
   product_clarity: {
-    imageSrc: "/images/app-banners/banner-product-clarity-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-product-clarity-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-product-clarity-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-product-clarity-dark-v4.jpg",
     imageAlt: "Product title, price, stock, color swatches, sizes, and benefits",
     accent: "product clarity",
     BadgeIcon: ClipboardList,
@@ -107,8 +107,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--pdp",
   },
   product_education: {
-    imageSrc: "/images/app-banners/banner-product-education-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-product-education-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-product-education-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-product-education-dark-v4.jpg",
     imageAlt: "Product FAQ, ours versus standard comparison, and how-to-use steps",
     accent: "product education",
     BadgeIcon: ClipboardList,
@@ -116,8 +116,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--pdp",
   },
   discovery: {
-    imageSrc: "/images/app-banners/banner-discovery-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-discovery-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-discovery-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-discovery-dark-v4.jpg",
     imageAlt: "Wishlist heart and a related products row",
     accent: "discovery",
     BadgeIcon: ShoppingCart,
@@ -125,8 +125,8 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--cart",
   },
   checkout_ease: {
-    imageSrc: "/images/app-banners/banner-checkout-ease-light-v3.jpg",
-    darkImageSrc: "/images/app-banners/banner-checkout-ease-dark-v3.jpg",
+    imageSrc: "/images/app-banners/banner-checkout-ease-dark-v4.jpg",
+    darkImageSrc: "/images/app-banners/banner-checkout-ease-dark-v4.jpg",
     imageAlt: "Cart with quantity, subtotal, checkout, express pay, and FAQ",
     accent: "checkout ease",
     BadgeIcon: ShoppingCart,
