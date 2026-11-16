@@ -72,15 +72,16 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
       <form
         onSubmit={onSubmit}
         className={cn(
-          "flex w-full flex-col gap-2 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-1.5 dark:border-[#3f3f46] dark:bg-[#141416]",
+          "group/hero-scan flex w-full flex-col gap-2 rounded-[1.25rem] border border-[#e5e7eb] bg-white p-1.5 transition-[border-color,box-shadow,background-color,transform] duration-300 dark:border-[#3f3f46] dark:bg-[#141416]",
+          "hover:border-[#c4f542]/45 hover:shadow-[0_14px_36px_rgba(196,245,66,0.14)] dark:hover:border-[#c4f542]/35 dark:hover:bg-[#18181b] dark:hover:shadow-[0_12px_32px_rgba(196,245,66,0.1)]",
           "max-sm:shadow-[0_12px_32px_rgba(17,17,17,0.08)] dark:max-sm:shadow-[0_8px_22px_rgba(0,0,0,0.35)]",
           "sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5",
           !compact && "sm:shadow-[0_18px_50px_rgba(17,17,17,0.08)] dark:sm:shadow-[0_8px_22px_rgba(0,0,0,0.4)]",
           compact &&
-            "max-sm:border-[#d4d4d8] max-sm:shadow-[0_8px_22px_rgba(17,17,17,0.06)] sm:shadow-[0_14px_44px_rgba(0,0,0,0.22)] dark:max-sm:border-[#3f3f46] dark:sm:shadow-[0_6px_18px_rgba(0,0,0,0.45)]",
+            "max-sm:border-[#d4d4d8] max-sm:shadow-[0_8px_22px_rgba(17,17,17,0.06)] sm:shadow-[0_14px_44px_rgba(0,0,0,0.22)] dark:max-sm:border-[#3f3f46] dark:sm:shadow-[0_6px_18px_rgba(0,0,0,0.45)] sm:hover:-translate-y-0.5",
         )}
       >
-        <div className="flex min-h-[3rem] min-w-0 flex-1 items-center gap-2.5 rounded-[0.9rem] bg-[#f4f5f3] px-3 py-0.5 dark:bg-[#1c1c1f] sm:min-h-0 sm:rounded-none sm:bg-transparent sm:px-3 sm:py-0 dark:sm:bg-transparent">
+        <div className="flex min-h-[3rem] min-w-0 flex-1 items-center gap-2.5 rounded-[0.9rem] bg-[#f4f5f3] px-3 py-0.5 transition-[background-color,box-shadow] duration-300 group-hover/hero-scan:bg-[#eef6c4]/70 dark:bg-[#1c1c1f] dark:group-hover/hero-scan:bg-[#222618] sm:min-h-0 sm:rounded-none sm:bg-transparent sm:px-3 sm:py-0 dark:sm:bg-transparent dark:sm:group-hover/hero-scan:bg-[#1c2218]/80">
           <IconGlobe className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#6b7280] dark:text-[#a1a1aa] sm:h-4 sm:w-4" />
           <input
             required
@@ -103,7 +104,7 @@ export function HeroScanForm({ compact = false }: HeroScanFormProps) {
         <Button
           type="submit"
           size="md"
-          className="h-12 w-full min-h-[3rem] shrink-0 rounded-[0.9rem] text-[15px] font-semibold tracking-tight shadow-[0_10px_28px_rgba(196,245,66,0.32)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] sm:h-11 sm:min-h-0 sm:w-auto sm:min-w-[8.5rem] sm:rounded-full sm:text-sm sm:font-medium sm:shadow-none"
+          className="h-12 w-full min-h-[3rem] shrink-0 rounded-[0.9rem] text-[15px] font-semibold tracking-tight shadow-[0_10px_28px_rgba(196,245,66,0.32)] hover:shadow-[0_14px_34px_rgba(196,245,66,0.48)] dark:shadow-[0_4px_14px_rgba(0,0,0,0.45)] dark:hover:shadow-[0_8px_24px_rgba(196,245,66,0.28)] sm:h-11 sm:min-h-0 sm:w-auto sm:min-w-[8.5rem] sm:rounded-full sm:text-sm sm:font-medium sm:shadow-[0_6px_16px_rgba(196,245,66,0.28)] sm:hover:shadow-[0_10px_28px_rgba(196,245,66,0.45)]"
           disabled={isLoading || submitting}
         >
           {submitting ? toHeadingCase("Analyzing…") : `${toHeadingCase("Analyze")} →`}

@@ -79,12 +79,17 @@ export function ScannerChecklistAside({
   return (
     <aside
       className={cn(
-        "flex min-h-0 flex-col gap-4 p-4 sm:gap-5 sm:p-5 md:p-6 xl:sticky xl:top-24 xl:self-start",
+        "group/scanner-aside flex min-h-0 flex-col gap-4 p-4 transition-[transform,box-shadow] duration-300 sm:gap-5 sm:p-5 md:p-6 xl:sticky xl:top-24 xl:self-start",
         embedded ? "border-0" : "rounded-[10px] border-0 bg-white shadow-sm dark:bg-[#171717]",
         className,
       )}
     >
-      <div className={cn(scannerTheme.shell, "p-4 text-center sm:p-5")}>
+      <div
+        className={cn(
+          scannerTheme.shell,
+          "p-4 text-center transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:shadow-[0_14px_36px_rgba(196,245,66,0.16)] sm:p-5 dark:hover:border-[rgba(196,245,66,0.4)] dark:hover:shadow-[0_16px_40px_rgba(196,245,66,0.12)]",
+        )}
+      >
         <div className={scannerTheme.glowOrb} aria-hidden />
         <p
           className={cn(
@@ -113,32 +118,34 @@ export function ScannerChecklistAside({
           const open = openGroup === key;
           const points = pointsByGroup[key] ?? [];
           return (
-            <div
-              key={group.key}
-              className="overflow-hidden rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#2a2a2a] dark:bg-[#141414]"
-            >
+            <div key={group.key} className={scannerTheme.checklistGroup}>
               <button
                 type="button"
                 onClick={() => setOpenGroup(open ? null : key)}
-                className="flex w-full items-center gap-3 px-3 py-2.5 text-left"
+                className="relative z-[1] flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors duration-300"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f4f5f3] dark:bg-[#1c1c1c]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-[#f4f5f3] transition-all duration-300 group-hover/checklist-group:scale-110 group-hover/checklist-group:border-[#c4f542]/40 group-hover/checklist-group:bg-[#111111] group-hover/checklist-group:text-[#c4f542] group-hover/checklist-group:shadow-[0_0_16px_rgba(196,245,66,0.25)] dark:bg-[#1c1c1c] dark:group-hover/checklist-group:bg-[#c4f542] dark:group-hover/checklist-group:text-[#0a0a0a]">
                   <Icon className="h-4 w-4 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+                  <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/checklist-group:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/checklist-group:text-[#e8ff9a]">
                     {toHeadingCase(group.label)}
                   </p>
                   <p className="truncate text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
                     {group.description}
                   </p>
                 </div>
-                <span className={cn("rounded-full border px-2 py-0.5 text-[10px] font-bold", theme.chip)}>
+                <span
+                  className={cn(
+                    "rounded-full border px-2 py-0.5 text-[10px] font-bold transition-[transform,box-shadow] duration-200 group-hover/checklist-group:scale-105 group-hover/checklist-group:shadow-[0_2px_10px_rgba(196,245,66,0.2)]",
+                    theme.chip,
+                  )}
+                >
                   {score}
                 </span>
                 <ChevronDown
                   className={cn(
-                    "h-4 w-4 shrink-0 text-[#6b7280] transition",
+                    "h-4 w-4 shrink-0 text-[#6b7280] transition-all duration-300 group-hover/checklist-group:text-[#c4f542] group-hover/checklist-group:drop-shadow-[0_0_6px_rgba(196,245,66,0.5)]",
                     open && "rotate-180",
                   )}
                   {...lucideDefaults}
@@ -149,18 +156,23 @@ export function ScannerChecklistAside({
                   {points.map((point) => (
                     <li
                       key={point.code}
-                      className="flex items-center justify-between gap-2 py-1 text-xs text-[#6b7280] dark:text-[#a1a1aa]"
+                      className="group/checklist-point flex items-center justify-between gap-2 rounded-md border border-transparent px-1.5 py-1 text-xs text-[#6b7280] transition-all duration-200 hover:translate-x-0.5 hover:border-[#c4f542]/25 hover:bg-[#f4f5f3] hover:text-[#111111] hover:shadow-[0_2px_8px_rgba(196,245,66,0.08)] dark:text-[#a1a1aa] dark:hover:border-[rgba(196,245,66,0.2)] dark:hover:bg-[#222225] dark:hover:text-[#d9f99d]"
                     >
                       <span className="truncate">{point.label}</span>
-                      <span className="tabular-nums">{point.marks.toFixed(1)}</span>
+                      <span className="tabular-nums font-semibold transition-colors duration-200 group-hover/checklist-point:text-[#c4f542]">
+                        {point.marks.toFixed(1)}
+                      </span>
                     </li>
                   ))}
                 </ul>
               ) : null}
-              <div className="px-3 pb-2.5">
-                <div className="h-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
+              <div className="relative z-[1] px-3 pb-2.5">
+                <div className="h-1 overflow-hidden rounded-full bg-[#f3f4f6] transition-colors duration-300 group-hover/checklist-group:bg-[#e5e7eb] dark:bg-[#27272a] dark:group-hover/checklist-group:bg-[#1f1f22]">
                   <div
-                    className={cn("h-full rounded-full", theme.bar)}
+                    className={cn(
+                      "h-full rounded-full transition-all duration-500 group-hover/checklist-group:brightness-110 group-hover/checklist-group:shadow-[0_0_10px_rgba(196,245,66,0.45)]",
+                      theme.bar,
+                    )}
                     style={{ width: `${score}%` }}
                   />
                 </div>

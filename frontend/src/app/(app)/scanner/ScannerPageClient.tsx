@@ -25,7 +25,9 @@ export default function ScannerPageClient() {
         "Submit a public Shopify store URL for a conversion checklist audit",
       )}
     >
+      <div className="scanner-page dash-sharp">
       <AppPageBanner
+        className="app-page-banner--scanner"
         badge="Analyze"
         BadgeIcon={ScanSearch}
         title={
@@ -50,11 +52,11 @@ export default function ScannerPageClient() {
           </Suspense>
         }
       >
-        <ul className="flex flex-wrap gap-2">
+        <ul className="group/scanner-chips flex flex-wrap gap-2">
           {["Fast analysis", "AI-powered insights", "Detailed report"].map((chip) => (
             <li
               key={chip}
-              className="rounded-[2px] border border-[#c4f542]/40 bg-[#c4f542]/10 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#3f6212] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.08)] dark:text-[#d9f99d]"
+              className="cursor-default rounded-[2px] border border-[#c4f542]/40 bg-[#c4f542]/10 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#3f6212] transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/65 hover:bg-[#c4f542]/22 hover:shadow-[0_4px_14px_rgba(196,245,66,0.18)] dark:border-[rgba(196,245,66,0.35)] dark:bg-[rgba(196,245,66,0.08)] dark:text-[#d9f99d] dark:hover:border-[rgba(196,245,66,0.55)] dark:hover:bg-[rgba(196,245,66,0.16)] dark:hover:shadow-[0_4px_16px_rgba(196,245,66,0.12)]"
             >
               {toHeadingCase(chip)}
             </li>
@@ -75,7 +77,7 @@ export default function ScannerPageClient() {
         <div
           className={cn(
             scannerTheme.outlineSection,
-            "dash-in dash-d2 overflow-hidden py-3 sm:py-5 xl:py-7",
+            "group/scanner-workspace dash-in dash-d2 overflow-hidden py-3 transition-[box-shadow,border-color] duration-300 hover:shadow-[0_20px_48px_rgba(17,17,17,0.1)] sm:py-5 xl:py-7 dark:hover:shadow-[0_22px_52px_rgba(0,0,0,0.55)]",
           )}
         >
           {/*
@@ -104,6 +106,7 @@ export default function ScannerPageClient() {
         <ScannerChartsSection />
       </div>
       <ScannerPageLowerSections />
+      </div>
     </AppShell>
   );
 }

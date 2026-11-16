@@ -602,9 +602,9 @@ export function AppShell({ children, title, description }: AppShellProps) {
                 window.location.assign(NEW_SCAN_HREF);
               }
             }}
-            className="inline-flex h-10 items-center gap-2 rounded-[2px] bg-[#c4f542] px-4 text-sm font-semibold text-[#0a0a0a] transition hover:bg-[#b8eb38]"
+            className="group/new-scan inline-flex h-10 items-center gap-2 rounded-[2px] bg-[#c4f542] px-4 text-sm font-semibold text-[#0a0a0a] shadow-sm transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-[#b8eb38] hover:shadow-[0_8px_22px_rgba(196,245,66,0.4)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f542]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
           >
-            <Radar className="h-4 w-4" strokeWidth={2} aria-hidden />
+            <Radar className="h-4 w-4 transition-transform duration-200 group-hover/new-scan:scale-110 group-hover/new-scan:rotate-6" strokeWidth={2} aria-hidden />
             {toHeadingCase("New scan")}
           </Link>
         </div>

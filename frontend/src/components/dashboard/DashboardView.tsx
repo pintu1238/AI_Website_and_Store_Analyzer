@@ -207,6 +207,7 @@ export function DashboardView() {
       )}
 
       <AppPageBanner
+        className="app-page-banner--dashboard"
         badge="Dashboard"
         BadgeIcon={LayoutDashboard}
         title={
@@ -224,9 +225,9 @@ export function DashboardView() {
           "Analytics dashboard preview with health score and growth chart",
         )}
       >
-        <div className="max-w-xl">
+        <div className="group/dashboard-scan max-w-xl">
           <HeroScanForm compact />
-          <p className="mt-3 text-xs leading-5 text-[#5f6b62] dark:!text-[#d4d4d8]">
+          <p className="mt-3 text-xs leading-5 text-[#5f6b62] transition-colors duration-300 group-hover/dashboard-scan:text-[#3f6212] dark:!text-[#d4d4d8] dark:group-hover/dashboard-scan:text-[#e4e4e7]">
             {toHeadingCase(
               "Scores, missing features, and the next fix land in this workspace as soon as the scan finishes.",
             )}
@@ -241,7 +242,7 @@ export function DashboardView() {
             <article
               key={stat.label}
               className={cn(
-                "dash-in dash-card relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#171717]",
+                "dash-in dash-card group relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-5 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:shadow-[0_14px_32px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[#c4f542]/35 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.45)]",
                 stat.accent &&
                   "border-[#c4f542]/40 bg-[#eef6c4]/35 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)]",
                 `dash-d${index + 1}`,
@@ -273,10 +274,10 @@ export function DashboardView() {
                 </div>
                 <span
                   className={cn(
-                    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px]",
+                    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] transition-[transform,background-color,color,box-shadow] duration-300 group-hover:scale-110",
                     stat.accent
-                      ? "bg-[#111111] text-[#c4f542] shadow-[0_6px_16px_rgba(17,17,17,0.18)] dark:bg-[#0a0a0a]"
-                      : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5]",
+                      ? "bg-[#111111] text-[#c4f542] shadow-[0_6px_16px_rgba(17,17,17,0.18)] group-hover:bg-[#c4f542] group-hover:text-[#111111] dark:bg-[#0a0a0a] dark:group-hover:shadow-[0_8px_20px_rgba(196,245,66,0.25)]"
+                      : "border border-[#e5e7eb] bg-[#f4f5f3] text-[#111111] group-hover:border-[#c4f542]/45 group-hover:bg-[#eef6c4]/80 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:group-hover:border-[#c4f542]/35 dark:group-hover:bg-[#1f2218]",
                   )}
                   aria-hidden
                 >
@@ -310,26 +311,26 @@ export function DashboardView() {
         ready={ready}
       />
 
-      <section className="dash-actions-grid mt-6">
+      <section className="dash-actions-grid mt-6" aria-label="Quick actions">
         {QUICK_ACTIONS.map((item, index) => (
           <Link
             key={item.href}
             href={item.href}
             className={cn(
-              "dash-in dash-card group rounded-[10px] border border-[#e5e7eb] bg-white p-5 dark:border-[#333338] dark:bg-[#171717]",
+              "dash-in dash-card group/quick-action rounded-[10px] border border-[#e5e7eb] bg-white p-5 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-[#c4f542]/45 hover:bg-[#fcfef8] hover:shadow-[0_16px_36px_rgba(17,17,17,0.1)] dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.48)]",
               `dash-d${index + 3}`,
             )}
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a] transition group-hover:bg-[#111111] group-hover:text-[#c4f542] dark:text-[#0a0a0a] dark:group-hover:bg-[#c4f542] dark:group-hover:text-[#0a0a0a]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a] shadow-[0_4px_12px_rgba(196,245,66,0.25)] transition-[transform,background-color,color,box-shadow] duration-300 group-hover/quick-action:scale-110 group-hover/quick-action:bg-[#111111] group-hover/quick-action:text-[#c4f542] group-hover/quick-action:shadow-[0_8px_20px_rgba(196,245,66,0.35)] dark:text-[#0a0a0a] dark:group-hover/quick-action:bg-[#c4f542] dark:group-hover/quick-action:text-[#0a0a0a]">
               {item.icon}
             </span>
-            <h3 className="mt-4 font-semibold text-[#111111] dark:text-[#fafafa]">
+            <h3 className="mt-4 font-semibold text-[#111111] transition-colors duration-300 group-hover/quick-action:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/quick-action:text-[#e8ff9a]">
               {toHeadingCase(item.title)}
             </h3>
-            <p className="mt-1 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+            <p className="mt-1 text-sm leading-6 text-[#6b7280] transition-colors duration-300 group-hover/quick-action:text-[#52525b] dark:text-[#d4d4d8] dark:group-hover/quick-action:text-[#e4e4e7]">
               {toHeadingCase(item.description)}
             </p>
-            <span className="mt-4 inline-flex text-sm font-medium text-[#111111] transition group-hover:translate-x-0.5 dark:text-[#e4e4e7]">
+            <span className="mt-4 inline-flex rounded-md text-sm font-medium text-[#111111] transition-[transform,color,background-color,box-shadow] duration-200 group-hover/quick-action:translate-x-1 group-hover/quick-action:bg-[#eef6c4]/70 group-hover/quick-action:px-2 group-hover/quick-action:py-0.5 group-hover/quick-action:text-[#0f172a] group-hover/quick-action:shadow-[0_2px_10px_rgba(196,245,66,0.12)] dark:text-[#e4e4e7] dark:group-hover/quick-action:bg-[#2a3218] dark:group-hover/quick-action:text-[#c4f542]">
               {toHeadingCase("Open")} →
             </span>
           </Link>

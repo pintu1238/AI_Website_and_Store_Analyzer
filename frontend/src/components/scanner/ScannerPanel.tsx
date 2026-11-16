@@ -39,10 +39,10 @@ export function ScannerPanel({
         className,
       )}
     >
-      <div className="relative border-b border-[#e5e7eb] bg-white px-4 py-4 dark:border-[#333338] dark:bg-[#171717] sm:px-6 sm:py-6">
+      <div className="group/scanner-panel-head relative border-b border-[#e5e7eb] bg-white px-4 py-4 transition-[background-color,border-color] duration-300 hover:bg-[#fcfef8] dark:border-[#333338] dark:bg-[#171717] dark:hover:bg-[#1a1c1a] sm:px-6 sm:py-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-[#111111] sm:text-lg dark:text-[#fafafa]">
+            <h2 className="text-base font-semibold text-[#111111] transition-colors duration-300 group-hover/scanner-panel-head:text-[#3f6212] sm:text-lg dark:text-[#fafafa] dark:group-hover/scanner-panel-head:text-[#d9f99d]">
               {toHeadingCase("Shopify store scanner")}
             </h2>
             <p className="mt-1 text-sm leading-5 text-[#6b7280] dark:text-[#a1a1aa]">
@@ -51,7 +51,7 @@ export function ScannerPanel({
               )}
             </p>
           </div>
-          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111111] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7]">
+          <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-[#e5e7eb] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#111111] transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/70 hover:shadow-[0_4px_12px_rgba(196,245,66,0.15)] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1f2218]">
             <Globe className="h-3.5 w-3.5" {...lucideDefaults} />
             {toHeadingCase("~2–5 min typical")}
           </span>
@@ -80,7 +80,7 @@ export function ScannerPanel({
 
       <div
         className={cn(
-          "m-4 px-3.5 py-3.5 sm:m-6 sm:px-5 sm:py-4",
+          "group/scanner-eligibility m-4 px-3.5 py-3.5 transition-[border-color,background-color,box-shadow,transform] duration-300 hover:-translate-y-px hover:border-[#c4f542]/35 hover:shadow-[0_8px_22px_rgba(17,17,17,0.06)] dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.35)] sm:m-6 sm:px-5 sm:py-4",
           scannerTheme.outlineInsetMuted,
         )}
       >
@@ -92,7 +92,10 @@ export function ScannerPanel({
             </p>
             <ul className={cn("mt-2 space-y-1.5 text-[13px] leading-5 sm:text-sm sm:leading-6", scannerTheme.body)}>
               {eligibility.map((line) => (
-                <li key={line} className="break-words">
+                <li
+                  key={line}
+                  className="break-words transition-colors duration-200 group-hover/scanner-eligibility:text-[#374151] dark:group-hover/scanner-eligibility:text-[#e4e4e7]"
+                >
                   {toHeadingCase(line)}
                 </li>
               ))}

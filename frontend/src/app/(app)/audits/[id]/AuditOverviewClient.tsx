@@ -12,9 +12,7 @@ import {
   FileSearch,
   FileText,
   Globe2,
-  LayoutGrid,
   Layers,
-  List,
   Minus,
   RotateCw,
   ShieldCheck,
@@ -40,6 +38,7 @@ import { AnnotatedScreenshot } from "@/components/audit/AnnotatedScreenshot";
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { AppSummaryStat } from "@/components/app/AppSummaryStat";
 import { HealthRing } from "@/components/dashboard/HealthRing";
+import { ListCardsViewToggle } from "@/components/audit/ListCardsViewToggle";
 import { FindingActions } from "@/components/examples/FindingActions";
 import {
   ReportShell,
@@ -119,56 +118,18 @@ const auditCard =
   "rounded-[10px] border border-[#e8ebe4] bg-white text-[#111111] dark:border-[#e5e7eb] dark:bg-white";
 
 const auditListRow =
-  "rounded-[10px] border border-[#e8ebe4] bg-white text-[#111111] dark:border-[#e5e7eb] dark:bg-white";
+  "rounded-[10px] border border-[#e8ebe4] bg-white text-[#111111] dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa]";
+
+const auditListRowHover =
+  "cursor-default transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:bg-[#fcfef6] hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] dark:hover:border-[#c4f542]/40 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.45)]";
+
+const auditPanelHover =
+  "transition-[transform,box-shadow,border-color] duration-300 hover:border-[#c4f542]/25 hover:shadow-[0_16px_36px_rgba(17,17,17,0.06)] dark:hover:border-[#c4f542]/20 dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.4)]";
+
+const auditInsightCardHover =
+  "dark:border-[#333338] dark:bg-[#141416] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-[#c4f542]/50 hover:shadow-[0_14px_32px_rgba(17,17,17,0.1)] dark:hover:border-[#c4f542]/40 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.45)]";
 
 const TOP_FINDINGS_LIMIT = 5;
-
-function ViewToggle({
-  view,
-  onChange,
-  label,
-}: {
-  view: "list" | "cards";
-  onChange: (next: "list" | "cards") => void;
-  label: string;
-}) {
-  return (
-    <div
-      className="inline-flex items-center gap-0.5 rounded-full border border-[#e5e7eb] bg-[#fafaf8] p-0.5 dark:border-[#3f3f46] dark:bg-[#1c1c1c]"
-      role="group"
-      aria-label={label}
-    >
-      <button
-        type="button"
-        aria-pressed={view === "list"}
-        onClick={() => onChange("list")}
-        className={cn(
-          "inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold",
-          view === "list"
-            ? "bg-[#c4f542] text-[#111111]"
-            : "bg-transparent text-[#6b7280] dark:text-[#d4d4d8]",
-        )}
-      >
-        <List className="h-3.5 w-3.5" aria-hidden />
-        {toHeadingCase("List")}
-      </button>
-      <button
-        type="button"
-        aria-pressed={view === "cards"}
-        onClick={() => onChange("cards")}
-        className={cn(
-          "inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[11px] font-bold",
-          view === "cards"
-            ? "bg-[#c4f542] text-[#111111]"
-            : "bg-transparent text-[#6b7280] dark:text-[#d4d4d8]",
-        )}
-      >
-        <LayoutGrid className="h-3.5 w-3.5" aria-hidden />
-        {toHeadingCase("Cards")}
-      </button>
-    </div>
-  );
-}
 
 const SEVERITY_RANK: Record<string, number> = {
   critical: 0,
@@ -706,7 +667,7 @@ export default function AuditOverviewClient() {
               );
               const cardBody = (
                   <div className="grid h-full grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11rem]">
-                    <div className="relative flex min-w-0 flex-col p-4 sm:p-5">
+                    <div className="relative flex min-w-0 flex-col px-4 pt-4 pb-3 sm:px-5 sm:pt-5 sm:pb-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#c4f542]">
@@ -754,6 +715,12 @@ export default function AuditOverviewClient() {
                           {toHeadingCase("Checklist pending")}
                         </span>
                       ) : null}
+                      {hasScore ? (
+                        <p className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/35 underline-offset-[5px] transition-[gap,text-decoration-color] duration-300 group-hover:gap-2 group-hover:decoration-[#c4f542] dark:text-[#fafafa] dark:decoration-[#fafafa]/45 dark:group-hover:decoration-[#c4f542]">
+                          {toHeadingCase(`Open ${category.label}`)}
+                          <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
+                        </p>
+                      ) : null}
                     </div>
                     <div className="checklist-card-preview relative isolate aspect-square w-full overflow-hidden border-t border-[#e5e7eb] bg-[#f4f5f3] transition-[border-color] duration-300 group-hover:border-[#c4f542]/40 sm:aspect-auto sm:h-full sm:min-h-[12rem] sm:w-[11rem] sm:shrink-0 sm:border-l sm:border-t-0 dark:border-[#333338] dark:bg-[#141416]">
                       <Image
@@ -770,12 +737,6 @@ export default function AuditOverviewClient() {
                         aria-hidden
                       />
                     </div>
-                      {hasScore ? (
-                        <p className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#111111] underline decoration-[#111111]/35 underline-offset-[5px] transition-[gap,text-decoration-color] duration-300 group-hover:gap-2 group-hover:decoration-[#c4f542] dark:text-[#fafafa] dark:decoration-[#fafafa]/45 dark:group-hover:decoration-[#c4f542]">
-                          {toHeadingCase(`Open ${category.label}`)}
-                          <ArrowUpRight className="h-4 w-4" {...lucideDefaults} />
-                        </p>
-                      ) : null}
                   </div>
               );
 
@@ -804,9 +765,9 @@ export default function AuditOverviewClient() {
         </section>
 
         <section className="grid items-stretch gap-4 md:grid-cols-2">
-          <article className="app-lower-surface dash-in flex min-h-0 flex-col overflow-hidden p-0">
-            <div className="flex items-center gap-3 border-b border-[#e8ebe4] px-5 py-4 dark:border-[#333338] sm:px-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#ecfccb] text-[#3f6212] dark:bg-[#243014] dark:text-[#c4f542]">
+          <article className="app-lower-surface dash-in group/strengths flex min-h-0 flex-col overflow-hidden p-0 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#c4f542]/35 hover:shadow-[0_16px_36px_rgba(17,17,17,0.08)] dark:hover:border-[#c4f542]/30 dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center gap-3 border-b border-[#e8ebe4] px-5 py-4 transition-colors duration-300 group-hover/strengths:border-[#c4f542]/25 dark:border-[#333338] dark:group-hover/strengths:border-[#c4f542]/20 sm:px-6">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#ecfccb] text-[#3f6212] transition-transform duration-300 group-hover/strengths:scale-105 dark:bg-[#243014] dark:text-[#c4f542]">
                 <ShieldCheck className="h-4 w-4" {...lucideDefaults} />
               </span>
               <div>
@@ -829,18 +790,18 @@ export default function AuditOverviewClient() {
                 {strengths.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 rounded-[10px] border border-[#d9f99d] bg-[#f7fee7]/70 px-3 py-2.5 text-sm text-[#111111] dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#e7f5c8]"
+                    className="group flex cursor-default items-start gap-2.5 rounded-[10px] border border-[#d9f99d] bg-[#f7fee7]/70 px-3 py-2.5 text-sm text-[#111111] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#bef264] hover:bg-[#f7fee7] hover:shadow-[0_10px_24px_rgba(101,163,13,0.14)] dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#e7f5c8] dark:hover:border-[#c4f542]/50 dark:hover:bg-[#1f2912] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)]"
                   >
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#65a30d]" {...lucideDefaults} />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#65a30d] transition-transform duration-300 group-hover:scale-110" {...lucideDefaults} />
                     <span>{toHeadingCase(item)}</span>
                   </li>
                 ))}
               </ul>
             )}
           </article>
-          <article className="app-lower-surface dash-in flex min-h-0 flex-col overflow-hidden p-0">
-            <div className="flex items-center gap-3 border-b border-[#e8ebe4] px-5 py-4 dark:border-[#333338] sm:px-6">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#fff7ed] text-[#c2410c] dark:bg-[#3a2416] dark:text-[#fdba74]">
+          <article className="app-lower-surface dash-in group/gaps flex min-h-0 flex-col overflow-hidden p-0 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#c4f542]/35 hover:shadow-[0_16px_36px_rgba(17,17,17,0.08)] dark:hover:border-[#c4f542]/30 dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
+            <div className="flex items-center gap-3 border-b border-[#e8ebe4] px-5 py-4 transition-colors duration-300 group-hover/gaps:border-[#c4f542]/25 dark:border-[#333338] dark:group-hover/gaps:border-[#c4f542]/20 sm:px-6">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#fff7ed] text-[#c2410c] transition-transform duration-300 group-hover/gaps:scale-105 dark:bg-[#3a2416] dark:text-[#fdba74]">
                 <TriangleAlert className="h-4 w-4" {...lucideDefaults} />
               </span>
               <div>
@@ -863,9 +824,9 @@ export default function AuditOverviewClient() {
                 {weaknesses.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 rounded-[10px] border border-[#fed7aa] bg-[#fff7ed]/70 px-3 py-2.5 text-sm text-[#111111] dark:border-[#5c3a22] dark:bg-[#2a1c14] dark:text-[#f6e6d6]"
+                    className="group flex cursor-default items-start gap-2.5 rounded-[10px] border border-[#fed7aa] bg-[#fff7ed]/70 px-3 py-2.5 text-sm text-[#111111] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#fdba74] hover:bg-[#fff7ed] hover:shadow-[0_10px_24px_rgba(234,88,12,0.12)] dark:border-[#5c3a22] dark:bg-[#2a1c14] dark:text-[#f6e6d6] dark:hover:border-[#c4f542]/45 dark:hover:bg-[#331f14] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)]"
                   >
-                    <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#ea580c]" {...lucideDefaults} />
+                    <Minus className="mt-0.5 h-4 w-4 shrink-0 text-[#ea580c] transition-transform duration-300 group-hover:scale-110" {...lucideDefaults} />
                     <span>{toHeadingCase(item)}</span>
                   </li>
                 ))}
@@ -874,11 +835,11 @@ export default function AuditOverviewClient() {
           </article>
         </section>
 
-        <section className="app-lower-surface dash-in p-5 sm:p-6">
+        <section className={cn("app-lower-surface dash-in group/top-findings p-5 sm:p-6", auditPanelHover)}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
+                <FileText className="h-4 w-4 text-[#111111] transition-transform duration-300 group-hover/top-findings:scale-110 dark:text-[#fafafa]" {...lucideDefaults} />
                 <h3 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                   {toHeadingCase("Top findings")}
                 </h3>
@@ -890,10 +851,11 @@ export default function AuditOverviewClient() {
               </p>
             </div>
             <div className="flex flex-col items-stretch gap-2 sm:items-end">
-              <ViewToggle
-                view={findingsView}
+              <ListCardsViewToggle
+                mode={findingsView}
                 onChange={setFindingsView}
                 label="Top findings view"
+                size="compact"
               />
               <p className="max-w-xs text-xs leading-relaxed text-[#6b7280] sm:text-right dark:text-[#a1a1aa]">
                 {formatAuditNarrative(
@@ -914,21 +876,27 @@ export default function AuditOverviewClient() {
                 return (
                   <li
                     key={finding.id}
-                    className={cn("group relative overflow-hidden", auditListRow)}
+                    className={cn("group relative overflow-hidden", auditListRow, auditListRowHover)}
                     style={{ animationDelay: `${Math.min(index, 12) * 40}ms` }}
                   >
-                    <span className={cn("absolute inset-y-0 left-0 w-1", accent.bar)} aria-hidden />
+                    <span
+                      className={cn(
+                        "absolute inset-y-0 left-0 w-1 transition-all duration-300 group-hover:w-1.5",
+                        accent.bar,
+                      )}
+                      aria-hidden
+                    />
                     <div className="flex flex-col gap-3 p-3.5 pl-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <ImpactLevelBadge label={finding.severity} surface="tinted" />
                           {checklistCode ? (
-                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563] transition-colors duration-300 group-hover:border-[#c4f542]/35 group-hover:bg-[#f7fee7]/80 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#d4d4d8] dark:group-hover:border-[#c4f542]/30">
                               {checklistCodeToLabel(checklistCode)}
                             </span>
                           ) : null}
                         </div>
-                        <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111]">
+                        <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#d9f99d]">
                           {formatAuditNarrative(finding.title)}
                         </h4>
                         {finding.detail ? (
@@ -956,7 +924,11 @@ export default function AuditOverviewClient() {
                 return (
                   <li
                     key={finding.id}
-                    className={cn("checklist-card group relative flex h-full flex-col overflow-hidden", auditCard)}
+                    className={cn(
+                      "checklist-card group relative flex h-full flex-col overflow-hidden",
+                      auditCard,
+                      auditInsightCardHover,
+                    )}
                     style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
                   >
                     <span
@@ -1007,11 +979,11 @@ export default function AuditOverviewClient() {
           ) : null}
         </section>
 
-        <section className="app-lower-surface dash-in p-5 sm:p-6">
+        <section className={cn("app-lower-surface dash-in group/recommendations p-5 sm:p-6", auditPanelHover)}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
+                <Sparkles className="h-4 w-4 text-[#111111] transition-transform duration-300 group-hover/recommendations:scale-110 dark:text-[#fafafa]" {...lucideDefaults} />
                 <h3 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                   {toHeadingCase("Recommendations")}
                 </h3>
@@ -1034,14 +1006,15 @@ export default function AuditOverviewClient() {
                 )}
               </p>
             </div>
-            <ViewToggle
-              view={recsView}
+            <ListCardsViewToggle
+              mode={recsView}
               onChange={setRecsView}
               label="Recommendations view"
+              size="compact"
             />
           </div>
           {recommendationRows.length === 0 ? (
-            <p className="mt-4 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
+            <p className="mt-4 rounded-[10px] border border-transparent px-3 py-3 text-sm text-[#6b7280] transition-[border-color,background-color] duration-300 group-hover/recommendations:border-[#c4f542]/20 group-hover/recommendations:bg-[#c4f542]/[0.04] dark:text-[#a1a1aa] dark:group-hover/recommendations:border-[#c4f542]/15 dark:group-hover/recommendations:bg-[#c4f542]/[0.06]">
               {recommendations?.items?.length
                 ? formatAuditNarrative(
                     "Every guided tip matches a code already in Top findings. Open those cards for Examples, or open checklist groups above.",
@@ -1057,21 +1030,27 @@ export default function AuditOverviewClient() {
                 return (
                   <li
                     key={rowKey}
-                    className={cn("group relative overflow-hidden", auditListRow)}
+                    className={cn("group relative overflow-hidden", auditListRow, auditListRowHover)}
                     style={{ animationDelay: `${Math.min(index, 12) * 40}ms` }}
                   >
-                    <span className={cn("absolute inset-y-0 left-0 w-1", accent.bar)} aria-hidden />
+                    <span
+                      className={cn(
+                        "absolute inset-y-0 left-0 w-1 transition-all duration-300 group-hover:w-1.5",
+                        accent.bar,
+                      )}
+                      aria-hidden
+                    />
                     <div className="flex flex-col gap-3 p-3.5 pl-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <ImpactLevelBadge label={impact} surface="tinted" />
                           {item.checklist_code ? (
-                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                            <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563] transition-colors duration-300 group-hover:border-[#c4f542]/35 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:group-hover:border-[#c4f542]/30">
                               {checklistCodeToLabel(item.checklist_code)}
                             </span>
                           ) : null}
                         </div>
-                        <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111]">
+                        <h4 className="mt-2 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#d9f99d]">
                           {formatAuditNarrative(item.title)}
                         </h4>
                         {item.detail ? (
@@ -1100,7 +1079,11 @@ export default function AuditOverviewClient() {
                 return (
                   <li
                     key={rowKey}
-                    className={cn("checklist-card group relative flex h-full flex-col overflow-hidden", auditCard)}
+                    className={cn(
+                      "checklist-card group relative flex h-full flex-col overflow-hidden",
+                      auditCard,
+                      auditInsightCardHover,
+                    )}
                     style={{ animationDelay: `${Math.min(index, 12) * 55}ms` }}
                   >
                     <span
@@ -1114,12 +1097,12 @@ export default function AuditOverviewClient() {
                       <div className="flex flex-wrap items-center gap-2">
                         <ImpactLevelBadge label={impact} surface="tinted" />
                         {item.checklist_code ? (
-                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563]">
+                          <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 text-[10px] font-medium text-[#4b5563] transition-colors duration-300 group-hover:border-[#c4f542]/35 dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:group-hover:border-[#c4f542]/30">
                             {checklistCodeToLabel(item.checklist_code)}
                           </span>
                         ) : null}
                       </div>
-                      <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111]">
+                      <h4 className="mt-3 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:group-hover:text-[#d9f99d]">
                         {formatAuditNarrative(item.title)}
                       </h4>
                       {item.detail ? (

@@ -190,10 +190,10 @@ function ScoreTrendChart({
         ).filter((v, i, arr) => arr.indexOf(v) === i);
 
   return (
-    <div className="w-full">
+    <div className="w-full rounded-[12px] transition-[background-color,box-shadow] duration-300 group-hover/dash-chart-card:bg-[#fafaf9]/40 group-hover/dash-chart-card:shadow-[inset_0_0_0_1px_rgba(196,245,66,0.08)] dark:group-hover/dash-chart-card:bg-[#141416]/60">
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className="w-full overflow-visible"
+        className="w-full overflow-visible transition-opacity duration-300 group-hover/dash-chart-card:opacity-[0.98]"
         style={{ height: SCORE_TREND_CHART_HEIGHT }}
         role="img"
         aria-label="Score trend chart"
@@ -362,7 +362,7 @@ function CategoryDonut({
   let rotation = -90;
 
   return (
-    <div className="relative mx-auto h-[188px] w-[188px] shrink-0">
+    <div className="relative mx-auto h-[188px] w-[188px] shrink-0 transition-[transform,filter] duration-300 group-hover/dash-chart-card:scale-[1.03] group-hover/dash-chart-card:drop-shadow-[0_8px_24px_rgba(196,245,66,0.12)]">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block" aria-hidden>
         <circle
           cx={cx}
@@ -410,7 +410,13 @@ function CategoryDonut({
 }
 
 const CARD =
-  "dash-card relative overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white p-5 shadow-[0_10px_28px_rgba(17,17,17,0.05)] sm:p-6 dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]";
+  "dash-card group/dash-chart-card relative overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white p-5 shadow-[0_10px_28px_rgba(17,17,17,0.05)] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/35 hover:shadow-[0_16px_36px_rgba(17,17,17,0.1)] sm:p-6 dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] dark:hover:border-[#c4f542]/28 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.48)]";
+
+const LEGEND_CHIP =
+  "inline-flex cursor-default items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(17,17,17,0.08)] dark:hover:shadow-[0_4px_14px_rgba(0,0,0,0.35)]";
+
+const CATEGORY_ROW =
+  "group/cat-row flex items-center justify-between gap-2 rounded-lg py-1.5 px-2 -mx-2 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-[#f4f5f3] hover:shadow-[0_4px_14px_rgba(17,17,17,0.05)] dark:hover:bg-[#1f1f22] dark:hover:shadow-[0_4px_16px_rgba(0,0,0,0.3)]";
 
 type DashboardHealthInsightsSectionProps = {
   audits: Audit[];
@@ -502,7 +508,7 @@ export function DashboardHealthInsightsSection({
         {/* Score overview — reference left card */}
         <article className={cn(CARD, "dash-in dash-d2")}>
           <header className="relative flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-base">
+            <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover/dash-chart-card:text-[#0f172a] dark:text-[#fafafa] dark:group-hover/dash-chart-card:text-[#e8ff9a] sm:text-base">
               {toHeadingCase("Score overview")}
             </h3>
 
@@ -512,7 +518,7 @@ export function DashboardHealthInsightsSection({
                 aria-haspopup="listbox"
                 aria-expanded={rangeOpen}
                 onClick={() => setRangeOpen((o) => !o)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#fafaf9] px-3 text-[12px] font-semibold text-[#374151] transition hover:border-[#c4f542]/50 hover:bg-white dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#e5e7eb] bg-[#fafaf9] px-3 text-[12px] font-semibold text-[#374151] transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/55 hover:bg-white hover:shadow-[0_4px_14px_rgba(196,245,66,0.15)] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#e4e4e7] dark:hover:border-[rgba(196,245,66,0.4)] dark:hover:bg-[#1c1f14] dark:hover:shadow-[0_4px_16px_rgba(196,245,66,0.1)]"
               >
                 {toHeadingCase(RANGE_LABEL[range])}
                 <ChevronDown
@@ -532,10 +538,10 @@ export function DashboardHealthInsightsSection({
                         role="option"
                         aria-selected={range === key}
                         className={cn(
-                          "flex w-full px-3 py-2 text-left text-[12px] font-medium transition",
+                          "flex w-full px-3 py-2 text-left text-[12px] font-medium transition-[background-color,color,transform] duration-200",
                           range === key
                             ? "bg-[#eef6c4] text-[#111111] dark:bg-[rgba(196,245,66,0.15)] dark:text-[#c4f542]"
-                            : "text-[#374151] hover:bg-[#f4f5f3] dark:text-[#e4e4e7] dark:hover:bg-[#27272a]",
+                            : "text-[#374151] hover:bg-[#eef6c4]/60 hover:text-[#111111] dark:text-[#e4e4e7] dark:hover:bg-[#2a3218] dark:hover:text-[#e8ff9a]",
                         )}
                         onClick={() => {
                           setRange(key);
@@ -552,16 +558,31 @@ export function DashboardHealthInsightsSection({
           </header>
 
           <div className="relative mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff6ff] px-3 py-1 text-[11px] font-semibold text-[#1d4ed8] dark:bg-[rgba(37,99,235,0.15)] dark:text-[#93c5fd]">
-              <span className="h-2 w-2 rounded-full bg-[#2563eb]" aria-hidden />
+            <span
+              className={cn(
+                LEGEND_CHIP,
+                "bg-[#eff6ff] text-[#1d4ed8] hover:bg-[#dbeafe] dark:bg-[rgba(37,99,235,0.15)] dark:text-[#93c5fd] dark:hover:bg-[rgba(37,99,235,0.22)]",
+              )}
+            >
+              <span className="h-2 w-2 rounded-full bg-[#2563eb] transition-transform duration-200 group-hover/dash-chart-card:scale-125" aria-hidden />
               {toHeadingCase("Score")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff6ff] px-3 py-1 text-[11px] font-semibold text-[#1d4ed8] dark:bg-[rgba(37,99,235,0.15)] dark:text-[#93c5fd]">
-              <span className="h-2 w-2 rounded-full bg-[#2563eb]" aria-hidden />
+            <span
+              className={cn(
+                LEGEND_CHIP,
+                "bg-[#eff6ff] text-[#1d4ed8] hover:bg-[#dbeafe] dark:bg-[rgba(37,99,235,0.15)] dark:text-[#93c5fd] dark:hover:bg-[rgba(37,99,235,0.22)]",
+              )}
+            >
+              <span className="h-2 w-2 rounded-full bg-[#2563eb] transition-transform duration-200 group-hover/dash-chart-card:scale-125" aria-hidden />
               {toHeadingCase("Social Proof")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f7fee7] px-3 py-1 text-[11px] font-semibold text-[#3f6212] dark:bg-[rgba(99,122,28,0.14)] dark:text-[#bef264]">
-              <span className="h-2 w-2 rounded-full bg-[#637a1c]" aria-hidden />
+            <span
+              className={cn(
+                LEGEND_CHIP,
+                "bg-[#f7fee7] text-[#3f6212] hover:bg-[#ecfccb] dark:bg-[rgba(99,122,28,0.14)] dark:text-[#bef264] dark:hover:bg-[rgba(99,122,28,0.22)]",
+              )}
+            >
+              <span className="h-2 w-2 rounded-full bg-[#637a1c] transition-transform duration-200 group-hover/dash-chart-card:scale-125" aria-hidden />
               {toHeadingCase("Checkout Ease")}
             </span>
           </div>
@@ -586,10 +607,10 @@ export function DashboardHealthInsightsSection({
           )}
         >
           <header className="relative shrink-0">
-            <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-base">
+            <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover/dash-chart-card:text-[#0f172a] dark:text-[#fafafa] dark:group-hover/dash-chart-card:text-[#e8ff9a] sm:text-base">
               {toHeadingCase("Score by category")}
             </h3>
-            <p className="mt-1 text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
+            <p className="mt-1 text-[12px] text-[#6b7280] transition-colors duration-300 group-hover/dash-chart-card:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover/dash-chart-card:text-[#d4d4d8]">
               {toHeadingCase("Latest completed audit across checklist groups.")}
             </p>
           </header>
@@ -607,20 +628,16 @@ export function DashboardHealthInsightsSection({
               {categoryRows.map((row, index) => (
                 <li
                   key={row.key}
-                  className={cn(
-                    "flex items-center justify-between gap-2 py-1.5",
-                    "dash-in",
-                    `dash-d${Math.min(index + 1, 6)}`,
-                  )}
+                  className={cn(CATEGORY_ROW, "dash-in", `dash-d${Math.min(index + 1, 6)}`)}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-200 group-hover/cat-row:scale-125"
                       style={{ backgroundColor: GROUP_HEX[row.key] ?? "#6b7280" }}
                       aria-hidden
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-semibold text-[#111111] dark:text-[#f4f4f5]">
+                      <p className="truncate text-[13px] font-semibold text-[#111111] transition-colors duration-200 group-hover/cat-row:text-[#3f6212] dark:text-[#f4f4f5] dark:group-hover/cat-row:text-[#d9f99d]">
                         {toHeadingCase(row.label)}
                       </p>
                       <p className="text-[11px] tabular-nums text-[#6b7280] dark:text-[#a1a1aa]">
@@ -628,7 +645,7 @@ export function DashboardHealthInsightsSection({
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-[13px] font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+                  <span className="shrink-0 text-[13px] font-semibold tabular-nums text-[#111111] transition-colors duration-200 group-hover/cat-row:text-[#2563eb] dark:text-[#fafafa] dark:group-hover/cat-row:text-[#c4f542]">
                     {ready && row.share != null ? `${row.share}%` : "—"}
                   </span>
                 </li>

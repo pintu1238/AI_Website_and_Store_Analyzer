@@ -16,15 +16,21 @@ function score100(value: number | null | undefined): number | null {
 }
 
 const CARD = cn(
-  "group relative flex flex-col overflow-hidden rounded-[16px]",
+  "group/dash-analytics-card relative flex flex-col overflow-hidden rounded-[16px]",
   "border border-[#e8ebe4] bg-white",
   "shadow-[0_1px_0_rgba(17,17,17,0.04),0_12px_32px_rgba(17,17,17,0.06)]",
-  "transition-[transform,box-shadow,border-color] duration-300",
-  "hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:shadow-[0_16px_40px_rgba(17,17,17,0.09)]",
+  "transition-[transform,box-shadow,border-color,background-color] duration-300",
+  "hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:bg-[#fcfef8] hover:shadow-[0_16px_40px_rgba(17,17,17,0.09)]",
   "dark:border-[#333338] dark:bg-[#171717]",
   "dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
-  "dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]",
+  "dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]",
 );
+
+const MINI_STAT =
+  "group/mini-stat min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/40 hover:bg-[#eef6c4]/55 hover:shadow-[0_4px_14px_rgba(196,245,66,0.12)] sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416] dark:hover:border-[rgba(196,245,66,0.3)] dark:hover:bg-[#1f2218] dark:hover:shadow-[0_4px_16px_rgba(196,245,66,0.08)]";
+
+const LIST_ROW =
+  "group/row flex items-center justify-between gap-3 rounded-lg px-2 -mx-2 transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-px hover:bg-[#f4f5f3] hover:shadow-[0_4px_14px_rgba(17,17,17,0.06)] dark:hover:bg-[#1f1f22] dark:hover:shadow-[0_4px_16px_rgba(0,0,0,0.32)]";
 
 type Slice = { key: string; label: string; value: number; color: string; hint: string };
 
@@ -56,7 +62,7 @@ function ScoreMixDonut({ slices }: { slices: Slice[] }) {
     });
 
   return (
-    <div className="relative mx-auto h-[168px] w-[168px] shrink-0">
+    <div className="relative mx-auto h-[168px] w-[168px] shrink-0 transition-[transform,filter] duration-300 group-hover/dash-analytics-card:scale-[1.04] group-hover/dash-analytics-card:drop-shadow-[0_8px_22px_rgba(196,245,66,0.1)]">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block -rotate-90" aria-hidden>
         <circle
           cx={cx}
@@ -123,15 +129,15 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
   return (
     <div className="flex w-full flex-col">
       <div className="mb-3 grid shrink-0 grid-cols-3 gap-1.5 sm:mb-4 sm:gap-2">
-        <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
+        <div className={MINI_STAT}>
           <p className="truncate text-[9px] font-semibold text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
             {toHeadingCase("Total")}
           </p>
-          <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] sm:text-base dark:text-[#fafafa]">
+          <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#111111] transition-colors duration-200 group-hover/mini-stat:text-[#3f6212] sm:text-base dark:text-[#fafafa] dark:group-hover/mini-stat:text-[#c4f542]">
             {total}
           </p>
         </div>
-        <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
+        <div className={MINI_STAT}>
           <p className="truncate text-[9px] font-semibold text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
             {toHeadingCase("Peak")}
           </p>
@@ -139,7 +145,7 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
             {max}
           </p>
         </div>
-        <div className="min-w-0 rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2 sm:px-3 sm:py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416]">
+        <div className={MINI_STAT}>
           <p className="truncate text-[9px] font-semibold text-[#6b7280] sm:text-[10px] dark:text-[#a1a1aa]">
             {toHeadingCase("Daily avg")}
           </p>
@@ -149,7 +155,7 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
         </div>
       </div>
 
-      <div className="rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2.5 dark:border-[#2a2a2a] dark:bg-[#141416] sm:px-4 sm:py-3.5">
+      <div className="rounded-[5px] border border-[#eef0ea] bg-[#fafaf9] px-2 py-2.5 transition-[border-color,background-color,box-shadow] duration-300 group-hover/dash-analytics-card:border-[#c4f542]/25 group-hover/dash-analytics-card:bg-[#f8faf5] dark:border-[#2a2a2a] dark:bg-[#141416] dark:group-hover/dash-analytics-card:border-[rgba(196,245,66,0.22)] dark:group-hover/dash-analytics-card:bg-[#161618] sm:px-4 sm:py-3.5">
         <div className="flex items-end gap-1 sm:gap-2">
           {days.map((day, index) => {
             const pct = day.count === 0 ? 0 : Math.max(14, (day.count / max) * 100);
@@ -158,14 +164,14 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
               <div
                 key={day.key}
                 className={cn(
-                  "flex min-w-0 flex-1 flex-col items-center gap-1",
+                  "group/bar-col flex min-w-0 flex-1 cursor-default flex-col items-center gap-1 rounded-md px-0.5 py-1 transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#eef6c4]/40 dark:hover:bg-[#1f2218]/80",
                   "dash-in",
                   `dash-d${Math.min(index + 1, 6)}`,
                 )}
               >
                 <span
                   className={cn(
-                    "shrink-0 text-[10px] font-semibold tabular-nums sm:text-[11px]",
+                    "shrink-0 text-[10px] font-semibold tabular-nums transition-colors duration-200 group-hover/bar-col:text-[#111111] sm:text-[11px] dark:group-hover/bar-col:text-[#e8ff9a]",
                     isPeak ? "text-[#111111] dark:text-[#c4f542]" : "text-[#6b7280] dark:text-[#a1a1aa]",
                   )}
                 >
@@ -175,12 +181,12 @@ function AuditActivityChart({ audits }: { audits: Audit[] }) {
                   <div className="absolute inset-x-[10%] bottom-0 top-0 rounded-[5px] bg-[#eef0ea] dark:bg-[#27272a] sm:inset-x-[14%]" />
                   <div
                     className={cn(
-                      "relative z-[1] w-[80%] rounded-[5px] transition-[height] duration-500 sm:w-[68%]",
+                      "relative z-[1] w-[80%] rounded-[5px] transition-[height,transform,box-shadow] duration-300 group-hover/bar-col:scale-[1.04] sm:w-[68%]",
                       isPeak
-                        ? "bg-[#c4f542] shadow-[0_8px_18px_rgba(196,245,66,0.35)]"
+                        ? "bg-[#c4f542] shadow-[0_8px_18px_rgba(196,245,66,0.35)] group-hover/bar-col:shadow-[0_10px_22px_rgba(196,245,66,0.45)]"
                         : day.count === 0
-                          ? "bg-[#d4d4d8] dark:bg-[#3f3f46]"
-                          : "bg-[#111111] dark:bg-[#e4e4e7]",
+                          ? "bg-[#d4d4d8] group-hover/bar-col:bg-[#a1a1aa] dark:bg-[#3f3f46] dark:group-hover/bar-col:bg-[#52525b]"
+                          : "bg-[#111111] group-hover/bar-col:bg-[#3f6212] group-hover/bar-col:shadow-[0_6px_16px_rgba(17,17,17,0.2)] dark:bg-[#e4e4e7] dark:group-hover/bar-col:bg-[#c4f542] dark:group-hover/bar-col:shadow-[0_6px_18px_rgba(196,245,66,0.25)]",
                     )}
                     style={{ height: day.count === 0 ? "8%" : `${pct}%` }}
                     title={`${day.label}: ${day.count}`}
@@ -246,7 +252,7 @@ function IssuesSeverityPanel({ audits }: { audits: Audit[] }) {
             <li
               key={row.key}
               className={cn(
-                "rounded-[12px] border border-[#eef0ea] bg-[#fafaf9] px-3.5 py-3 dark:border-[#2a2a2a] dark:bg-[#141416]",
+                "group/issue-row rounded-[12px] border border-[#eef0ea] bg-[#fafaf9] px-3.5 py-3 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/35 hover:bg-[#fcfef6] hover:shadow-[0_8px_22px_rgba(17,17,17,0.08)] dark:border-[#2a2a2a] dark:bg-[#141416] dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.38)]",
                 "dash-in",
                 `dash-d${index + 1}`,
               )}
@@ -254,7 +260,7 @@ function IssuesSeverityPanel({ audits }: { audits: Audit[] }) {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="flex h-8 w-8 items-center justify-center rounded-lg text-[11px] font-bold text-white shadow-sm"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg text-[11px] font-bold text-white shadow-sm transition-transform duration-200 group-hover/issue-row:scale-110"
                     style={{ backgroundColor: row.color }}
                   >
                     {row.value}
@@ -304,18 +310,18 @@ function CardHeader({
     <header className="relative mb-3 flex items-start gap-2.5 sm:mb-4 sm:gap-3">
       <span
         className={cn(
-          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border sm:h-10 sm:w-10",
+          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] border transition-[transform,box-shadow,border-color] duration-300 group-hover/dash-analytics-card:scale-110 group-hover/dash-analytics-card:shadow-[0_6px_16px_rgba(196,245,66,0.15)] sm:h-10 sm:w-10",
           iconClass,
         )}
       >
         <Icon className="h-[16px] w-[16px] sm:h-[18px] sm:w-[18px]" {...lucideDefaults} />
       </span>
       <div className="min-w-0 pt-0.5">
-        <h3 className="text-[14px] font-semibold tracking-tight text-[#111111] sm:text-[15px] dark:text-[#fafafa]">
+        <h3 className="text-[14px] font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover/dash-analytics-card:text-[#0f172a] sm:text-[15px] dark:text-[#fafafa] dark:group-hover/dash-analytics-card:text-[#e8ff9a]">
           {toHeadingCase(title)}
         </h3>
         {subtitle ? (
-          <p className="mt-0.5 text-[11px] leading-4 text-[#6b7280] sm:text-[12px] sm:leading-5 dark:text-[#a1a1aa]">
+          <p className="mt-0.5 text-[11px] leading-4 text-[#6b7280] transition-colors duration-300 group-hover/dash-analytics-card:text-[#52525b] sm:text-[12px] sm:leading-5 dark:text-[#a1a1aa] dark:group-hover/dash-analytics-card:text-[#d4d4d8]">
             {toHeadingCase(subtitle)}
           </p>
         ) : null}
@@ -379,7 +385,7 @@ export function DashboardAnalyticsChartsSection({
           <p className="text-[11px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
             {toHeadingCase("Analytics")}
           </p>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
+          <h2 className="mt-1 text-lg font-semibold tracking-tight text-[#111111] transition-colors duration-300 hover:text-[#3f6212] dark:text-[#fafafa] dark:hover:text-[#d9f99d]">
             {toHeadingCase("Workspace performance signals")}
           </h2>
         </div>
@@ -410,16 +416,16 @@ export function DashboardAnalyticsChartsSection({
                 return (
                   <li
                     key={band.key}
-                    className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                    className={cn(LIST_ROW, "py-3 first:pt-0 last:pb-0")}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-black/0"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-black/0 transition-transform duration-200 group-hover/row:scale-125"
                         style={{ backgroundColor: band.color, boxShadow: `0 0 0 4px ${band.color}22` }}
                         aria-hidden
                       />
                       <div className="min-w-0">
-                        <p className="text-[13px] font-semibold text-[#111111] dark:text-[#f4f4f5]">
+                        <p className="text-[13px] font-semibold text-[#111111] transition-colors duration-200 group-hover/row:text-[#0f766e] dark:text-[#f4f4f5] dark:group-hover/row:text-[#5eead4]">
                           {toHeadingCase(band.label)}
                         </p>
                         <p className="text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -428,7 +434,7 @@ export function DashboardAnalyticsChartsSection({
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-[13px] font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
+                      <p className="text-[13px] font-semibold tabular-nums text-[#111111] transition-colors duration-200 group-hover/row:text-[#111111] dark:text-[#fafafa] dark:group-hover/row:text-[#c4f542]">
                         {ready ? band.value : "—"}
                       </p>
                       <p className="text-[11px] font-medium tabular-nums text-[#6b7280] dark:text-[#a1a1aa]">

@@ -41,7 +41,9 @@ export function BrandLogo({
     <Link
       href={href}
       className={cn(
-        "inline-flex min-w-0 max-w-full items-center transition-opacity hover:opacity-[0.92]",
+        "inline-flex min-w-0 max-w-full items-center",
+        resolved === "header" && "site-brand-link",
+        resolved !== "header" && "transition-opacity hover:opacity-[0.92]",
         variant === "full" && resolved === "footer" && "max-w-[min(100%,22rem)]",
         variant === "full" && resolved === "header" && "max-w-full sm:max-w-[19rem]",
       )}

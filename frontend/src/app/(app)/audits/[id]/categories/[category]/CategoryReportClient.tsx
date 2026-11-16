@@ -412,7 +412,7 @@ export default function CategoryReportClient() {
 
           <section
             className={cn(
-              "relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]",
+              "group/category-score relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/35 hover:shadow-[0_16px_36px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)] dark:hover:border-[#c4f542]/30 dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]",
             )}
           >
             <div
@@ -425,7 +425,7 @@ export default function CategoryReportClient() {
             <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-center lg:gap-6 lg:p-5">
               <div
                 className={cn(
-                  "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
+                  "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 transition-[transform,box-shadow,border-color] duration-300 group-hover/category-score:scale-[1.02] group-hover/category-score:shadow-md sm:mx-0",
                   theme.chip,
                 )}
               >
@@ -447,7 +447,7 @@ export default function CategoryReportClient() {
 
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542] transition-transform duration-300 group-hover/category-score:scale-110">
                     <BannerBadgeIcon className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <div className="min-w-0">
@@ -467,7 +467,7 @@ export default function CategoryReportClient() {
                   <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
                     <div
                       className={cn(
-                        "h-full rounded-full transition-[width] duration-700",
+                        "h-full rounded-full transition-[width,box-shadow] duration-700 group-hover/category-score:shadow-[0_0_12px_rgba(196,245,66,0.35)]",
                         theme.bar,
                       )}
                       style={{ width: `${Math.min(scoreBar, 100)}%` }}
@@ -485,11 +485,11 @@ export default function CategoryReportClient() {
               <ul className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-1">
                 <li
                   className={cn(
-                    "flex min-w-0 items-center gap-2.5 rounded-[10px] border px-3 py-2.5",
+                    "group flex min-w-0 items-center gap-2.5 rounded-[10px] border px-3 py-2.5 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:shadow-[0_8px_20px_rgba(17,17,17,0.08)] dark:hover:border-[#c4f542]/35 dark:hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)]",
                     theme.chip,
                   )}
                 >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ffffff] text-[#1c1c1c] shadow-sm dark:bg-[#0a0a0a] dark:text-[#f4f4f5] dark:shadow-none">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ffffff] text-[#1c1c1c] shadow-sm transition-transform duration-300 group-hover:scale-105 dark:bg-[#0a0a0a] dark:text-[#f4f4f5] dark:shadow-none">
                     <Layers className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <div className="min-w-0 flex-1 overflow-hidden">
@@ -501,8 +501,8 @@ export default function CategoryReportClient() {
                     </p>
                   </div>
                 </li>
-                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
+                <li className="group flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:bg-[#fcfef6] hover:shadow-[0_8px_20px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#141416] dark:hover:border-[#c4f542]/35 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)]">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542] transition-transform duration-300 group-hover:scale-105">
                     <CheckCircle2 className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <div className="min-w-0 flex-1 overflow-hidden">
@@ -515,10 +515,10 @@ export default function CategoryReportClient() {
                     </p>
                   </div>
                 </li>
-                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                <li className="group flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/40 hover:bg-[#fcfef6] hover:shadow-[0_8px_20px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#141416] dark:hover:border-[#c4f542]/35 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_10px_24px_rgba(0,0,0,0.4)]">
                   <span
                     className={cn(
-                      "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px]",
+                      "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] transition-transform duration-300 group-hover:scale-105",
                       missingCount > 0
                         ? "bg-[#fff1f2] text-[#be123c] dark:bg-[#3a1520] dark:text-[#fda4af]"
                         : "bg-[#eef6c4] text-[#3f6212] dark:bg-[#1a220f] dark:text-[#c4f542]",
@@ -648,10 +648,10 @@ export default function CategoryReportClient() {
             })}
           </nav>
 
-          <section className="app-lower-surface dash-in dash-d2 p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5e7eb] pb-4 dark:border-[#333338]">
+          <section className="app-lower-surface dash-in dash-d2 group/conversion-checklist p-5 sm:p-6 transition-[transform,box-shadow,border-color] duration-300 hover:border-[#c4f542]/25 hover:shadow-[0_16px_36px_rgba(17,17,17,0.06)] dark:hover:border-[#c4f542]/20 dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.4)]">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5e7eb] pb-4 transition-colors duration-300 group-hover/conversion-checklist:border-[#c4f542]/20 dark:border-[#333338] dark:group-hover/conversion-checklist:border-[#c4f542]/15">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542]">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542] transition-transform duration-300 group-hover/conversion-checklist:scale-110">
                   <ClipboardList className="h-4 w-4" {...lucideDefaults} />
                 </span>
                 <div>
@@ -665,7 +665,7 @@ export default function CategoryReportClient() {
                   </p>
                 </div>
               </div>
-              <p className="rounded-full bg-[#f4f5f3] px-3 py-1 text-xs font-semibold tabular-nums text-[#1c1c1c] dark:bg-[#27272a] dark:text-[#f4f4f5]">
+              <p className="rounded-full bg-[#f4f5f3] px-3 py-1 text-xs font-semibold tabular-nums text-[#1c1c1c] transition-[background-color,box-shadow] duration-300 group-hover/conversion-checklist:bg-[#eef6c4]/80 group-hover/conversion-checklist:shadow-[0_2px_10px_rgba(196,245,66,0.15)] dark:bg-[#27272a] dark:text-[#f4f4f5] dark:group-hover/conversion-checklist:bg-[#2a3218]">
                 {presentCount}/{totalCount} Present
               </p>
             </div>
@@ -679,10 +679,10 @@ export default function CategoryReportClient() {
             </div>
           </section>
 
-          <section className="app-lower-surface dash-in dash-d3 p-5 sm:p-6">
+          <section className="app-lower-surface dash-in dash-d3 group/missing-findings p-5 sm:p-6 transition-[transform,box-shadow,border-color] duration-300 hover:border-[#c4f542]/25 hover:shadow-[0_16px_36px_rgba(17,17,17,0.06)] dark:hover:border-[#c4f542]/20 dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.4)]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
+                <Layers className="h-4 w-4 text-[#111111] transition-transform duration-300 group-hover/missing-findings:scale-110 dark:text-[#fafafa]" {...lucideDefaults} />
                 <h2 className="text-base font-semibold text-[#111111]">
                   {formatAuditNarrative(
                     `Missing findings (${report.findings_total})`,
@@ -693,23 +693,23 @@ export default function CategoryReportClient() {
                 <ItemViewToggle mode={findingsView} onChange={setFindingsView} />
               ) : null}
             </div>
-            <p className="mt-1 text-sm text-[#6b7280]">
+            <p className="mt-1 text-sm text-[#6b7280] transition-colors duration-300 group-hover/missing-findings:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover/missing-findings:text-[#d4d4d8]">
               {formatAuditNarrative("Only gaps detected in this group.")}
             </p>
             {report.findings.length === 0 ? (
-              <p className="mt-4 rounded-[10px] border border-dashed border-[#c4f542]/40 bg-[#eef6c4]/30 px-4 py-6 text-center text-sm text-[#3f6212] dark:!border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] dark:!text-[#d9f99d]">
+              <p className="mt-4 rounded-[10px] border border-dashed border-[#c4f542]/40 bg-[#eef6c4]/30 px-4 py-6 text-center text-sm text-[#3f6212] transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#c4f542]/55 hover:bg-[#eef6c4]/50 hover:shadow-[0_8px_24px_rgba(196,245,66,0.12)] dark:!border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] dark:!text-[#d9f99d] dark:hover:border-[rgba(196,245,66,0.45)] dark:hover:bg-[rgba(196,245,66,0.12)] dark:hover:shadow-[0_10px_28px_rgba(196,245,66,0.08)]">
                 {formatAuditNarrative(
                   "All checklist points present in this group.",
                 )}
               </p>
             ) : findingsView === "list" ? (
-              <ul className="mt-5 overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white dark:border-[#2a2a2a] dark:bg-[#141414]">
+              <ul className="mt-5 overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#c4f542]/30 hover:shadow-[0_8px_24px_rgba(17,17,17,0.06)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:hover:border-[#c4f542]/25 dark:hover:shadow-[0_10px_28px_rgba(0,0,0,0.35)]">
                 {report.findings.map((finding) => {
                   const checklistCode = codeFromFinding(finding.code);
                   return (
                     <li
                       key={finding.id}
-                      className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
+                      className="group flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 transition-[background-color] duration-300 last:border-b-0 hover:bg-[#fff7ed]/60 dark:border-[#27272a] dark:hover:bg-[#1f1714] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -720,7 +720,7 @@ export default function CategoryReportClient() {
                             </span>
                           ) : null}
                         </div>
-                        <h3 className="mt-2 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
+                        <h3 className="mt-2 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#9a3412] dark:text-[#fafafa] dark:group-hover:text-[#fdba74]">
                           {formatAuditNarrative(finding.title)}
                         </h3>
                         {finding.detail ? (
@@ -744,7 +744,7 @@ export default function CategoryReportClient() {
                   return (
                     <li
                       key={finding.id}
-                      className="flex h-full flex-col rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
+                      className="group flex h-full flex-col rounded-[10px] border border-[#e8ebe4] bg-white transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[#c4f542]/35 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.45)]"
                     >
                       <div className="flex h-full flex-col p-4">
                         <div className="flex flex-wrap items-center gap-2">
@@ -755,7 +755,7 @@ export default function CategoryReportClient() {
                             </span>
                           ) : null}
                         </div>
-                        <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
+                        <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#9a3412] dark:text-[#fafafa] dark:group-hover:text-[#fdba74]">
                           {formatAuditNarrative(finding.title)}
                         </h3>
                         {finding.detail ? (

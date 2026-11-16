@@ -230,25 +230,37 @@ export function DashboardOnboardingSection({
   const nextVisual = NEXT_STEP_VISUAL[nextStep.id] ?? NEXT_STEP_VISUAL.rescan;
   const NextIcon = nextVisual.icon;
 
+  const onboardCard =
+    "group/onboard-card overflow-hidden rounded-[10px] border transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/35 hover:shadow-[0_16px_36px_rgba(17,17,17,0.08)] dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.48)]";
+
+  const stepRow =
+    "group/step-row relative flex gap-4 rounded-lg px-2 py-1 -mx-2 pb-5 transition-[background-color,transform,box-shadow] duration-200 last:pb-0 hover:-translate-y-px hover:bg-[#f4f5f3] hover:shadow-[0_4px_14px_rgba(17,17,17,0.05)] dark:hover:bg-[#1f1f22] dark:hover:shadow-[0_4px_16px_rgba(0,0,0,0.32)]";
+
   return (
       <section className="dash-pair-grid dash-pair-grid--onboard mt-6">
-        <article className="dash-in dash-d5 overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#171717]">
+        <article
+          className={cn(
+            "dash-in dash-d5 bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#171717]",
+            onboardCard,
+            "border-[#e5e7eb]",
+          )}
+        >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold text-[#6b7280]">
+              <p className="text-[11px] font-semibold text-[#6b7280] transition-colors duration-300 group-hover/onboard-card:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover/onboard-card:text-[#d4d4d8]">
                 {toHeadingCase("Workspace setup")}
               </p>
-              <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#111111]">
+              <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover/onboard-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/onboard-card:text-[#d9f99d]">
                 {toHeadingCase("Getting started")}
               </h3>
-              <p className="mt-1 text-sm text-[#6b7280]">
+              <p className="mt-1 text-sm text-[#6b7280] dark:text-[#a1a1aa]">
                 {completedSteps} of {steps.length}{" "}
                 {toHeadingCase(
                   "steps complete — follow the checklist once, then rescan when you ship fixes.",
                 )}
               </p>
             </div>
-            <span className="rounded-full border border-[#c4f542]/40 bg-[#c4f542] px-3 py-1 text-xs font-bold tabular-nums text-[#0a0a0a] dark:border-transparent">
+            <span className="rounded-full border border-[#c4f542]/40 bg-[#c4f542] px-3 py-1 text-xs font-bold tabular-nums text-[#0a0a0a] shadow-sm transition-[transform,box-shadow,background-color] duration-300 group-hover/onboard-card:scale-105 group-hover/onboard-card:shadow-[0_6px_18px_rgba(196,245,66,0.35)] dark:border-transparent dark:group-hover/onboard-card:bg-[#d9f99d]">
               {completedSteps}/{steps.length}
             </span>
           </div>
@@ -261,17 +273,14 @@ export function DashboardOnboardingSection({
             {steps.map((step, index) => (
               <li
                 key={step.id}
-                className={cn(
-                  "relative flex gap-4 pb-5 last:pb-0",
-                  index === steps.length - 1 && "pb-0",
-                )}
+                className={cn(stepRow, index === steps.length - 1 && "pb-0")}
               >
                 <span
                   className={cn(
-                    "relative z-[2] flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold",
+                    "relative z-[2] flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-[transform,box-shadow] duration-200 group-hover/step-row:scale-110",
                     step.done
-                      ? "bg-[#c4f542] text-[#0a0a0a] ring-2 ring-[#c4f542]/40 dark:text-[#0a0a0a]"
-                      : "border border-[#e5e7eb] bg-white text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#a1a1aa]",
+                      ? "bg-[#c4f542] text-[#0a0a0a] ring-2 ring-[#c4f542]/40 group-hover/step-row:shadow-[0_4px_12px_rgba(196,245,66,0.35)] dark:text-[#0a0a0a]"
+                      : "border border-[#e5e7eb] bg-white text-[#6b7280] group-hover/step-row:border-[#c4f542]/45 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#a1a1aa] dark:group-hover/step-row:border-[rgba(196,245,66,0.35)]",
                   )}
                 >
                   {step.done ? "✓" : index + 1}
@@ -279,10 +288,10 @@ export function DashboardOnboardingSection({
                 <div className="min-w-0 flex-1 pt-0.5">
                   <p
                     className={cn(
-                      "text-sm font-semibold",
+                      "text-sm font-semibold transition-colors duration-200",
                       step.done
-                        ? "text-[#6b7280] dark:text-[#a1a1aa]"
-                        : "text-[#111111] dark:text-[#fafafa]",
+                        ? "text-[#6b7280] group-hover/step-row:text-[#3f6212] dark:text-[#a1a1aa] dark:group-hover/step-row:text-[#d9f99d]"
+                        : "text-[#111111] group-hover/step-row:text-[#0f172a] dark:text-[#fafafa] dark:group-hover/step-row:text-[#e8ff9a]",
                     )}
                   >
                     {toHeadingCase(step.title)}
@@ -293,7 +302,7 @@ export function DashboardOnboardingSection({
                   {!step.done && (
                     <Link
                       href={step.href}
-                      className="mt-2 inline-flex text-xs font-semibold text-[#111111] underline decoration-[#c4f542] underline-offset-2 hover:decoration-2"
+                      className="mt-2 inline-flex rounded-md text-xs font-semibold text-[#111111] underline decoration-[#c4f542] underline-offset-2 transition-[transform,color,background-color,box-shadow] duration-200 hover:-translate-y-px hover:bg-[#eef6c4]/60 hover:px-1.5 hover:py-0.5 hover:decoration-2 hover:shadow-[0_2px_10px_rgba(196,245,66,0.12)] dark:text-[#fafafa] dark:hover:bg-[#2a3218] dark:hover:text-[#e8ff9a]"
                     >
                       {toHeadingCase(step.cta)} →
                     </Link>
@@ -304,43 +313,49 @@ export function DashboardOnboardingSection({
           </ol>
         </article>
 
-        <article className="dash-in dash-d6 relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#c4f542]/55 bg-white p-6 shadow-sm dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-7">
+        <article
+          className={cn(
+            "dash-in dash-d6 group/onboard-next relative flex flex-col justify-between border border-[#c4f542]/55 bg-white p-6 shadow-sm sm:p-7 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+            onboardCard,
+            "hover:border-[#c4f542]/65 dark:hover:border-[rgba(196,245,66,0.45)]",
+          )}
+        >
           <div className="relative">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-[#6b7280] dark:text-[#d4d4d8]">
+                <p className="text-[11px] font-semibold text-[#6b7280] transition-colors duration-300 group-hover/onboard-next:text-[#52525b] dark:text-[#d4d4d8] dark:group-hover/onboard-next:text-[#e4e4e7]">
                   {toHeadingCase("Suggested next step")}
                 </p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa]">
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#111111] transition-colors duration-300 group-hover/onboard-next:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/onboard-next:text-[#e8ff9a]">
                   {toHeadingCase(nextStep.title)}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
                   {toHeadingCase(nextStep.description)}
                 </p>
               </div>
-              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-[#111111] text-[#c4f542] shadow-[0_10px_24px_rgba(17,17,17,0.2)] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a] dark:text-[#c4f542] dark:shadow-none">
-                <NextIcon className="h-5 w-5" strokeWidth={2.25} aria-hidden />
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-[#111111] text-[#c4f542] shadow-[0_10px_24px_rgba(17,17,17,0.2)] transition-[transform,box-shadow,border-color] duration-300 group-hover/onboard-next:scale-110 group-hover/onboard-next:border-[#c4f542]/55 group-hover/onboard-next:shadow-[0_12px_28px_rgba(196,245,66,0.25)] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a] dark:text-[#c4f542] dark:shadow-none">
+                <NextIcon className="h-5 w-5 transition-transform duration-300 group-hover/onboard-next:rotate-12" strokeWidth={2.25} aria-hidden />
               </span>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-[10px] border border-[#c4f542]/35 bg-gradient-to-br from-[#eef6c4]/90 via-white to-[#f4f5f3] p-3.5 dark:border-[rgba(196,245,66,0.22)] dark:bg-[#141416] dark:bg-none">
+            <div className="mt-5 overflow-hidden rounded-[10px] border border-[#c4f542]/35 bg-gradient-to-br from-[#eef6c4]/90 via-white to-[#f4f5f3] p-3.5 transition-[border-color,box-shadow,background-color] duration-300 group-hover/onboard-next:border-[#c4f542]/55 group-hover/onboard-next:shadow-[0_8px_24px_rgba(196,245,66,0.12)] dark:border-[rgba(196,245,66,0.22)] dark:bg-[#141416] dark:bg-none dark:group-hover/onboard-next:border-[rgba(196,245,66,0.38)]">
               <div className="flex items-center gap-2.5">
-                <div className="flex min-w-0 flex-1 flex-col items-center rounded-[8px] border border-[#e5e7eb] bg-white/90 px-2.5 py-2.5 shadow-sm dark:border-[#333338] dark:bg-[#1c1c1f] dark:shadow-none">
+                <div className="group/before-stat flex min-w-0 flex-1 cursor-default flex-col items-center rounded-[8px] border border-[#e5e7eb] bg-white/90 px-2.5 py-2.5 shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/35 hover:bg-white hover:shadow-[0_4px_14px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#1c1c1f] dark:shadow-none dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:bg-[#222225]">
                   <p className="text-[9px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
                     {toHeadingCase("Before")}
                   </p>
-                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#6b7280] dark:text-[#d4d4d8]">
+                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#6b7280] transition-transform duration-200 group-hover/before-stat:scale-105 dark:text-[#d4d4d8]">
                     {nextVisual.before}
                   </p>
                 </div>
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c4f542] text-[#0a0a0a] shadow-sm dark:text-[#0a0a0a]">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c4f542] text-[#0a0a0a] shadow-sm transition-[transform,box-shadow] duration-300 group-hover/onboard-next:scale-110 group-hover/onboard-next:shadow-[0_6px_16px_rgba(196,245,66,0.4)] dark:text-[#0a0a0a]">
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
                 </span>
-                <div className="flex min-w-0 flex-1 flex-col items-center rounded-[8px] border border-[#c4f542]/50 bg-[#111111] px-2.5 py-2.5 shadow-sm dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a]">
+                <div className="group/after-stat flex min-w-0 flex-1 cursor-default flex-col items-center rounded-[8px] border border-[#c4f542]/50 bg-[#111111] px-2.5 py-2.5 shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/70 hover:shadow-[0_6px_18px_rgba(196,245,66,0.25)] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#0a0a0a] dark:hover:bg-[#141414]">
                   <p className="text-[9px] font-semibold text-[#c4f542]/80">
                     {toHeadingCase("After")}
                   </p>
-                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#c4f542]">
+                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#c4f542] transition-transform duration-200 group-hover/after-stat:scale-105">
                     {nextVisual.after}
                   </p>
                 </div>
@@ -349,7 +364,7 @@ export function DashboardOnboardingSection({
                 {nextVisual.chips.map((chip) => (
                   <li
                     key={chip}
-                    className="rounded-full border border-[#c4f542]/40 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#3f6212] dark:border-[rgba(196,245,66,0.25)] dark:bg-[#1c1c1f] dark:text-[#d9f99d]"
+                    className="cursor-default rounded-full border border-[#c4f542]/40 bg-white/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#3f6212] transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:border-[#c4f542]/60 hover:bg-[#eef6c4] hover:shadow-[0_2px_10px_rgba(196,245,66,0.15)] dark:border-[rgba(196,245,66,0.25)] dark:bg-[#1c1c1f] dark:text-[#d9f99d] dark:hover:border-[rgba(196,245,66,0.45)] dark:hover:bg-[#252a1a]"
                   >
                     {toHeadingCase(chip)}
                   </li>
@@ -358,10 +373,14 @@ export function DashboardOnboardingSection({
             </div>
           </div>
           <div className="relative mt-5 space-y-3">
-            <Button href={nextStep.href} className="w-full font-semibold text-[#0a0a0a]" size="md">
+            <Button
+              href={nextStep.href}
+              className="w-full font-semibold text-[#0a0a0a] shadow-[0_8px_22px_rgba(196,245,66,0.32)] hover:shadow-[0_12px_30px_rgba(196,245,66,0.48)]"
+              size="md"
+            >
               {toHeadingCase(nextStep.cta)}
             </Button>
-            <p className="text-center text-[11px] leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+            <p className="text-center text-[11px] leading-relaxed text-[#6b7280] transition-colors duration-300 group-hover/onboard-next:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover/onboard-next:text-[#d4d4d8]">
               {toHeadingCase("Tip")}: {toHeadingCase(DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length])}
             </p>
           </div>
@@ -391,15 +410,32 @@ export function DashboardInsightsSection({
         ? auditOpenPath(latest)
         : ROUTES.scanner;
 
+  const insightsCard =
+    "group/insights-card overflow-hidden rounded-[10px] border transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/35 hover:shadow-[0_16px_36px_rgba(17,17,17,0.08)] dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_18px_40px_rgba(0,0,0,0.48)]";
+
+  const findingRow =
+    "group/finding-row rounded-[10px] border px-4 py-3.5 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_8px_22px_rgba(17,17,17,0.08)] dark:hover:shadow-[0_10px_26px_rgba(0,0,0,0.38)]";
+
+  const activityRow =
+    "group/activity-row flex items-start gap-3 rounded-[10px] px-2 py-2.5 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-px hover:bg-[#f4f5f3] hover:shadow-[0_4px_14px_rgba(17,17,17,0.06)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_4px_16px_rgba(0,0,0,0.32)]";
+
+  const insightsLink =
+    "inline-flex rounded-md text-xs font-semibold text-[#111111] underline-offset-2 transition-[transform,color,background-color,box-shadow,text-decoration] duration-200 hover:-translate-y-px hover:bg-[#eef6c4]/60 hover:px-2 hover:py-1 hover:text-[#3f6212] hover:underline hover:decoration-[#c4f542] hover:shadow-[0_2px_10px_rgba(196,245,66,0.12)] dark:text-[#fafafa] dark:hover:bg-[#2a3218] dark:hover:text-[#e8ff9a]";
+
   return (
       <section className="dash-pair-grid dash-pair-grid--insights mt-6">
-        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#171717] sm:p-7">
+        <article
+          className={cn(
+            "dash-in border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#171717]",
+            insightsCard,
+          )}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
+              <h3 className="text-lg font-semibold text-[#111111] transition-colors duration-300 group-hover/insights-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/insights-card:text-[#d9f99d]">
                 {toHeadingCase("Top missing features")}
               </h3>
-              <p className="mt-0.5 text-xs text-[#6b7280]">
+              <p className="mt-0.5 text-xs text-[#6b7280] transition-colors duration-300 group-hover/insights-card:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover/insights-card:text-[#d4d4d8]">
                 {storeName
                   ? toHeadingCase(
                       `From the latest completed scan of ${storeName} — fix these before polish work.`,
@@ -410,10 +446,7 @@ export function DashboardInsightsSection({
               </p>
             </div>
             {latest && (
-              <Link
-                href={fullReportHref}
-                className="text-xs font-semibold text-[#111111] hover:underline"
-              >
+              <Link href={fullReportHref} className={insightsLink}>
                 {toHeadingCase("Full report")} →
               </Link>
             )}
@@ -426,7 +459,7 @@ export function DashboardInsightsSection({
               ))}
             </div>
           ) : topFindings.length === 0 ? (
-            <div className="mt-6 rounded-[10px] border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/80 px-5 py-8 text-center dark:border-[#3f3f46] dark:bg-[#141416]">
+            <div className="mt-6 rounded-[10px] border border-dashed border-[#e5e7eb] bg-[#f4f5f3]/80 px-5 py-8 text-center transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/50 hover:shadow-[0_8px_24px_rgba(196,245,66,0.1)] dark:border-[#3f3f46] dark:bg-[#141416] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1a1c14]">
               <p className="text-sm font-medium text-[#111111] dark:text-[#fafafa]">
                 {toHeadingCase(
                   latest?.status === "completed"
@@ -462,17 +495,14 @@ export function DashboardInsightsSection({
               {topFindings.map((finding, index) => (
                 <li
                   key={finding.id}
-                  className={cn(
-                    "rounded-[10px] border px-4 py-3.5 transition hover:shadow-sm",
-                    severityTone(finding.severity),
-                  )}
+                  className={cn(findingRow, severityTone(finding.severity), "hover:border-[#c4f542]/40 dark:hover:border-[rgba(196,245,66,0.32)]")}
                 >
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-white/80 text-xs font-bold text-[#111111] dark:bg-[#0a0a0a] dark:text-[#c4f542]">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-white/80 text-xs font-bold text-[#111111] transition-[transform,box-shadow] duration-200 group-hover/finding-row:scale-110 group-hover/finding-row:shadow-[0_4px_12px_rgba(196,245,66,0.2)] dark:bg-[#0a0a0a] dark:text-[#c4f542]">
                       {index + 1}
                     </span>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold leading-snug">
+                      <p className="text-sm font-semibold leading-snug transition-colors duration-200 group-hover/finding-row:text-[#0f172a] dark:group-hover/finding-row:text-[#fef3c7]">
                         {toHeadingCase(finding.title)}
                       </p>
                       {finding.detail ? (
@@ -492,13 +522,18 @@ export function DashboardInsightsSection({
           )}
         </article>
 
-        <article className="dash-in rounded-[10px] border border-[#e5e7eb] bg-white p-6 dark:border-[#333338] dark:bg-[#171717] sm:p-7">
+        <article
+          className={cn(
+            "dash-in border-[#e5e7eb] bg-white p-6 sm:p-7 dark:border-[#333338] dark:bg-[#171717]",
+            insightsCard,
+          )}
+        >
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
+              <h3 className="text-lg font-semibold text-[#111111] transition-colors duration-300 group-hover/insights-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/insights-card:text-[#d9f99d]">
                 {toHeadingCase("Recent activity")}
               </h3>
-              <p className="mt-0.5 text-xs text-[#6b7280]">
+              <p className="mt-0.5 text-xs text-[#6b7280] transition-colors duration-300 group-hover/insights-card:text-[#52525b] dark:text-[#a1a1aa] dark:group-hover/insights-card:text-[#d4d4d8]">
                 {toHeadingCase("Stores saved and scans across your workspace")}
               </p>
             </div>
@@ -517,33 +552,30 @@ export function DashboardInsightsSection({
           ) : (
             <ul className="mt-5 space-y-1">
               {activity.map((event) => (
-                <li
-                  key={event.id}
-                  className="flex items-start gap-3 rounded-[10px] px-2 py-2.5 transition hover:bg-[#f4f5f3] dark:hover:bg-[#1c1c1f]"
-                >
+                <li key={event.id} className={activityRow}>
                   <span
-                    className={cn("mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full", activityDot(event.kind))}
+                    className={cn(
+                      "mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full transition-transform duration-200 group-hover/activity-row:scale-125",
+                      activityDot(event.kind),
+                    )}
                     aria-hidden
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#111111] dark:text-[#fafafa]">
+                    <p className="text-sm font-medium text-[#111111] transition-colors duration-200 group-hover/activity-row:text-[#0f172a] dark:text-[#fafafa] dark:group-hover/activity-row:text-[#e8ff9a]">
                       {toHeadingCase(event.label)}
                     </p>
-                    <p className="truncate text-xs text-[#6b7280]">
+                    <p className="truncate text-xs text-[#6b7280] dark:text-[#a1a1aa]">
                       {toHeadingCase(event.detail)}
                     </p>
                   </div>
-                  <time className="shrink-0 text-[10px] tabular-nums text-[#6b7280]">
+                  <time className="shrink-0 text-[10px] tabular-nums text-[#6b7280] transition-colors duration-200 group-hover/activity-row:text-[#111111] dark:group-hover/activity-row:text-[#c4f542]">
                     {relativeTime(event.time)}
                   </time>
                 </li>
               ))}
             </ul>
           )}
-          <Link
-            href={ROUTES.history}
-            className="mt-4 inline-flex text-xs font-semibold text-[#111111] hover:underline"
-          >
+          <Link href={ROUTES.history} className={cn(insightsLink, "mt-4")}>
             {toHeadingCase("Open full history")} →
           </Link>
         </article>
@@ -554,16 +586,16 @@ export function DashboardInsightsSection({
 export function DashboardExplainerSection({ tipIndex }: { tipIndex: number }) {
   return (
     <>
-      <section className="dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:bg-none sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
-        <p className="text-sm font-semibold text-[#111111] dark:text-[#f4f4f5]">
-          <span className="mr-2 rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]">
+      <section className="group/pro-tip dash-tip-strip dash-in mt-6 overflow-hidden rounded-[10px] border border-[#c4f542]/50 bg-gradient-to-r from-[#c4f542]/35 via-[#f4f5f3] to-[#c4f542]/20 px-5 py-4 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/65 hover:from-[#c4f542]/45 hover:shadow-[0_14px_36px_rgba(196,245,66,0.18)] dark:border-[rgba(196,245,66,0.28)] dark:bg-[#171717] dark:bg-none dark:hover:border-[rgba(196,245,66,0.45)] dark:hover:bg-[#1a1c14] dark:hover:shadow-[0_16px_40px_rgba(196,245,66,0.12)] sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+        <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/pro-tip:text-[#0f172a] dark:text-[#f4f4f5] dark:group-hover/pro-tip:text-[#fafafa]">
+          <span className="mr-2 inline-block rounded-md bg-[#111111] px-2 py-0.5 text-[10px] font-bold text-[#c4f542] shadow-sm transition-[transform,box-shadow,background-color] duration-300 group-hover/pro-tip:scale-105 group-hover/pro-tip:bg-[#0a0a0a] group-hover/pro-tip:shadow-[0_4px_12px_rgba(196,245,66,0.25)] dark:bg-[#c4f542] dark:text-[#0a0a0a] dark:group-hover/pro-tip:bg-[#d9f99d]">
             {toHeadingCase("Pro tip")}
           </span>
           {toHeadingCase(DASHBOARD_TIPS[tipIndex % DASHBOARD_TIPS.length])}
         </p>
         <Link
           href={ROUTES.scanner}
-          className="mt-3 inline-flex shrink-0 text-sm font-bold text-[#111111] underline decoration-[#111111] underline-offset-4 hover:decoration-2 dark:text-[#c4f542] dark:decoration-[#c4f542]/60 sm:mt-0"
+          className="mt-3 inline-flex shrink-0 rounded-md text-sm font-bold text-[#111111] underline decoration-[#111111] underline-offset-4 transition-[transform,color,background-color,box-shadow,text-decoration-thickness] duration-200 hover:-translate-y-px hover:bg-[#eef6c4]/70 hover:px-2.5 hover:py-1 hover:decoration-2 hover:shadow-[0_4px_14px_rgba(196,245,66,0.15)] dark:text-[#c4f542] dark:decoration-[#c4f542]/60 dark:hover:bg-[#2a3218] dark:hover:text-[#e8ff9a] sm:mt-0"
         >
           {toHeadingCase("Run scan now")} →
         </Link>

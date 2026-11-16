@@ -279,8 +279,8 @@ export function HomeOrbit() {
               <p className={styles.kicker}>{open?.head}</p>
               <p className={styles.ptitle}>{open?.title}</p>
               <div className={styles.rows}>
-                {open?.rows.map(([left, right]) => (
-                  <span key={left}>
+                {open?.rows.map(([left, right], rowIndex) => (
+                  <span key={`${rowIndex}-${left}-${right}`}>
                     <b>{left}</b>
                     <em>{right}</em>
                   </span>
