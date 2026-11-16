@@ -53,7 +53,7 @@ const CATEGORY_BANNER: Record<
   }
 > = {
   sale_urgency: {
-    imageSrc: "/images/app-banners/banner-sale-urgency-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-sale-urgency-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-sale-urgency-dark-v4.jpg",
     imageAlt: "Countdown clock with a limited offer and sale box",
     accent: "sale urgency",
@@ -62,7 +62,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--urgency",
   },
   stock_pressure: {
-    imageSrc: "/images/app-banners/banner-stock-pressure-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-stock-pressure-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-stock-pressure-dark-v4.jpg",
     imageAlt: "Only 3 left badge with buy 1, 2, and 3 deal cards",
     accent: "stock pressure",
@@ -71,7 +71,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--urgency",
   },
   buy_bar: {
-    imageSrc: "/images/app-banners/banner-buy-bar-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-buy-bar-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-buy-bar-dark-v4.jpg",
     imageAlt: "Sticky add to cart bar pinned while the page scrolls",
     accent: "buy bar",
@@ -80,7 +80,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--urgency",
   },
   social_proof: {
-    imageSrc: "/images/app-banners/banner-social-proof-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-social-proof-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-social-proof-dark-v4.jpg",
     imageAlt: "Star rating, written reviews, photo reviews, and a review video",
     accent: "social proof",
@@ -89,7 +89,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--trust",
   },
   brand_trust: {
-    imageSrc: "/images/app-banners/banner-brand-trust-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-brand-trust-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-brand-trust-dark-v4.jpg",
     imageAlt: "Payment methods, brand marquee, and trust benefit icons",
     accent: "brand trust",
@@ -98,7 +98,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--trust",
   },
   product_clarity: {
-    imageSrc: "/images/app-banners/banner-product-clarity-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-product-clarity-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-product-clarity-dark-v4.jpg",
     imageAlt: "Product title, price, stock, color swatches, sizes, and benefits",
     accent: "product clarity",
@@ -107,7 +107,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--pdp",
   },
   product_education: {
-    imageSrc: "/images/app-banners/banner-product-education-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-product-education-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-product-education-dark-v4.jpg",
     imageAlt: "Product FAQ, ours versus standard comparison, and how-to-use steps",
     accent: "product education",
@@ -116,7 +116,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--pdp",
   },
   discovery: {
-    imageSrc: "/images/app-banners/banner-discovery-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-discovery-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-discovery-dark-v4.jpg",
     imageAlt: "Wishlist heart and a related products row",
     accent: "discovery",
@@ -125,7 +125,7 @@ const CATEGORY_BANNER: Record<
     toneClass: "app-page-banner--cart",
   },
   checkout_ease: {
-    imageSrc: "/images/app-banners/banner-checkout-ease-dark-v4.jpg",
+    imageSrc: "/images/app-banners/banner-checkout-ease-light-v5.jpg",
     darkImageSrc: "/images/app-banners/banner-checkout-ease-dark-v4.jpg",
     imageAlt: "Cart with quantity, subtotal, checkout, express pay, and FAQ",
     accent: "checkout ease",
@@ -370,7 +370,7 @@ export default function CategoryReportClient() {
       ) : (
         <div className="space-y-5">
           <AppPageBanner
-            className={cn(banner.toneClass, "app-page-banner--contained")}
+            className={banner.toneClass}
             badge={report.label}
             BadgeIcon={BannerBadgeIcon}
             title={

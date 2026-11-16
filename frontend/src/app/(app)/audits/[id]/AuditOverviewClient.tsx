@@ -53,6 +53,7 @@ import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { impactAccent } from "@/lib/impactLevelStyles";
 import { toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
+import { useTheme } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
 
 function score100(value: number | null | undefined): number | null {
@@ -95,16 +96,43 @@ const SCORE_BAND_FACE = {
   },
 } as const;
 
-const CATEGORY_CORNER: Record<string, string> = {
-  sale_urgency: "/images/checklist-groups/sale-urgency-corner.jpg",
-  stock_pressure: "/images/checklist-groups/stock-pressure-corner.jpg",
-  buy_bar: "/images/checklist-groups/buy-bar-sticky.jpg",
-  social_proof: "/images/checklist-groups/social-proof-corner.jpg",
-  brand_trust: "/images/checklist-groups/brand-trust-corner.jpg",
-  product_clarity: "/images/checklist-groups/product-clarity-corner.jpg",
-  product_education: "/images/checklist-groups/product-education-corner.jpg",
-  discovery: "/images/checklist-groups/discovery-corner.jpg",
-  checkout_ease: "/images/checklist-groups/checkout-ease-corner.jpg",
+const CATEGORY_CORNER: Record<string, { light: string; dark: string }> = {
+  sale_urgency: {
+    light: "/images/checklist-groups/sale-urgency-corner-light.jpg",
+    dark: "/images/checklist-groups/sale-urgency-corner.jpg",
+  },
+  stock_pressure: {
+    light: "/images/checklist-groups/stock-pressure-corner-light.jpg",
+    dark: "/images/checklist-groups/stock-pressure-corner.jpg",
+  },
+  buy_bar: {
+    light: "/images/checklist-groups/buy-bar-corner-light.jpg",
+    dark: "/images/checklist-groups/buy-bar-sticky.jpg",
+  },
+  social_proof: {
+    light: "/images/checklist-groups/social-proof-corner-light.jpg",
+    dark: "/images/checklist-groups/social-proof-corner.jpg",
+  },
+  brand_trust: {
+    light: "/images/checklist-groups/brand-trust-corner-light.jpg",
+    dark: "/images/checklist-groups/brand-trust-corner.jpg",
+  },
+  product_clarity: {
+    light: "/images/checklist-groups/product-clarity-corner-light.jpg",
+    dark: "/images/checklist-groups/product-clarity-corner.jpg",
+  },
+  product_education: {
+    light: "/images/checklist-groups/product-education-corner-light.jpg",
+    dark: "/images/checklist-groups/product-education-corner.jpg",
+  },
+  discovery: {
+    light: "/images/checklist-groups/discovery-corner-light.jpg",
+    dark: "/images/checklist-groups/discovery-corner.jpg",
+  },
+  checkout_ease: {
+    light: "/images/checklist-groups/checkout-ease-corner-light.jpg",
+    dark: "/images/checklist-groups/checkout-ease-corner.jpg",
+  },
 };
 
 function faceForScore(score: number) {
@@ -240,6 +268,7 @@ function bannerBlurb(
 export default function AuditOverviewClient() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const { theme } = useTheme();
   const auditId = params.id;
   const { admin, pagesPath, categoryPath, listPath, listLabel } = useReportChrome();
   const leavingForAdmin = useSendAdminToAdminReport();
@@ -714,13 +743,18 @@ export default function AuditOverviewClient() {
                     "active:translate-y-0 active:scale-[0.995]",
                   ),
               );
-              const cornerSrc = CATEGORY_CORNER[category.key];
+              const corner = CATEGORY_CORNER[category.key];
+              const cornerSrc = corner
+                ? theme === "dark"
+                  ? corner.dark
+                  : corner.light
+                : undefined;
               const cardBody = (
                   <div className="relative flex min-w-0 flex-col p-4 sm:p-5">
                       {cornerSrc ? (
                         <span
                           className={cn(
-                            "pointer-events-none absolute right-3 top-3 h-[4.25rem] w-[4.25rem] overflow-hidden rounded-[12px] border-2 bg-[#0a0a0a] shadow-[0_10px_22px_rgba(0,0,0,0.35)]",
+                            "pointer-events-none absolute right-3 top-3 h-[4.25rem] w-[4.25rem] overflow-hidden rounded-[12px] border-2 bg-white shadow-[0_8px_18px_rgba(17,17,17,0.08)] dark:bg-[#0a0a0a] dark:shadow-[0_10px_22px_rgba(0,0,0,0.35)]",
                             face?.ring ?? "border-[#d4d4d8] dark:border-[#3f3f46]",
                           )}
                         >
