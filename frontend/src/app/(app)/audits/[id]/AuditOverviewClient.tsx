@@ -51,6 +51,7 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { AUDIT_CATEGORIES } from "@/constants/report";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { impactAccent } from "@/lib/impactLevelStyles";
+import { usePersistedItemViewMode } from "@/hooks/usePersistedItemViewMode";
 import { toHeadingCase } from "@/lib/headingCase";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { useTheme } from "@/context/ThemeContext";
@@ -282,8 +283,7 @@ export default function AuditOverviewClient() {
   const [recommendations, setRecommendations] =
     useState<RecommendationsResponse | null>(null);
   const [auditFindings, setAuditFindings] = useState<AuditFinding[]>([]);
-  const [findingsView, setFindingsView] = useState<"list" | "cards">("list");
-  const [recsView, setRecsView] = useState<"list" | "cards">("list");
+  const [layoutView, setLayoutView] = usePersistedItemViewMode("list");
 
   const findingsTotalCount = useMemo(() => {
     if (auditFindings.length > 0) return auditFindings.length;
@@ -928,8 +928,8 @@ export default function AuditOverviewClient() {
             </div>
             <div className="flex flex-col items-stretch gap-2 sm:items-end">
               <ViewToggle
-                view={findingsView}
-                onChange={setFindingsView}
+                view={layoutView}
+                onChange={setLayoutView}
                 label="Top findings view"
               />
               <p className="max-w-xs text-xs leading-relaxed text-[#6b7280] sm:text-right dark:text-[#a1a1aa]">
@@ -939,7 +939,7 @@ export default function AuditOverviewClient() {
           </div>
           {topFindingsRows.length === 0 ? (
             <p className="mt-4 text-sm text-[#6b7280] dark:text-[#a1a1aa]">No findings recorded for this audit.</p>
-          ) : findingsView === "list" ? (
+          ) : layoutView === "list" ? (
             <ul className="mt-5 space-y-2.5">
               {topFindingsRows.map((finding, index) => {
                 const checklistCode = checklistCodeFromFinding(finding);
@@ -1052,8 +1052,8 @@ export default function AuditOverviewClient() {
               </p>
             </div>
             <ViewToggle
-              view={recsView}
-              onChange={setRecsView}
+              view={layoutView}
+              onChange={setLayoutView}
               label="Recommendations view"
             />
           </div>
@@ -1063,7 +1063,7 @@ export default function AuditOverviewClient() {
                 ? "Every guided tip matches a code already in Top findings. Open those cards for Examples, or open checklist groups above."
                 : "No recommendations yet for this audit."}
             </p>
-          ) : recsView === "list" ? (
+          ) : layoutView === "list" ? (
             <ul className="mt-5 space-y-2.5">
               {recommendationRows.map((item, index) => {
                 const rowKey = `${item.checklist_code ?? "tip"}-${index}`;

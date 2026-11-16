@@ -1,7 +1,8 @@
 "use client";
 
 import { LayoutGrid, List } from "lucide-react";
-import { useState } from "react";
+
+import { usePersistedItemViewMode } from "@/hooks/usePersistedItemViewMode";
 
 import { FindingActions } from "@/components/examples/FindingActions";
 import { toHeadingCase } from "@/lib/headingCase";
@@ -25,6 +26,9 @@ type ChecklistPanelProps = {
   totalCount?: number;
   /** Hide built-in summary line when parent shows counts in the header */
   showSummary?: boolean;
+  /** When set, layout toggle is controlled by the parent (e.g. sync with findings). */
+  viewMode?: ItemViewMode;
+  onViewModeChange?: (mode: ItemViewMode) => void;
 };
 
 export function ItemViewToggle({
@@ -89,8 +93,12 @@ export function ChecklistPanel({
   presentCount,
   totalCount,
   showSummary = true,
+  viewMode,
+  onViewModeChange,
 }: ChecklistPanelProps) {
-  const [mode, setMode] = useState<ItemViewMode>("list");
+  const [storedMode, setStoredMode] = usePersistedItemViewMode("list");
+  const mode = viewMode ?? storedMode;
+  const setMode = onViewModeChange ?? setStoredMode;
   const present = presentCount ?? items.filter((item) => item.present).length;
   const total = totalCount ?? items.length;
 
@@ -129,20 +137,19 @@ export function ChecklistPanel({
               className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex flex-wrap items-center gap-1.5">
                   <StatusChip present={item.present} />
-                  <h3 className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
-                    {toHeadingCase(item.label)}
-                  </h3>
-                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280] sm:ml-auto">
+                  <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
+                    {item.code}
+                  </span>
+                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280]">
                     {item.marks.toFixed(1)} pts
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                  <span className="font-mono text-[10px] text-[#9ca3af] dark:text-[#71717a]">
-                    {item.code}
-                  </span>
-                  {" · "}
+                <h3 className="mt-1.5 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+                  {toHeadingCase(item.label)}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
                   {item.present ? item.description : item.detail || item.description}
                 </p>
               </div>
@@ -158,17 +165,19 @@ export function ChecklistPanel({
               className="flex h-full flex-col rounded-2xl border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
             >
               <div className="flex h-full flex-col p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <StatusChip present={item.present} />
-                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280]">
-                    {item.marks.toFixed(1)} pts
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <h3 className="text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
+                    {toHeadingCase(item.label)}
+                  </h3>
+                  <span className="ml-auto inline-flex items-center gap-1.5">
+                    <StatusChip present={item.present} />
+                    <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
+                      {item.code}
+                    </span>
                   </span>
                 </div>
-                <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
-                  {toHeadingCase(item.label)}
-                </h3>
-                <span className="mt-2 w-fit rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
-                  {item.code}
+                <span className="mt-2 text-[11px] font-semibold tabular-nums text-[#6b7280]">
+                  {item.marks.toFixed(1)} pts
                 </span>
                 <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
                   {item.present ? item.description : item.detail || item.description}

@@ -20,7 +20,8 @@ import {
   type AuditCategoryReport,
 } from "@/api/audits";
 import { ImpactLevelBadge } from "@/components/audit/FindingMetaBadges";
-import { ChecklistPanel, ItemViewToggle, type ItemViewMode } from "@/components/audit/ChecklistPanel";
+import { ChecklistPanel, ItemViewToggle } from "@/components/audit/ChecklistPanel";
+import { usePersistedItemViewMode } from "@/hooks/usePersistedItemViewMode";
 import { AppPageBanner, BannerAccent } from "@/components/app/AppPageBanner";
 import { ExampleButton } from "@/components/examples/ExampleButton";
 import { HealthRing } from "@/components/dashboard/HealthRing";
@@ -291,7 +292,14 @@ export default function CategoryReportClient() {
   const [report, setReport] = useState<AuditCategoryReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [findingsView, setFindingsView] = useState<ItemViewMode>("list");
+  const [checklistView, setChecklistView] = usePersistedItemViewMode(
+    "list",
+    "signalcart-checklist-view-mode",
+  );
+  const [findingsView, setFindingsView] = usePersistedItemViewMode(
+    "list",
+    "signalcart-findings-view-mode",
+  );
   const load = useCallback(async () => {
     if (!known) {
       setError("Unknown category");
@@ -575,6 +583,8 @@ export default function CategoryReportClient() {
                 presentCount={presentCount}
                 totalCount={totalCount}
                 showSummary={false}
+                viewMode={checklistView}
+                onViewModeChange={setChecklistView}
               />
             </div>
           </section>
