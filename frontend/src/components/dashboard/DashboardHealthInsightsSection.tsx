@@ -649,7 +649,7 @@ export function DashboardHealthInsightsSection({
             {ready ? (
               <ScoreTrendChart points={trendPoints} gradientId={gradientId} />
             ) : (
-              <div className="h-[280px] w-full animate-pulse rounded-[16px] bg-[#f4f5f3] dash-shimmer dark:bg-[#0e0e0e]" />
+              <div className="score-trend-panel h-[280px] w-full animate-pulse rounded-[14px] dash-shimmer" />
             )}
           </div>
         </article>
