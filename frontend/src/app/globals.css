@@ -1644,6 +1644,68 @@ html.dark .app-shell a[aria-current="page"] .sidebar-nav-icon svg {
   stroke: #0a0a0a !important;
 }
 
+html.dark .app-shell a.sidebar-nav-rail,
+html.dark .app-shell a.sidebar-nav-rail:hover,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"],
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail:hover .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon {
+  background-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon {
+  color: #c4f542 !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail .sidebar-nav-icon svg,
+html.dark .app-shell a.sidebar-nav-rail:hover .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail:hover .sidebar-nav-icon svg {
+  color: #e4e4e7 !important;
+  stroke: #e4e4e7 !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon svg,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon svg {
+  color: #c4f542 !important;
+  stroke: #c4f542 !important;
+}
+
+.score-trend-panel {
+  background-color: #f4f5f3;
+}
+
+.score-trend-grid {
+  color: #e5e7eb;
+}
+
+.score-trend-dot {
+  fill: #f4f5f3;
+}
+
+html.dark .app-shell .score-trend-panel {
+  background-color: #141416 !important;
+  border-color: #2a2a2a !important;
+}
+
+html.dark .app-shell .score-trend-grid {
+  color: #3a3a3a;
+}
+
+html.dark .app-shell .score-trend-dot {
+  fill: #141416;
+}
+
 html.dark .app-shell .app-page-banner__extra,
 html.dark .app-shell .app-page-banner__extra p {
   color: #d4d4d8 !important;
