@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList, FileSearch, Globe, Layers, Link2, RefreshCw, Store } from "lucide-react";
+import { ClipboardList, Copy, FileSearch, Globe, Layers, Link2, ListTree, RefreshCw, Store, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { ToolFactorIcon } from "@/components/icons/ToolFactorIcons";
@@ -35,8 +35,11 @@ const STATS = [
 
 const HIGHLIGHTS: Array<{ icon: LucideIcon; text: string }> = [
   { icon: Globe, text: "Titles, descriptions, canonicals, and robots from live HTML" },
+  { icon: ListTree, text: "H1–H3 outline in the order crawlers and shoppers both read" },
+  { icon: Copy, text: "Duplicate titles and thin descriptions flagged before a collection sinks" },
   { icon: Store, text: "Pair with the store scanner for Shopify conversion checks" },
   { icon: Layers, text: "Ranked findings — blockers before polish" },
+  { icon: TrendingUp, text: "Rescan the same URL and watch the score move after you ship" },
 ];
 
 const WORKFLOW: Array<{ step: string; title: string; body: string; Icon: LucideIcon }> = [
@@ -131,6 +134,7 @@ export function SearchVisibilityToolPage() {
           title={content.title}
           intro={content.intro}
           highlights={HIGHLIGHTS}
+          staggerHighlights
           scanTitle={content.scanTitle}
           scanSubtitle={content.scanSubtitle}
           reportPreview={<ReportPreviewMock />}

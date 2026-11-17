@@ -5,6 +5,7 @@ import {
   Code2,
   FileSearch,
   Gauge,
+  Image,
   Layers,
   LayoutGrid,
   MousePointerClick,
@@ -13,6 +14,7 @@ import {
   Server,
   ShieldCheck,
   Smartphone,
+  Store,
   Timer,
   TrendingDown,
   Type,
@@ -52,6 +54,7 @@ export type EnhancedToolPageConfig = {
   interpretSecondaryLabel?: string;
   interpretSecondaryHref?: string;
   reportPreview: ReactNode;
+  staggerHighlights?: boolean;
 };
 
 function PerformanceReportPreview() {
@@ -259,9 +262,13 @@ export const PERFORMANCE_TOOL_CONFIG: EnhancedToolPageConfig = {
   badgeIcon: Gauge,
   highlights: [
     { icon: Zap, text: "LCP, CLS, and INP from a live lab snapshot — not guesswork" },
+    { icon: Image, text: "Hero image and web-font delay called out before tiny CSS tweaks" },
     { icon: Timer, text: "See which assets block paint before you trim bundles" },
+    { icon: Smartphone, text: "Layout shift from banners and late slots ranked on the live page" },
     { icon: TrendingDown, text: "Rescan after deploy and compare medians in history" },
+    { icon: Store, text: "Speed score sits with the store scanner so slow paint and conversion gaps share one workspace" },
   ],
+  staggerHighlights: true,
   stats: [
     { label: "Metrics", value: "LCP · CLS · INP" },
     { label: "Pricing", value: "Free to start" },
@@ -350,9 +357,13 @@ export const UI_UX_TOOL_CONFIG: EnhancedToolPageConfig = {
   badgeIcon: LayoutGrid,
   highlights: [
     { icon: LayoutGrid, text: "Visual hierarchy and CTA prominence on real templates" },
+    { icon: Smartphone, text: "Buy button and price stay readable above promo noise on mobile" },
     { icon: Type, text: "Type scale and line length for scan-friendly reading" },
+    { icon: Layers, text: "Findings grouped by PDP, cart, and collection so the theme is fixed once" },
     { icon: MousePointerClick, text: "Tap targets and spacing on narrow viewports" },
+    { icon: Store, text: "UX review sits with the store scanner so merchandising and usability share one workspace" },
   ],
+  staggerHighlights: true,
   stats: [
     { label: "Focus", value: "Layout & mobile" },
     { label: "Pricing", value: "Free to start" },

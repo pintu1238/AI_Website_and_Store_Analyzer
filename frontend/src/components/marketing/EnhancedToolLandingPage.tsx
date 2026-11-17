@@ -44,6 +44,7 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           scanSubtitle={content.scanSubtitle}
           reportPreview={reportPreview}
           stats={stats}
+          staggerHighlights={config.staggerHighlights}
         />
 
         <section className="mkt-band--muted border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#171717]">

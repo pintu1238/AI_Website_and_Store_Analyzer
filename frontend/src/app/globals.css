@@ -716,6 +716,17 @@ select:disabled,
   }
 }
 
+@keyframes seoPointIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (max-width: 639px) {
   .tool-landing-hero .motion-reveal--up.motion-reveal--in {
     animation-name: motionRevealUpTight;

@@ -28,6 +28,8 @@ export type ToolLandingHeroProps = {
   scanSubtitle: string;
   reportPreview: ReactNode;
   stats: readonly { label: string; value: string }[];
+  /** Stagger the highlight rows in on this page only. */
+  staggerHighlights?: boolean;
 };
 
 export function ToolLandingHero({
@@ -41,6 +43,7 @@ export function ToolLandingHero({
   scanSubtitle,
   reportPreview,
   stats,
+  staggerHighlights = false,
 }: ToolLandingHeroProps) {
   return (
     <section className="hero-mesh hero-mesh-animated tool-landing-hero relative overflow-hidden pb-12 pt-8 sm:pb-20 sm:pt-14">
@@ -64,10 +67,18 @@ export function ToolLandingHero({
                 {intro}
               </p>
               <ul className="mt-5 space-y-2 sm:mt-6">
-                {highlights.map(({ icon: Icon, text }) => (
+                {highlights.map(({ icon: Icon, text }, index) => (
                   <li
                     key={text}
-                    className="group/item flex gap-3 rounded-xl border border-transparent p-2 transition-[border-color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:border-[#e5e7eb] hover:bg-white/80 dark:hover:border-[#3f3f46] dark:hover:bg-[#171717]/80"
+                    style={
+                      staggerHighlights
+                        ? {
+                            animation: "seoPointIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
+                            animationDelay: `${160 + index * 90}ms`,
+                          }
+                        : undefined
+                    }
+                    className="group/item flex gap-3 rounded-xl border border-transparent p-2 transition-[border-color,background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:border-[#e5e7eb] hover:bg-white/80 motion-reduce:!animate-none dark:hover:border-[#3f3f46] dark:hover:bg-[#171717]/80"
                   >
                     <span className="icon-chip mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c4f542] text-[#0a0a0a] transition-[transform,background-color] duration-500 group-hover/item:scale-110 group-hover/item:-rotate-3">
                       <Icon className="h-4 w-4" aria-hidden />
