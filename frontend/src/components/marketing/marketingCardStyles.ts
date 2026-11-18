@@ -81,7 +81,7 @@ export const cardGlowOrb =
   "pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-transparent";
 
 export const cardAccentLine =
-  "relative mt-5 h-0.5 w-0 rounded-full bg-[#c4f542] transition-[width] duration-700 ease-out group-hover:w-full";
+  "relative mt-5 h-[3px] w-0 rounded-full bg-[#c4f542] transition-[width] duration-700 ease-out group-hover:w-full";
 
 /** Lime icon chip — keeps dark ink readable in light + dark mode */
 export const iconChip = cn(

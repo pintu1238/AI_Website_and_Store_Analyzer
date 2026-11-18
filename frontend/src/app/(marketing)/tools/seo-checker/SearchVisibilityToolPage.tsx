@@ -13,6 +13,12 @@ import {
   interactiveCardSlide,
   interactiveCardSoft,
 } from "@/components/marketing/marketingCardStyles";
+import {
+  toolLandingCtaBand,
+  toolLandingFaqAccordionClass,
+  toolLandingFaqBand,
+  toolLandingFaqShell,
+} from "@/components/marketing/toolLandingSectionStyles";
 import { ToolLandingHero } from "@/components/marketing/ToolLandingHero";
 import {
   toolReportPreviewBadgeChip,
@@ -273,32 +279,40 @@ export function SearchVisibilityToolPage() {
           </Container>
         </section>
 
-        <section className="mkt-band--black section-y" aria-labelledby="search-tool-faq">
-          <Container className="max-w-3xl">
-            <Reveal className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
-                Support
-              </p>
-              <h2
-                id="search-tool-faq"
-                className="mt-2 text-2xl font-semibold text-[#111111] dark:text-[#fafafa]"
-              >
-                {toHeadingCase(content.faqTitle)}
-              </h2>
-              <p className="mt-2 text-sm text-[#6b7280] dark:text-[#d4d4d8]">
-                {toHeadingCase("Search visibility")}, staging URLs, and rescans.
-              </p>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className="group mt-8 rounded-3xl border border-[#e5e7eb] bg-white p-1 transition-[border-color,box-shadow] duration-500 hover:border-[#d4d4d8] hover:shadow-[0_20px_44px_rgba(17,17,17,0.07)] dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[#3f3f46] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,0.45)]">
-                <FaqAccordion items={content.faqs} />
-              </div>
-            </Reveal>
-          </Container>
-        </section>
       </div>
 
-      <MarketingAuditCta title={content.ctaTitle} description={content.ctaBody} />
+      <section className={toolLandingFaqBand} aria-labelledby="search-tool-faq">
+        <Container className="max-w-3xl">
+          <Reveal className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
+              Support
+            </p>
+            <h2
+              id="search-tool-faq"
+              className="mt-2 text-2xl font-semibold text-[#111111] dark:text-[#fafafa]"
+            >
+              {toHeadingCase(content.faqTitle)}
+            </h2>
+            <p className="mt-2 text-sm text-[#6b7280] dark:text-[#d4d4d8]">
+              {toHeadingCase("Search visibility")}, staging URLs, and rescans.
+            </p>
+          </Reveal>
+          <Reveal delay={80} className="mt-8">
+            <div className={toolLandingFaqShell}>
+              <FaqAccordion
+                items={content.faqs}
+                className={toolLandingFaqAccordionClass}
+              />
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <MarketingAuditCta
+        title={content.ctaTitle}
+        description={content.ctaBody}
+        sectionClassName={toolLandingCtaBand}
+      />
     </>
   );
 }

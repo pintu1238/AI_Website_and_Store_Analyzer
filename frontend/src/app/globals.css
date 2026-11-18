@@ -890,8 +890,12 @@ html.dark .home-hero-banner input::placeholder {
 }
 
 html.dark .home-hero-ring {
-  background: rgba(196, 245, 66, 0.14) !important;
+  background: #141416 !important;
   color: #f4f4f5 !important;
+}
+
+html.dark .home-hero-ring:hover {
+  background: #0a0a0a !important;
 }
 
 /* Sample report card — phone → tablet → desktop */
@@ -1060,6 +1064,82 @@ html.light .app-shell .theme-toggle__icon {
   transform: rotate(180deg);
 }
 
+/* Marketing FAQ — full-height left lime bar on every row (hover + open) */
+.home-surface .faq-details {
+  position: relative;
+  isolation: isolate;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.home-surface .faq-details::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 4px;
+  background: transparent;
+  transition: background-color 0.3s ease;
+  pointer-events: none;
+}
+
+.home-surface .faq-details:hover::before,
+.home-surface .faq-details:focus-within::before,
+.home-surface .faq-details[open]::before {
+  background: #c4f542;
+}
+
+.home-surface .faq-details summary,
+.home-surface .faq-details .faq-answer {
+  position: relative;
+  z-index: 2;
+}
+
+html:not(.dark) .home-surface .faq-details:hover,
+html:not(.dark) .home-surface .faq-details:focus-within,
+html:not(.dark) .home-surface .faq-details[open] {
+  background-color: #ffffff;
+}
+
+html.dark .home-surface .faq-details:hover,
+html.dark .home-surface .faq-details:focus-within,
+html.dark .home-surface .faq-details[open] {
+  background-color: #141416;
+}
+
+.home-surface .faq-details:hover .faq-chevron,
+.home-surface .faq-details:focus-within .faq-chevron,
+.home-surface .faq-details[open] .faq-chevron {
+  color: #c4f542;
+}
+
+.home-surface .faq-details:hover summary,
+.home-surface .faq-details:focus-within summary,
+.home-surface .faq-details[open] summary {
+  color: #fafafa;
+}
+
+html:not(.dark) .home-surface .faq-details:hover summary,
+html:not(.dark) .home-surface .faq-details:focus-within summary,
+html:not(.dark) .home-surface .faq-details[open] summary {
+  color: #0a0a0a;
+}
+
+.home-surface .faq-details:hover .faq-answer,
+.home-surface .faq-details:focus-within .faq-answer,
+.home-surface .faq-details[open] .faq-answer {
+  color: #e4e4e7;
+}
+
+html:not(.dark) .home-surface .faq-details:hover .faq-answer,
+html:not(.dark) .home-surface .faq-details:focus-within .faq-answer,
+html:not(.dark) .home-surface .faq-details[open] .faq-answer {
+  color: #111111;
+}
+
 .faq-answer {
   animation: faqReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1082,16 +1162,106 @@ html.light .app-shell .theme-toggle__icon {
 .cta-glow {
   position: relative;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.5s ease;
+}
+
+.cta-glow:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 245, 66, 0.45);
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(196, 245, 66, 0.08);
+}
+
+.cta-glow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 15;
+  width: 4px;
+  background: transparent;
+  transition: background-color 0.3s ease;
+  pointer-events: none;
+}
+
+.cta-glow:hover::after {
+  background: #c4f542;
 }
 
 .cta-glow::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 0;
   background: radial-gradient(circle at 50% 40%, rgba(196, 245, 66, 0.35) 0%, transparent 62%);
   opacity: 0.55;
   animation: ctaPulse 8s ease-in-out infinite;
   pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.cta-glow:hover::before {
+  opacity: 0.72;
+}
+
+.cta-glow:hover h2 {
+  color: #fafafa;
+}
+
+.cta-glow:hover .cta-glow__sub {
+  color: rgb(255 255 255 / 88%);
+}
+
+/* Hero / CTA “Analyze →” — contained hover (no lift/scale, stays inside pill) */
+.hero-analyze-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  transform: none !important;
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+button.hero-analyze-cta:hover:not(:disabled),
+a.hero-analyze-cta:hover {
+  transform: none !important;
+  background-color: #0f0f0f !important;
+  color: #c4f542 !important;
+  border-color: rgba(196, 245, 66, 0.75);
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 245, 66, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  filter: none;
+}
+
+button.hero-analyze-cta:active:not(:disabled),
+a.hero-analyze-cta:active {
+  transform: none !important;
+  background-color: #1a1a1a !important;
+  filter: none;
+}
+
+.hero-analyze-cta > span {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-analyze-cta__arrow {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-analyze-cta:hover:not(:disabled) .hero-analyze-cta__arrow {
+  transform: translateX(3px);
 }
 
 @keyframes ctaPulse {
@@ -2310,10 +2480,12 @@ html.dark .sc-orbit__label { color: #d4f56b; }
 
 html.dark .sc-orbit__core[data-open="true"] {
   border-color: #c4f542;
-  color: #111111;
-  background-color: #c4f542;
+  color: #f4f4f5;
+  background-color: #0a0a0a;
   background-image: none;
-  box-shadow: 0 22px 48px -28px rgb(0 0 0 / 80%);
+  box-shadow:
+    0 0 0 1px rgb(196 245 66 / 45%),
+    0 22px 48px -28px rgb(0 0 0 / 85%);
 }
 
 html.dark .sc-orbit__core[data-open="true"]::before,
@@ -2330,16 +2502,27 @@ html.dark .sc-orbit__core[data-open="true"] .sc-orbit__core-ring {
   animation: none;
 }
 
-html.dark .sc-orbit__kicker { color: #111111; }
-html.dark .sc-orbit__ptitle { color: #111111; }
-
-html.dark .sc-orbit__rows span {
-  background: transparent;
-  border-color: rgb(17 17 17 / 18%);
-  color: #111111;
+html.dark .sc-orbit__core[data-open="true"] .sc-orbit__kicker {
+  color: #c4f542;
 }
 
-html.dark .sc-orbit__rows span b { color: #111111; }
+html.dark .sc-orbit__core[data-open="true"] .sc-orbit__ptitle {
+  color: #fafafa;
+}
+
+html.dark .sc-orbit__core[data-open="true"] .sc-orbit__rows span {
+  background: #0a0a0a;
+  border: 1px solid rgb(196 245 66 / 55%);
+  color: rgb(255 255 255 / 82%);
+}
+
+html.dark .sc-orbit__core[data-open="true"] .sc-orbit__rows span b {
+  color: #fafafa;
+}
+
+html.dark .sc-orbit__core[data-open="true"] .sc-orbit__rows span em {
+  color: rgb(255 255 255 / 72%);
+}
 
 html.dark .sc-orbit__card {
   border-color: #2a2a2a;
@@ -2361,13 +2544,23 @@ html.dark .sc-orbit__ic {
 
 html.dark .sc-orbit__card.is-active,
 html.dark .sc-orbit__card:hover,
-html.dark .sc-orbit__card:focus-visible {
+html.dark .sc-orbit__card:focus-visible,
+html.dark .sc-orbit__card.is-open {
   border-color: #c4f542;
-  background: linear-gradient(180deg, #222418, #16160f);
+  background: #0a0a0a;
+  background-image: none;
   box-shadow:
     0 0 0 1px rgb(196 245 66 / 45%),
     0 22px 48px -24px rgb(0 0 0 / 85%),
-    0 0 32px -8px rgb(196 245 66 / 55%);
+    0 0 28px -12px rgb(196 245 66 / 35%);
+}
+
+html.dark .sc-orbit__card.is-active::before,
+html.dark .sc-orbit__card:hover::before,
+html.dark .sc-orbit__card:focus-visible::before,
+html.dark .sc-orbit__card.is-open::before {
+  opacity: 0;
+  background: none;
 }
 
 html.dark .sc-orbit__sub,
@@ -3866,11 +4059,13 @@ html.dark .app-shell .app-page-banner__cta-secondary:hover {
   width: 238px;
   height: 194px;
   border-radius: 8px;
-  border-color: #111111;
+  border-color: #c4f542;
   color: #f4f4f5;
   background-color: #111111;
   background-image: none;
-  box-shadow: 0 22px 48px -28px rgb(17 17 17 / 55%);
+  box-shadow:
+    0 0 0 1px rgb(196 245 66 / 35%),
+    0 22px 48px -28px rgb(17 17 17 / 55%);
 }
 
 .sc-orbit__core[data-open="true"]::before,
@@ -3995,8 +4190,8 @@ html.dark .app-shell .app-page-banner__cta-secondary:hover {
   min-width: 0;
   padding: 7px 8px;
   border-radius: 6px;
-  border: 1px solid rgb(255 255 255 / 16%);
-  background: transparent;
+  border: 1px solid rgb(196 245 66 / 45%);
+  background: #111111;
   color: rgb(255 255 255 / 76%);
   font-size: 0.66rem;
   line-height: 1.05;

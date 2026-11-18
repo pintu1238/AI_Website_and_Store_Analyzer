@@ -1,5 +1,8 @@
 import { ChevronDown } from "lucide-react";
 
+import { formatAuditNarrative } from "@/lib/headingCase";
+import { cn } from "@/lib/utils";
+
 const FAQS = [
   {
     q: "What does the website audit check?",
@@ -33,23 +36,27 @@ const FAQS = [
     q: "Is website data kept private?",
     a: "Analyzer only reads public content — the same information any visitor can see. Credentials and private pages are never requested.",
   },
-];
+] as const;
 
 export function FaqList() {
   return (
-    <div className="home-surface divide-y divide-[#e5e7eb] overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white dark:divide-[#3f3f46] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+    <div
+      className={cn(
+        "home-surface group/faq divide-y divide-[#e5e7eb] overflow-hidden rounded-3xl border border-[#e5e7eb] bg-white",
+        "transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "hover:-translate-y-1 hover:border-[#d4d8cc] hover:shadow-[0_24px_56px_rgba(17,17,17,0.08)]",
+        "dark:divide-[#333338] dark:border-[#333338] dark:bg-[#1c1c1c] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]",
+        "dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:shadow-[0_24px_56px_rgba(0,0,0,0.5)]",
+      )}
+    >
       {FAQS.map((item) => (
-        <details key={item.q} className="faq-details group px-5 py-4">
+        <details key={item.q} className="faq-details px-5 py-4">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
-            {item.q}
-            <ChevronDown
-              className="faq-chevron h-4 w-4 shrink-0 text-[#6b7280] dark:text-[#a1a1aa]"
-              strokeWidth={2}
-              aria-hidden
-            />
+            <span className="min-w-0 pr-2">{formatAuditNarrative(item.q)}</span>
+            <ChevronDown className="faq-chevron h-4 w-4 shrink-0 text-[#6b7280] dark:text-[#a1a1aa]" strokeWidth={2} aria-hidden />
           </summary>
           <p className="faq-answer mt-3 max-w-3xl text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
-            {item.a}
+            {formatAuditNarrative(item.a)}
           </p>
         </details>
       ))}

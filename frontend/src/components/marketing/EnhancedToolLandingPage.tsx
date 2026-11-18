@@ -12,6 +12,12 @@ import {
   interactiveCardSlide,
   interactiveCardSoft,
 } from "@/components/marketing/marketingCardStyles";
+import {
+  toolLandingCtaBand,
+  toolLandingFaqAccordionClass,
+  toolLandingFaqBand,
+  toolLandingFaqShell,
+} from "@/components/marketing/toolLandingSectionStyles";
 import { ToolLandingHero } from "@/components/marketing/ToolLandingHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -171,29 +177,38 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           </Container>
         </section>
 
-        <section className="mkt-band--black section-y" aria-labelledby={config.faqSectionId}>
-          <Container className="max-w-3xl">
-            <Reveal className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
-                Support
-              </p>
-              <h2
-                id={config.faqSectionId}
-                className="mt-2 text-2xl font-semibold text-[#111111] dark:text-[#fafafa]"
-              >
-                {toHeadingCase(content.faqTitle)}
-              </h2>
-              <p className="mt-2 text-sm text-[#6b7280] dark:text-[#d4d4d8]">{config.faqSubtitle}</p>
-            </Reveal>
-            <Reveal delay={80} className="mt-8">
-              <FaqAccordion items={content.faqs} />
-            </Reveal>
-          </Container>
-        </section>
-
       </div>
 
-      <MarketingAuditCta title={content.ctaTitle} description={content.ctaBody} />
+      <section className={toolLandingFaqBand} aria-labelledby={config.faqSectionId}>
+        <Container className="max-w-3xl">
+          <Reveal className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#a1a1aa]">
+              Support
+            </p>
+            <h2
+              id={config.faqSectionId}
+              className="mt-2 text-2xl font-semibold text-[#111111] dark:text-[#fafafa]"
+            >
+              {toHeadingCase(content.faqTitle)}
+            </h2>
+            <p className="mt-2 text-sm text-[#6b7280] dark:text-[#d4d4d8]">{config.faqSubtitle}</p>
+          </Reveal>
+          <Reveal delay={80} className="mt-8">
+            <div className={toolLandingFaqShell}>
+              <FaqAccordion
+                items={content.faqs}
+                className={toolLandingFaqAccordionClass}
+              />
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <MarketingAuditCta
+        title={content.ctaTitle}
+        description={content.ctaBody}
+        sectionClassName={toolLandingCtaBand}
+      />
     </>
   );
 }
