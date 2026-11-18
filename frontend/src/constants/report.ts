@@ -63,3 +63,5 @@ export const AUDIT_CATEGORIES = [
     darkImageSrc: "/images/checklist-groups/cart-sq-dark.jpg",
   },
 ] as const;
+
+export type AuditCategoryKey = (typeof AUDIT_CATEGORIES)[number]["key"];

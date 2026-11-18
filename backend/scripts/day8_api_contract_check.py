@@ -56,7 +56,7 @@ def _unit() -> None:
     ]
     assert set(CATEGORY_WEIGHTS) == set(AUDIT_CATEGORY_KEYS)
     assert abs(sum(CATEGORY_WEIGHTS[k] for k in AUDIT_CATEGORY_KEYS) - 1.0) < 1e-9
-    assert FORMULA_VERSION.startswith("0.6.")
+    assert FORMULA_VERSION.startswith("0.6.0-shopify-9groups")
 
     audit = SimpleNamespace(id=uuid.uuid4())
     pages = [

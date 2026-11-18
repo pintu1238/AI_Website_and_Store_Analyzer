@@ -304,7 +304,9 @@ def get_audit_category_report(
     *,
     allow_any_owner: bool = False,
 ) -> tuple[Audit, list[AuditFinding], int]:
+    from constants.findings import SHOPIFY_MISSING_PREFIX
     from constants.report import AUDIT_CATEGORY_KEYS
+    from constants.shopify_checklist import group_point_codes
 
     if category not in AUDIT_CATEGORY_KEYS:
         raise HTTPException(
@@ -314,15 +316,32 @@ def get_audit_category_report(
     audit = get_audit_for_user(
         db, user_id, audit_id, allow_any_owner=allow_any_owner
     )
-    items, total = list_audit_findings(
+    items, _total = list_audit_findings(
         db,
         user_id,
         audit_id,
-        category=category,
+        category=None,
         limit=200,
         allow_any_owner=allow_any_owner,
     )
-    return audit, items, total
+    group_codes = set(group_point_codes(category))
+
+    def _finding_code(row: AuditFinding) -> str | None:
+        evidence = row.evidence if isinstance(row.evidence, dict) else {}
+        code = evidence.get("checklist_code")
+        if isinstance(code, str) and code:
+            return code
+        raw = row.code or ""
+        if raw.startswith(SHOPIFY_MISSING_PREFIX):
+            return raw[len(SHOPIFY_MISSING_PREFIX) :]
+        return None
+
+    matched = [
+        row
+        for row in items
+        if row.category == category or _finding_code(row) in group_codes
+    ]
+    return audit, matched, len(matched)
 
 
 def list_audits_for_user(

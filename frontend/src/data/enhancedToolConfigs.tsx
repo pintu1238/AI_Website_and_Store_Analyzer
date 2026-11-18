@@ -2,20 +2,24 @@ import type { LucideIcon } from "lucide-react";
 import {
   Accessibility,
   ClipboardList,
+  Clock,
   Code2,
   FileSearch,
   Gauge,
+  Image,
   Layers,
   LayoutGrid,
-  MousePointerClick,
   RefreshCw,
   Rocket,
   Server,
   ShieldCheck,
+  ShoppingBag,
+  ShoppingCart,
   Smartphone,
+  Star,
+  Store,
   Timer,
   TrendingDown,
-  Type,
   Zap,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -35,6 +39,8 @@ import {
   PRE_DEPLOY_SEO_LANDING,
   UI_UX_REVIEW_LANDING,
 } from "@/data/toolLandings";
+import { UiUxToolReportPreview } from "@/components/marketing/UiUxToolReportPreview";
+import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +58,12 @@ export type EnhancedToolPageConfig = {
   interpretSecondaryLabel?: string;
   interpretSecondaryHref?: string;
   reportPreview: ReactNode;
+  staggerHighlights?: boolean;
+  /** Default 2 — UI/UX checklist uses three columns on large screens. */
+  factorsGridCols?: 2 | 3;
+  /** When false, hero right column shows report preview only (no URL scan card). */
+  showScanCard?: boolean;
+  showBreadcrumbs?: boolean;
 };
 
 function PerformanceReportPreview() {
@@ -63,7 +75,7 @@ function PerformanceReportPreview() {
       </p>
       <div className={toolReportPreviewScoreRow}>
         <div>
-          <p className="text-sm font-medium text-[#6b7280] dark:text-[#d4d4d8]">Performance</p>
+          <p className="text-sm font-medium text-[#6b7280] dark:text-[#d4d4d8]">Store speed</p>
           <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-[#111111] transition-transform duration-500 group-hover:scale-[1.02] dark:text-[#fafafa] sm:text-4xl">
             85
             <span className="text-base font-medium text-[#6b7280] dark:text-[#a1a1aa] sm:text-lg">
@@ -71,13 +83,13 @@ function PerformanceReportPreview() {
             </span>
           </p>
         </div>
-        <span className={toolReportPreviewBadgeChip}>Core Web Vitals</span>
+        <span className={toolReportPreviewBadgeChip}>Store speed</span>
       </div>
       <ul className="relative mt-5 space-y-2.5 text-sm">
         {[
-          { label: "LCP", value: "2.1s", width: "78%", warn: false },
-          { label: "CLS", value: "0.04", width: "88%", warn: false },
-          { label: "INP", value: "280ms", width: "62%", warn: true },
+          { label: "Product image", value: "2.4s", width: "70%", warn: true },
+          { label: "Layout shift", value: "0.08", width: "64%", warn: true },
+          { label: "Add to cart tap", value: "180ms", width: "86%", warn: false },
         ].map((row) => (
           <li key={row.label}>
             <div className="mb-1 flex justify-between text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
@@ -97,7 +109,7 @@ function PerformanceReportPreview() {
         ))}
       </ul>
       <p className="relative mt-4 text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
-        Lab snapshot — rescan after deploy to compare.
+        Sample product page — rescan after the theme change.
       </p>
       <div className={cardAccentLine} aria-hidden />
     </div>
@@ -221,80 +233,51 @@ function JsSeoReportPreview() {
   );
 }
 
-function UiUxReportPreview() {
-  return (
-    <div className={toolReportPreviewCard}>
-      <div className={cardGlowOrb} aria-hidden />
-      <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
-        {toHeadingCase("Sample report")}
-      </p>
-      <div className="relative mt-4 grid grid-cols-2 gap-2 text-center text-[11px] sm:text-[12px]">
-        {[
-          { label: "Hierarchy", score: "B+" },
-          { label: "Mobile", score: "A-" },
-          { label: "Type scale", score: "C+" },
-          { label: "Tap targets", score: "B" },
-        ].map((cell) => (
-          <div
-            key={cell.label}
-            className="rounded-xl border border-[#e5e7eb] bg-[#f9fafb] px-2 py-3 transition-colors group-hover:border-[#c4f542]/40 group-hover:bg-white dark:border-[#3f3f46] dark:bg-[#141416] dark:group-hover:border-[rgba(196,245,66,0.35)] dark:group-hover:bg-[#1c1c1f]"
-          >
-            <p className="text-[#6b7280] dark:text-[#a1a1aa]">{cell.label}</p>
-            <p className="mt-0.5 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
-              {cell.score}
-            </p>
-          </div>
-        ))}
-      </div>
-      <p className="relative mt-4 text-[13px] leading-snug text-[#6b7280] dark:text-[#d4d4d8]">
-        Primary CTA competes with secondary promos — tighten hero spacing.
-      </p>
-      <div className={cardAccentLine} aria-hidden />
-    </div>
-  );
-}
-
 export const PERFORMANCE_TOOL_CONFIG: EnhancedToolPageConfig = {
   content: PERFORMANCE_CHECKER_LANDING,
   badgeIcon: Gauge,
   highlights: [
-    { icon: Zap, text: "LCP, CLS, and INP from a live lab snapshot — not guesswork" },
-    { icon: Timer, text: "See which assets block paint before you trim bundles" },
-    { icon: TrendingDown, text: "Rescan after deploy and compare medians in history" },
+    { icon: Zap, text: "Load, shift, and tap delay from the live store — not a guess from the theme file" },
+    { icon: Image, text: "Names the hero or product image that is still painting late" },
+    { icon: Timer, text: "Flags theme apps and scripts that block the first view" },
+    { icon: Smartphone, text: "Catches bars and widgets that jump the add-to-cart button" },
+    { icon: TrendingDown, text: "Save the scan and compare it after the next theme release" },
+    { icon: Store, text: "Sits in the same workspace as the nine-group conversion checklist" },
   ],
+  staggerHighlights: true,
   stats: [
-    { label: "Metrics", value: "LCP · CLS · INP" },
-    { label: "Pricing", value: "Free to start" },
-    { label: "Best for", value: "PDP & landing" },
-    { label: "Workspace", value: "Saved scans" },
+    { label: "Measures", value: "Load · shift · tap" },
+    { label: "Store", value: "Public Shopify URL" },
+    { label: "Best on", value: "Home, product, cart" },
+    { label: "History", value: "Saved with the audit" },
   ],
   workflow: [
     {
       step: "01",
-      title: "Scan production URL",
-      body: "Use real images, fonts, and third-party tags — not a blank template.",
+      title: "Paste the live URL",
+      body: "Homepage, a real product, or the cart — with photos, fonts, and apps still installed.",
       Icon: Gauge,
     },
     {
       step: "02",
-      title: "Fix the slowest vital",
-      body: "Usually LCP element or CLS on dynamic slots before micro-optimizations.",
+      title: "Fix the slowest signal",
+      body: "The product image, a shifting banner, or a script that delays the first tap.",
       Icon: ClipboardList,
     },
     {
       step: "03",
-      title: "Prove the lift",
-      body: "Rescan from dashboard after theme or asset changes ship.",
+      title: "Scan again",
+      body: "After the theme or app change ships, compare the new score with the one you saved.",
       Icon: RefreshCw,
     },
   ],
   whyAside: {
-    label: "Why it matters",
-    quote: "Every 100ms on LCP shows up in bounce — and in conversion.",
+    label: "On a Shopify store",
+    quote: "The offer can be clear and still lose the shopper who is waiting on the picture.",
   },
-  factorsKicker: "Lab signals",
-  factorsSubtitle: "Four vitals and payload checks on the URL you submit — mapped to your performance score.",
-  faqSubtitle: "Lighthouse comparison, mobile runs, and what to fix first.",
+  factorsKicker: "The brief",
+  factorsSubtitle: "Four signals on the URL you paste, written for a storefront — not a generic lab dump.",
+  faqSubtitle: "How this check fits the SignalCart audit, and which URL to run.",
   faqSectionId: "performance-tool-faq",
   interpretSecondaryLabel: "Open store scanner",
   reportPreview: <PerformanceReportPreview />,
@@ -349,46 +332,68 @@ export const UI_UX_TOOL_CONFIG: EnhancedToolPageConfig = {
   content: UI_UX_REVIEW_LANDING,
   badgeIcon: LayoutGrid,
   highlights: [
-    { icon: LayoutGrid, text: "Visual hierarchy and CTA prominence on real templates" },
-    { icon: Type, text: "Type scale and line length for scan-friendly reading" },
-    { icon: MousePointerClick, text: "Tap targets and spacing on narrow viewports" },
+    {
+      icon: Layers,
+      text: `Nine checklist groups and ${CHECKLIST_TOTAL_POINTS} points — same scores and layout as Dashboard, Audit, and store scanner`,
+    },
+    {
+      icon: Clock,
+      text: "Urgency and buy bar — countdowns, low-stock cues, sticky add-to-cart, and thumb-friendly spacing on PDPs",
+    },
+    {
+      icon: Star,
+      text: "Trust and social proof — reviews, photo proof, rating placement, payment logos, marquees, and benefit rows",
+    },
+    {
+      icon: ShoppingBag,
+      text: "Product and discovery UI — variants, FAQs, comparison, related products, and wishlist on the storefront",
+    },
+    {
+      icon: ShoppingCart,
+      text: "Checkout path — cart layout, footer FAQ, express pay, plus rescan history in your workspace",
+    },
   ],
+  staggerHighlights: true,
   stats: [
-    { label: "Focus", value: "Layout & mobile" },
+    { label: "Checklist", value: `${CHECKLIST_TOTAL_POINTS} pts` },
+    { label: "Groups", value: "9" },
     { label: "Pricing", value: "Free to start" },
-    { label: "Ideal URLs", value: "PDP · home" },
     { label: "Workspace", value: "Saved scans" },
   ],
   workflow: [
     {
       step: "01",
-      title: "Review live template",
-      body: "Production pages with real nav, promos, and product grids.",
+      title: "Paste a public store URL",
+      body: "Live homepage or product page — the same crawl path as the workspace scanner.",
       Icon: LayoutGrid,
     },
     {
       step: "02",
-      title: "Group by template",
-      body: "Fix PDP layout once — not per-page CSS patches.",
+      title: "Read the nine group scores",
+      body: "See which categories drag the score — urgency, proof, PDP, or cart — then open missing points.",
       Icon: ClipboardList,
     },
     {
       step: "03",
-      title: "Pair with store scan",
-      body: "Run the conversion checklist for merchandising + usability.",
+      title: "Fix in theme, rescan",
+      body: "Ship checklist blocks in OS 2.0 sections and compare the new breakdown in History.",
       Icon: RefreshCw,
     },
   ],
   whyAside: {
-    label: "Why it matters",
-    quote: "Trust erodes when heroes shout and buttons shrink on mobile.",
+    label: "SignalCart lens",
+    quote: "If shoppers cannot see urgency, proof, and pay in one glance, the theme is not finished.",
   },
-  factorsKicker: "UX signals",
-  factorsSubtitle: "Hierarchy, mobile, typography, and interaction patterns in one report.",
-  faqSubtitle: "User testing, agencies, and when to rescan after theme work.",
+  factorsKicker: "Five lenses",
+  factorsSubtitle:
+    "Each lens covers multiple checklist groups — open a full audit for all nine scores and point-level codes.",
+  factorsGridCols: 2,
+  faqSubtitle: "Nine groups, checklist codes, live URLs, and when to rescan after a theme change.",
   faqSectionId: "uiux-tool-faq",
   interpretSecondaryLabel: "Open store scanner",
-  reportPreview: <UiUxReportPreview />,
+  showScanCard: false,
+  showBreadcrumbs: false,
+  reportPreview: <UiUxToolReportPreview />,
 };
 
 export const PRE_DEPLOY_TOOL_CONFIG: EnhancedToolPageConfig = {
@@ -433,7 +438,7 @@ export const PRE_DEPLOY_TOOL_CONFIG: EnhancedToolPageConfig = {
   factorsSubtitle: "Environment hygiene, robots, sitemap paths, and template metadata on the URL you gate.",
   faqSubtitle: "Staging access, redirects, CI vs live fetch, and protected builds.",
   faqSectionId: "predeploy-tool-faq",
-  interpretSecondaryHref: ROUTES.tools + "/seo-checker",
+  interpretSecondaryHref: ROUTES.toolsSearchVisibility,
   interpretSecondaryLabel: "On-page search checker",
   reportPreview: <PreDeployReportPreview />,
 };
@@ -480,7 +485,7 @@ export const JS_SEO_TOOL_CONFIG: EnhancedToolPageConfig = {
   factorsSubtitle: "Server render, hydration, crawlable links, and indexable metadata on the URL you submit.",
   faqSubtitle: "Google rendering, App Router, Hydrogen, and rescan cadence.",
   faqSectionId: "jsseo-tool-faq",
-  interpretSecondaryHref: ROUTES.tools + "/seo-checker",
+  interpretSecondaryHref: ROUTES.toolsSearchVisibility,
   interpretSecondaryLabel: "On-page search checker",
   reportPreview: <JsSeoReportPreview />,
 };

@@ -407,11 +407,11 @@ export default function AuditProgressClient() {
             <p className="mt-3 text-sm text-red-600 dark:text-red-300">{error}</p>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap gap-2 border-t border-[#e5e7eb] pt-6 dark:border-[#333338]">
+          <div className="mt-8 grid grid-cols-3 items-stretch gap-2 border-t border-[#e5e7eb] pt-6 dark:border-[#333338] sm:gap-3">
             {isDone && (
               <Button
                 href={auditDetailPath(audit.id)}
-                className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38] hover:text-[#111111]"
+                className="!h-11 !w-full !px-3"
               >
                 {toHeadingCase("View overview")}
               </Button>
@@ -421,7 +421,7 @@ export default function AuditProgressClient() {
                 type="button"
                 disabled={retrying}
                 onClick={() => void onRetry()}
-                className="bg-[#c4f542] text-[#111111] hover:bg-[#b8eb38]"
+                className="!h-11 !w-full !px-3"
               >
                 {retrying ? "Retrying…" : toHeadingCase("Retry scan")}
               </Button>
@@ -432,14 +432,15 @@ export default function AuditProgressClient() {
                 variant="secondary"
                 disabled={cancelling}
                 onClick={() => void onCancel()}
+                className="!h-11 !w-full !px-3"
               >
                 {cancelling ? "Cancelling…" : toHeadingCase("Cancel scan")}
               </Button>
             )}
-            <Button href={ROUTES.history} variant="secondary" size="sm">
+            <Button href={ROUTES.history} variant="secondary" className="!h-11 !w-full !px-3">
               {toHeadingCase("History")}
             </Button>
-            <Button href={ROUTES.websites} variant="secondary" size="sm">
+            <Button href={ROUTES.websites} variant="secondary" className="!h-11 !w-full !px-3">
               {toHeadingCase("Websites")}
             </Button>
           </div>

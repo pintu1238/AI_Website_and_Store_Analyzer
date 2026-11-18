@@ -302,9 +302,6 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                     </ul>
                   ) : null}
 
-                  <Link href={ROUTES.compare} onClick={() => setOpen(false)} className={mobileNavItem}>
-                    Compare
-                  </Link>
                   <Link href="/#pricing" onClick={() => setOpen(false)} className={mobileNavItem}>
                     Pricing
                   </Link>

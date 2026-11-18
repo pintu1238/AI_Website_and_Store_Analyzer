@@ -20,14 +20,14 @@ import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const GROUP_HEX: Record<ChecklistGroup, string> = {
-  sale_urgency: "#e11d48",
-  stock_pressure: "#f59e0b",
-  buy_bar: "#f97316",
+  sale_urgency: "#dc2626",
+  stock_pressure: "#ea580c",
+  buy_bar: "#f59e0b",
   social_proof: "#2563eb",
-  brand_trust: "#6366f1",
+  brand_trust: "#1d4ed8",
   product_clarity: "#84cc16",
   product_education: "#65a30d",
-  discovery: "#0d9488",
+  discovery: "#0f766e",
   checkout_ease: "#637a1c",
 };
 

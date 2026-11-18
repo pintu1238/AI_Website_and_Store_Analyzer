@@ -16,7 +16,7 @@ import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { FaqList } from "@/components/marketing/FaqList";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { formatAuditNarrative, toHeadingCase } from "@/lib/headingCase";
+import { formatAuditNarrative } from "@/lib/headingCase";
 
 export default function HomePage() {
   return (

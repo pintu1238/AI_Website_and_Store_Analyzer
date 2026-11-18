@@ -1,13 +1,8 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { SearchVisibilityToolPage } from "./SearchVisibilityToolPage";
+import { ROUTES } from "@/constants/routes";
 
-export const metadata: Metadata = {
-  title: "Free on-page search visibility checker | Analyzer",
-  description:
-    "Audit titles, meta descriptions, canonicals, headings, and crawlability on any public URL.",
-};
-
-export default function SeoCheckerPage() {
-  return <SearchVisibilityToolPage />;
+/** Legacy URL — permanent move to search-visibility. */
+export default function LegacySeoCheckerRedirect() {
+  redirect(ROUTES.toolsSearchVisibility);
 }

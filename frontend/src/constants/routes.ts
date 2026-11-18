@@ -14,6 +14,7 @@ export const ROUTES = {
   viewStore: "/view-store",
   sampleReport: "/sample-report",
   tools: "/tools",
+  toolsSearchVisibility: "/tools/search-visibility",
   compare: "/compare",
   compareLighthouse: "/compare/lighthouse",
   compareWave: "/compare/wave",
@@ -47,7 +48,6 @@ export const PROTECTED_ROUTE_PREFIXES = [
 export const HOME_LINKS = [
   { label: "How It Works", href: "/#how-it-works-heading", hint: "See the process" },
   { label: "Features", href: "/#features", hint: "Everything you need" },
-  { label: "Comparison", href: "/#comparison-heading", hint: "Analyzer vs others" },
   { label: "Workflows", href: "/#workflows-heading", hint: "Built for web teams" },
   { label: "Pricing", href: "/#pricing", hint: "View access details" },
   { label: "FAQ", href: "/#faq-heading", hint: "Common questions" },
@@ -56,7 +56,7 @@ export const HOME_LINKS = [
 /** Full tools directory — used by footer / tools page. Do not remove entries. */
 export const TOOL_LINKS = [
   { label: "All Tools", href: "/tools", hint: "Full audit tools directory" },
-  { label: "Search Visibility", href: "/tools/seo-checker", hint: "On-page metadata & crawl checks" },
+  { label: "Search Visibility", href: "/tools/search-visibility", hint: "On-page metadata & crawl checks" },
   { label: "Performance Checker", href: "/tools/performance-checker", hint: "Speed & Core Web Vitals" },
   { label: "Accessibility Checker", href: "/tools/accessibility-checker", hint: "WCAG compliance scan" },
   { label: "UI/UX Review", href: "/tools/ui-ux-review", hint: "AI-powered design feedback" },
@@ -69,5 +69,5 @@ export const NAV_TOOL_LINKS = [
   { label: "All Tools", href: "/tools", hint: "Full audit tools directory" },
   { label: "UI/UX Review", href: "/tools/ui-ux-review", hint: "AI-powered design feedback" },
   { label: "Performance Checker", href: "/tools/performance-checker", hint: "Speed & Core Web Vitals" },
-  { label: "Search Visibility", href: "/tools/seo-checker", hint: "On-page metadata & crawl checks" },
+  { label: "Search Visibility", href: "/tools/search-visibility", hint: "On-page metadata & crawl checks" },
 ] as const;

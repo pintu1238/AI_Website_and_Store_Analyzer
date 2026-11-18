@@ -31,14 +31,14 @@ import { ChevronDown } from "lucide-react";
 
 const GROUP_ICONS: Record<ChecklistGroup, LucideIcon> = {
   sale_urgency: Clock,
-  stock_pressure: Zap,
-  buy_bar: ShoppingCart,
+  stock_pressure: Clock,
+  buy_bar: Sparkles,
   social_proof: Shield,
-  brand_trust: CreditCard,
+  brand_trust: Shield,
   product_clarity: ShoppingBag,
-  product_education: BookOpen,
-  discovery: Compass,
-  checkout_ease: Package,
+  product_education: ShoppingBag,
+  discovery: ShoppingCart,
+  checkout_ease: ShoppingCart,
 };
 
 const EXAMPLE_SCORE = 74;
@@ -46,12 +46,12 @@ const EXAMPLE_BREAKDOWN: Record<ChecklistGroup, number> = {
   sale_urgency: 50,
   stock_pressure: 50,
   buy_bar: 100,
-  social_proof: 75,
+  social_proof: 50,
   brand_trust: 67,
   product_clarity: 67,
-  product_education: 100,
+  product_education: 67,
   discovery: 50,
-  checkout_ease: 33,
+  checkout_ease: 67,
 };
 
 function parseWeightPercent(weight: string): number {

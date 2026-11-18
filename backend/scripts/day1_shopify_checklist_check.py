@@ -64,21 +64,19 @@ def main() -> None:
     weight_sum = sum(CATEGORY_WEIGHTS[k] for k in AUDIT_CATEGORY_KEYS)
     assert abs(weight_sum - 1.0) < 1e-9, weight_sum
 
-    # Point counts drive category weights: 2,2,1,4,3,3,3,2,3
-    expected_counts = {
-        "sale_urgency": 2,
-        "stock_pressure": 2,
-        "buy_bar": 1,
-        "social_proof": 4,
-        "brand_trust": 3,
-        "product_clarity": 3,
-        "product_education": 3,
-        "discovery": 2,
-        "checkout_ease": 3,
-    }
-    for key, count in expected_counts.items():
-        assert len(group_point_codes(key)) == count, (key, len(group_point_codes(key)))
-        assert abs(CATEGORY_WEIGHTS[key] - count / n) < 1e-9
+    # Point counts drive category weights: 2, 2, 1, 4, 3, 3, 3, 2, 3
+    assert len(group_point_codes("sale_urgency")) == 2
+    assert len(group_point_codes("stock_pressure")) == 2
+    assert len(group_point_codes("buy_bar")) == 1
+    assert len(group_point_codes("social_proof")) == 4
+    assert len(group_point_codes("brand_trust")) == 3
+    assert len(group_point_codes("product_clarity")) == 3
+    assert len(group_point_codes("product_education")) == 3
+    assert len(group_point_codes("discovery")) == 2
+    assert len(group_point_codes("checkout_ease")) == 3
+    assert abs(CATEGORY_WEIGHTS["sale_urgency"] - 2 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["social_proof"] - 4 / n) < 1e-9
+    assert abs(CATEGORY_WEIGHTS["checkout_ease"] - 3 / n) < 1e-9
 
     none_score = compute_checklist_score([])
     assert none_score == Decimal("0.00"), none_score

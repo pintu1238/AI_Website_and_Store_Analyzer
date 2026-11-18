@@ -540,7 +540,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
           }}
           className="group/resize absolute inset-y-0 right-0 z-50 w-3 cursor-col-resize touch-none"
         >
-          <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-[#d4d4d8] transition group-hover/resize:w-0.5 group-hover/resize:bg-[#c4f542] group-focus-visible/resize:w-0.5 group-focus-visible/resize:bg-[#c4f542] dark:bg-[#3f3f46]" />
+          <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-transparent transition group-hover/resize:w-0.5 group-hover/resize:bg-[#c4f542] group-focus-visible/resize:w-0.5 group-focus-visible/resize:bg-[#c4f542]" />
         </div>
       </aside>
 

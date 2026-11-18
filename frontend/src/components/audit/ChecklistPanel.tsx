@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { LayoutGrid, List } from "lucide-react";
+
+import { usePersistedItemViewMode } from "@/hooks/usePersistedItemViewMode";
 
 import { FindingActions } from "@/components/examples/FindingActions";
-import {
-  ListCardsViewToggle,
-  type ListCardsViewMode,
-} from "@/components/audit/ListCardsViewToggle";
-import { formatAuditNarrative } from "@/lib/headingCase";
+import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 export type ChecklistRow = {
@@ -20,7 +18,7 @@ export type ChecklistRow = {
   detail?: string | null;
 };
 
-export type ItemViewMode = ListCardsViewMode;
+export type ItemViewMode = "list" | "cards";
 
 type ChecklistPanelProps = {
   items: ChecklistRow[];
@@ -28,6 +26,9 @@ type ChecklistPanelProps = {
   totalCount?: number;
   /** Hide built-in summary line when parent shows counts in the header */
   showSummary?: boolean;
+  /** When set, layout toggle is controlled by the parent (e.g. sync with findings). */
+  viewMode?: ItemViewMode;
+  onViewModeChange?: (mode: ItemViewMode) => void;
 };
 
 export function ItemViewToggle({
@@ -37,7 +38,39 @@ export function ItemViewToggle({
   mode: ItemViewMode;
   onChange: (mode: ItemViewMode) => void;
 }) {
-  return <ListCardsViewToggle mode={mode} onChange={onChange} label="Layout" />;
+  const options: Array<{ id: ItemViewMode; label: string; Icon: typeof List }> = [
+    { id: "list", label: "List", Icon: List },
+    { id: "cards", label: "Cards", Icon: LayoutGrid },
+  ];
+
+  return (
+    <div
+      className="inline-flex rounded-full border border-[#e5e7eb] bg-[#f4f5f3] p-0.5 dark:border-[#3f3f46] dark:bg-[#141416]"
+      role="group"
+      aria-label="Layout"
+    >
+      {options.map((option) => {
+        const active = mode === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(option.id)}
+            className={cn(
+              "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition",
+              active
+                ? "bg-[#111111] text-[#c4f542] dark:bg-[#c4f542] dark:text-[#111111]"
+                : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a1aa] dark:hover:text-[#fafafa]",
+            )}
+          >
+            <option.Icon className="h-3.5 w-3.5" aria-hidden />
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 function StatusChip({ present }: { present: boolean }) {
@@ -60,8 +93,12 @@ export function ChecklistPanel({
   presentCount,
   totalCount,
   showSummary = true,
+  viewMode,
+  onViewModeChange,
 }: ChecklistPanelProps) {
-  const [mode, setMode] = useState<ItemViewMode>("list");
+  const [storedMode, setStoredMode] = usePersistedItemViewMode("list");
+  const mode = viewMode ?? storedMode;
+  const setMode = onViewModeChange ?? setStoredMode;
   const present = presentCount ?? items.filter((item) => item.present).length;
   const total = totalCount ?? items.length;
 
@@ -93,35 +130,30 @@ export function ChecklistPanel({
       </div>
 
       {mode === "list" ? (
-        <ul className="overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#c4f542]/30 hover:shadow-[0_8px_24px_rgba(17,17,17,0.06)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:hover:border-[#c4f542]/25 dark:hover:shadow-[0_10px_28px_rgba(0,0,0,0.35)]">
+        <ul className="overflow-hidden rounded-[14px] border border-[#e8ebe4] bg-white dark:border-[#2a2a2a] dark:bg-[#141414]">
           {items.map((item) => (
             <li
               key={item.code}
-              className="group flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 transition-[background-color] duration-300 last:border-b-0 hover:bg-[#fcfef6]/80 dark:border-[#27272a] dark:hover:bg-[#1a1c1a] sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex flex-wrap items-center gap-1.5">
                   <StatusChip present={item.present} />
-                  <h3 className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:text-[#fafafa] dark:group-hover:text-[#d9f99d]">
-                    {formatAuditNarrative(item.label)}
-                  </h3>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
-                  <span className="font-mono text-[10px] text-[#9ca3af] dark:text-[#71717a]">
+                  <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
                     {item.code}
                   </span>
-                  {" · "}
-                  {formatAuditNarrative(
-                    item.present ? item.description : item.detail || item.description,
-                  )}
+                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280]">
+                    {item.marks.toFixed(1)} pts
+                  </span>
+                </div>
+                <h3 className="mt-1.5 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+                  {toHeadingCase(item.label)}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#6b7280] dark:text-[#a1a1aa]">
+                  {item.present ? item.description : item.detail || item.description}
                 </p>
               </div>
-              <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:justify-start sm:gap-3">
-                <span className="text-[11px] font-semibold tabular-nums text-[#6b7280] dark:text-[#a1a1aa]">
-                  {item.marks.toFixed(1)} pts
-                </span>
-                <FindingActions code={item.code} className="self-center" />
-              </div>
+              <FindingActions code={item.code} className="shrink-0 self-start sm:self-auto" />
             </li>
           ))}
         </ul>
@@ -130,25 +162,25 @@ export function ChecklistPanel({
           {items.map((item) => (
             <li
               key={item.code}
-              className="group flex h-full flex-col rounded-2xl border border-[#e8ebe4] bg-white transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:shadow-[0_12px_28px_rgba(17,17,17,0.08)] dark:border-[#333338] dark:bg-[#171717] dark:hover:border-[#c4f542]/35 dark:hover:bg-[#1a1c1a] dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.45)]"
+              className="flex h-full flex-col rounded-2xl border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
             >
               <div className="flex h-full flex-col p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <StatusChip present={item.present} />
-                  <span className="text-[11px] font-semibold tabular-nums text-[#6b7280]">
-                    {item.marks.toFixed(1)} pts
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <h3 className="text-sm font-semibold leading-snug text-[#111111] dark:text-[#fafafa]">
+                    {toHeadingCase(item.label)}
+                  </h3>
+                  <span className="ml-auto inline-flex items-center gap-1.5">
+                    <StatusChip present={item.present} />
+                    <span className="inline-flex items-center rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
+                      {item.code}
+                    </span>
                   </span>
                 </div>
-                <h3 className="mt-3 text-sm font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover:text-[#3f6212] dark:text-[#fafafa] dark:group-hover:text-[#d9f99d]">
-                  {formatAuditNarrative(item.label)}
-                </h3>
-                <span className="mt-2 w-fit rounded-md border border-[#e5e7eb] bg-[#f9faf8] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#6b7280] dark:border-[#3f3f46] dark:bg-[#141416] dark:!text-[#d4d4d8]">
-                  {item.code}
+                <span className="mt-2 text-[11px] font-semibold tabular-nums text-[#6b7280]">
+                  {item.marks.toFixed(1)} pts
                 </span>
                 <p className="mt-2 flex-1 text-xs leading-relaxed text-[#6b7280]">
-                  {formatAuditNarrative(
-                    item.present ? item.description : item.detail || item.description,
-                  )}
+                  {item.present ? item.description : item.detail || item.description}
                 </p>
                 <div className="mt-4 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
                   <FindingActions code={item.code} />

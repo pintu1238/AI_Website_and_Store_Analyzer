@@ -717,6 +717,17 @@ select:disabled,
   }
 }
 
+@keyframes seoPointIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (max-width: 639px) {
   .tool-landing-hero .motion-reveal--up.motion-reveal--in {
     animation-name: motionRevealUpTight;
@@ -1795,6 +1806,122 @@ html.dark .app-shell a[aria-current="page"] .sidebar-nav-icon .sidebar-nav-glyph
 html.dark .app-shell a[aria-current="page"] .sidebar-nav-icon svg {
   color: #0a0a0a !important;
   stroke: #0a0a0a !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail,
+html.dark .app-shell a.sidebar-nav-rail:hover,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"],
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail:hover .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon {
+  background-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon {
+  color: #c4f542 !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail .sidebar-nav-icon svg,
+html.dark .app-shell a.sidebar-nav-rail:hover .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail:hover .sidebar-nav-icon svg {
+  color: #e4e4e7 !important;
+  stroke: #e4e4e7 !important;
+}
+
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"] .sidebar-nav-icon svg,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon .sidebar-nav-glyph,
+html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-icon svg {
+  color: #c4f542 !important;
+  stroke: #c4f542 !important;
+}
+
+.score-trend,
+.score-trend-panel {
+  --plot: #f4f6f1;
+  --grid: #e3e6de;
+  --guide: #ebefe6;
+  --dot: #f4f6f1;
+  --line-score: #1c1c1c;
+  --line-urgency: #8d7350;
+  --line-trust: #3f6b4e;
+  --line-pdp: #6a8f32;
+  --line-cart: #71717a;
+  --line-area: #1c1c1c;
+  --bar-from: #e4f4a4;
+  --bar-to: #3f6212;
+  --bar-empty: #e4e7de;
+  --axis: #6b7280;
+  --value: #111111;
+}
+
+.score-trend-panel {
+  background-color: var(--plot);
+}
+
+.score-trend-plot {
+  fill: var(--plot);
+}
+
+.score-trend-grid {
+  color: var(--grid);
+}
+
+.score-trend-guide {
+  color: var(--guide);
+}
+
+.score-trend-dot {
+  fill: var(--dot);
+}
+
+.score-trend-axis {
+  fill: var(--axis);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.score-trend-value {
+  fill: var(--value);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.score-trend-empty {
+  fill: var(--bar-empty);
+}
+
+html.dark .app-shell .score-trend,
+html.dark .app-shell .score-trend-panel {
+  --plot: #121316;
+  --grid: #2a2d34;
+  --guide: #23262c;
+  --dot: #121316;
+  --line-score: #c4f542;
+  --line-urgency: #e4c98a;
+  --line-trust: #9dcfb2;
+  --line-pdp: #f4f4f5;
+  --line-cart: #8d939c;
+  --line-area: #c4f542;
+  --bar-from: #314416;
+  --bar-to: #c4f542;
+  --bar-empty: #2a2d34;
+  --axis: #a1a1aa;
+  --value: #f4f4f5;
+}
+
+html.dark .app-shell .score-trend-panel {
+  background-color: #141416 !important;
+  border-color: #2a2a2a !important;
 }
 
 html.dark .app-shell .app-page-banner__extra,
