@@ -18,8 +18,8 @@ const TOOL_META: Record<
 > = {
   "/tools/ui-ux-review": {
     title: "AI-powered UI/UX website review",
-    body: "Review visual hierarchy, typography, mobile viewport, and tap targets.",
-    tags: ["Visual hierarchy", "Mobile ergonomics", "Typography"],
+    body: "Nine SignalCart checklist groups on a live storefront — urgency, proof, buy bar, PDP, and cart — same scores as Dashboard and Audit.",
+    tags: ["9 groups", "23-point checklist", "Store scanner"],
     icon: "ui-ux",
   },
   "/tools/performance-checker": {
@@ -28,10 +28,10 @@ const TOOL_META: Record<
     tags: ["LCP", "CLS", "INP"],
     icon: "performance",
   },
-  "/tools/seo-checker": {
-    title: "Free on-page search visibility checker",
-    body: "Audit metadata, canonicals, robots directives, and heading structure with prioritized recommendations.",
-    tags: ["Title & meta", "Canonical tags", "Crawlability"],
+  "/tools/search-visibility": {
+    title: "Search visibility for Shopify storefronts",
+    body: "Titles, descriptions, canonicals, and headings on a public homepage, collection, or product page — ranked before theme polish.",
+    tags: ["Title & description", "Canonicals", "Headings"],
     icon: "seo",
   },
 };

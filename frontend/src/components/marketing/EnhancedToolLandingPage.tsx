@@ -45,6 +45,8 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
           reportPreview={reportPreview}
           stats={stats}
           staggerHighlights={config.staggerHighlights}
+          showScanCard={config.showScanCard !== false}
+          showBreadcrumbs={config.showBreadcrumbs !== false}
         />
 
         <section className="mkt-band--muted border-y border-[#e5e7eb]/60 bg-white section-y dark:border-[#333338]/60 dark:bg-[#171717]">
@@ -97,7 +99,14 @@ export function EnhancedToolLandingPage({ config }: EnhancedToolLandingPageProps
               </h2>
               <p className="mt-3 text-sm text-[#6b7280] dark:text-[#d4d4d8]">{config.factorsSubtitle}</p>
             </Reveal>
-            <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
+            <div
+              className={cn(
+                "mx-auto mt-10 grid max-w-5xl gap-4",
+                config.factorsGridCols === 3
+                  ? "sm:grid-cols-2 lg:grid-cols-3"
+                  : "sm:grid-cols-2",
+              )}
+            >
               {content.factors.map((factor, index) => (
                 <Reveal key={factor.key} delay={index * 80} className="h-full">
                   <article

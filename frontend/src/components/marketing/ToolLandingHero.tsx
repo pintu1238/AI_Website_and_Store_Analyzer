@@ -30,6 +30,9 @@ export type ToolLandingHeroProps = {
   stats: readonly { label: string; value: string }[];
   /** Stagger the highlight rows in on this page only. */
   staggerHighlights?: boolean;
+  /** Hide the URL scan card above the report preview (e.g. UI/UX landing). */
+  showScanCard?: boolean;
+  showBreadcrumbs?: boolean;
 };
 
 export function ToolLandingHero({
@@ -44,6 +47,8 @@ export function ToolLandingHero({
   reportPreview,
   stats,
   staggerHighlights = false,
+  showScanCard = true,
+  showBreadcrumbs = true,
 }: ToolLandingHeroProps) {
   return (
     <section className="hero-mesh hero-mesh-animated tool-landing-hero relative overflow-hidden pb-12 pt-8 sm:pb-20 sm:pt-14">
@@ -52,8 +57,14 @@ export function ToolLandingHero({
         <div className="hero-orb hero-orb-2" />
       </div>
       <Container className="relative z-10">
-        <ToolBreadcrumbs current={breadcrumb} />
-        <div className="mt-6 grid grid-cols-1 gap-8 sm:mt-8 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
+        {showBreadcrumbs ? <ToolBreadcrumbs current={breadcrumb} /> : null}
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12",
+            showBreadcrumbs ? "mt-6 sm:mt-8" : "mt-0 sm:mt-2",
+            !showScanCard ? "lg:items-stretch" : "lg:items-start",
+          )}
+        >
           <Reveal className="order-2 min-w-0 lg:order-1">
             <div>
               <p className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#e5e7eb] bg-white/95 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111111] dark:border-[#3f3f46] dark:bg-[#171717] dark:text-[#fafafa]">
@@ -96,28 +107,43 @@ export function ToolLandingHero({
             delay={120}
             className="order-1 flex w-full min-w-0 flex-col gap-4 lg:order-2"
           >
-            <div className={cn(interactiveCard, "overflow-visible p-4 sm:p-6 lg:p-8")}>
-              <div className={cardGlowOrb} aria-hidden />
-              <div className="relative flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                <div className="flex min-w-0 items-start gap-2">
-                  <ScanSearch
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#111111] dark:text-[#fafafa]"
-                    aria-hidden
-                  />
-                  <h2 className="text-base font-semibold leading-snug text-[#111111] dark:text-[#fafafa] sm:text-lg">
-                    {toHeadingCase(scanTitle)}
-                  </h2>
+            {showScanCard ? (
+              <div className={cn(interactiveCard, "overflow-visible p-4 sm:p-6 lg:p-8")}>
+                <div className={cardGlowOrb} aria-hidden />
+                <div className="relative flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                  <div className="flex min-w-0 items-start gap-2">
+                    <ScanSearch
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[#111111] dark:text-[#fafafa]"
+                      aria-hidden
+                    />
+                    <h2 className="text-base font-semibold leading-snug text-[#111111] dark:text-[#fafafa] sm:text-lg">
+                      {toHeadingCase(scanTitle)}
+                    </h2>
+                  </div>
                 </div>
+                <p className="relative mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+                  {scanSubtitle}
+                </p>
+                <div className="relative mt-4 sm:mt-5">
+                  <HeroScanForm compact />
+                </div>
+                <div className={cn(cardAccentLine, "max-sm:mt-4")} aria-hidden />
               </div>
-              <p className="relative mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
-                {scanSubtitle}
-              </p>
-              <div className="relative mt-4 sm:mt-5">
-                <HeroScanForm compact />
-              </div>
-              <div className={cn(cardAccentLine, "max-sm:mt-4")} aria-hidden />
+            ) : null}
+            <div
+              className={cn(
+                "relative z-10 w-full min-w-0",
+                !showScanCard &&
+                  cn(
+                    interactiveCard,
+                    "overflow-hidden p-0 shadow-[0_28px_56px_rgba(17,17,17,0.12)] dark:shadow-[0_32px_64px_rgba(0,0,0,0.55)]",
+                    "lg:sticky lg:top-24 lg:self-start",
+                  ),
+              )}
+            >
+              {!showScanCard ? <div className={cardGlowOrb} aria-hidden /> : null}
+              <div className={cn(!showScanCard && "relative")}>{reportPreview}</div>
             </div>
-            <div className="relative z-10 w-full min-w-0">{reportPreview}</div>
           </Reveal>
         </div>
 

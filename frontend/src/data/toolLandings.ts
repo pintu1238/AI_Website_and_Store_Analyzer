@@ -1,163 +1,169 @@
 import type { ToolLandingContent } from "@/components/marketing/ToolLandingPage";
 
 export const SEO_CHECKER_LANDING: ToolLandingContent = {
-  breadcrumb: "Search visibility checker",
-  badge: "On-page search signals",
-  title: "Free on-page search visibility checker",
+  breadcrumb: "Search visibility",
+  badge: "SignalCart · discovery",
+  title: "Search visibility for your Shopify storefront",
   intro:
-    "Audit title tags, meta descriptions, canonicals, robots directives, and heading structure on any public URL. Analyzer surfaces prioritized fixes you can ship in the next sprint — no generic spam scores.",
-  scanTitle: "Audit your on-page search signals now",
-  scanSubtitle: "Paste a homepage or key landing URL. Results include scores, issues, and recommended next steps.",
-  whyTitle: "Why on-page search signals still win traffic",
+    "SignalCart reads the public HTML on a homepage, collection, or product page — titles, descriptions, canonicals, and headings — then ranks what keeps that URL from being found. Fix discovery before you polish the theme.",
+  scanTitle: "Check a live store URL",
+  scanSubtitle:
+    "Paste a public homepage, collection, or product page. No theme login. The score and the missing signals land in your workspace.",
+  whyTitle: "Shoppers cannot buy a page search cannot name",
   whyParagraphs: [
-    "Search engines still lean on crawlable HTML: titles, descriptions, canonical tags, and a logical heading outline tell them what each page is about. Small mistakes — duplicate titles, missing descriptions, or blocked pages — compound across an entire site.",
-    "Analyzer fetches the public HTML your visitors see, checks the signals that matter for discovery, and ranks issues so your team fixes high-impact metadata and structure before chasing long-tail tweaks.",
+    "A product page can look finished in the theme editor and still ship with a duplicate title, a thin description, or a canonical that points at the wrong variant. Collections copy the same headline across dozens of URLs. Crawlers and shoppers both read that HTML first.",
+    "This scan uses the same SignalCart pass as the conversion checklist: one public URL, a score out of 100, and findings ranked so the team ships blockers before copy polish. Pair it with the store scanner when you want urgency, trust, product page, and cart in the same workspace.",
   ],
-  factorsTitle: "Key on-page factors we inspect",
+  factorsTitle: "What the search visibility score checks",
   factorSet: "seo",
   factors: [
     {
       key: "meta",
-      title: "Title & meta description",
-      body: "Length, uniqueness, and whether snippets match what users see on the page.",
+      title: "Title and description",
+      body: "Whether the storefront names the product or collection clearly, and whether the snippet is long enough to stand alone in search.",
     },
     {
       key: "canonical",
-      title: "Canonical & duplicates",
-      body: "rel=canonical, parameter variants, and href patterns that split ranking signals.",
+      title: "Canonical and duplicates",
+      body: "One URL for the product. Color, size, and filter variants that split the same page are called out before they dilute the listing.",
     },
     {
       key: "crawl",
-      title: "Crawlability",
-      body: "Robots meta, noindex leaks, and links that bots can follow from the scanned URL.",
+      title: "Crawl access",
+      body: "Noindex on a live collection, a robots tag that blocks the PDP, and links a crawler cannot follow from the page you scanned.",
     },
     {
       key: "headings",
       title: "Heading outline",
-      body: "H1–H3 hierarchy and keyword placement without stuffing or skipped levels.",
+      body: "One clear H1, then H2 and H3 in the order a shopper scans the page — product name, proof, and offer, without skipped levels.",
     },
   ],
-  interpretTitle: "How to read your search visibility results",
+  interpretTitle: "How to use the score",
   interpretParagraphs: [
-    "Each scan produces category scores plus a short list of findings with severity. Start with blockers (noindex on production, missing titles) before polish items like description length.",
-    "Save the site in your dashboard to compare scores after deploys. For Shopify storefronts, pair this with the conversion checklist scan to cover merchandising and trust blocks too.",
+    "Start at the top of the findings list. A missing title or a noindex on production is a blocker. A short description is polish. The score moves when those HTML signals change, not when the hero image is swapped.",
+    "Save the store in your workspace and rescan after the theme or a collection template ships. When discovery is clean, run the full checklist so urgency, trust, the product page, and cart sit next to this score.",
   ],
-  faqTitle: "Search visibility checker FAQ",
+  faqTitle: "Search visibility questions",
   faqs: [
     {
-      question: "Do I need to install anything on my site?",
+      question: "Do I install anything on the Shopify theme?",
       answer:
-        "No. Paste a public URL. Analyzer requests the page like a visitor and inspects the HTML response — no tag manager snippet required for V1.",
+        "No. Paste a public URL. SignalCart fetches the page the way a shopper or crawler would and reads the HTML. No app embed and no tag snippet.",
     },
     {
-      question: "Does this replace Google Search Console?",
+      question: "Which URLs should I scan?",
       answer:
-        "No. Use Search Console for index coverage and queries. Analyzer is a fast technical on-page check before or after you ship changes.",
+        "Start with the homepage, your highest-traffic collection, and one hero product page. Those three templates usually share the title, canonical, and heading mistakes.",
     },
     {
-      question: "Can I scan staging URLs?",
+      question: "Does this replace the full store scan?",
       answer:
-        "Only if the URL is reachable on the public internet without VPN or IP allowlists. Use pre-deployment checks before you open staging to the world.",
+        "No. Search visibility is one module. The store scanner runs the Shopify conversion checklist across urgency, trust, the product page, and cart. Use both when you want discovery and conversion in the same workspace.",
     },
     {
-      question: "How often should I rescan?",
+      question: "Can I scan a password page or a draft theme?",
       answer:
-        "After every meaningful deploy — theme updates, new collections, or CMS template changes — and monthly on top traffic landing pages.",
+        "Only if the URL is public. Password pages, preview themes, and VPN-only staging are not fetched. Open the URL in a private window first, then paste it here.",
     },
     {
-      question: "Is JavaScript rendering supported?",
+      question: "When should I rescan?",
       answer:
-        "V1 analyzes the HTML returned on the first fetch. For heavy client-rendered apps, use the JavaScript crawl audit tool and verify critical metadata in server-rendered HTML.",
+        "After a theme publish, a new collection template, or a bulk title change. The workspace keeps the earlier score so you can see what moved.",
     },
   ],
-  relatedTitle: "Related search readiness guides",
+  relatedTitle: "Related storefront checks",
   relatedSlugs: [
     "technical-seo-audit-checklist",
     "title-meta-length-2026",
     "canonical-urls-duplicate-content",
     "accessibility-fixes-that-ship",
   ],
-  ctaTitle: "Run a free on-page search visibility audit",
-  ctaBody: "Paste your URL — signup is free and keeps history so you can prove fixes moved the score.",
+  ctaTitle: "Check search visibility on a live store URL",
+  ctaBody:
+    "Paste a homepage, collection, or product page. The score is free to start, and the workspace keeps it next to your checklist scans.",
 };
 
 export const PERFORMANCE_CHECKER_LANDING: ToolLandingContent = {
   breadcrumb: "Performance checker",
-  badge: "Core Web Vitals",
-  title: "Website speed & Core Web Vitals checker",
+  badge: "Storefront speed",
+  title: "See how fast your Shopify store feels",
   intro:
-    "Measure how fast your page feels: loading, visual stability, and interaction readiness. See which assets and layout shifts drag scores down so performance work targets real user pain, not vanity metrics.",
-  scanTitle: "Benchmark your page speed",
-  scanSubtitle: "Use a production URL with real content — hero images, fonts, and third-party scripts included.",
-  whyTitle: "Why speed is a product metric",
+    "SignalCart checks loading, layout stability, and tap delay on a live store URL. The brief names the hero, product image, theme app, or banner that is holding the sale back — next to the same workspace as your conversion checklist.",
+  scanTitle: "Check a live store URL",
+  scanSubtitle:
+    "Use the public storefront. Real product photos, the announcement bar, and installed theme apps all count.",
+  whyTitle: "Speed is part of the sale",
   whyParagraphs: [
-    "Slow pages bleed conversion. Largest Contentful Paint, layout shift, and interaction delay correlate with bounce on storefronts and signup flows alike.",
-    "Analyzer captures lab-style signals from the live page, highlights heavy resources, and ties results back to your workspace history so you can prove LCP improved after image or font changes.",
+    "A store can show urgency, trust, and a clear product page and still lose the shopper who waits on the first image. On Shopify, that wait is usually the homepage hero, the product photo, or a stack of apps loading before the buy box.",
+    "This check sits with the nine conversion groups. The checklist scores what the page says. The performance check scores how long that page takes to become usable. Both land in one saved scan.",
   ],
-  factorsTitle: "Performance factors in your report",
+  factorsTitle: "What the speed brief measures",
   factorSet: "performance",
   factors: [
     {
       key: "lcp",
       title: "Largest Contentful Paint",
-      body: "Which element paints last and whether images, fonts, or server delay dominate.",
+      body: "The largest thing the shopper waits on — usually the hero or the product image — and whether fonts or the server are the reason it is late.",
     },
     {
       key: "cls",
       title: "Layout stability",
-      body: "Unexpected shifts from ads, web fonts, or dynamic content injection.",
+      body: "Jumps from countdown bars, review widgets, late images, and sticky bars that shove the add-to-cart button after the page appears.",
     },
     {
       key: "inp",
-      title: "Interaction readiness",
-      body: "How long input feels blocked after the page appears interactive.",
+      title: "Tap delay",
+      body: "How long a tap on size, quantity, or add to cart waits because theme apps and the cart drawer are still busy.",
     },
     {
       key: "weight",
-      title: "Payload & blocking",
-      body: "Oversized assets, render-blocking scripts, and compression gaps.",
+      title: "Page weight",
+      body: "Oversized media, render-blocking scripts, and app tags that download before the offer is readable.",
     },
   ],
-  interpretTitle: "Interpreting performance results",
+  interpretTitle: "How to use the result",
   interpretParagraphs: [
-    "Focus on the slowest metric first — usually LCP on marketing pages or CLS on content-heavy templates. Fix the specific element Analyzer names before micro-optimizing unrelated bundles.",
-    "Rescan from the dashboard after deploy. For Shopify themes, combine this with the store checklist to catch large hero assets and script tags on PDP templates.",
+    "Start with the slowest number. On a product page that is usually the main image. On the homepage it is often the hero or a slideshow. Fix that element before you trim unrelated code.",
+    "Run the check again after the theme or app change ships. History keeps the earlier score so you can see whether the store actually got faster, not only whether the file size dropped.",
   ],
-  faqTitle: "Performance checker FAQ",
+  faqTitle: "Performance checker questions",
   faqs: [
     {
-      question: "Is this a full Lighthouse run?",
+      question: "Is this the same as the conversion checklist?",
       answer:
-        "Analyzer uses an automated lab snapshot suited for quick comparisons, not a full local Lighthouse CI profile. Use it to catch regressions between scans.",
+        "No. The checklist scores urgency, trust, product clarity, and checkout content. This page scores how fast that storefront loads and responds. Both belong in the same SignalCart workspace.",
     },
     {
-      question: "Do I need RUM data?",
-      answer: "No npm install or snippet is required on this page. Paste a URL and review the lab snapshot.",
-    },
-    {
-      question: "Why do scores vary between runs?",
+      question: "Do I install anything on the theme?",
       answer:
-        "Network, CDN cache, and third-party ads introduce noise. Run multiple scans and compare medians in history.",
+        "No snippet. Paste a public Shopify URL. SignalCart requests the page the way a shopper would and reads the lab snapshot.",
     },
     {
-      question: "Mobile or desktop?",
+      question: "Which URL should I paste?",
       answer:
-        "The scan reflects Analyzer’s current mobile-oriented configuration. Compare the same URL over time rather than against unrelated tools.",
+        "The live homepage, a real product page, or the cart. Staging only works when the URL is public and does not sit behind a password.",
     },
     {
-      question: "What should I fix first?",
-      answer: "Optimize the LCP element, defer non-critical JS, and reserve space for images and embeds to cut CLS.",
+      question: "Why does the score move between runs?",
+      answer:
+        "CDN cache, apps, and the network change the numbers. Scan the same URL more than once and compare the saved history instead of one lucky run.",
+    },
+    {
+      question: "What should we fix first?",
+      answer:
+        "The element named as largest paint, then anything that shifts the buy box, then scripts that delay the first tap. Compressing a logo while the product image is still late will not move the score.",
     },
   ],
-  relatedTitle: "Performance guides",
+  relatedTitle: "Keep going",
   relatedSlugs: [
     "core-web-vitals-for-product-teams",
     "lcp-optimization-guide",
     "technical-seo-audit-checklist",
     "title-meta-length-2026",
   ],
-  ctaTitle: "Check your Core Web Vitals",
-  ctaBody: "Free scans with saved history — ideal before a launch window or theme release.",
+  ctaTitle: "Check your store speed",
+  ctaBody:
+    "Paste a public Shopify URL. The speed brief is saved with your scans, ready to compare after the next theme release.",
 };
 
 export const ACCESSIBILITY_CHECKER_LANDING: ToolLandingContent = {
@@ -240,78 +246,90 @@ export const ACCESSIBILITY_CHECKER_LANDING: ToolLandingContent = {
 
 export const UI_UX_REVIEW_LANDING: ToolLandingContent = {
   breadcrumb: "UI/UX review",
-  badge: "Design quality",
-  title: "AI-assisted UI/UX website review",
+  badge: "SignalCart · conversion UI",
+  title: "AI-powered UI/UX website review",
   intro:
-    "Evaluate visual hierarchy, mobile viewport behavior, typography rhythm, and tap targets on public pages. Get practical feedback merchandisers and designers can act on without a full redesign phase.",
-  scanTitle: "Review your page UX",
-  scanSubtitle: "Best for homepages, product detail templates, and high-traffic landing pages.",
-  whyTitle: "UX problems hide in plain sight",
+    "SignalCart scores how a live Shopify storefront looks and works across the same nine checklist groups as the store scanner — sale urgency, social proof, buy bar, checkout ease, and the rest. Twenty-three conversion points become one ranked report your theme team can act on.",
+  scanTitle: "Scan a public storefront",
+  scanSubtitle:
+    "Homepage, product page, and cart where available. Same checklist groups and scores you see in Dashboard and Audit.",
+  whyTitle: "Conversion UI is merchandising, not just brand polish",
   whyParagraphs: [
-    "Cluttered heroes, tiny mobile buttons, and inconsistent type scales erode trust — especially on ecommerce where scanning speed matters.",
-    "Analyzer combines layout heuristics with your scan history so you can compare before/after theme changes and prove readability improved.",
+    "A PDP can ship with strong photography and still hide reviews, bury the sticky add-to-cart, or scatter trust badges below the fold. A cart without express pay or a clear subtotal reads unfinished even when the offer is right.",
+    "SignalCart groups every finding under nine equal-weight categories — from countdown and low-stock cues to related products and cart layout. Designers, growth, and dev share one score out of 100 and the same point-level fixes after every scan.",
   ],
-  factorsTitle: "UX signals in the report",
+  factorsTitle: "Five lenses on the storefront checklist",
   factorSet: "ui-ux",
   factors: [
     {
-      key: "hierarchy",
-      title: "Visual hierarchy",
-      body: "Whether primary CTAs, pricing, and value props stand out above secondary noise.",
+      key: "urgency_buy",
+      title: "Urgency and buy bar",
+      body: "Sale urgency, stock pressure, and sticky add-to-cart — countdowns, low-stock cues, and a buy bar that stays visible on mobile scroll.",
     },
     {
-      key: "mobile",
-      title: "Mobile viewport",
-      body: "Readable type, spacing, and tap areas on narrow screens.",
+      key: "trust_proof",
+      title: "Trust and social proof",
+      body: "Reviews, photo proof, ratings above the title, payment logos, brand marquees, and trust benefit rows before checkout.",
     },
     {
-      key: "typography",
-      title: "Typography & rhythm",
-      body: "Font sizes, line length, and consistent heading levels across sections.",
+      key: "product_page",
+      title: "Product page UI",
+      body: "PDP basics, variants, benefit bullets, FAQ, comparison, and how-to blocks — clarity and education on one template.",
     },
     {
-      key: "interaction",
-      title: "Interaction design",
-      body: "Buttons, links, and forms that look and behave like one system.",
+      key: "discovery_cart",
+      title: "Discovery and checkout",
+      body: "Related products, wishlist, cart layout, footer FAQ, and express pay on the path from browse to buy.",
+    },
+    {
+      key: "checklist_map",
+      title: "Nine groups, one score",
+      body: "Every lens rolls into nine equal-weight checklist groups and 23 points — the same breakdown in Dashboard, Audit, and History.",
     },
   ],
-  interpretTitle: "Turning UX feedback into tickets",
+  interpretTitle: "Ship theme fixes from the checklist",
   interpretParagraphs: [
-    "Group findings by template — PDP, cart, collection — so theme developers fix root layout issues once. Avoid one-off CSS patches per page.",
-    "For Shopify stores, run the conversion checklist scan alongside this review to align merchandising blocks with usability fixes.",
+    "Open the category that scored lowest — urgency, trust, or checkout — and fix the missing points in the theme once. Each row ties to a checklist code so design and dev are not guessing from screenshots alone.",
+    "Rescan from the store scanner or this URL check after a theme publish. History keeps the earlier nine-group breakdown so you can prove the PDP got clearer and the cart got faster to trust.",
   ],
   faqTitle: "UI/UX review FAQ",
   faqs: [
     {
-      question: "Is this a substitute for user testing?",
-      answer: "No. Automated layout review complements — not replaces — sessions with real shoppers.",
+      question: "Are these the same nine groups as the dashboard audit?",
+      answer:
+        "Yes. Sale urgency, stock pressure, buy bar, social proof, brand trust, product clarity, product education, discovery, and checkout ease — each with checklist points and an equal-weight score out of 100.",
     },
     {
-      question: "Does it critique brand visuals?",
-      answer: "It focuses on usability patterns: hierarchy, spacing, and mobile ergonomics, not subjective taste.",
+      question: "Does this replace a full store scan?",
+      answer:
+        "This page explains the UI side of the checklist and lets you paste a URL for a focused read. For home, product, and cart together with findings and recommendations, use the store scanner in your workspace.",
     },
     {
-      question: "Can agencies use it for client sites?",
-      answer: "Yes. Save scans per client domain in your workspace and export talking points from history.",
+      question: "Does it judge fonts and brand colors?",
+      answer:
+        "It scores whether conversion blocks exist and sit where shoppers look — buy bar, proof, trust marks, and cart helpers — not subjective taste or art direction.",
     },
     {
-      question: "What URLs work best?",
-      answer: "Live production pages with real products and navigation — not empty staging shells.",
+      question: "Which URLs should I paste?",
+      answer:
+        "A live homepage, a hero product page with variants, or any public URL you want scored. Password shops and empty staging themes are not crawled.",
     },
     {
-      question: "How often should we review?",
-      answer: "After major theme releases, seasonal campaigns, and quarterly on top entry pages.",
+      question: "When should we rescan?",
+      answer:
+        "After OS 2.0 section moves, a new cart drawer, seasonal urgency modules, or review widget changes. Compare the new nine-group scores with the run saved in History.",
     },
   ],
-  relatedTitle: "Design & quality reads",
+  relatedTitle: "Store quality reads",
   relatedSlugs: [
     "accessibility-fixes-that-ship",
     "core-web-vitals-for-product-teams",
-    "lcp-optimization-guide",
     "technical-seo-audit-checklist",
+    "lcp-optimization-guide",
   ],
-  ctaTitle: "Get a UI/UX snapshot",
-  ctaBody: "Paste a URL for structured UX feedback — free account keeps your iteration history.",
+  ctaTitle: "Run the conversion checklist",
+  ctaBody:
+    "Create a free workspace, scan your storefront, and see all nine groups with missing points ranked — same layout as Dashboard and Audit.",
 };
 
 export const PRE_DEPLOY_SEO_LANDING: ToolLandingContent = {

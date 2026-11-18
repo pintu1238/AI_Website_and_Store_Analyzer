@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { PerformanceToolPage } from "./PerformanceToolPage";
 
 export const metadata: Metadata = {
-  title: "Website speed & Core Web Vitals checker | Analyzer",
-  description: "Benchmark LCP, layout stability, and interaction readiness on a live URL.",
+  title: "Shopify store speed check | SignalCart",
+  description:
+    "Check load, layout shift, and tap delay on a public Shopify URL, then save the brief next to your conversion checklist.",
 };
 
 export default function PerformanceCheckerPage() {

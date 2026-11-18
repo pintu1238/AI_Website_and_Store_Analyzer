@@ -35,14 +35,6 @@ const CATEGORY_HEX: Record<string, string> = {
   cart: "#637a1c",
 };
 
-const TREND_COLORS = {
-  score: "#2563eb",
-  urgency: "#f59e0b",
-  trust: "#22c55e",
-  pdp: "#c4f542",
-  cart: "#637a1c",
-} as const;
-
 function avgScore(
   scores: Record<string, number | null | undefined>,
   keys: string[],
@@ -109,12 +101,50 @@ function pickScoredAudit(audits: Audit[], fallback?: Audit): Audit | undefined {
 
 type TrendPoint = {
   label: string;
+  at: number;
   overall: number;
   urgency: number;
   trust: number;
   pdp: number;
   cart: number;
 };
+
+function startOfLocalDay(date: Date) {
+  const next = new Date(date);
+  next.setHours(0, 0, 0, 0);
+  return next;
+}
+
+/** Inclusive calendar window ending today. Last 7 days is 7 dates, not a rolling 168 hours. */
+function rangeWindow(range: RangeKey, now = new Date()) {
+  const days = RANGE_DAYS[range];
+  const end = startOfLocalDay(now);
+  end.setDate(end.getDate() + 1);
+  const start = new Date(end);
+  start.setDate(start.getDate() - days);
+  return { start: start.getTime(), end: end.getTime(), days };
+}
+
+function formatDayLabel(date: Date, range: RangeKey) {
+  return range === "7d"
+    ? date.toLocaleDateString(undefined, { day: "numeric", weekday: "short" })
+    : date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+function axisTicks(range: RangeKey, now = new Date()) {
+  const { start, days } = rangeWindow(range, now);
+  const startDate = new Date(start);
+  const count = range === "7d" ? days : 6;
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(startDate);
+    const dayOffset = range === "7d" ? index : Math.round((index / (count - 1)) * (days - 1));
+    date.setDate(startDate.getDate() + dayOffset);
+    return {
+      at: date.getTime() + 12 * 60 * 60 * 1000,
+      label: formatDayLabel(date, range),
+    };
+  });
+}
 
 function groupScoresFromAudit(audit: Audit): {
   urgency: number | null;
@@ -152,11 +182,13 @@ const GROUP_BIAS = {
 } as const;
 
 function completedInRange(audits: Audit[], range: RangeKey): Audit[] {
-  const days = RANGE_DAYS[range];
-  const start = Date.now() - days * 86400000;
+  const { start, end } = rangeWindow(range);
   return audits
     .filter((a) => a.status === "completed" && a.overall_score != null)
-    .filter((a) => new Date(a.finished_at ?? a.created_at).getTime() >= start)
+    .filter((a) => {
+      const at = new Date(a.finished_at ?? a.created_at).getTime();
+      return at >= start && at < end;
+    })
     .sort(
       (a, b) =>
         new Date(a.finished_at ?? a.created_at).getTime() -
@@ -205,6 +237,7 @@ function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
 
     return {
       label,
+      at: d.getTime(),
       overall: clampScore(overall),
       urgency: fill(direct.urgency, templateGroups?.urgency ?? null, GROUP_BIAS.urgency),
       trust: fill(direct.trust, templateGroups?.trust ?? null, GROUP_BIAS.trust),
@@ -214,111 +247,60 @@ function buildTrend(audits: Audit[], range: RangeKey): TrendPoint[] {
   });
 }
 
-/** Smooth path that never draws above 100 or below 0 on the chart. */
-function smoothLine(
-  vals: number[],
-  xs: number[],
-  yFor: (v: number) => number,
-  yMin: number,
-  yMax: number,
-): string {
-  const clampY = (y: number) => Math.max(yMin, Math.min(yMax, y));
-  const pts = vals.map((v, i) => ({
-    x: xs[i]!,
-    y: clampY(yFor(clampScore(v))),
-  }));
-  if (pts.length === 0) return "";
-  if (pts.length === 1) return `M ${pts[0]!.x.toFixed(1)} ${pts[0]!.y.toFixed(1)}`;
-  let d = `M ${pts[0]!.x.toFixed(1)} ${pts[0]!.y.toFixed(1)}`;
-  for (let i = 0; i < pts.length - 1; i += 1) {
-    const p0 = pts[i - 1] ?? pts[i]!;
-    const p1 = pts[i]!;
-    const p2 = pts[i + 1]!;
-    const p3 = pts[i + 2] ?? p2;
-    // Milder tension than /6 so curves do not overshoot the floor/ceiling.
-    const c1x = p1.x + (p2.x - p0.x) / 8;
-    const c1y = clampY(p1.y + (p2.y - p0.y) / 8);
-    const c2x = p2.x - (p3.x - p1.x) / 8;
-    const c2y = clampY(p2.y - (p3.y - p1.y) / 8);
-    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-  }
-  return d;
+function roundedTopBar(x: number, y: number, width: number, height: number, radius: number) {
+  const r = Math.min(radius, width / 2, height);
+  const right = x + width;
+  const bottom = y + height;
+  return `M ${x} ${bottom} L ${x} ${y + r} Q ${x} ${y} ${x + r} ${y} L ${right - r} ${y} Q ${right} ${y} ${right} ${y + r} L ${right} ${bottom} Z`;
 }
 
-function ScoreTrendChart({
-  points,
-  gradientId,
-}: {
-  points: TrendPoint[];
-  gradientId: string;
-}) {
+function dailyBars(points: TrendPoint[], range: RangeKey) {
+  const { start, days } = rangeWindow(range);
+  const bars = Array.from({ length: days }, (_, index) => {
+    const date = new Date(start);
+    date.setDate(date.getDate() + index);
+    return {
+      label: range === "7d" ? formatDayLabel(date, range) : String(date.getDate()),
+      score: null as number | null,
+    };
+  });
+  for (const point of points) {
+    const dayIndex = Math.floor((startOfLocalDay(new Date(point.at)).getTime() - start) / 86400000);
+    if (dayIndex >= 0 && dayIndex < bars.length) bars[dayIndex]!.score = point.overall;
+  }
+  return bars;
+}
+
+function WeekScoreChart({ points, range }: { points: TrendPoint[]; range: RangeKey }) {
+  const bars = dailyBars(points, range);
+  const gradId = useId().replace(/:/g, "");
   const w = 720;
   const h = 380;
-  const pad = { t: 18, r: 18, b: 36, l: 44 };
+  const pad = { t: 32, r: 16, b: 34, l: 40 };
   const innerW = w - pad.l - pad.r;
   const innerH = h - pad.t - pad.b;
-  const yMin = pad.t;
-  const yMax = pad.t + innerH;
-  const clipId = `${gradientId}-clip`;
-
-  if (points.length === 0) {
-    return (
-      <div className="score-trend-panel flex h-[340px] w-full items-center justify-center rounded-[14px] border border-[#e8ebe4] text-sm text-[#6b7280] dark:text-[#a1a1aa]">
-        Run completed scans to see your score trend.
-      </div>
-    );
-  }
-
-  const xs = points.map((_, i) =>
-    points.length === 1 ? pad.l + innerW / 2 : pad.l + (i / (points.length - 1)) * innerW,
-  );
-  const yFor = (v: number) => pad.t + innerH - (clampScore(v) / 100) * innerH;
-  const scorePath = smoothLine(
-    points.map((p) => p.overall),
-    xs,
-    yFor,
-    yMin,
-    yMax,
-  );
-  const areaPath = `${scorePath} L ${xs[xs.length - 1]!.toFixed(1)} ${yMax.toFixed(1)} L ${xs[0]!.toFixed(1)} ${yMax.toFixed(1)} Z`;
-
-  const series = [
-    { key: "urgency", color: TREND_COLORS.urgency, values: points.map((p) => p.urgency) },
-    { key: "trust", color: TREND_COLORS.trust, values: points.map((p) => p.trust) },
-    { key: "pdp", color: TREND_COLORS.pdp, values: points.map((p) => p.pdp) },
-    { key: "cart", color: TREND_COLORS.cart, values: points.map((p) => p.cart) },
-  ] as const;
-
-  const rawTicks =
-    points.length <= 8
-      ? points.map((_, i) => i)
-      : Array.from({ length: 6 }, (_, i) => Math.round((i / 5) * (points.length - 1)));
-  const xTicks = rawTicks.filter(
-    (idx, i) => i === 0 || points[idx]?.label !== points[rawTicks[i - 1]!]?.label,
-  );
-  const last = points.length - 1;
+  const baseline = pad.t + innerH;
+  const yFor = (value: number) => baseline - (clampScore(value) / 100) * innerH;
+  const slot = innerW / Math.max(bars.length, 1);
+  const barW = Math.max(8, Math.min(54, slot * 0.5));
   const yTicks = [0, 25, 50, 75, 100] as const;
 
   return (
-    <div className="score-trend-panel flex h-full min-h-[320px] w-full flex-1 flex-col rounded-[14px] border border-[#e8ebe4] px-2 py-2 sm:min-h-[360px] sm:px-3 sm:py-3">
+    <div className="score-trend-panel flex h-full min-h-[320px] w-full flex-1 flex-col rounded-[14px] border border-[#e8ebe4] px-2 py-3 sm:min-h-[360px] sm:px-3">
       <svg
         viewBox={`0 0 ${w} ${h}`}
         className="h-full min-h-[320px] w-full flex-1 sm:min-h-[360px]"
         role="img"
-        aria-label="Score trend chart"
+        aria-label="Week score chart"
         preserveAspectRatio="xMidYMid meet"
       >
         <defs>
-          <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor={TREND_COLORS.score} stopOpacity="0.32" />
-            <stop offset="55%" stopColor={TREND_COLORS.score} stopOpacity="0.08" />
-            <stop offset="100%" stopColor={TREND_COLORS.score} stopOpacity="0" />
+          <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="0" y1={baseline} x2="0" y2={pad.t}>
+            <stop offset="0%" stopColor="var(--bar-from)" />
+            <stop offset="100%" stopColor="var(--bar-to)" />
           </linearGradient>
-          <clipPath id={clipId}>
-            <rect x={pad.l} y={pad.t} width={innerW} height={innerH} />
-          </clipPath>
         </defs>
-
+        <rect x={pad.l} y={pad.t} width={innerW} height={innerH} rx="12" className="score-trend-plot" />
         {yTicks.map((tick) => {
           const y = yFor(tick);
           return (
@@ -329,82 +311,42 @@ function ScoreTrendChart({
                 y1={y}
                 y2={y}
                 stroke="currentColor"
-                strokeWidth="1"
-                strokeDasharray={tick === 0 ? undefined : "2 7"}
+                strokeWidth={tick === 0 ? 1.25 : 1}
+                strokeDasharray={tick === 0 ? undefined : "1.5 8"}
                 className="score-trend-grid"
               />
               <text
-                x={pad.l - 10}
-                y={y + 3.5}
+                x={pad.l - 8}
+                y={y + 4}
                 textAnchor="end"
-                className="fill-[#9ca3af] text-[11px] tabular-nums dark:fill-[#71717a]"
+                className="score-trend-axis"
               >
                 {tick}
               </text>
             </g>
           );
         })}
-
-        <g clipPath={`url(#${clipId})`}>
-          <path d={areaPath} fill={`url(#${gradientId})`} />
-
-          {series.map((item) => (
-            <path
-              key={item.key}
-              d={smoothLine(item.values, xs, yFor, yMin, yMax)}
-              fill="none"
-              stroke={item.color}
-              strokeWidth="2.15"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ))}
-
-          <path
-            d={scorePath}
-            fill="none"
-            stroke={TREND_COLORS.score}
-            strokeWidth="2.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {points.map((p, i) => (
-            <circle
-              key={`score-${p.label}-${i}`}
-              cx={xs[i]}
-              cy={yFor(p.overall)}
-              r={i === last ? 5 : 3.2}
-              className="score-trend-dot"
-              stroke={TREND_COLORS.score}
-              strokeWidth={i === last ? 2.6 : 2}
-            />
-          ))}
-
-          {series.map((item) => (
-            <circle
-              key={`${item.key}-end`}
-              cx={xs[last]}
-              cy={yFor(item.values[last]!)}
-              r="4"
-              className="score-trend-dot"
-              stroke={item.color}
-              strokeWidth="2.2"
-            />
-          ))}
-        </g>
-
-        {xTicks.map((idx) => (
-          <text
-            key={`xl-${idx}`}
-            x={xs[idx]}
-            y={h - 10}
-            textAnchor="middle"
-            className="fill-[#6b7280] text-[11px] font-medium dark:fill-[#a1a1aa]"
-          >
-            {points[idx]?.label}
-          </text>
-        ))}
+        {bars.map((bar, index) => {
+          const cx = pad.l + slot * index + slot / 2;
+          const score = bar.score ?? 0;
+          const isZero = score <= 0;
+          const height = isZero ? 14 : Math.max(baseline - yFor(score), 8);
+          const top = baseline - height;
+          return (
+            <g key={`${bar.label}-${index}`}>
+              <path
+                d={roundedTopBar(cx - barW / 2, top, barW, height, 7)}
+                fill={`url(#${gradId})`}
+              />
+              <text x={cx} y={top - 8} textAnchor="middle" className="score-trend-value">
+                {score}
+              </text>
+              <text x={cx} y={h - 8} textAnchor="middle" className="score-trend-axis">
+                {bar.label}
+              </text>
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
@@ -502,7 +444,6 @@ export function DashboardHealthInsightsSection({
 }: DashboardHealthInsightsSectionProps) {
   const [range, setRange] = useState<RangeKey>("7d");
   const [rangeOpen, setRangeOpen] = useState(false);
-  const gradientId = useId().replace(/:/g, "");
   /** Full audit payloads keyed by id — list API often omits category_scores. */
   const [hydratedById, setHydratedById] = useState<Record<string, Audit>>({});
 
@@ -631,7 +572,7 @@ export function DashboardHealthInsightsSection({
     <section className="mt-6 dash-in" aria-label="Performance charts">
       <div className="dash-pair-grid dash-pair-grid--health">
         {/* Score overview — reference left card */}
-        <article className={cn(CARD, "dash-in dash-d2 flex h-full min-h-0 flex-col")}>
+          <article className={cn(CARD, "score-trend dash-in dash-d2 flex h-full min-h-0 flex-col")}>
           <header className="relative flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h3 className="text-[15px] font-semibold tracking-tight text-[#111111] sm:text-base">
@@ -689,33 +630,9 @@ export function DashboardHealthInsightsSection({
             </div>
           </header>
 
-          <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {(
-              [
-                { label: "Score", color: TREND_COLORS.score },
-                { label: "Urgency", color: TREND_COLORS.urgency },
-                { label: "Trust", color: TREND_COLORS.trust },
-                { label: "Product", color: TREND_COLORS.pdp },
-                { label: "Cart", color: TREND_COLORS.cart },
-              ] as const
-            ).map((item) => (
-              <li
-                key={item.label}
-                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6b7280] dark:text-[#a1a1aa]"
-              >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: item.color }}
-                  aria-hidden
-                />
-                {item.label}
-              </li>
-            ))}
-          </ul>
-
           <div className="relative mt-4 flex min-h-[320px] w-full flex-1 flex-col sm:min-h-[360px]">
             {ready ? (
-              <ScoreTrendChart points={trendPoints} gradientId={gradientId} />
+              <WeekScoreChart points={trendPoints} range={range} />
             ) : (
               <div className="score-trend-panel h-full min-h-[320px] w-full flex-1 animate-pulse rounded-[14px] dash-shimmer sm:min-h-[360px]" />
             )}
