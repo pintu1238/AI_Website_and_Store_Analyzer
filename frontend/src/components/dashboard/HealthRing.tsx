@@ -7,16 +7,18 @@ type HealthRingProps = {
   size?: number;
   label?: string;
   onDark?: boolean;
+  tone?: string;
 };
 
-export function HealthRing({ value, size = 168, label = "Health", onDark = false }: HealthRingProps) {
+export function HealthRing({ value, size = 168, label = "Health", onDark = false, tone }: HealthRingProps) {
   const stroke = 12;
   const radius = (size - stroke) / 2;
   const circ = 2 * Math.PI * radius;
   const progress = value == null ? 0 : Math.min(Math.max(value, 0), 100) / 100;
   const offset = circ * (1 - progress);
-  const tone =
-    value == null ? "#e5e7eb" : value >= 80 ? "#c4f542" : value >= 50 ? "#f59e0b" : "#dc2626";
+  const strokeColor =
+    tone ??
+    (value == null ? "#e5e7eb" : value >= 80 ? "#c4f542" : value >= 50 ? "#f59e0b" : "#dc2626");
 
   return (
     <div className="relative flex flex-col items-center">
@@ -35,7 +37,7 @@ export function HealthRing({ value, size = 168, label = "Health", onDark = false
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={tone}
+          stroke={strokeColor}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circ}

@@ -182,101 +182,42 @@ function codeFromFinding(raw: string): string | null {
   return code;
 }
 
-type CategoryTheme = {
-  rail: string;
-  glow: string;
-  chip: string;
-  chipText: string;
-  tabActive: string;
-  tabHover: string;
-  dot: string;
-  bar: string;
-  ring: string;
-};
-
-const URGENCY_THEME: CategoryTheme = {
-  rail: "bg-[#e11d48]",
-  glow: "bg-[#e11d48]/12 dark:bg-[#e11d48]/20",
-  chip: "border-[#fecdd3] bg-[#fff1f2] dark:border-[#5c2433] dark:bg-[#2a1218]",
-  chipText: "text-[#be123c] dark:text-[#fda4af]",
-  tabActive:
-    "border-[#fecdd3] bg-[#fff1f2] text-[#9f1239] shadow-sm dark:border-[#5c2433] dark:bg-[#2a1218] dark:text-[#fecdd3] dark:shadow-none",
-  tabHover:
-    "hover:border-[#fda4af] hover:bg-[#fff1f2]/80 hover:shadow-[0_16px_36px_rgba(225,29,72,0.16)] dark:hover:border-[#9f1239]/70 dark:hover:bg-[#2a1218]/90 dark:hover:shadow-[0_18px_40px_rgba(225,29,72,0.22)]",
-  dot: "bg-[#e11d48]",
-  bar: "bg-[#e11d48]",
-  ring: "ring-[#fecdd3] dark:ring-[#5c2433]",
-};
-
-const TRUST_THEME: CategoryTheme = {
-  rail: "bg-[#2563eb]",
-  glow: "bg-[#2563eb]/12 dark:bg-[#2563eb]/20",
-  chip: "border-[#bfdbfe] bg-[#eff6ff] dark:border-[#1e3a5f] dark:bg-[#0f1c33]",
-  chipText: "text-[#1d4ed8] dark:text-[#93c5fd]",
-  tabActive:
-    "border-[#bfdbfe] bg-[#eff6ff] text-[#1e3a8a] shadow-sm dark:border-[#1e3a5f] dark:bg-[#0f1c33] dark:text-[#bfdbfe] dark:shadow-none",
-  tabHover:
-    "hover:border-[#93c5fd] hover:bg-[#eff6ff]/80 hover:shadow-[0_16px_36px_rgba(37,99,235,0.16)] dark:hover:border-[#2563eb]/65 dark:hover:bg-[#0f1c33]/95 dark:hover:shadow-[0_18px_40px_rgba(37,99,235,0.22)]",
-  dot: "bg-[#2563eb]",
-  bar: "bg-[#2563eb]",
-  ring: "ring-[#bfdbfe] dark:ring-[#1e3a5f]",
-};
-
-const PDP_THEME: CategoryTheme = {
-  rail: "bg-[#84cc16]",
-  glow: "bg-[#c4f542]/25",
-  chip: "border-[#d9f99d] bg-[#f7fee7] dark:border-[#3d4f22] dark:bg-[#1a220f]",
-  chipText: "text-[#3f6212] dark:text-[#d9f99d]",
-  tabActive:
-    "border-[#d9f99d] bg-[#f7fee7] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#1a220f] dark:text-[#d9f99d] dark:shadow-none",
-  tabHover:
-    "hover:border-[#c4f542] hover:bg-[#f7fee7]/85 hover:shadow-[0_16px_36px_rgba(196,245,66,0.2)] dark:hover:border-[#84cc16]/70 dark:hover:bg-[#1a220f]/95 dark:hover:shadow-[0_18px_40px_rgba(196,245,66,0.18)]",
-  dot: "bg-[#65a30d]",
-  bar: "bg-[#84cc16]",
-  ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
-};
-
-const CART_THEME: CategoryTheme = {
-  rail: "bg-[#4d7c0f]",
-  glow: "bg-[#4d7c0f]/14 dark:bg-[#4d7c0f]/25",
-  chip: "border-[#d9f99d] bg-[#f7fee7] dark:border-[#3d4f22] dark:bg-[#161d0e]",
-  chipText: "text-[#3f6212] dark:text-[#d9f99d]",
-  tabActive:
-    "border-[#bef264] bg-[#ecfccb] text-[#365314] shadow-sm dark:border-[#3d4f22] dark:bg-[#161d0e] dark:text-[#d9f99d] dark:shadow-none",
-  tabHover:
-    "hover:border-[#a3e635] hover:bg-[#ecfccb]/85 hover:shadow-[0_16px_36px_rgba(77,124,15,0.18)] dark:hover:border-[#4d7c0f]/75 dark:hover:bg-[#161d0e]/95 dark:hover:shadow-[0_18px_40px_rgba(77,124,15,0.22)]",
-  dot: "bg-[#4d7c0f]",
-  bar: "bg-[#4d7c0f]",
-  ring: "ring-[#d9f99d] dark:ring-[#3d4f22]",
-};
-
-const CATEGORY_THEME: Record<string, CategoryTheme> = {
-  sale_urgency: URGENCY_THEME,
-  stock_pressure: URGENCY_THEME,
-  buy_bar: URGENCY_THEME,
-  social_proof: TRUST_THEME,
-  brand_trust: TRUST_THEME,
-  product_clarity: PDP_THEME,
-  product_education: PDP_THEME,
-  discovery: CART_THEME,
-  checkout_ease: CART_THEME,
-};
-
-function themeFor(key: string): CategoryTheme {
-  return (
-    CATEGORY_THEME[key] ?? {
-      rail: "bg-[#111111]",
-      glow: "bg-[#c4f542]/15",
-      chip: "border-[#e5e7eb] bg-[#f4f5f3]",
-      chipText: "text-[#111111]",
-      tabActive: "border-[#111111] bg-[#111111] text-[#c4f542] shadow-sm",
-      tabHover:
-        "hover:border-[#c4f542]/55 hover:shadow-[0_16px_36px_rgba(196,245,66,0.14)]",
-      dot: "bg-[#111111]",
-      bar: "bg-[#111111]",
-      ring: "ring-[#e5e7eb]",
-    }
-  );
+function scoreBand(score: number | null) {
+  const value = score == null ? -1 : Math.round(score);
+  if (value >= 76) {
+    return {
+      bar: "bg-[#22c55e]",
+      text: "text-[#15803d] dark:text-[#4ade80]",
+      chip: "border-[#22c55e]/45 bg-[#f0fdf4] dark:border-[#166534] dark:bg-[#052e16]",
+      glow: "bg-[#22c55e]/20",
+      ring: "#22c55e",
+    };
+  }
+  if (value >= 51) {
+    return {
+      bar: "bg-[#3b82f6]",
+      text: "text-[#1d4ed8] dark:text-[#60a5fa]",
+      chip: "border-[#3b82f6]/45 bg-[#eff6ff] dark:border-[#1e3a8a] dark:bg-[#172554]",
+      glow: "bg-[#3b82f6]/20",
+      ring: "#3b82f6",
+    };
+  }
+  if (value >= 26) {
+    return {
+      bar: "bg-[#f97316]",
+      text: "text-[#c2410c] dark:text-[#fdba74]",
+      chip: "border-[#f97316]/50 bg-[#fff7ed] dark:border-[#9a3412] dark:bg-[#431407]",
+      glow: "bg-[#f97316]/20",
+      ring: "#f97316",
+    };
+  }
+  return {
+    bar: "bg-[#ef4444]",
+    text: "text-[#b91c1c] dark:text-[#fca5a5]",
+    chip: "border-[#ef4444]/45 bg-[#fef2f2] dark:border-[#7f1d1d] dark:bg-[#450a0a]",
+    glow: "bg-[#ef4444]/18",
+    ring: "#ef4444",
+  };
 }
 
 export default function CategoryReportClient() {
@@ -338,7 +279,7 @@ export default function CategoryReportClient() {
       ? Math.round(Number(report.score))
       : null;
   const scoreBar = score ?? 0;
-  const theme = themeFor(category);
+  const band = scoreBand(score);
   const missingCount = Math.max(totalCount - presentCount, 0);
   const banner = CATEGORY_BANNER[category] ?? {
     imageSrc: "/images/app-banners/audit-v3.jpg",
@@ -388,9 +329,7 @@ export default function CategoryReportClient() {
               </>
             }
             description={
-              preview?.description ??
-              report.how_scored ??
-              "Shopify checklist group score and missing features."
+              preview?.description ?? "Shopify checklist group score and missing features."
             }
             imageSrc={banner.imageSrc}
             darkImageSrc={banner.darkImageSrc}
@@ -407,10 +346,10 @@ export default function CategoryReportClient() {
               "relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]",
             )}
           >
-            <div
+              <div
               className={cn(
                 "pointer-events-none absolute -right-16 top-0 h-40 w-40 rounded-full blur-3xl",
-                theme.glow,
+                band.glow,
               )}
               aria-hidden
             />
@@ -418,16 +357,17 @@ export default function CategoryReportClient() {
               <div
                 className={cn(
                   "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
-                  theme.chip,
+                  band.chip,
                 )}
               >
                 <HealthRing
                   value={score}
                   size={108}
                   label="Score"
+                  tone={band.ring}
                   onDark={colorMode === "dark"}
                 />
-                <p className={cn("mt-1 text-[10px] font-bold uppercase tracking-[0.14em]", theme.chipText)}>
+                <p className={cn("mt-1 text-[10px] font-bold uppercase tracking-[0.14em]", band.text)}>
                   {toHeadingCase(report.label)}
                 </p>
               </div>
@@ -447,20 +387,17 @@ export default function CategoryReportClient() {
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 text-sm leading-6 text-[#6b7280] line-clamp-3 dark:text-[#a1a1aa] sm:line-clamp-4">
-                  {report.how_scored}
-                </p>
                 <div className="mt-3 flex items-center gap-3">
                   <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
-                    <div
+                      <div
                       className={cn(
                         "h-full rounded-full transition-[width] duration-700",
-                        theme.bar,
+                        band.bar,
                       )}
                       style={{ width: `${Math.min(scoreBar, 100)}%` }}
                     />
                   </div>
-                  <span className={cn("shrink-0 text-sm font-bold tabular-nums", theme.chipText)}>
+                  <span className={cn("shrink-0 text-sm font-bold tabular-nums", band.text)}>
                     {score == null ? "—" : `${score}%`}
                   </span>
                 </div>
@@ -470,12 +407,7 @@ export default function CategoryReportClient() {
               </div>
 
               <ul className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-1">
-                <li
-                  className={cn(
-                    "flex min-w-0 items-center gap-2.5 rounded-[10px] border px-3 py-2.5",
-                    theme.chip,
-                  )}
-                >
+                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ffffff] text-[#1c1c1c] shadow-sm dark:bg-[#0a0a0a] dark:text-[#f4f4f5] dark:shadow-none">
                     <Layers className="h-4 w-4" {...lucideDefaults} />
                   </span>
@@ -483,7 +415,7 @@ export default function CategoryReportClient() {
                     <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-[#a1a1aa]">
                       Weight
                     </p>
-                    <p className={cn("text-lg font-semibold tabular-nums", theme.chipText)}>
+                    <p className="text-lg font-semibold tabular-nums text-[#1c1c1c] dark:text-[#f4f4f5]">
                       {(report.weight * 100).toFixed(0)}%
                     </p>
                   </div>
