@@ -401,7 +401,7 @@ export function AboutStorySections() {
       <section className="about-cta-sec">
         <Container size="wide">
           <Reveal variant="scale">
-          <div className="about-cta">
+          <div className="about-cta cta-glow group/cta">
             <Gauge className="about-cta__icon h-8 w-8" {...lucideDefaults} />
             <h2>{toHeadingCase("Bring the next storefront fix into one place.")}</h2>
             <p>

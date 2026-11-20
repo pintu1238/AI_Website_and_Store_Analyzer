@@ -65,7 +65,7 @@ export function MarketingToolsGrid() {
           <div className="relative flex items-start justify-between gap-3">
             <span
               className={cn(
-                "icon-chip inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl",
+                  "icon-chip icon-chip--dark-hover inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl",
                 "bg-[#c4f542] text-[#111111] ring-1 ring-inset ring-[rgba(196,245,66,0.45)]",
                 "transition-[transform,background-color,color,box-shadow] duration-500",
                 "group-hover:scale-[1.03] group-hover:bg-[#0a0a0a] group-hover:text-[#c4f542]",
@@ -74,7 +74,7 @@ export function MarketingToolsGrid() {
             >
               <AuditModuleIcon
                 name={tool.icon}
-                className="h-7 w-7 transition-colors duration-300 group-hover:text-[#c4f542]"
+                  className="h-7 w-7 text-inherit transition-colors duration-300"
               />
             </span>
             <span

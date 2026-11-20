@@ -23,7 +23,7 @@ export const COMPARE_GUIDES: Record<CompareGuideSlug, CompareGuide> = {
     intro:
       "Lighthouse profiles one page inside Chrome: performance, accessibility, and best practices. SignalCart reads the public Shopify storefront and scores urgency, trust, product page, and cart, then ranks the next fix.",
     summary:
-      "Lighthouse profiles one page in Chrome. SignalCart scores the Shopify storefront on urgency, trust, product page, and cart.",
+      "Lighthouse profiles one page in Chrome. SignalCart scores the public site across search, speed, accessibility, and UI/UX in one report.",
     points: [
       "Four checklist groups, not isolated lab tabs",
       "Shopper-facing gaps, not a score alone",
@@ -65,7 +65,7 @@ export const COMPARE_GUIDES: Record<CompareGuideSlug, CompareGuide> = {
     intro:
       "PageSpeed Insights tells you how fast a URL loads, in the lab and in the field. SignalCart asks a different question: does the public storefront give a shopper a reason to trust it, feel the offer, and move through product page and cart.",
     summary:
-      "PageSpeed answers how fast the URL loads. SignalCart answers whether the storefront gives a shopper a reason to buy.",
+      "PageSpeed answers how fast the URL loads. SignalCart answers what to fix first across the whole public site.",
     points: [
       "A conversion checklist beside the speed score",
       "Trust, urgency, and cart in one report",
@@ -107,7 +107,7 @@ export const COMPARE_GUIDES: Record<CompareGuideSlug, CompareGuide> = {
     intro:
       "WAVE is a visual pass for contrast, labels, and structure while you browse. SignalCart does not replace that review. It scores the public Shopify storefront on urgency, trust, product page, and cart so the rest of the buying path has a report too.",
     summary:
-      "WAVE flags contrast and structure on the page you are viewing. SignalCart turns the public storefront into a ranked checklist.",
+      "WAVE flags contrast and structure on the page you are viewing. SignalCart turns the same URL into a multi-pillar ranked report.",
     points: [
       "A scored report instead of an overlay",
       "Four groups, not accessibility alone",

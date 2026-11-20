@@ -29,6 +29,8 @@ type ChecklistPanelProps = {
   /** When set, layout toggle is controlled by the parent (e.g. sync with findings). */
   viewMode?: ItemViewMode;
   onViewModeChange?: (mode: ItemViewMode) => void;
+  /** Lime outline hover on each checklist row (category reports). */
+  interactiveRows?: boolean;
 };
 
 export function ItemViewToggle({
@@ -95,7 +97,9 @@ export function ChecklistPanel({
   showSummary = true,
   viewMode,
   onViewModeChange,
+  interactiveRows = false,
 }: ChecklistPanelProps) {
+  const rowHover = interactiveRows ? "audit-outline-hover" : "";
   const [storedMode, setStoredMode] = usePersistedItemViewMode("list");
   const mode = viewMode ?? storedMode;
   const setMode = onViewModeChange ?? setStoredMode;
@@ -134,7 +138,10 @@ export function ChecklistPanel({
           {items.map((item) => (
             <li
               key={item.code}
-              className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
+              className={cn(
+                rowHover,
+                "flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between",
+              )}
             >
               <div className="min-w-0 flex-1">
                 <div className="inline-flex flex-wrap items-center gap-1.5">
@@ -162,7 +169,10 @@ export function ChecklistPanel({
           {items.map((item) => (
             <li
               key={item.code}
-              className="flex h-full flex-col rounded-2xl border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
+              className={cn(
+                rowHover,
+                "flex h-full flex-col rounded-2xl border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]",
+              )}
             >
               <div className="flex h-full flex-col p-4">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">

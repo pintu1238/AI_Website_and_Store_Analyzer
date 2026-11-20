@@ -91,7 +91,7 @@ export function AnnotatedScreenshot({
   return (
     <section
       className={cn(
-        "app-lower-surface dash-in overflow-hidden rounded-[1.5rem]",
+        "audit-annotation-panel group/annot app-lower-surface dash-in overflow-hidden rounded-[1.5rem]",
         className,
       )}
     >
@@ -145,21 +145,23 @@ export function AnnotatedScreenshot({
       </div>
 
       {markers.length > 0 ? (
-        <ol className="grid gap-2 border-t border-[#e8ebe4] px-4 py-4 dark:border-[#333338] sm:grid-cols-2 sm:px-6">
+        <ol className="audit-annotation-legend grid gap-2 border-t border-[#e8ebe4] px-4 py-4 dark:border-[#333338] sm:grid-cols-2 sm:px-6">
           {markers.map((marker, index) => (
             <li
               key={marker.id}
-              className="flex items-center gap-2.5 rounded-xl border border-[#e8ebe4] bg-[#fafaf8] px-3 py-2.5 text-sm text-[#1c1c1c] transition duration-300 hover:-translate-y-0.5 hover:border-[#d4d4d0] hover:bg-white hover:shadow-[0_8px_20px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[#3f3f46] dark:hover:bg-[#1c1c1f] dark:hover:shadow-none"
+              className="audit-annotation-chip group/chip relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-[#e8ebe4] bg-[#fafaf8] px-3 py-2.5 text-sm text-[#1c1c1c] dark:border-[#333338] dark:bg-[#141416] dark:text-[#f4f4f5]"
             >
               <span
                 className={cn(
-                  "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                  "audit-annotation-chip__badge flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-bold",
                   TONE_CLASS[marker.tone],
                 )}
               >
                 {index + 1}
               </span>
-              <span className="leading-snug">{marker.label}</span>
+              <span className="audit-annotation-chip__label min-w-0 flex-1 leading-snug">
+                {marker.label}
+              </span>
             </li>
           ))}
         </ol>

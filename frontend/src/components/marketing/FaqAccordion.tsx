@@ -43,20 +43,21 @@ export function FaqAccordion({
           className={cn(
             "faq-details group/faq-item px-5 py-4 transition-all duration-300",
             "open:bg-[#fafaf9] dark:open:bg-[#141416]",
-            richHover && [
-              "relative overflow-hidden",
-              "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
-              "before:bg-gradient-to-r before:from-transparent before:via-[#c4f542]/60 before:to-transparent",
-              "before:opacity-0 before:transition-opacity before:duration-300",
-              "after:pointer-events-none after:absolute after:right-4 after:top-4 after:h-16 after:w-16",
-              "after:rounded-full after:bg-[#c4f542]/0 after:blur-2xl after:transition-all after:duration-500",
-              "hover:-translate-y-0.5 hover:bg-[#fcfef6]",
-              "hover:shadow-[inset_3px_0_0_#c4f542,0_8px_24px_rgba(196,245,66,0.08)]",
-              "hover:before:opacity-100 hover:after:bg-[#c4f542]/15",
-              "open:shadow-[inset_3px_0_0_#c4f542]",
-              "dark:hover:bg-[#1a1c1a] dark:hover:shadow-[inset_3px_0_0_rgba(196,245,66,0.55),0_10px_28px_rgba(196,245,66,0.06)]",
-              "open:hover:bg-[#f5fae8] dark:open:bg-[#1f2218] dark:open:hover:bg-[#222818]",
-            ],
+            richHover &&
+              cn(
+                "relative overflow-hidden",
+                "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px",
+                "before:bg-gradient-to-r before:from-transparent before:via-[#c4f542]/60 before:to-transparent",
+                "before:opacity-0 before:transition-opacity before:duration-300",
+                "after:pointer-events-none after:absolute after:right-4 after:top-4 after:h-16 after:w-16",
+                "after:rounded-full after:bg-[#c4f542]/0 after:blur-2xl after:transition-all after:duration-500",
+                "hover:-translate-y-0.5 hover:bg-[#fcfef6]",
+                "hover:shadow-[inset_3px_0_0_#c4f542,0_8px_24px_rgba(196,245,66,0.08)]",
+                "hover:before:opacity-100 hover:after:bg-[#c4f542]/15",
+                "open:shadow-[inset_3px_0_0_#c4f542]",
+                "dark:hover:bg-[#1a1c1a] dark:hover:shadow-[inset_3px_0_0_rgba(196,245,66,0.55),0_10px_28px_rgba(196,245,66,0.06)]",
+                "open:hover:bg-[#f5fae8] dark:open:bg-[#1f2218] dark:open:hover:bg-[#222818]",
+              ),
           )}
         >
           <summary
