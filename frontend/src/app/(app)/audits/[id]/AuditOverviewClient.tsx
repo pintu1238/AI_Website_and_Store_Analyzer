@@ -90,10 +90,10 @@ const SCORE_BAND_FACE = {
     ring: "border-[#f97316]",
   },
   red: {
-    score: "text-[#b91c1c] dark:text-[#fca5a5]",
-    chip: "bg-[#fef2f2] text-[#991b1b] dark:bg-[#450a0a] dark:text-[#fecaca]",
-    bar: "bg-[#ef4444]",
-    ring: "border-[#ef4444]",
+    score: "text-[#991b1b] dark:text-[#f87171]",
+    chip: "bg-[#b91c1c]/12 text-[#991b1b] dark:bg-[#b91c1c]/20 dark:text-[#fecaca]",
+    bar: "bg-[#b91c1c]",
+    ring: "border-[#b91c1c]",
   },
 } as const;
 

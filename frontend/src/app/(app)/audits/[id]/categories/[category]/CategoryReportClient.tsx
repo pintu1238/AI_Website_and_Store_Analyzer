@@ -212,11 +212,11 @@ function scoreBand(score: number | null) {
     };
   }
   return {
-    bar: "bg-[#ef4444]",
-    text: "text-[#b91c1c] dark:text-[#fca5a5]",
-    chip: "border-[#ef4444]/45 bg-[#fef2f2] dark:border-[#7f1d1d] dark:bg-[#450a0a]",
-    glow: "bg-[#ef4444]/18",
-    ring: "#ef4444",
+    bar: "bg-[#b91c1c]",
+    text: "text-[#991b1b] dark:text-[#f87171]",
+    chip: "border-[#991b1b]/35 bg-[#b91c1c]/12 dark:border-[#b91c1c]/65 dark:bg-[#b91c1c]/28",
+    glow: "bg-[#b91c1c]/20",
+    ring: "#b91c1c",
   };
 }
 
