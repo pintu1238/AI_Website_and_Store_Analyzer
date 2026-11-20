@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
   CheckCircle2,
   ClipboardList,
@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   ShoppingCart,
   Sparkles,
+  Star,
   Timer,
   XCircle,
   type LucideIcon,
@@ -186,37 +187,45 @@ function scoreBand(score: number | null) {
   const value = score == null ? -1 : Math.round(score);
   if (value >= 76) {
     return {
+      label: "Strong",
       bar: "bg-[#22c55e]",
       text: "text-[#15803d] dark:text-[#4ade80]",
       chip: "border-[#22c55e]/45 bg-[#f0fdf4] dark:border-[#166534] dark:bg-[#052e16]",
       glow: "bg-[#22c55e]/20",
       ring: "#22c55e",
+      tip: "#22c55e",
     };
   }
   if (value >= 51) {
     return {
+      label: "Solid",
       bar: "bg-[#3b82f6]",
       text: "text-[#1d4ed8] dark:text-[#60a5fa]",
       chip: "border-[#3b82f6]/45 bg-[#eff6ff] dark:border-[#1e3a8a] dark:bg-[#172554]",
       glow: "bg-[#3b82f6]/20",
       ring: "#3b82f6",
+      tip: "#3b82f6",
     };
   }
   if (value >= 26) {
     return {
+      label: "Partial",
       bar: "bg-[#f97316]",
       text: "text-[#c2410c] dark:text-[#fdba74]",
       chip: "border-[#f97316]/50 bg-[#fff7ed] dark:border-[#9a3412] dark:bg-[#431407]",
       glow: "bg-[#f97316]/20",
       ring: "#f97316",
+      tip: "#f97316",
     };
   }
   return {
+    label: "Weak",
     bar: "bg-[#b91c1c]",
     text: "text-[#991b1b] dark:text-[#f87171]",
     chip: "border-[#991b1b]/35 bg-[#b91c1c]/12 dark:border-[#b91c1c]/65 dark:bg-[#b91c1c]/28",
     glow: "bg-[#b91c1c]/20",
     ring: "#b91c1c",
+    tip: "#ef4444",
   };
 }
 
@@ -281,6 +290,7 @@ export default function CategoryReportClient() {
   const scoreBar = score ?? 0;
   const band = scoreBand(score);
   const missingCount = Math.max(totalCount - presentCount, 0);
+  const readout = score == null ? "Unscored" : band.label;
   const banner = CATEGORY_BANNER[category] ?? {
     imageSrc: "/images/app-banners/audit-v3.jpg",
     imageAlt: "Checklist group report",
@@ -353,7 +363,7 @@ export default function CategoryReportClient() {
               )}
               aria-hidden
             />
-            <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-center lg:gap-6 lg:p-5">
+            <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-start lg:gap-6 lg:p-5">
               <div
                 className={cn(
                   "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
@@ -386,22 +396,51 @@ export default function CategoryReportClient() {
                       {(report.weight * 100).toFixed(0)}%
                     </p>
                   </div>
+                  <span
+                    className={cn(
+                      "ml-auto rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]",
+                      band.chip,
+                      band.text,
+                    )}
+                  >
+                    {readout}
+                  </span>
                 </div>
                 <div className="mt-3 flex items-center gap-3">
-                  <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
+                  <div className="relative min-w-0 flex-1">
+                    <div className="h-3 overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
                       <div
-                      className={cn(
-                        "h-full rounded-full transition-[width] duration-700",
-                        band.bar,
-                      )}
-                      style={{ width: `${Math.min(scoreBar, 100)}%` }}
-                    />
+                        className="score-meter-fill h-full transition-[width] duration-700"
+                        style={
+                          {
+                            width: `${Math.max(Math.min(scoreBar, 100), 8)}%`,
+                            "--meter": Math.max(Math.min(scoreBar, 100), 8),
+                          } as CSSProperties
+                        }
+                      />
+                    </div>
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute top-1/2 z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white shadow-[0_2px_6px_rgba(0,0,0,0.28)] dark:bg-[#0a0a0a] dark:shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
+                      style={{
+                        left: `${Math.max(Math.min(scoreBar, 100), 8)}%`,
+                        borderColor: band.tip,
+                      }}
+                    >
+                      <Star
+                        className="h-3 w-3"
+                        style={{ color: band.tip }}
+                        fill="currentColor"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                      />
+                    </span>
                   </div>
                   <span className={cn("shrink-0 text-sm font-bold tabular-nums", band.text)}>
                     {score == null ? "—" : `${score}%`}
                   </span>
                 </div>
-                <p className="mt-2 text-[11px] text-[#9ca3af] dark:text-[#a1a1aa]">
+                <p className="mt-2.5 text-[11px] text-[#9ca3af] dark:text-[#a1a1aa]">
                   Formula {report.formula_version}
                 </p>
               </div>

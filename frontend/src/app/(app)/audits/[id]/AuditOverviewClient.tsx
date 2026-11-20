@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -18,6 +18,7 @@ import {
   RotateCw,
   ShieldCheck,
   Sparkles,
+  Star,
   TriangleAlert,
 } from "lucide-react";
 
@@ -76,24 +77,28 @@ const SCORE_BAND_FACE = {
     chip: "bg-[#f0fdf4] text-[#166534] dark:bg-[#052e16] dark:text-[#86efac]",
     bar: "bg-[#22c55e]",
     ring: "border-[#22c55e]",
+    tip: "#22c55e",
   },
   blue: {
     score: "text-[#1d4ed8] dark:text-[#60a5fa]",
     chip: "bg-[#eff6ff] text-[#1e3a8a] dark:bg-[#172554] dark:text-[#bfdbfe]",
     bar: "bg-[#3b82f6]",
     ring: "border-[#3b82f6]",
+    tip: "#3b82f6",
   },
   orange: {
     score: "text-[#c2410c] dark:text-[#fdba74]",
     chip: "bg-[#fff7ed] text-[#9a3412] dark:bg-[#431407] dark:text-[#fed7aa]",
     bar: "bg-[#f97316]",
     ring: "border-[#f97316]",
+    tip: "#f97316",
   },
   red: {
     score: "text-[#991b1b] dark:text-[#f87171]",
     chip: "bg-[#b91c1c]/12 text-[#991b1b] dark:bg-[#b91c1c]/20 dark:text-[#fecaca]",
     bar: "bg-[#b91c1c]",
     ring: "border-[#b91c1c]",
+    tip: "#ef4444",
   },
 } as const;
 
@@ -111,24 +116,24 @@ const CATEGORY_CORNER: Record<string, { light: string; dark: string }> = {
     dark: "/images/checklist-groups/buy-bar-sticky.jpg",
   },
   social_proof: {
-    light: "/images/checklist-groups/social-proof-corner-light.jpg",
-    dark: "/images/checklist-groups/social-proof-corner.jpg",
+    light: "/images/checklist-groups/social-proof-corner-light.svg",
+    dark: "/images/checklist-groups/social-proof-corner.svg",
   },
   brand_trust: {
-    light: "/images/checklist-groups/brand-trust-corner-light.jpg",
-    dark: "/images/checklist-groups/brand-trust-corner.jpg",
+    light: "/images/checklist-groups/brand-trust-corner-light.svg",
+    dark: "/images/checklist-groups/brand-trust-corner.svg",
   },
   product_clarity: {
-    light: "/images/checklist-groups/product-clarity-corner-light.jpg",
-    dark: "/images/checklist-groups/product-clarity-corner.jpg",
+    light: "/images/checklist-groups/product-clarity-corner-light.svg",
+    dark: "/images/checklist-groups/product-clarity-corner.svg",
   },
   product_education: {
-    light: "/images/checklist-groups/product-education-corner-light.jpg",
-    dark: "/images/checklist-groups/product-education-corner.jpg",
+    light: "/images/checklist-groups/product-education-corner-light.svg",
+    dark: "/images/checklist-groups/product-education-corner.svg",
   },
   discovery: {
-    light: "/images/checklist-groups/discovery-corner-light.jpg",
-    dark: "/images/checklist-groups/discovery-corner.jpg",
+    light: "/images/checklist-groups/discovery-corner-light.svg",
+    dark: "/images/checklist-groups/discovery-corner.svg",
   },
   checkout_ease: {
     light: "/images/checklist-groups/checkout-ease-corner-light.jpg",
@@ -802,14 +807,38 @@ export default function AuditOverviewClient() {
                           ) : null}
                         </span>
                       </div>
-                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
-                        <div
-                          className={cn(
-                            "h-full rounded-full transition-[width,box-shadow] duration-700 group-hover:shadow-[0_0_12px_rgba(196,245,66,0.45)]",
-                            face?.bar ?? "bg-[#d4d4d8]",
-                          )}
-                          style={{ width: hasScore ? `${Math.max(barValue, 8)}%` : "0%" }}
-                        />
+                      <div className="relative mt-3">
+                        <div className="h-3 overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
+                          {hasScore ? (
+                            <div
+                              className="score-meter-fill h-full transition-[width] duration-700"
+                              style={
+                                {
+                                  width: `${Math.max(barValue, 8)}%`,
+                                  "--meter": Math.max(barValue, 8),
+                                } as CSSProperties
+                              }
+                            />
+                          ) : null}
+                        </div>
+                        {hasScore && face ? (
+                          <span
+                            aria-hidden
+                            className="pointer-events-none absolute top-1/2 z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white shadow-[0_2px_6px_rgba(0,0,0,0.28)] dark:bg-[#0a0a0a] dark:shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
+                            style={{
+                              left: `${Math.max(barValue, 8)}%`,
+                              borderColor: face.tip,
+                            }}
+                          >
+                            <Star
+                              className="h-3 w-3"
+                              style={{ color: face.tip }}
+                              fill="currentColor"
+                              stroke="currentColor"
+                              strokeWidth={1.5}
+                            />
+                          </span>
+                        ) : null}
                       </div>
                       {!hasScore ? (
                         <span className="mt-4 text-xs font-medium text-[#9ca3af]">
