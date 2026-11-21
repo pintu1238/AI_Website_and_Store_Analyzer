@@ -382,6 +382,56 @@ export function AppShell({ children, title, description }: AppShellProps) {
             </div>
           </SidebarTip>
         </div>
+        <div className={cn("relative z-40", wide ? "px-3 pb-2" : "flex justify-center px-2 pb-2")}>
+          <p
+            className={cn(
+              "overflow-hidden px-2 pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] whitespace-nowrap text-[#9ca3af] transition-[opacity,max-height] duration-200 dark:text-[#71717a]",
+              wide ? "max-h-8 opacity-100" : "hidden",
+            )}
+          >
+            Account
+          </p>
+          {wide ? (
+            <Link
+              href={ROUTES.profile}
+              aria-current={isNavActive(pathname, ROUTES.profile) ? "page" : undefined}
+              className={cn(
+                "group flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2 text-sm font-semibold transition-[transform,background-color,color,box-shadow] duration-300",
+                isNavActive(pathname, ROUTES.profile)
+                  ? "bg-[#111111] text-white shadow-[0_8px_20px_rgba(17,17,17,0.12)] dark:bg-[#c4f542] dark:text-[#0a0a0a] dark:shadow-none"
+                  : "text-[#374151] hover:translate-x-1 hover:bg-[#f4f5f3] dark:text-[#e4e4e7] dark:hover:bg-[#27272a] dark:hover:text-[#fafafa]",
+              )}
+            >
+              <span
+                className={cn(
+                  "sidebar-nav-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                  isNavActive(pathname, ROUTES.profile)
+                    ? "bg-[#c4f542] text-[#0a0a0a] dark:bg-[#0a0a0a] dark:text-[#c4f542]"
+                    : "bg-[#eef0ea] text-[#111111] dark:bg-[#27272a] dark:text-[#c4f542]",
+                )}
+              >
+                <User className="sidebar-nav-glyph h-4 w-4" strokeWidth={2} aria-hidden />
+              </span>
+              Profile
+            </Link>
+          ) : (
+            <SidebarTip label="Profile">
+              <Link
+                href={ROUTES.profile}
+                aria-label="Profile"
+                aria-current={isNavActive(pathname, ROUTES.profile) ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-9 w-9 items-center justify-center rounded-[10px]",
+                  isNavActive(pathname, ROUTES.profile)
+                    ? "bg-[#c4f542] text-[#0a0a0a]"
+                    : "bg-[#eef0ea] text-[#111111] dark:bg-[#27272a] dark:text-[#c4f542]",
+                )}
+              >
+                <User className="h-4 w-4" strokeWidth={2} aria-hidden />
+              </Link>
+            </SidebarTip>
+          )}
+        </div>
         <nav aria-label="Workspace" className="relative z-40 min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3">
           <p
             className={cn(
@@ -444,27 +494,23 @@ export function AppShell({ children, title, description }: AppShellProps) {
           </ul>
         </nav>
         <div className={cn("relative z-40 mt-auto border-t border-[#e8ebe4] dark:border-[#2a2a2a]", wide ? "p-3" : "p-2")}>
-          <div
+          <Link
+            href={ROUTES.profile}
+            aria-label="Profile"
             className={cn(
-              "flex items-center",
+              "flex items-center transition hover:bg-[#f4f5f3] dark:hover:bg-[#27272a]",
               wide
                 ? "gap-3 rounded-[10px] bg-[#f9faf8] px-3 py-3 dark:bg-[#1c1c1c]"
-                : "justify-center",
+                : "justify-center rounded-full",
             )}
           >
-            <SidebarTip label="Profile">
-              <Link
-                href={ROUTES.profile}
-                aria-label="Profile"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11px] font-semibold text-white dark:bg-[#c4f542] dark:text-[#0a0a0a]"
-              >
-                {initialsFor(user?.full_name)}
-              </Link>
-            </SidebarTip>
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11px] font-semibold text-white dark:bg-[#c4f542] dark:text-[#0a0a0a]">
+              {initialsFor(user?.full_name)}
+            </span>
             <span
               className={cn(
-                "min-w-0 overflow-hidden transition-[opacity,max-width] duration-200",
-                wide ? "max-w-[16rem] opacity-100" : "max-w-0 opacity-0",
+                "min-w-0 overflow-hidden",
+                wide ? "max-w-[16rem] opacity-100" : "hidden",
               )}
             >
               <p className="truncate text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
@@ -472,31 +518,16 @@ export function AppShell({ children, title, description }: AppShellProps) {
               </p>
               <p className="truncate text-xs text-[#6b7280] dark:text-[#a1a1aa]">{user?.email}</p>
             </span>
-          </div>
+          </Link>
           {wide ? (
-            <div className="mt-2 grid grid-cols-2 gap-1.5">
-              <Link
-                href={ROUTES.profile}
-                aria-current={isNavActive(pathname, ROUTES.profile) ? "page" : undefined}
-                className={cn(
-                  "inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] text-xs font-semibold transition",
-                  isNavActive(pathname, ROUTES.profile)
-                    ? "bg-[#111111] text-[#c4f542] dark:bg-[#c4f542] dark:text-[#0a0a0a]"
-                    : "border border-[#e5e7eb] bg-white text-[#111111] hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]",
-                )}
-              >
-                <User className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                Profile
-              </Link>
-              <button
-                type="button"
-                onClick={() => void logout()}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white text-xs font-semibold text-[#111111] transition hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]"
-              >
-                <LogOut className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                Sign out
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => void logout()}
+              className="mt-2 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white text-xs font-semibold text-[#111111] transition hover:bg-[#f4f5f3] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5] dark:hover:bg-[#27272a]"
+            >
+              <LogOut className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              Sign out
+            </button>
           ) : (
             <div className="mt-2 flex justify-center">
               <SidebarTip label="Sign out">
@@ -617,7 +648,7 @@ export function AppShell({ children, title, description }: AppShellProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Workspace menu"
-              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#171717] xl:hidden"
+              className="fixed inset-0 z-[200] grid h-[100dvh] max-h-[100dvh] w-full grid-rows-[auto_auto_minmax(0,1fr)_auto] overflow-hidden bg-[#ececea] dark:bg-[#171717] xl:hidden"
             >
               <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-[#e5e7eb] bg-white px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] dark:border-[#2a2a2a] dark:bg-[#141414]">
                 <div
@@ -638,6 +669,21 @@ export function AppShell({ children, title, description }: AppShellProps) {
                     <X className="h-5 w-5" strokeWidth={2} aria-hidden />
                   </button>
                 </div>
+              </div>
+
+              <div className="shrink-0 border-b border-[#e5e7eb] bg-white px-4 py-3 dark:border-[#2a2a2a] dark:bg-[#141414]">
+                <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#a1a1aa]">
+                  Account
+                </p>
+                <Link
+                  href={ROUTES.profile}
+                  onClick={() => setMobileNavOpen(false)}
+                  aria-current={isNavActive(pathname, ROUTES.profile) ? "page" : undefined}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-[#e5e7eb] bg-white px-3 text-sm font-semibold text-[#111111] shadow-sm dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5]"
+                >
+                  <User className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
+                  {toHeadingCase("Profile")}
+                </Link>
               </div>
 
               <nav
@@ -683,7 +729,12 @@ export function AppShell({ children, title, description }: AppShellProps) {
               </nav>
 
               <div className="shrink-0 border-t border-[#e5e7eb] bg-white px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_rgba(17,17,17,0.06)] dark:border-[#2a2a2a] dark:bg-[#141414] dark:shadow-none">
-                <div className="flex items-center gap-3 rounded-[10px] border border-[#e8ebe4] bg-[#f9faf8] px-3 py-3 dark:border-[#3f3f46] dark:bg-[#1c1c1c]">
+                <Link
+                  href={ROUTES.profile}
+                  onClick={() => setMobileNavOpen(false)}
+                  aria-label="Profile"
+                  className="flex items-center gap-3 rounded-[10px] border border-[#e8ebe4] bg-[#f9faf8] px-3 py-3 transition hover:border-[#d4d8cc] dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:hover:border-[#52525b]"
+                >
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111111] text-xs font-semibold text-white dark:bg-[#c4f542] dark:text-[#0a0a0a]">
                     {initialsFor(user?.full_name)}
                   </span>
@@ -693,28 +744,18 @@ export function AppShell({ children, title, description }: AppShellProps) {
                     </p>
                     <p className="truncate text-xs text-[#6b7280] dark:text-[#a1a1aa]">{user?.email}</p>
                   </span>
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-2.5">
-                  <Link
-                    href={ROUTES.profile}
-                    onClick={() => setMobileNavOpen(false)}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-[#e5e7eb] bg-white px-3 text-sm font-semibold text-[#111111] shadow-sm dark:border-[#3f3f46] dark:bg-[#1c1c1c] dark:text-[#f4f4f5]"
-                  >
-                    <User className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
-                    {toHeadingCase("View profile")}
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileNavOpen(false);
-                      void logout();
-                    }}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-[#111111] px-3 text-sm font-semibold text-white shadow-sm dark:bg-[#c4f542] dark:text-[#0a0a0a]"
-                  >
-                    <LogOut className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
-                    {toHeadingCase("Sign out")}
-                  </button>
-                </div>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileNavOpen(false);
+                    void logout();
+                  }}
+                  className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[#111111] px-3 text-sm font-semibold text-white shadow-sm dark:bg-[#c4f542] dark:text-[#0a0a0a]"
+                >
+                  <LogOut className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
+                  {toHeadingCase("Sign out")}
+                </button>
               </div>
             </div>,
             document.body,

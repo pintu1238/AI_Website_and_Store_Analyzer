@@ -131,7 +131,7 @@ export default function ProfilePageClient() {
     () =>
       [...audits]
         .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
-        .slice(0, 5),
+        .slice(0, 8),
     [audits],
   );
 
@@ -317,7 +317,7 @@ export default function ProfilePageClient() {
 
         {/* Activity + side panels */}
         <div className="pf-main">
-          <section className="pf-panel">
+          <section className="pf-panel flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="text-base font-semibold tracking-tight text-[#111111] sm:text-lg dark:text-[#fafafa]">

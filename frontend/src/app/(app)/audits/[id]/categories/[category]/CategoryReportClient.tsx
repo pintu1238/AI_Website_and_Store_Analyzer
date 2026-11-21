@@ -318,7 +318,7 @@ export default function CategoryReportClient() {
               )}
               aria-hidden
             />
-            <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-start lg:gap-6 lg:p-5">
+            <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-center lg:gap-6 lg:p-5">
               <div
                 className={cn(
                   "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
