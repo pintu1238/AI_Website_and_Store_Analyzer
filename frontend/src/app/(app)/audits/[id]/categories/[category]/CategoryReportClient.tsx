@@ -40,6 +40,7 @@ import {
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { useTheme } from "@/context/ThemeContext";
 import { toHeadingCase } from "@/lib/headingCase";
+import { themeForScore } from "@/lib/scoreBandTheme";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_BANNER: Record<
@@ -183,52 +184,6 @@ function codeFromFinding(raw: string): string | null {
   return code;
 }
 
-function scoreBand(score: number | null) {
-  const value = score == null ? -1 : Math.round(score);
-  if (value >= 76) {
-    return {
-      label: "Strong",
-      bar: "bg-[#22c55e]",
-      text: "text-[#15803d] dark:text-[#4ade80]",
-      chip: "border-[#22c55e]/45 bg-[#f0fdf4] dark:border-[#166534] dark:bg-[#052e16]",
-      glow: "bg-[#22c55e]/20",
-      ring: "#22c55e",
-      tip: "#22c55e",
-    };
-  }
-  if (value >= 51) {
-    return {
-      label: "Solid",
-      bar: "bg-[#3b82f6]",
-      text: "text-[#1d4ed8] dark:text-[#60a5fa]",
-      chip: "border-[#3b82f6]/45 bg-[#eff6ff] dark:border-[#1e3a8a] dark:bg-[#172554]",
-      glow: "bg-[#3b82f6]/20",
-      ring: "#3b82f6",
-      tip: "#3b82f6",
-    };
-  }
-  if (value >= 26) {
-    return {
-      label: "Partial",
-      bar: "bg-[#f97316]",
-      text: "text-[#c2410c] dark:text-[#fdba74]",
-      chip: "border-[#f97316]/50 bg-[#fff7ed] dark:border-[#9a3412] dark:bg-[#431407]",
-      glow: "bg-[#f97316]/20",
-      ring: "#f97316",
-      tip: "#f97316",
-    };
-  }
-  return {
-    label: "Weak",
-    bar: "bg-[#b91c1c]",
-    text: "text-[#991b1b] dark:text-[#f87171]",
-    chip: "border-[#991b1b]/35 bg-[#b91c1c]/12 dark:border-[#b91c1c]/65 dark:bg-[#b91c1c]/28",
-    glow: "bg-[#b91c1c]/20",
-    ring: "#b91c1c",
-    tip: "#ef4444",
-  };
-}
-
 export default function CategoryReportClient() {
   const params = useParams<{ id: string; category: string }>();
   const { theme: colorMode } = useTheme();
@@ -288,7 +243,7 @@ export default function CategoryReportClient() {
       ? Math.round(Number(report.score))
       : null;
   const scoreBar = score ?? 0;
-  const band = scoreBand(score);
+  const band = themeForScore(score);
   const missingCount = Math.max(totalCount - presentCount, 0);
   const readout = score == null ? "Unscored" : band.label;
   const banner = CATEGORY_BANNER[category] ?? {
@@ -410,14 +365,18 @@ export default function CategoryReportClient() {
                   <div className="relative min-w-0 flex-1">
                     <div className="h-3 overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
                       <div
-                        className="score-meter-fill h-full transition-[width] duration-700"
-                        style={
-                          {
-                            width: `${Math.max(Math.min(scoreBar, 100), 8)}%`,
-                            "--meter": Math.max(Math.min(scoreBar, 100), 8),
-                          } as CSSProperties
-                        }
-                      />
+                        className="h-full overflow-hidden transition-[width] duration-700"
+                        style={{
+                          width: `${Math.max(Math.min(scoreBar, 100), 8)}%`,
+                        }}
+                      >
+                        <div
+                          className="score-meter-fill h-full"
+                          style={{
+                            width: `calc(100% * 100 / ${Math.max(Math.min(scoreBar, 100), 8)})`,
+                          }}
+                        />
+                      </div>
                     </div>
                     <span
                       aria-hidden

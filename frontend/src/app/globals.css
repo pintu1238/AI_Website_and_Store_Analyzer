@@ -1678,10 +1678,20 @@ html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-
   border-radius: 999px;
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, 0.2)),
-    linear-gradient(90deg, #b91c1c 0%, #ef4444 16%, #f97316 40%, #fb923c 52%, #3b82f6 70%, #22c55e 100%);
+    linear-gradient(
+      90deg,
+      #b91c1c 0%,
+      #ef4444 12.5%,
+      #f97316 25%,
+      #fb923c 37.5%,
+      #3b82f6 50%,
+      #2563eb 62.5%,
+      #22c55e 75%,
+      #c4f542 100%
+    );
   background-repeat: no-repeat;
   background-position: left center;
-  background-size: 100% 100%, calc(100% * 100 / var(--meter, 100)) 100%;
+  background-size: 100% 100%, 100% 100%;
 }
 
 .score-trend,

@@ -54,6 +54,7 @@ import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { impactAccent } from "@/lib/impactLevelStyles";
 import { usePersistedItemViewMode } from "@/hooks/usePersistedItemViewMode";
 import { toHeadingCase } from "@/lib/headingCase";
+import { faceForScore } from "@/lib/scoreBandTheme";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { useTheme } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
@@ -71,36 +72,8 @@ function checklistCodeFromFinding(finding: AuditFinding): string | null {
   return code;
 }
 
-const SCORE_BAND_FACE = {
-  green: {
-    score: "text-[#15803d] dark:text-[#4ade80]",
-    chip: "bg-[#f0fdf4] text-[#166534] dark:bg-[#052e16] dark:text-[#86efac]",
-    bar: "bg-[#22c55e]",
-    ring: "border-[#22c55e]",
-    tip: "#22c55e",
-  },
-  blue: {
-    score: "text-[#1d4ed8] dark:text-[#60a5fa]",
-    chip: "bg-[#eff6ff] text-[#1e3a8a] dark:bg-[#172554] dark:text-[#bfdbfe]",
-    bar: "bg-[#3b82f6]",
-    ring: "border-[#3b82f6]",
-    tip: "#3b82f6",
-  },
-  orange: {
-    score: "text-[#c2410c] dark:text-[#fdba74]",
-    chip: "bg-[#fff7ed] text-[#9a3412] dark:bg-[#431407] dark:text-[#fed7aa]",
-    bar: "bg-[#f97316]",
-    ring: "border-[#f97316]",
-    tip: "#f97316",
-  },
-  red: {
-    score: "text-[#991b1b] dark:text-[#f87171]",
-    chip: "bg-[#b91c1c]/12 text-[#991b1b] dark:bg-[#b91c1c]/20 dark:text-[#fecaca]",
-    bar: "bg-[#b91c1c]",
-    ring: "border-[#b91c1c]",
-    tip: "#ef4444",
-  },
-} as const;
+
+const THUMB_OUTLINE = "#3f6212";
 
 const CATEGORY_CORNER: Record<string, { light: string; dark: string }> = {
   sale_urgency: {
@@ -141,13 +114,6 @@ const CATEGORY_CORNER: Record<string, { light: string; dark: string }> = {
   },
 };
 
-function faceForScore(score: number) {
-  const value = Math.round(score);
-  if (value >= 76) return SCORE_BAND_FACE.green;
-  if (value >= 51) return SCORE_BAND_FACE.blue;
-  if (value >= 26) return SCORE_BAND_FACE.orange;
-  return SCORE_BAND_FACE.red;
-}
 
 const auditCard =
   "rounded-[10px] border border-[#e8ebe4] bg-white text-[#111111] dark:border-[#e5e7eb] dark:bg-white";
@@ -758,10 +724,8 @@ export default function AuditOverviewClient() {
                   <div className="relative flex min-w-0 flex-col p-4 sm:p-5">
                       {cornerSrc ? (
                         <span
-                          className={cn(
-                            "pointer-events-none absolute right-3 top-3 h-[4.25rem] w-[4.25rem] overflow-hidden rounded-[12px] border-2 bg-white shadow-[0_8px_18px_rgba(17,17,17,0.08)] dark:bg-[#0a0a0a] dark:shadow-[0_10px_22px_rgba(0,0,0,0.35)]",
-                            face?.ring ?? "border-[#d4d4d8] dark:border-[#3f3f46]",
-                          )}
+                          className="pointer-events-none absolute right-3 top-3 h-[4.25rem] w-[4.25rem] overflow-hidden rounded-[12px] border-2 bg-white shadow-[0_8px_18px_rgba(17,17,17,0.08)] dark:bg-[#0a0a0a] dark:shadow-[0_10px_22px_rgba(0,0,0,0.35)]"
+                          style={{ borderColor: THUMB_OUTLINE }}
                         >
                           <img
                             src={cornerSrc}
@@ -811,14 +775,16 @@ export default function AuditOverviewClient() {
                         <div className="h-3 overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
                           {hasScore ? (
                             <div
-                              className="score-meter-fill h-full transition-[width] duration-700"
-                              style={
-                                {
-                                  width: `${Math.max(barValue, 8)}%`,
-                                  "--meter": Math.max(barValue, 8),
-                                } as CSSProperties
-                              }
-                            />
+                              className="h-full overflow-hidden transition-[width] duration-700"
+                              style={{ width: `${Math.max(barValue, 8)}%` }}
+                            >
+                              <div
+                                className="score-meter-fill h-full"
+                                style={{
+                                  width: `calc(100% * 100 / ${Math.max(barValue, 8)})`,
+                                }}
+                              />
+                            </div>
                           ) : null}
                         </div>
                         {hasScore && face ? (
