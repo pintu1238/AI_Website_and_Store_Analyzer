@@ -1681,9 +1681,12 @@ html.dark .app-shell a.sidebar-nav-rail[aria-current="page"]:hover .sidebar-nav-
     linear-gradient(
       90deg,
       #dc2626 0%,
-      #f97316 18%,
-      #f97316 48%,
-      #3b82f6 72%,
+      #dc2626 16%,
+      #f97316 34%,
+      #f97316 41%,
+      #3b82f6 59%,
+      #3b82f6 66%,
+      #22c55e 84%,
       #22c55e 100%
     );
   background-repeat: no-repeat;
