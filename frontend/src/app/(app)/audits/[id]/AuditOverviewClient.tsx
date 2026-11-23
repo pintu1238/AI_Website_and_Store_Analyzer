@@ -697,6 +697,7 @@ export default function AuditOverviewClient() {
                 (item) => item.key === category.key,
               );
               const barValue = hasScore ? Math.min(Math.round(score), 100) : 0;
+              const meterWidth = barValue > 0 ? Math.max(barValue, 8) : 0;
               const face = hasScore ? faceForScore(score) : null;
               const cardClassName = cn(
                 "checklist-card group relative flex h-full flex-col overflow-hidden",
@@ -773,15 +774,15 @@ export default function AuditOverviewClient() {
                       </div>
                       <div className="relative mt-3">
                         <div className="h-3 overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
-                          {hasScore ? (
+                          {meterWidth > 0 ? (
                             <div
                               className="h-full overflow-hidden transition-[width] duration-700"
-                              style={{ width: `${Math.max(barValue, 8)}%` }}
+                              style={{ width: `${meterWidth}%` }}
                             >
                               <div
                                 className="score-meter-fill h-full"
                                 style={{
-                                  width: `calc(100% * 100 / ${Math.max(barValue, 8)})`,
+                                  width: `calc(100% * 100 / ${meterWidth})`,
                                 }}
                               />
                             </div>
@@ -792,7 +793,7 @@ export default function AuditOverviewClient() {
                             aria-hidden
                             className="pointer-events-none absolute top-1/2 z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white shadow-[0_2px_6px_rgba(0,0,0,0.28)] dark:bg-[#0a0a0a] dark:shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
                             style={{
-                              left: `${Math.max(barValue, 8)}%`,
+                              left: `${meterWidth}%`,
                               borderColor: face.tip,
                             }}
                           >
