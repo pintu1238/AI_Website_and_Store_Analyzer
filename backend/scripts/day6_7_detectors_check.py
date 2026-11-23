@@ -173,7 +173,8 @@ def _page(*, url: str, page_type: str, html: str, depth: int = 0) -> SimpleNames
 def main() -> None:
     assert len(PDP_DETECTORS) == 6
     assert len(SITE_CART_DETECTORS) == 5
-    assert len(ACTIVE_DETECTORS) == CHECKLIST_TOTAL_POINTS == 23
+    assert len(ACTIVE_DETECTORS) == 23
+    assert len(DETECTORS) == CHECKLIST_TOTAL_POINTS == 23
     for code, fn in ACTIVE_DETECTORS.items():
         assert DETECTORS[code] is fn or DETECTORS[code].__name__ == fn.__name__
         assert DETECTORS[code].__name__ != "_stub_missing", code

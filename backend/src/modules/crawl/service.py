@@ -498,14 +498,24 @@ def start_crawl(
         if on_progress:
             on_progress(CRAWL_STAGE_HOMEPAGE)
 
-        queue: deque[tuple[str, int]] = deque([(home_seed, 0)])
-        seen: set[str] = {home_seed}
+        queue: deque[tuple[str, int]] = deque()
+        seen: set[str] = set()
+        if seed_normalized != home_seed:
+            queue.append((seed_normalized, 0))
+            seen.add(seed_normalized)
+        if home_seed not in seen:
+            queue.append((home_seed, 0))
+            seen.add(home_seed)
+        if not queue:
+            queue.append((home_seed, 0))
+            seen.add(home_seed)
         product_candidates = 1 if preferred_product_url else 0
         # Success target (how many PDPs we want). Few candidates only.
         max_products = max(1, int(limits.get("max_product_pages", 1)))
         # Keep candidate count tight — protected stores 429 every PDP and stall the audit.
         max_product_candidates = max(max_products + 1, 2)
-        max_product_failures = 2
+        max_product_failures = 3
+        sitemap_pdps_attempted = False
 
         fetched = 0
         failed = 0
@@ -572,6 +582,7 @@ def start_crawl(
         def _process_result(url: str, depth: int, result: FetchResult) -> AuditPage:
             nonlocal fetched, failed, homepage_ok, cart_ok, stored_files, products_fetched
             nonlocal product_candidates, preferred_product_url, product_failures
+            nonlocal sitemap_pdps_attempted
             page = _apply_fetch_to_page(
                 db,
                 audit_id=audit.id,
@@ -650,6 +661,31 @@ def start_crawl(
                             disallows=disallows,
                             front=True,
                         )
+                    if not catalog_pdps and not sitemap_pdps_attempted:
+                        from modules.crawl.sitemap import product_pdp_urls_from_sitemap
+
+                        sitemap_pdps_attempted = True
+                        sitemap_pdps = product_pdp_urls_from_sitemap(
+                            session,
+                            origin,
+                            seed_host=seed_host,
+                            market_prefix=market_prefix
+                            or market_path_prefix(
+                                page.normalized_url or page.url or url
+                            ),
+                            limit=max_product_candidates,
+                        )
+                        for catalog_pdp in reversed(sitemap_pdps[:max(2, max_products)]):
+                            preferred_product_url = preferred_product_url or catalog_pdp
+                            _push_url(
+                                url=catalog_pdp,
+                                depth=1,
+                                seen=seen,
+                                queue=queue,
+                                max_seen=max_seen,
+                                disallows=disallows,
+                                front=True,
+                            )
             if homepage_ok and (depth == 0 or page_kind == PAGE_TYPE_HOME):
                 _ensure_shopify_targets(
                     seed_url=home_seed,

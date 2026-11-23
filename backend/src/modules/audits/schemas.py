@@ -141,7 +141,6 @@ class AuditResponse(BaseModel):
     strengths: list[str] = []
     weaknesses: list[str] = []
     findings_preview: list[AuditFindingItem] = []
-
     model_config = {"from_attributes": True}
 
     @model_validator(mode="before")

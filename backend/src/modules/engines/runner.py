@@ -67,21 +67,6 @@ def run_engines(
             }
         )
 
-    for item in collected:
-        db.add(
-            AuditFinding(
-                audit_id=audit.id,
-                page_id=item.page_id,
-                category=item.category,
-                code=item.code,
-                severity=item.severity,
-                title=format_audit_narrative(item.title) or item.title,
-                detail=format_audit_narrative(item.detail) if item.detail else item.detail,
-                evidence=item.evidence,
-                score_impact=item.score_impact,
-            )
-        )
-
     summary, strengths, weaknesses = build_summary(scores, collected)
     assessment = assess_store_scan(audit, pages)
     if assessment.notes:

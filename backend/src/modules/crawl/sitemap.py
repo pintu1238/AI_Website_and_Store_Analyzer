@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
-from urllib.parse import urlparse
+from urllib.parse import urldefrag, urlparse
 
+from constants.crawl import PAGE_TYPE_PRODUCT
 from modules.crawl.fetch import CrawlSession, fetch_url
+from modules.crawl.page_types import classify_page_type, market_path_prefix, with_market_prefix
 from utils.url_validation import UrlSecurityError, validate_public_url
+
+_PRODUCT_SITEMAP_HINT = re.compile(r"product", re.I)
 
 
 def _local_name(tag: str) -> str:
@@ -139,4 +144,94 @@ def discover_sitemap_urls(
             if len(found) >= max_urls:
                 break
 
+    return found
+
+
+def _normalize_product_pdp(raw_url: str, *, seed_host: str, market_prefix: str = "") -> str | None:
+    """Strip query/fragment; keep /products/<handle> PDP paths only."""
+    cleaned, _fragment = urldefrag(raw_url.split("?", 1)[0].strip())
+    if classify_page_type(cleaned) != PAGE_TYPE_PRODUCT:
+        return None
+    parsed = urlparse(cleaned)
+    if not parsed.hostname or parsed.hostname.lower().rstrip(".") != seed_host.lower().rstrip("."):
+        return None
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    path = parsed.path or ""
+    prefix = market_prefix or market_path_prefix(cleaned)
+    if prefix and not path.startswith(prefix + "/"):
+        path = with_market_prefix(origin, path, prefix=prefix).replace(origin, "")
+        if not path.startswith("/"):
+            path = f"/{path}"
+        cleaned = f"{origin}{path}"
+    try:
+        normalized, _ = validate_public_url(cleaned, resolve_dns=False)
+    except UrlSecurityError:
+        return None
+    return normalized
+
+
+def product_pdp_urls_from_sitemap(
+    session: CrawlSession,
+    origin: str,
+    *,
+    seed_host: str,
+    limit: int = 3,
+    market_prefix: str = "",
+) -> list[str]:
+    """
+    Headless / SPA stores (e.g. FIGS): HTML has no /products links; read PDPs
+    from the product sitemap child only — one extra request, capped candidates.
+    """
+    cap = max(1, min(int(limit), 6))
+    index_url = f"{origin.rstrip('/')}/sitemap.xml"
+    index_result = session.fetch(index_url)
+    body = index_result.html_body or index_result.html_excerpt
+    if index_result.status_code != 200 or not body:
+        return []
+
+    index_pages, children = _parse_sitemap_xml(body)
+    found: list[str] = []
+    seen: set[str] = set()
+
+    # Flat urlset (Vuori, many custom shops): PDPs are in the root document.
+    for page in index_pages:
+        normalized = _normalize_product_pdp(
+            page,
+            seed_host=seed_host,
+            market_prefix=market_prefix,
+        )
+        if not normalized or normalized in seen:
+            continue
+        seen.add(normalized)
+        found.append(normalized)
+        if len(found) >= cap:
+            return found
+
+    product_docs = [
+        child
+        for child in children
+        if _PRODUCT_SITEMAP_HINT.search(child or "")
+    ]
+    if not product_docs:
+        product_docs = children
+    for doc_url in product_docs:
+        if len(found) >= cap:
+            break
+        doc_result = session.fetch(doc_url)
+        doc_body = doc_result.html_body or doc_result.html_excerpt
+        if doc_result.status_code != 200 or not doc_body:
+            continue
+        pages, _ = _parse_sitemap_xml(doc_body)
+        for page in pages:
+            normalized = _normalize_product_pdp(
+                page,
+                seed_host=seed_host,
+                market_prefix=market_prefix,
+            )
+            if not normalized or normalized in seen:
+                continue
+            seen.add(normalized)
+            found.append(normalized)
+            if len(found) >= cap:
+                break
     return found
