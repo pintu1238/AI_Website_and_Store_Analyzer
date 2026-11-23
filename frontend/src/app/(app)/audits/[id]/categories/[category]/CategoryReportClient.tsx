@@ -38,6 +38,7 @@ import {
 } from "@/constants/shopifyChecklist";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { useTheme } from "@/context/ThemeContext";
+import { categoryWeightPercent } from "@/lib/categoryWeights";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
@@ -289,6 +290,9 @@ export default function CategoryReportClient() {
 
   const known = AUDIT_CATEGORIES.some((item) => item.key === category);
   const preview = AUDIT_CATEGORY_PREVIEWS.find((item) => item.key === category);
+  const groupWeightPct = known
+    ? categoryWeightPercent(category as ChecklistGroup)
+    : 0;
   const [report, setReport] = useState<AuditCategoryReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -443,7 +447,7 @@ export default function CategoryReportClient() {
                     </p>
                     <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                       {presentCount} present · {missingCount} missing · weight{" "}
-                      {(report.weight * 100).toFixed(0)}%
+                      {groupWeightPct}%
                     </p>
                   </div>
                 </div>
@@ -484,7 +488,7 @@ export default function CategoryReportClient() {
                       Weight
                     </p>
                     <p className={cn("text-lg font-semibold tabular-nums", theme.chipText)}>
-                      {(report.weight * 100).toFixed(0)}%
+                      {groupWeightPct}%
                     </p>
                   </div>
                 </li>

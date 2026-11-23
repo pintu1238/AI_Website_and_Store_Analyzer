@@ -26,7 +26,7 @@ import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ROUTES } from "@/constants/routes";
 import { getScanTheaterCopy, THEATER_STAGES } from "@/lib/scanTheater";
-import { toHeadingCase } from "@/lib/headingCase";
+import { toSentenceCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 function currentStageIndex(
@@ -203,7 +203,7 @@ export default function AuditProgressClient() {
         <section className="app-lower-surface dash-in max-w-2xl p-6 dark:border-[#333338] dark:bg-[#171717]">
           <p className="text-sm text-red-600 dark:text-red-300">{error ?? "Audit not found"}</p>
           <Button href={ROUTES.history} variant="secondary" className="mt-4">
-            {toHeadingCase("Back to history")}
+            {toSentenceCase("Back to history")}
           </Button>
         </section>
       </AppShell>
@@ -232,13 +232,13 @@ export default function AuditProgressClient() {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6b7280] transition-colors hover:text-[#111111] dark:text-[#d4d4d8] dark:hover:text-[#fafafa]"
           >
             <ArrowLeft className="h-4 w-4" {...lucideDefaults} />
-            {toHeadingCase("Back to report")}
+            {toSentenceCase("Back to report")}
           </Link>
           <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-semibold tracking-tight text-[#111111] dark:text-[#fafafa] sm:text-2xl">
-                  {toHeadingCase("Scan progress")}
+                  {toSentenceCase("Scan progress")}
                 </h1>
                 <StatusBadge status={audit.status} />
               </div>
@@ -296,16 +296,16 @@ export default function AuditProgressClient() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b7280] dark:text-[#d4d4d8]">
-                  {toHeadingCase("Now checking")}
+                  {toSentenceCase("Now checking")}
                 </p>
                 <h2
                   key={`${theater.headline}-${theaterTick}`}
                   className="mt-1 text-lg font-semibold leading-snug text-[#111111] transition-opacity duration-300 dark:text-[#fafafa] sm:text-xl"
                 >
-                  {toHeadingCase(theater.headline)}
+                  {toSentenceCase(theater.headline)}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-[#6b7280] dark:text-[#a1a1aa]">
-                  {toHeadingCase(theater.detail)}
+                  {toSentenceCase(theater.detail)}
                 </p>
               </div>
             </div>
@@ -369,10 +369,10 @@ export default function AuditProgressClient() {
                         !reached && "text-[#9ca3af] dark:text-[#a1a1aa]",
                       )}
                     >
-                      {toHeadingCase(stage.label)}
+                      {toSentenceCase(stage.label)}
                       {current ? (
                         <span className="ml-1 text-xs font-semibold text-[#3f6212] dark:text-[#d9f99d]">
-                          — {toHeadingCase("In progress")}
+                          — {toSentenceCase("In progress")}
                         </span>
                       ) : null}
                     </p>
@@ -391,15 +391,15 @@ export default function AuditProgressClient() {
 
           {isDone && (
             <p className="mt-6 rounded-[10px] border border-[#c4f542]/40 bg-[#f4f5f3] px-4 py-3 text-sm font-medium text-[#111111] dark:border-[rgba(196,245,66,0.35)] dark:bg-[#1c1c1f] dark:text-[#fafafa]">
-              {toHeadingCase("Opening overview")}…
+              {toSentenceCase("Opening overview")}…
             </p>
           )}
 
           {isLive && (
             <p className="mt-6 text-xs leading-5 text-[#6b7280] dark:text-[#a1a1aa]">
-              {toHeadingCase("Live checklist pass")} ·{" "}
-              {toHeadingCase("Updates every few seconds")}.{" "}
-              {toHeadingCase("Progress follows real crawl and scoring work")}.
+              {toSentenceCase("Live checklist pass")} ·{" "}
+              {toSentenceCase("Updates every few seconds")}.{" "}
+              {toSentenceCase("Progress follows real crawl and scoring work")}.
             </p>
           )}
 
@@ -413,7 +413,7 @@ export default function AuditProgressClient() {
                 href={auditDetailPath(audit.id)}
                 className="!h-11 !w-full !px-3"
               >
-                {toHeadingCase("View overview")}
+                {toSentenceCase("View overview")}
               </Button>
             )}
             {isFailed && (
@@ -423,7 +423,7 @@ export default function AuditProgressClient() {
                 onClick={() => void onRetry()}
                 className="!h-11 !w-full !px-3"
               >
-                {retrying ? "Retrying…" : toHeadingCase("Retry scan")}
+                {retrying ? "Retrying…" : toSentenceCase("Retry scan")}
               </Button>
             )}
             {isLive && (
@@ -434,14 +434,14 @@ export default function AuditProgressClient() {
                 onClick={() => void onCancel()}
                 className="!h-11 !w-full !px-3"
               >
-                {cancelling ? "Cancelling…" : toHeadingCase("Cancel scan")}
+                {cancelling ? "Cancelling…" : toSentenceCase("Cancel scan")}
               </Button>
             )}
             <Button href={ROUTES.history} variant="secondary" className="!h-11 !w-full !px-3">
-              {toHeadingCase("History")}
+              {toSentenceCase("History")}
             </Button>
             <Button href={ROUTES.websites} variant="secondary" className="!h-11 !w-full !px-3">
-              {toHeadingCase("Websites")}
+              {toSentenceCase("Websites")}
             </Button>
           </div>
         </div>

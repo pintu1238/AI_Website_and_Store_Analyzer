@@ -1,3 +1,7 @@
+import type { ChecklistGroup } from "@/constants/shopifyChecklist";
+import { CHECKLIST_GROUPS } from "@/constants/shopifyChecklist";
+import { categoryWeightLabel } from "@/lib/categoryWeights";
+
 export type AuditCategoryPreview = {
   key: string;
   label: string;
@@ -5,62 +9,59 @@ export type AuditCategoryPreview = {
   description: string;
 };
 
-export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = [
-  {
-    key: "sale_urgency",
+const CATEGORY_COPY: Record<
+  ChecklistGroup,
+  { label: string; description: string }
+> = {
+  sale_urgency: {
     label: "Sale Urgency",
-    weight: "9%",
     description: "Countdown, Limited Offers",
   },
-  {
-    key: "stock_pressure",
+  stock_pressure: {
     label: "Stock Pressure",
-    weight: "9%",
     description: "Low Stock, Quantity Deals",
   },
-  {
-    key: "buy_bar",
+  buy_bar: {
     label: "Buy Bar",
-    weight: "4%",
     description: "Sticky ATC",
   },
-  {
-    key: "social_proof",
+  social_proof: {
     label: "Social Proof",
-    weight: "17%",
     description: "Reviews, Photo Reviews, Review Videos, Rating Above Title",
   },
-  {
-    key: "brand_trust",
+  brand_trust: {
     label: "Brand Trust",
-    weight: "13%",
     description: "Payment Logos, Brand Marquee, Trust Benefits",
   },
-  {
-    key: "product_clarity",
+  product_clarity: {
     label: "Product Clarity",
-    weight: "13%",
     description: "PDP Basics, Benefits, Color & Size",
   },
-  {
-    key: "product_education",
+  product_education: {
     label: "Product Education",
-    weight: "13%",
     description: "Product FAQ, Comparison, How-To-Use",
   },
-  {
-    key: "discovery",
+  discovery: {
     label: "Discovery",
-    weight: "9%",
     description: "Related Products, Wishlist",
   },
-  {
-    key: "checkout_ease",
+  checkout_ease: {
     label: "Checkout Ease",
-    weight: "13%",
     description: "Cart Layout, Footer FAQ, Express Pay",
   },
-];
+};
+
+export const AUDIT_CATEGORY_PREVIEWS: AuditCategoryPreview[] = CHECKLIST_GROUPS.map(
+  (key) => {
+    const copy = CATEGORY_COPY[key];
+    return {
+      key,
+      label: copy.label,
+      weight: categoryWeightLabel(key),
+      description: copy.description,
+    };
+  },
+);
 
 export const MARKETING_AUDIT_MODULES = [
   "Shopify conversion checklist",

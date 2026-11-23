@@ -1,21 +1,21 @@
-import { toHeadingCase } from "@/lib/headingCase";
+import { toSentenceCase } from "@/lib/headingCase";
 
 /** User-facing audit status — API values stay unchanged (`queued`, `running`, …). */
 export function auditStatusLabel(status: string): string {
   switch (status.toLowerCase()) {
     case "pending":
-      return toHeadingCase("Preparing scan");
+      return toSentenceCase("Preparing scan");
     case "queued":
-      return toHeadingCase("Waiting to start");
+      return toSentenceCase("Waiting to start");
     case "running":
-      return toHeadingCase("Scanning store");
+      return toSentenceCase("Scanning store");
     case "completed":
-      return toHeadingCase("Completed");
+      return toSentenceCase("Completed");
     case "failed":
-      return toHeadingCase("Failed");
+      return toSentenceCase("Failed");
     case "cancelled":
-      return toHeadingCase("Cancelled");
+      return toSentenceCase("Cancelled");
     default:
-      return toHeadingCase(status.replace(/_/g, " "));
+      return toSentenceCase(status.replace(/_/g, " "));
   }
 }

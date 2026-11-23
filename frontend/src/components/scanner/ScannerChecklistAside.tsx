@@ -4,7 +4,6 @@ import {
   BookOpen,
   Clock,
   Compass,
-  CreditCard,
   Package,
   Shield,
   ShoppingBag,

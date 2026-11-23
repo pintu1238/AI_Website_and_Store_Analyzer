@@ -10,6 +10,7 @@ import {
 
 import { lucideDefaults } from "@/components/icons/lucideDefaults";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
+import { categoryWeightPercent } from "@/lib/categoryWeights";
 import {
   CHECKLIST_GROUPS,
   CHECKLIST_POINTS,
@@ -86,10 +87,7 @@ function groupStats() {
     const points = CHECKLIST_POINTS.filter((p) => p.group === key);
     const count = points.length;
     const preview = AUDIT_CATEGORY_PREVIEWS.find((p) => p.key === key);
-    const weightPct =
-      CHECKLIST_TOTAL_POINTS > 0
-        ? Math.round((count / CHECKLIST_TOTAL_POINTS) * 100)
-        : 0;
+    const weightPct = categoryWeightPercent(key);
     return {
       key,
       label: preview?.label ?? key,

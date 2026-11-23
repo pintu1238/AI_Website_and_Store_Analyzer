@@ -64,6 +64,15 @@ export function toHeadingCase(input: string): string {
     .join(" ");
 }
 
+/** Sentence case: first word capitalized, rest lower (proper phrases like Shop Pay preserved). */
+export function toSentenceCase(input: string): string {
+  const trimmed = input.trim();
+  if (!trimmed) return input;
+  const lower = trimmed.toLowerCase();
+  const sentence = lower.charAt(0).toUpperCase() + lower.slice(1);
+  return applyProperPhrases(sentence);
+}
+
 const MINOR_TITLE_WORDS = new Set([
   "a",
   "an",

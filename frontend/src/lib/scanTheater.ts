@@ -99,8 +99,8 @@ export const THEATER_STAGES = [
   { id: "sitemap", label: "Open storefront", minProgress: 5 },
   { id: "crawling", label: "Checklist crawl", minProgress: 15 },
   { id: "screenshots", label: "Snapshot", minProgress: 55 },
-  { id: "extracting", label: "Read Product & Cart", minProgress: 80 },
-  { id: "analyzing", label: "Score Checklist", minProgress: 90 },
-  { id: "recommending", label: "Write Tips", minProgress: 95 },
-  { id: "done", label: "Report Ready", minProgress: 100 },
+  { id: "extracting", label: "Read product & cart", minProgress: 80 },
+  { id: "analyzing", label: "Score checklist", minProgress: 90 },
+  { id: "recommending", label: "Write tips", minProgress: 95 },
+  { id: "done", label: "Report ready", minProgress: 100 },
 ] as const;
