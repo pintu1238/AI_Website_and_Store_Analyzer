@@ -7,6 +7,8 @@ import { useAuth } from "@/hooks/useAuth";
 import {
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Gauge,
   History,
   LayoutGrid,
@@ -32,6 +34,7 @@ import { FilterSelect } from "@/components/ui/FilterSelect";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
+import { scannerTheme } from "@/components/scanner/scannerTheme";
 import { cn } from "@/lib/utils";
 
 type StatusFilter = "all" | "completed" | "active" | "failed";
@@ -39,6 +42,7 @@ type SortKey = "newest" | "oldest" | "scoreHigh" | "scoreLow";
 type HistoryView = "cards" | "list";
 
 const ACTIVE = new Set(["pending", "queued", "running"]);
+const HISTORY_PAGE_SIZE = 24;
 
 function formatWhen(iso: string) {
   return new Date(iso).toLocaleString(undefined, {
@@ -52,8 +56,8 @@ function auditDuration(audit: Audit): string | null {
   const ms = new Date(audit.finished_at).getTime() - new Date(audit.started_at).getTime();
   if (ms < 0 || !Number.isFinite(ms)) return null;
   const min = Math.round(ms / 60_000);
-  if (min < 1) return "< 1 min";
-  return `${min} min`;
+  if (min < 1) return toHeadingCase("< 1 min");
+  return toHeadingCase(`${min} min`);
 }
 
 function openLabel(status: string) {
@@ -61,6 +65,18 @@ function openLabel(status: string) {
   if (status === "failed") return toHeadingCase("View details");
   return toHeadingCase("View progress");
 }
+
+const HISTORY_OPEN_CTA = cn(
+  "group/open-cta border border-[#c4f542]/50 bg-[#fafaf9] font-semibold text-[#111111]",
+  "shadow-[inset_0_0_0_1px_rgba(196,245,66,0.1)]",
+  "transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+  "hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#eef6c4]/60",
+  "hover:shadow-[0_10px_26px_rgba(196,245,66,0.28)]",
+  "dark:border-[rgba(196,245,66,0.45)] dark:bg-[#141416] dark:text-[#c4f542]",
+  "dark:shadow-[inset_0_0_14px_rgba(196,245,66,0.08)]",
+  "dark:hover:border-[rgba(196,245,66,0.65)] dark:hover:bg-[rgba(196,245,66,0.14)]",
+  "dark:hover:text-[#e8ff9a] dark:hover:shadow-[0_0_32px_rgba(196,245,66,0.22)]",
+);
 
 export default function HistoryPageClient() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
@@ -72,6 +88,8 @@ export default function HistoryPageClient() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortKey, setSortKey] = useState<SortKey>("newest");
   const [view, setView] = useState<HistoryView>("cards");
+  const [listPage, setListPage] = useState(1);
+  const [activePage, setActivePage] = useState(1);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -159,9 +177,47 @@ export default function HistoryPageClient() {
     return filtered;
   }, [filtered, showActiveSection]);
 
+  useEffect(() => {
+    setListPage(1);
+    setActivePage(1);
+  }, [search, statusFilter, sortKey, view]);
+
+  const listPageCount = Math.max(1, Math.ceil(mainList.length / HISTORY_PAGE_SIZE));
+  const safeListPage = Math.min(listPage, listPageCount);
+  const paginatedMainList = useMemo(
+    () =>
+      mainList.slice(
+        (safeListPage - 1) * HISTORY_PAGE_SIZE,
+        safeListPage * HISTORY_PAGE_SIZE,
+      ),
+    [mainList, safeListPage],
+  );
+
+  const activePageCount = Math.max(1, Math.ceil(activeFiltered.length / HISTORY_PAGE_SIZE));
+  const safeActivePage = Math.min(activePage, activePageCount);
+  const paginatedActiveList = useMemo(
+    () =>
+      activeFiltered.slice(
+        (safeActivePage - 1) * HISTORY_PAGE_SIZE,
+        safeActivePage * HISTORY_PAGE_SIZE,
+      ),
+    [activeFiltered, safeActivePage],
+  );
+
+  useEffect(() => {
+    if (listPage > listPageCount) setListPage(listPageCount);
+  }, [listPage, listPageCount]);
+
+  useEffect(() => {
+    if (activePage > activePageCount) setActivePage(activePageCount);
+  }, [activePage, activePageCount]);
+
   return (
-    <AppShell title="History" description="Previous audit runs and scores">
-      <div className="history-motion contents">
+    <AppShell
+      title="History"
+      description={toHeadingCase("Previous audit runs and scores")}
+    >
+      <div className="history-page history-motion dash-sharp contents">
       <AppPageBanner
         className="app-page-banner--history"
         badge="History"
@@ -171,10 +227,12 @@ export default function HistoryPageClient() {
             Track your <BannerAccent>{toHeadingCase("analysis history")}</BannerAccent>
           </>
         }
-        description="View your past scans, compare results, and keep track of storefront improvements after theme and merchandising updates."
+        description={toHeadingCase(
+          "View your past scans, compare results, and keep track of storefront improvements after theme and merchandising updates.",
+        )}
         imageSrc="/images/app-banners/history.jpg"
         darkImageSrc="/images/app-banners/history-user-dark.jpg"
-        imageAlt="Recent scans list with scores, clock, and calendar"
+        imageAlt={toHeadingCase("Recent scans list with scores, clock, and calendar")}
         primaryCta={{ href: ROUTES.scanner, label: "New store scan" }}
         secondaryCta={{ href: ROUTES.websites, label: "Saved stores" }}
       />
@@ -201,22 +259,26 @@ export default function HistoryPageClient() {
           value={loading ? "—" : String(stats.active)}
           icon={Loader2}
           accent={stats.active > 0}
-          sub={!loading && stats.failed > 0 ? `${stats.failed} failed` : undefined}
+          sub={
+            !loading && stats.failed > 0
+              ? toHeadingCase(`${stats.failed} failed`)
+              : undefined
+          }
         />
       </div>
 
       <Reveal delay={60} variant="fade" className="mt-6 block">
-      <section className="app-lower-surface dash-in p-3.5 dark:border dark:border-[#333338] sm:p-5 md:p-6 lg:p-6">
-        <div className="flex items-start gap-3 border-b border-[#e5e7eb] pb-3.5 dark:border-[#333338] sm:flex-wrap sm:items-center sm:pb-4 md:gap-2">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a] sm:h-9 sm:w-9">
+      <section className="group/history-filters app-lower-surface dash-in border border-transparent p-3.5 transition-all duration-300 hover:border-[#c4f542]/20 hover:shadow-[0_14px_36px_rgba(17,17,17,0.06)] dark:border-[#333338] dark:hover:border-[rgba(196,245,66,0.15)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.42)] sm:p-5 md:p-6 lg:p-6">
+        <div className="flex items-start gap-3 border-b border-[#e5e7eb] pb-3.5 transition-colors duration-300 group-hover/history-filters:border-[#c4f542]/25 dark:border-[#333338] sm:flex-wrap sm:items-center sm:pb-4 md:gap-2">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#c4f542] text-[#0a0a0a] shadow-[0_4px_14px_rgba(196,245,66,0.25)] transition-all duration-300 group-hover/history-filters:scale-110 group-hover/history-filters:shadow-[0_6px_18px_rgba(196,245,66,0.4)] sm:h-9 sm:w-9">
             <Search className="h-4 w-4" {...lucideDefaults} />
           </span>
           <div className="min-w-0">
-            <h2 className="text-[15px] font-semibold text-[#111111] dark:text-[#fafafa] sm:text-base">
+            <h2 className="text-[15px] font-semibold text-[#111111] transition-colors duration-300 group-hover/history-filters:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/history-filters:text-[#e8ff9a] sm:text-base">
               {toHeadingCase("Find an audit")}
             </h2>
-            <p className="mt-0.5 text-xs leading-snug text-[#6b7280] dark:text-[#d4d4d8] md:mt-0">
-              Search, filter, and sort your runs
+            <p className="mt-0.5 text-xs leading-snug text-[#6b7280] transition-colors duration-300 group-hover/history-filters:text-[#4b5563] dark:text-[#d4d4d8] dark:group-hover/history-filters:text-[#e4e4e7] md:mt-0">
+              {toHeadingCase("Search, filter, and sort your runs")}
             </p>
           </div>
         </div>
@@ -230,8 +292,8 @@ export default function HistoryPageClient() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search domain or URL…"
-              className="h-12 w-full rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-base text-[#111111] outline-none transition-[border-color,box-shadow] focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)] dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:focus:bg-[#1c1c1f] sm:h-11 md:h-11 md:text-sm"
+              placeholder={toHeadingCase("Search domain or URL…")}
+              className="h-12 w-full rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3]/50 pl-10 pr-3 text-base text-[#111111] outline-none transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#c4f542]/35 hover:bg-white focus:border-[#c4f542]/60 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.25)] dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:placeholder:text-[#71717a] dark:hover:border-[rgba(196,245,66,0.3)] dark:hover:bg-[#1a1c1a] dark:focus:bg-[#1c1c1f] sm:h-11 md:h-11 md:text-sm"
             />
           </div>
           <div className="grid w-full grid-cols-2 gap-2 lg:flex lg:w-auto lg:flex-wrap lg:gap-2">
@@ -265,7 +327,7 @@ export default function HistoryPageClient() {
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="col-span-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] shadow-sm transition-colors hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/40 disabled:opacity-60 max-lg:col-span-2 dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] lg:col-auto lg:h-11 lg:w-auto lg:font-medium lg:shadow-none lg:hover:bg-[#f4f5f3] lg:dark:hover:bg-[#1c1c1f]"
+              className="col-span-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/50 hover:shadow-[0_6px_16px_rgba(196,245,66,0.15)] disabled:opacity-60 max-lg:col-span-2 dark:border-[#333338] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_0_20px_rgba(196,245,66,0.12)] lg:col-auto lg:h-11 lg:w-auto lg:font-medium lg:shadow-none lg:hover:bg-[#f4f5f3] lg:dark:hover:bg-[#1c1c1f]"
             >
               <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
               {toHeadingCase("Refresh")}
@@ -283,11 +345,11 @@ export default function HistoryPageClient() {
                   "inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition lg:flex-none",
                   view === "cards"
                     ? "bg-[#c4f542] text-[#0a0a0a] shadow-sm"
-                    : "text-[#6b7280] hover:bg-white hover:text-[#111111] dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
+                    : "text-[#6b7280] transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:text-[#111111] hover:shadow-sm dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
                 )}
               >
                 <LayoutGrid className="h-4 w-4" {...lucideDefaults} />
-                Cards
+                {toHeadingCase("Cards")}
               </button>
               <button
                 type="button"
@@ -297,19 +359,21 @@ export default function HistoryPageClient() {
                   "inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition lg:flex-none",
                   view === "list"
                     ? "bg-[#c4f542] text-[#0a0a0a] shadow-sm"
-                    : "text-[#6b7280] hover:bg-white hover:text-[#111111] dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
+                    : "text-[#6b7280] transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:text-[#111111] hover:shadow-sm dark:text-[#a1a1aa] dark:hover:bg-[#1c1c1f] dark:hover:text-[#fafafa]",
                 )}
               >
                 <LayoutList className="h-4 w-4" {...lucideDefaults} />
-                List
+                {toHeadingCase("List")}
               </button>
             </div>
           </div>
         </div>
         <p className="mt-3 text-center text-xs text-[#6b7280] md:text-left">
           {loading
-            ? "Loading audits…"
-            : `${filtered.length} of ${total} audit${total === 1 ? "" : "s"} shown`}
+            ? toHeadingCase("Loading audits…")
+            : toHeadingCase(
+                `${filtered.length} of ${total} audit${total === 1 ? "" : "s"} shown`,
+              )}
         </p>
       </section>
       </Reveal>
@@ -343,7 +407,7 @@ export default function HistoryPageClient() {
             onClick={() => void load()}
             className="ml-2 font-semibold underline underline-offset-2"
           >
-            Retry
+            {toHeadingCase("Retry")}
           </button>
         </div>
         </Reveal>
@@ -351,7 +415,9 @@ export default function HistoryPageClient() {
         <Reveal className="mt-6 block" variant="scale">
           <EmptyState
             title="No audit history yet"
-            description="Run your first conversion checklist from the store scanner. Completed and in-progress runs will appear here."
+            description={toHeadingCase(
+              "Run your first conversion checklist from the store scanner. Completed and in-progress runs will appear here.",
+            )}
             actionLabel="Open store scanner"
             actionHref={ROUTES.scanner}
             icon={<History className="h-6 w-6" {...lucideDefaults} />}
@@ -361,23 +427,23 @@ export default function HistoryPageClient() {
       ) : (
         <div className="mt-6 space-y-8" data-motion-manual>
           {showActiveSection && (
-            <section aria-labelledby="history-active-heading">
+            <section aria-labelledby="history-active-heading" className="group/history-active">
               <Reveal>
                 <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2">
+                  <span className="relative flex h-2 w-2 transition-transform duration-300 group-hover/history-active:scale-125">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c4f542] opacity-40" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c4f542]" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c4f542] shadow-[0_0_8px_rgba(196,245,66,0.5)]" />
                   </span>
                   <h2
                     id="history-active-heading"
-                    className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]"
+                    className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/history-active:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/history-active:text-[#c4f542]"
                   >
                     {toHeadingCase("In progress")}
                   </h2>
                 </div>
               </Reveal>
               <ul className={auditListClass(view, "mt-4")}>
-                {activeFiltered.map((audit, index) => (
+                {paginatedActiveList.map((audit, index) => (
                   <AuditCard
                     key={audit.id}
                     audit={audit}
@@ -387,45 +453,67 @@ export default function HistoryPageClient() {
                   />
                 ))}
               </ul>
+              <HistoryListPagination
+                page={safeActivePage}
+                pageCount={activePageCount}
+                total={activeFiltered.length}
+                pageSize={HISTORY_PAGE_SIZE}
+                onPageChange={setActivePage}
+              />
             </section>
           )}
 
-          <section aria-labelledby="history-all-heading">
+          <section aria-labelledby="history-all-heading" className="group/history-all">
             <Reveal delay={40}>
-              <h2 id="history-all-heading" className="text-sm font-semibold text-[#111111]">
+              <h2
+                id="history-all-heading"
+                className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/history-all:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/history-all:text-[#e8ff9a]"
+              >
                 {toHeadingCase(statusFilter === "all" ? "All audits" : "Filtered audits")}
               </h2>
             </Reveal>
             {mainList.length === 0 && activeFiltered.length === 0 ? (
               <Reveal delay={80} className="mt-4 block">
                 <p className="app-lower-surface border-dashed px-5 py-8 text-center text-sm text-[#6b7280]">
-                  No audits match your search or filters. Try clearing the search box or choosing &quot;All
-                  statuses&quot;.
+                  {toHeadingCase(
+                    'No audits match your search or filters. Try clearing the search box or choosing "All statuses".',
+                  )}
                 </p>
               </Reveal>
             ) : mainList.length === 0 ? null : (
-              <ul className={auditListClass(view, "mt-3")}>
-                {mainList.map((audit, index) => (
-                  <AuditCard
-                    key={audit.id}
-                    audit={audit}
-                    variant={ACTIVE.has(audit.status) ? "active" : "default"}
-                    layout={view}
-                    index={index}
-                  />
-                ))}
-              </ul>
+              <>
+                <ul className={auditListClass(view, "mt-3")}>
+                  {paginatedMainList.map((audit, index) => (
+                    <AuditCard
+                      key={audit.id}
+                      audit={audit}
+                      variant={ACTIVE.has(audit.status) ? "active" : "default"}
+                      layout={view}
+                      index={index}
+                    />
+                  ))}
+                </ul>
+                <HistoryListPagination
+                  page={safeListPage}
+                  pageCount={listPageCount}
+                  total={mainList.length}
+                  pageSize={HISTORY_PAGE_SIZE}
+                  onPageChange={setListPage}
+                />
+              </>
             )}
           </section>
 
           <Reveal variant="scale" delay={40}>
-            <section className="app-lower-surface app-lower-surface--accent dash-in px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-4">
+            <section className="group/history-cta app-lower-surface app-lower-surface--accent dash-in border border-transparent px-6 py-6 transition-all duration-300 hover:border-[#c4f542]/25 hover:shadow-[0_14px_36px_rgba(17,17,17,0.08)] dark:hover:border-[rgba(196,245,66,0.2)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.4)] sm:flex sm:items-center sm:justify-between sm:gap-4">
               <div>
-                <p className="text-sm font-semibold text-[#111111]">
+                <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/history-cta:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/history-cta:text-[#e8ff9a]">
                   {toHeadingCase("Compare runs over time")}
                 </p>
-                <p className="mt-1 text-sm text-[#6b7280]">
-                  Rescan after fixes, then open each report to see category and checklist changes.
+                <p className="mt-1 text-sm text-[#6b7280] transition-colors duration-300 group-hover/history-cta:text-[#4b5563] dark:text-[#d4d4d8] dark:group-hover/history-cta:text-[#e4e4e7]">
+                  {toHeadingCase(
+                    "Rescan after fixes, then open each report to see category and checklist changes.",
+                  )}
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
@@ -442,6 +530,59 @@ export default function HistoryPageClient() {
       )}
       </div>
     </AppShell>
+  );
+}
+
+function HistoryListPagination({
+  page,
+  pageCount,
+  total,
+  pageSize,
+  onPageChange,
+}: {
+  page: number;
+  pageCount: number;
+  total: number;
+  pageSize: number;
+  onPageChange: (page: number) => void;
+}) {
+  if (total <= pageSize) return null;
+
+  const start = (page - 1) * pageSize + 1;
+  const end = Math.min(page * pageSize, total);
+
+  return (
+    <nav
+      className="mt-5 flex flex-col items-stretch gap-3 border-t border-[#e5e7eb] pt-4 dark:border-[#333338] sm:flex-row sm:items-center sm:justify-between"
+      aria-label={toHeadingCase("Audit list pages")}
+    >
+      <p className="text-center text-xs text-[#6b7280] dark:text-[#a1a1aa] sm:text-left">
+        {toHeadingCase(`Showing ${start}–${end}`)} of {total}
+      </p>
+      <div className="flex items-center justify-center gap-2 sm:justify-end">
+        <button
+          type="button"
+          disabled={page <= 1}
+          onClick={() => onPageChange(page - 1)}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/40 hover:shadow-[0_6px_16px_rgba(196,245,66,0.12)] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_0_16px_rgba(196,245,66,0.1)]"
+        >
+          <ChevronLeft className="h-4 w-4" {...lucideDefaults} />
+          {toHeadingCase("Previous")}
+        </button>
+        <span className="min-w-[5.5rem] text-center text-xs font-medium text-[#6b7280] dark:text-[#a1a1aa]">
+          Page {page} of {pageCount}
+        </span>
+        <button
+          type="button"
+          disabled={page >= pageCount}
+          onClick={() => onPageChange(page + 1)}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] border border-[#e5e7eb] bg-white px-4 text-sm font-semibold text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/40 hover:shadow-[0_6px_16px_rgba(196,245,66,0.12)] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_0_16px_rgba(196,245,66,0.1)]"
+        >
+          {toHeadingCase("Next")}
+          <ChevronRight className="h-4 w-4" {...lucideDefaults} />
+        </button>
+      </div>
+    </nav>
   );
 }
 
@@ -489,7 +630,9 @@ function AuditCard({
   const metaParts = [
     formatWhen(audit.created_at),
     duration,
-    typeof audit.pages_count === "number" ? `${audit.pages_count} pages` : null,
+    typeof audit.pages_count === "number"
+      ? toHeadingCase(`${audit.pages_count} pages`)
+      : null,
     !isActive && audit.overall_score == null ? `${audit.progress}%` : null,
   ].filter(Boolean);
 
@@ -498,8 +641,12 @@ function AuditCard({
     return (
       <li
         className={cn(
-          "checklist-card group relative flex h-full flex-col overflow-hidden rounded-[10px] border bg-white shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+          "checklist-card group/history-card relative flex h-full flex-col overflow-hidden rounded-[10px] border bg-white shadow-[0_8px_24px_rgba(17,17,17,0.06)]",
+          "transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "hover:-translate-y-1 hover:border-[#c4f542]/55",
+          "hover:shadow-[0_16px_40px_rgba(17,17,17,0.1),0_0_0_1px_rgba(196,245,66,0.12)]",
           "dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+          "dark:hover:border-[rgba(196,245,66,0.45)] dark:hover:shadow-[0_18px_44px_rgba(196,245,66,0.08)]",
           variant === "active"
             ? "border-[#c4f542]/55 dark:border-[rgba(196,245,66,0.35)]"
             : "border-[#e8ebe4] dark:border-[#333338]",
@@ -508,14 +655,14 @@ function AuditCard({
       >
         <span
           className={cn(
-            "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
+            "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover/history-card:h-1.5",
             accent.bar,
           )}
           aria-hidden
         />
         <div
           className={cn(
-            "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 dark:group-hover:opacity-40",
+            "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover/history-card:opacity-100 dark:group-hover/history-card:opacity-40",
             accent.glow,
           )}
           aria-hidden
@@ -524,12 +671,12 @@ function AuditCard({
           <div className="flex items-start justify-between gap-2">
             <StatusBadge status={audit.status} />
             {showScore ? (
-              <p className="text-right">
-                <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] dark:text-[#fafafa]">
+              <p className="text-right transition-transform duration-300 group-hover/history-card:scale-105">
+                <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] transition-colors duration-300 group-hover/history-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/history-card:text-[#c4f542]">
                   {Math.round(audit.overall_score!)}
                 </span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
-                  Score
+                <span className="mt-1 block text-[10px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
+                  {toHeadingCase("Score")}
                 </span>
               </p>
             ) : isActive ? (
@@ -537,13 +684,13 @@ function AuditCard({
                 <span className="block text-xl font-semibold tabular-nums leading-none text-[#111111] dark:text-[#fafafa]">
                   {audit.progress}%
                 </span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
-                  Progress
+                <span className="mt-1 block text-[10px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
+                  {toHeadingCase("Progress")}
                 </span>
               </p>
             ) : null}
           </div>
-          <p className="mt-3 truncate text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
+          <p className="mt-3 truncate text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/history-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/history-card:text-[#e8ff9a]">
             {domain}
           </p>
           {url ? (
@@ -560,21 +707,27 @@ function AuditCard({
           <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#f0f1ef] pt-3 dark:border-[#333338]">
             <Link
               href={href}
-              className="col-span-2 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-3 text-xs font-semibold text-white transition hover:bg-[#222] dark:bg-[#0a0a0a] dark:text-white dark:hover:bg-[#1c1c1f]"
+              className={cn(
+                HISTORY_OPEN_CTA,
+                "col-span-2 inline-flex min-h-9 items-center justify-center gap-1.5 rounded-[10px] px-3 text-xs",
+              )}
             >
               {openLabel(audit.status)}
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/open-cta:translate-x-0.5 group-hover/open-cta:-translate-y-0.5"
+                {...lucideDefaults}
+              />
             </Link>
             <Link
               href={rescanHref}
-              className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f]"
+              className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-[#f4f5f3] px-2 text-xs font-semibold text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/55 hover:bg-white hover:shadow-[0_6px_16px_rgba(17,17,17,0.1)] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[#c4f542]/45 dark:hover:bg-[#0a0a0a] dark:hover:text-[#c4f542] dark:hover:shadow-[0_0_20px_rgba(196,245,66,0.15)]"
             >
-              <RotateCw className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              <RotateCw className="h-3.5 w-3.5 shrink-0 transition-transform duration-500 group-hover/history-card:rotate-180" {...lucideDefaults} />
               {toHeadingCase("Rescan")}
             </Link>
             <Link
               href={storeHref}
-              className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f]"
+              className="inline-flex min-h-9 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/55 hover:bg-white hover:shadow-[0_6px_16px_rgba(17,17,17,0.1)] dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:text-[#c4f542]"
             >
               <Store className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
               {toHeadingCase("Store")}
@@ -586,20 +739,13 @@ function AuditCard({
   }
 
   return (
-    <li
-      className={cn(
-        "dash-card overflow-hidden rounded-[10px] border bg-white p-3.5 shadow-sm dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] sm:p-4 lg:p-5",
-        variant === "active"
-          ? "border-[#c4f542]/35 bg-white ring-1 ring-[#c4f542]/20 dark:border-[rgba(196,245,66,0.35)] dark:ring-[rgba(196,245,66,0.15)]"
-          : "border-[#e5e7eb] bg-white dark:border-[#333338]",
-      )}
-    >
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
+    <li className={cn("group/history-row", scannerTheme.listRow, "p-3.5 sm:p-4 lg:p-5")}>
+      <div className="relative z-[1] flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="max-w-full truncate text-[15px] font-semibold leading-snug text-[#111111] dark:text-[#fafafa] sm:text-base">
+                <p className="max-w-full truncate text-[15px] font-semibold leading-snug text-[#111111] transition-colors duration-300 group-hover/history-row:text-[#0f172a] dark:text-[#fafafa] dark:group-hover/history-row:text-[#e8ff9a] sm:text-base">
                   {domain}
                 </p>
                 <StatusBadge status={audit.status} />
@@ -610,7 +756,7 @@ function AuditCard({
                 <p className="text-xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                   {audit.progress}%
                 </p>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+                <p className="text-[9px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
                   {toHeadingCase("Progress")}
                 </p>
               </div>
@@ -620,7 +766,7 @@ function AuditCard({
                 <p className="text-xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                   {Math.round(audit.overall_score!)}
                 </p>
-                <p className="text-[9px] font-semibold uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+                <p className="text-[9px] font-semibold text-[#6b7280] dark:text-[#a1a1aa]">
                   {toHeadingCase("Score")}
                 </p>
               </div>
@@ -659,7 +805,7 @@ function AuditCard({
               <p className="text-3xl font-semibold tabular-nums text-[#111111] dark:text-[#fafafa]">
                 {audit.progress}%
               </p>
-              <p className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280] dark:text-[#a1a1aa]">
+              <p className="text-[11px] font-medium text-[#6b7280] dark:text-[#a1a1aa]">
                 {toHeadingCase("Progress")}
               </p>
             </div>
@@ -668,21 +814,27 @@ function AuditCard({
           <div className="grid w-full grid-cols-2 gap-2 lg:flex lg:flex-wrap lg:justify-end">
             <Link
               href={href}
-              className="col-span-2 inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#222] dark:bg-[#0a0a0a] dark:text-white dark:hover:bg-[#1c1c1f] sm:min-h-[2.5rem] lg:col-span-1 lg:inline-flex lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
+              className={cn(
+                HISTORY_OPEN_CTA,
+                "col-span-2 inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-[10px] px-3 py-2 text-xs sm:min-h-[2.5rem] lg:col-span-1 lg:inline-flex lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5",
+              )}
             >
               {openLabel(audit.status)}
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/open-cta:translate-x-0.5 group-hover/open-cta:-translate-y-0.5"
+                {...lucideDefaults}
+              />
             </Link>
             <Link
               href={rescanHref}
-              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
+              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] border border-transparent bg-[#c4f542] px-3 py-2 text-xs font-semibold text-[#111111] shadow-[0_4px_14px_rgba(196,245,66,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#e8ff9a] hover:bg-[#d9f99d] hover:shadow-[0_8px_24px_rgba(196,245,66,0.5)] sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
             >
-              <RotateCw className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              <RotateCw className="h-3.5 w-3.5 shrink-0 transition-transform duration-500 group-hover/history-row:rotate-180" {...lucideDefaults} />
               {toHeadingCase("Rescan")}
             </Link>
             <Link
               href={storeHref}
-              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111]/20 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5"
+              className="inline-flex min-h-[2.75rem] items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-3 py-2 text-xs font-semibold text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/55 hover:bg-white hover:shadow-[0_6px_16px_rgba(17,17,17,0.1)] sm:min-h-[2.5rem] lg:min-h-0 lg:rounded-lg lg:px-3 lg:py-1.5 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#f4f4f5] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:text-[#c4f542]"
             >
               <Store className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
               {toHeadingCase("Store")}

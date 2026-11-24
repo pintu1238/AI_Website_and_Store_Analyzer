@@ -102,14 +102,38 @@ def revoke_refresh_session(db: Session, refresh_token: str) -> bool:
 
 
 def revoke_all_user_sessions(db: Session, user_id: UUID) -> int:
+    return revoke_other_user_sessions(db, user_id)
+
+
+def revoke_other_user_sessions(
+    db: Session,
+    user_id: UUID,
+    *,
+    keep_refresh_token: str | None = None,
+) -> int:
+    """Revoke active refresh sessions for a user.
+
+    When ``keep_refresh_token`` matches an active session owned by ``user_id``,
+    that session stays. A missing or foreign token revokes every active session.
+    """
+    keep_session_id: UUID | None = None
+    if keep_refresh_token:
+        current = get_active_session_by_refresh_token(db, keep_refresh_token)
+        if current is not None and current.user_id == user_id:
+            keep_session_id = current.id
+
     statement = select(UserSession).where(
         UserSession.user_id == user_id,
         UserSession.revoked_at.is_(None),
     )
     sessions = list(db.scalars(statement).all())
     now = _utcnow()
+    revoked = 0
     for session in sessions:
+        if keep_session_id is not None and session.id == keep_session_id:
+            continue
         session.revoked_at = now
         db.add(session)
+        revoked += 1
     db.commit()
-    return len(sessions)
+    return revoked

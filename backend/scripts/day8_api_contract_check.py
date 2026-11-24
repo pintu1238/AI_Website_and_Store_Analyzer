@@ -80,7 +80,7 @@ def _unit() -> None:
         )
         assert {row["code"] for row in checklist} == set(codes)
 
-    assert len(all_findings) == 21
+    assert len(all_findings) == 23
     assert all(float(scores[k] or 0) == 0 for k in AUDIT_CATEGORY_KEYS)
     overall = compute_overall_score(scores)
     assert overall is not None and float(overall) == 0.0

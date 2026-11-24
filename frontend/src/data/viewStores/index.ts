@@ -12,6 +12,7 @@ export {
   VIEW_TEMPLATES,
   VIEW_TEMPLATE_LIST,
   isViewTemplateId,
+  isViewTemplatePublished,
 } from "./templates";
 export type {
   ViewStoreEntry,

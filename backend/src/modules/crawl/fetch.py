@@ -30,9 +30,10 @@ DEFAULT_USER_AGENT = (
     "Chrome/122.0.0.0 Safari/537.36"
 )
 _TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
-# Short 429 retries — Shopify PDP often 429s right after home/cart.
+# Keep 429 waits short: fail fast and try the next PDP instead of parking the crawl.
 _RATE_LIMIT_RETRIES = 2
-_RATE_LIMIT_MAX_SLEEP = 3.0
+_RATE_LIMIT_MAX_SLEEP = 2.5
+_RATE_LIMIT_BASE_SLEEP = 0.8
 
 
 @dataclass
@@ -218,8 +219,9 @@ class CrawlSession:
                     except ValueError:
                         delay = 0.0
                     if delay <= 0:
-                        delay = 1.5
-                    time.sleep(min(_RATE_LIMIT_MAX_SLEEP, delay))
+                        delay = _RATE_LIMIT_BASE_SLEEP * rate_limit_attempts
+                    # Cap Retry-After so one blocked PDP cannot stall the whole audit.
+                    time.sleep(min(_RATE_LIMIT_MAX_SLEEP, delay if delay > 0 else _RATE_LIMIT_BASE_SLEEP))
                     continue
 
                 content_type = response.headers.get("content-type")

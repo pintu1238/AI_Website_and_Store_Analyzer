@@ -15,7 +15,7 @@ const steps = [
   {
     step: "02",
     title: "Watch live progress",
-    body: "21 checklist detectors run across home, product, and cart templates.",
+    body: "23 checklist detectors run across home, product, and cart templates.",
     Icon: Loader,
   },
   {
@@ -75,14 +75,16 @@ export function ScannerHowItWorks({
               >
                 <Icon className="h-5 w-5" {...lucideDefaults} />
               </span>
-              <span className="rounded-full bg-[#eef6c4]/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#3f6212] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#c4f542]">
-                Step {step}
+              <span className="rounded-full bg-[#eef6c4]/80 px-2.5 py-1 text-[11px] font-bold text-[#3f6212] dark:bg-[rgba(196,245,66,0.12)] dark:text-[#c4f542]">
+                {toHeadingCase(`Step ${step}`)}
               </span>
             </div>
             <h3 className="mt-4 text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
               {toHeadingCase(title)}
             </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">{body}</p>
+            <p className="mt-1.5 text-sm leading-6 text-[#6b7280] dark:text-[#d4d4d8]">
+              {toHeadingCase(body)}
+            </p>
           </li>
         ))}
       </ol>

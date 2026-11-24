@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { DashboardView } from "@/components/dashboard/DashboardView";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
+import { toHeadingCase } from "@/lib/headingCase";
 
 function AdminHomeRedirect({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -23,7 +24,7 @@ function AdminHomeRedirect({ children }: { children: React.ReactNode }) {
   if (!isLoading && user?.role === "admin" && !stayInWorkspace) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-sm text-[#6b7280] dark:text-[#a1a1aa]">
-        Opening admin console…
+        {toHeadingCase("Opening admin console…")}
       </div>
     );
   }
@@ -36,7 +37,7 @@ export default function DashboardPageClient() {
     <Suspense
       fallback={
         <div className="flex min-h-[60vh] items-center justify-center text-sm text-[#6b7280]">
-          Loading dashboard…
+          {toHeadingCase("Loading dashboard…")}
         </div>
       }
     >

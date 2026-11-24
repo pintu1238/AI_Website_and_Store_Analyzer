@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="110" viewBox="0 0 420 110" fill="none" aria-label="Jholi�re">
+  <defs>
+    <linearGradient id="r" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#B91C1C"/><stop offset="55%" stop-color="#E11D48"/><stop offset="100%" stop-color="#FDA4AF"/></linearGradient>
+    <linearGradient id="i" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2A1215"/><stop offset="100%" stop-color="#14080A"/></linearGradient>
+    <linearGradient id="c" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FCE7E3"/><stop offset="100%" stop-color="#E8A598"/></linearGradient>
+  </defs>
+  <g transform="translate(16 14)">
+    <path d="M46 6c-20 0-34 12-34 30 0 16 10 26 26 30-18 4-30 16-30 34 0 22 20 36 48 36s48-14 48-36c0-18-12-30-30-34 16-4 26-14 26-30 0-18-14-30-34-30z" fill="none" stroke="url(#r)" stroke-width="4.5" stroke-linecap="round" opacity=".38"/>
+    <path d="M46 18c-12 0-22 8-22 20 0 10 6 16 16 18-10 2-18 8-18 20 0 12 10 24 28 24s28-12 28-24c0-12-8-18-18-20 10-2 16-8 16-18 0-12-10-20-22-20z" fill="url(#i)"/>
+    <path d="M46 30c-5 0-9 4-9 9 0 4 3 7 7 8-4 1-7 4-7 8 0 5 4 10 12 10s12-5 12-10c0-4-3-7-7-8 4-1 7-4 7-8 0-5-4-9-9-9z" fill="url(#c)"/>
+    <circle cx="46" cy="46" r="3.2" fill="#E11D48"/>
+    <path d="M16 42c-7 5-11 12-11 21M76 42c7 5 11 12 11 21" stroke="#FDA4AF" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <circle cx="9" cy="69" r="1.8" fill="#DC2626"/><circle cx="83" cy="69" r="1.8" fill="#DC2626"/>
+  </g>
+  <text x="118" y="68" font-family="Georgia,serif" font-size="46" fill="url(#i)">Jholi</text>
+  <text x="268" y="68" font-family="Georgia,serif" font-size="46" fill="url(#r)">�re</text>
+</svg>

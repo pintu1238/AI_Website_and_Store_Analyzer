@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" aria-label="Jholi�re icon">
+  <defs>
+    <linearGradient id="r" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#B91C1C"/><stop offset="100%" stop-color="#FDA4AF"/></linearGradient>
+    <linearGradient id="i" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2A1215"/><stop offset="100%" stop-color="#14080A"/></linearGradient>
+    <linearGradient id="c" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FCE7E3"/><stop offset="100%" stop-color="#E8A598"/></linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#FFFAFA"/>
+  <g transform="translate(24 22)">
+    <path d="M40 4c-18 0-30 12-30 28 0 14 10 22 22 26-16 3-28 14-28 30 0 18 16 30 40 30s40-12 40-30c0-16-12-27-28-30 12-4 22-12 22-26 0-16-12-28-30-28z" fill="url(#i)"/>
+    <path d="M40 18c-10 0-18 7-18 18 0 9 6 14 14 16-9 2-15 8-15 17 0 11 9 20 24 20s24-9 24-20c0-9-6-15-15-17 8-2 14-7 14-16 0-11-8-18-18-18z" fill="url(#c)"/>
+    <circle cx="40" cy="38" r="3" fill="#E11D48"/>
+    <path d="M14 34c-6 5-9 11-9 19M66 34c6 5 9 11 9 19" stroke="url(#r)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

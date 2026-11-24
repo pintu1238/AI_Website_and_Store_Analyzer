@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/Container";
 import { HeroScanForm } from "@/components/marketing/HeroScanForm";
 import { Reveal } from "@/components/motion/Reveal";
-import { toHeadingCase } from "@/lib/headingCase";
+import { formatAuditNarrative } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_TITLE = "Ready to audit your website?";
@@ -28,13 +28,15 @@ export function MarketingAuditCta({
     <Reveal
       variant="scale"
       className={cn(
-        "cta-glow rounded-[2rem] bg-[#111111] px-8 py-12 text-center text-white dark:bg-[#0a0a0a] sm:px-12",
+        "cta-glow group/cta rounded-[2rem] bg-[#111111] px-8 py-12 text-center text-white dark:bg-[#0a0a0a] sm:px-12",
         className,
       )}
     >
-      <h2 className="relative z-10 text-3xl font-semibold tracking-tight">{toHeadingCase(title)}</h2>
-      <p className="relative z-10 mx-auto mt-3 max-w-2xl text-sm text-white/70 sm:text-base">
-        {description}
+      <h2 className="relative z-10 text-3xl font-semibold tracking-tight transition-colors duration-300">
+        {formatAuditNarrative(title)}
+      </h2>
+      <p className="cta-glow__sub relative z-10 mx-auto mt-3 max-w-2xl text-sm text-white/70 transition-colors duration-300 sm:text-base">
+        {formatAuditNarrative(description)}
       </p>
       <div className="relative z-10 mx-auto mt-8 w-full max-w-2xl">
         <HeroScanForm compact />
@@ -45,7 +47,11 @@ export function MarketingAuditCta({
   if (embedded) return card;
 
   return (
-    <section className={cn("home-band--black section-y bg-white dark:bg-[#0a0a0a]", sectionClassName)}>
+    <section
+      className={cn(
+        sectionClassName ?? "home-band--black section-y bg-white dark:bg-[#0a0a0a]",
+      )}
+    >
       <Container>{card}</Container>
     </section>
   );

@@ -161,6 +161,13 @@ async function apiFetchOnce<T>(
   path: string,
   options: ApiFetchOptions = {},
 ): Promise<T> {
+  if (options.auth) {
+    await ensureAuthSession();
+    if (!getAccessToken()) {
+      throw new Error("Not authenticated");
+    }
+  }
+
   let response = await requestOnce(path, options);
 
   if (

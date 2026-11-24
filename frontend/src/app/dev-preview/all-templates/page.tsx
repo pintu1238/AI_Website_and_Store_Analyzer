@@ -10,10 +10,15 @@ import {
 } from "@/data/exampleTemplates";
 
 const GROUP_TITLE: Record<string, string> = {
-  urgency: "Urgency",
-  trust: "Trust",
-  pdp: "Product page",
-  cart: "Site & cart",
+  sale_urgency: "Sale Urgency",
+  stock_pressure: "Stock Pressure",
+  buy_bar: "Buy Bar",
+  social_proof: "Social Proof",
+  brand_trust: "Brand Trust",
+  product_clarity: "Product Clarity",
+  product_education: "Product Education",
+  discovery: "Discovery",
+  checkout_ease: "Checkout Ease",
 };
 
 export default function AllTemplatesPublicPreviewPage() {
@@ -47,7 +52,20 @@ export default function AllTemplatesPublicPreviewPage() {
             commerce, original compositions (Bold → App).
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {(["all", "urgency", "trust", "pdp", "cart"] as const).map((g) => (
+            {(
+              [
+                "all",
+                "sale_urgency",
+                "stock_pressure",
+                "buy_bar",
+                "social_proof",
+                "brand_trust",
+                "product_clarity",
+                "product_education",
+                "discovery",
+                "checkout_ease",
+              ] as const
+            ).map((g) => (
               <button
                 key={g}
                 type="button"

@@ -1,4 +1,7 @@
-import { CHECKLIST_TOTAL_POINTS } from "@/constants/shopifyChecklist";
+import {
+  CHECKLIST_GROUPS,
+  CHECKLIST_TOTAL_POINTS,
+} from "@/constants/shopifyChecklist";
 
 import { EXAMPLE_CATALOG } from "./catalog";
 import type { ExampleCatalogEntry, ExampleCatalogStats } from "./types";
@@ -79,12 +82,9 @@ export function listExampleCatalogByGroup(): Record<
   string,
   ExampleCatalogEntry[]
 > {
-  const out: Record<string, ExampleCatalogEntry[]> = {
-    urgency: [],
-    trust: [],
-    pdp: [],
-    cart: [],
-  };
+  const out: Record<string, ExampleCatalogEntry[]> = Object.fromEntries(
+    CHECKLIST_GROUPS.map((g) => [g, [] as ExampleCatalogEntry[]]),
+  );
   for (const entry of Object.values(EXAMPLE_CATALOG)) {
     (out[entry.group] ??= []).push(entry);
   }

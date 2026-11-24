@@ -48,6 +48,17 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     refresh_token_expire_days: int = 14
+    # Day 1 auth — Google OAuth (optional until credentials are configured).
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    google_redirect_uri: str | None = None
+    # Day 1 auth — SMTP for password reset / transactional email.
+    smtp_host: str | None = None
+    smtp_port: int = 465
+    smtp_secure: bool = True
+    smtp_user: str | None = None
+    smtp_pass: str | None = None
+    smtp_from: str | None = None
     # Default 6380: local tporadowski Redis 5 (winget Redis 3 service often owns 6379).
     redis_url: str = "redis://localhost:6380/0"
     celery_broker_url: str | None = None
@@ -83,6 +94,11 @@ class Settings(BaseSettings):
     crawl_screenshots_enabled: bool = True
     crawl_screenshot_width: int = 1440
     crawl_screenshot_height: int = 900
+    # Layer 2 — Playwright behavior probes (sticky/FAQ/wallets/reviews). Non-fatal.
+    crawl_behavioral_probes_enabled: bool = True
+    crawl_behavioral_timeout_ms: int = 20000
+    crawl_behavioral_max_pages: int = 2
+    crawl_behavioral_settle_ms: int = 1200
     # Day 20: per-user audit start rate limit
     audit_rate_limit_max: int = 10
     audit_rate_limit_window_seconds: int = 60

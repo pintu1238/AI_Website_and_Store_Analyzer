@@ -5,7 +5,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/layout/Container";
-import { toHeadingCase } from "@/lib/headingCase";
+import { formatAuditNarrative } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
 const pillars: Array<{
@@ -16,8 +16,8 @@ const pillars: Array<{
   accent: "lime" | "dark" | "soft";
 }> = [
   {
-    kicker: "5 pillars",
-    title: "Full-stack analysis",
+    kicker: "5 Pillars",
+    title: "Full-Stack Analysis",
     body: "Search visibility, performance, accessibility, UI/UX, and security in one pass.",
     Icon: Layers,
     accent: "lime",
@@ -31,14 +31,14 @@ const pillars: Array<{
   },
   {
     kicker: "Automated",
-    title: "Fast analysis pipeline",
+    title: "Fast Analysis Pipeline",
     body: "Paste a URL and get scores, issues, and next steps.",
     Icon: Zap,
     accent: "lime",
   },
   {
     kicker: "Free to start",
-    title: "No credit card",
+    title: "No Credit Card",
     body: "Create an account and run audits without a paid plan.",
     Icon: CreditCard,
     accent: "soft",
@@ -57,11 +57,11 @@ export function CapabilityPillars() {
       <div className="mkt-box-grid" aria-hidden />
       <Container className="relative z-10">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6b7280] dark:text-[#c4f542]">
-            Analyzer capabilities and standards
+          <p className="text-xs font-semibold tracking-[0.12em] text-[#6b7280] dark:text-[#c4f542]">
+            {formatAuditNarrative("Analyzer Capabilities and Standards")}
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl dark:text-[#fafafa]">
-            {toHeadingCase("Built for teams who ship storefronts fast")}
+            {formatAuditNarrative("Built for Teams Who Ship Storefronts Fast")}
           </h2>
         </Reveal>
 
@@ -91,14 +91,14 @@ export function CapabilityPillars() {
                   </MotionIcon>
                 </div>
 
-                <p className="relative mt-5 inline-flex w-fit rounded-full bg-[#f4f5f3] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#6b7280] dark:bg-[#27272a] dark:text-[#d4d4d8]">
-                  {item.kicker}
+                <p className="relative mt-5 inline-flex w-fit rounded-full bg-[#f4f5f3] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.04em] text-[#6b7280] dark:bg-[#27272a] dark:text-[#d4d4d8]">
+                  {formatAuditNarrative(item.kicker)}
                 </p>
-                <h3 className="relative mt-3 text-lg font-semibold tracking-tight text-[#111111] transition-colors duration-300">
-                  {toHeadingCase(item.title)}
+                <h3 className="relative mt-3 text-lg font-semibold tracking-tight text-[#111111] transition-colors duration-300 dark:text-[#fafafa]">
+                  {formatAuditNarrative(item.title)}
                 </h3>
                 <p className="relative mt-2 flex-1 text-sm leading-6 text-[#6b7280] transition-colors duration-300 dark:text-[#d4d4d8]">
-                  {item.body}
+                  {formatAuditNarrative(item.body)}
                 </p>
 
                 <div

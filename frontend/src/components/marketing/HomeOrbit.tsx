@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/motion/Reveal";
+import { formatAuditNarrative } from "@/lib/headingCase";
 
 const styles = {
   section: "sc-orbit",
@@ -70,7 +71,7 @@ const MODULES: Module[] = [
     title: "Search",
     subtitle: "Visibility",
     blurb: "Metadata, headings, canonicals, and crawl issues ranked in one pass.",
-    head: "On page",
+    head: "On Page",
     accent: "#c4f542",
     accent2: "#9ad428",
     Icon: FileSearch,
@@ -96,7 +97,7 @@ const MODULES: Module[] = [
   },
   {
     title: "Accessibility",
-    subtitle: "WCAG checks",
+    subtitle: "WCAG Checks",
     blurb: "Contrast, alt text, landmarks, and ARIA that fail a screen reader.",
     head: "WCAG",
     accent: "#c4f542",
@@ -110,7 +111,7 @@ const MODULES: Module[] = [
   },
   {
     title: "UI / UX",
-    subtitle: "Layout review",
+    subtitle: "Layout Review",
     blurb: "Viewport, type, and hierarchy issues a shopper hits on mobile.",
     head: "Mobile",
     accent: "#111111",
@@ -124,7 +125,7 @@ const MODULES: Module[] = [
   },
   {
     title: "Security",
-    subtitle: "Trust signals",
+    subtitle: "Trust Signals",
     blurb: "HTTPS, mixed content, and headers that decide if a browser trusts the page.",
     head: "Headers",
     accent: "#c4f542",
@@ -138,7 +139,7 @@ const MODULES: Module[] = [
   },
   {
     title: "Code",
-    subtitle: "Markup health",
+    subtitle: "Markup Health",
     blurb: "Broken markup and technical issues that quietly hurt speed and search.",
     head: "Markup",
     accent: "#111111",
@@ -152,7 +153,7 @@ const MODULES: Module[] = [
   },
   {
     title: "Reports",
-    subtitle: "Shareable audit",
+    subtitle: "Shareable Audit",
     blurb: "One health mark, then the findings ranked for the people who will fix them.",
     head: "Sample",
     accent: "#c4f542",
@@ -160,21 +161,21 @@ const MODULES: Module[] = [
     Icon: ClipboardList,
     rows: [
       ["Score", "76 / 100"],
-      ["High issues", "4"],
-      ["Status", "On track"],
+      ["High Issues", "4"],
+      ["Status", "On Track"],
     ],
   },
   {
-    title: "AI fixes",
-    subtitle: "What to ship",
+    title: "AI Fixes",
+    subtitle: "What to Ship",
     blurb: "The highest-impact fixes first, with a next step you can copy.",
     head: "Priority",
     accent: "#111111",
     accent2: "#3f3f46",
     Icon: Sparkles,
     rows: [
-      ["Fix first", "Meta descriptions"],
-      ["Then", "Image sizes"],
+      ["Fix First", "Meta Descriptions"],
+      ["Then", "Image Sizes"],
       ["Then", "Contrast"],
     ],
   },
@@ -276,13 +277,13 @@ export function HomeOrbit() {
               <span className={styles.label}>CART</span>
             </div>
             <div className={styles.preview}>
-              <p className={styles.kicker}>{open?.head}</p>
-              <p className={styles.ptitle}>{open?.title}</p>
+              <p className={styles.kicker}>{open ? formatAuditNarrative(open.head) : null}</p>
+              <p className={styles.ptitle}>{open ? formatAuditNarrative(open.title) : null}</p>
               <div className={styles.rows}>
-                {open?.rows.map(([left, right]) => (
-                  <span key={left}>
-                    <b>{left}</b>
-                    <em>{right}</em>
+                {open?.rows.map(([left, right], rowIndex) => (
+                  <span key={`${rowIndex}-${left}-${right}`}>
+                    <b>{formatAuditNarrative(left)}</b>
+                    <em>{formatAuditNarrative(right)}</em>
                   </span>
                 ))}
               </div>
@@ -313,9 +314,9 @@ export function HomeOrbit() {
                     <span className={styles.ic} aria-hidden>
                       <item.Icon size={22} strokeWidth={2} />
                     </span>
-                    <span className={styles.name}>{item.title}</span>
-                    <span className={styles.sub}>{item.subtitle}</span>
-                    <span className={styles.info}>{item.blurb}</span>
+                    <span className={styles.name}>{formatAuditNarrative(item.title)}</span>
+                    <span className={styles.sub}>{formatAuditNarrative(item.subtitle)}</span>
+                    <span className={styles.info}>{formatAuditNarrative(item.blurb)}</span>
                   </div>
                 </div>
               );

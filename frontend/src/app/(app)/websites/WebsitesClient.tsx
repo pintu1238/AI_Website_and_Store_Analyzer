@@ -38,6 +38,18 @@ import { ROUTES } from "@/constants/routes";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
 
+const WEBSITES_REPORT_CTA = cn(
+  "group/report-cta border border-[#c4f542]/50 bg-[#fafaf9] font-semibold text-[#111111]",
+  "shadow-[inset_0_0_0_1px_rgba(196,245,66,0.1)]",
+  "transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+  "hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#eef6c4]/60",
+  "hover:shadow-[0_10px_26px_rgba(196,245,66,0.28)]",
+  "dark:border-[rgba(196,245,66,0.45)] dark:bg-[#141416] dark:text-[#c4f542]",
+  "dark:shadow-[inset_0_0_14px_rgba(196,245,66,0.08)]",
+  "dark:hover:border-[rgba(196,245,66,0.65)] dark:hover:bg-[rgba(196,245,66,0.14)]",
+  "dark:hover:text-[#e8ff9a] dark:hover:shadow-[0_0_32px_rgba(196,245,66,0.22)]",
+);
+
 import "./websites-responsive.css";
 
 type SortKey = "added" | "name" | "lastScan" | "score";
@@ -172,8 +184,11 @@ export default function WebsitesClient() {
   }
 
   return (
-    <AppShell title="Reports" description="Tracked storefronts in your workspace">
-      <div className="websites-page">
+    <AppShell
+      title="Reports"
+      description={toHeadingCase("Tracked storefronts in your workspace")}
+    >
+      <div className="websites-page dash-sharp">
         <AppPageBanner
           badge="Report"
           BadgeIcon={FileText}
@@ -182,22 +197,26 @@ export default function WebsitesClient() {
               Download <BannerAccent>{toHeadingCase("detailed reports")}</BannerAccent>
             </>
           }
-          description="Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace."
+          description={toHeadingCase(
+            "Save storefronts once, run the conversion checklist anytime, and open comprehensive SEO, performance, and accessibility-ready reports from your workspace.",
+          )}
           imageSrc="/images/app-banners/reports.jpg"
           darkImageSrc="/images/app-banners/reports-user-dark.jpg"
           imageAlt="Website audit report preview with score and download"
+          primaryCta={{ href: ROUTES.scanner, label: "New scan" }}
+          secondaryCta={{ href: ROUTES.history, label: "View history" }}
           className="app-page-banner--reports mb-4"
         />
 
-        <aside className="app-lower-surface dash-in dash-d1 mb-4 flex flex-col justify-between gap-6 p-5 sm:flex-row sm:items-end sm:p-6">
+        <aside className="group/ws-snapshot app-lower-surface dash-in dash-d1 mb-4 flex flex-col justify-between gap-6 border border-transparent p-5 transition-all duration-300 hover:border-[#c4f542]/20 hover:shadow-[0_14px_36px_rgba(17,17,17,0.06)] dark:hover:border-[rgba(196,245,66,0.15)] dark:hover:shadow-[0_16px_40px_rgba(0,0,0,0.42)] sm:flex-row sm:items-end sm:p-6">
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#505b3b]">
-              <Sparkles className="h-3.5 w-3.5 text-[#637a1c]" {...lucideDefaults} />
+            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#505b3b] transition-colors duration-300 group-hover/ws-snapshot:text-[#637a1c] dark:group-hover/ws-snapshot:text-[#c4f542]">
+              <Sparkles className="h-3.5 w-3.5 text-[#637a1c] transition-transform duration-300 group-hover/ws-snapshot:scale-110 group-hover/ws-snapshot:text-[#c4f542]" {...lucideDefaults} />
               {toHeadingCase("Workspace snapshot")}
             </p>
             <ul className="ws-snapshot-list mt-4 text-sm leading-6 text-[#6b7280]">
-              <li className="flex gap-2">
-                <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+              <li className="group/snap-row flex gap-2 rounded-lg px-1 py-1 transition-colors duration-300 hover:bg-[#eef6c4]/35 dark:hover:bg-[#2a3218]/50">
+                <Store className="mt-0.5 h-4 w-4 shrink-0 text-[#111111] transition-colors duration-300 group-hover/snap-row:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/snap-row:text-[#c4f542]" {...lucideDefaults} />
                 <span>
                   <span className="font-semibold text-[#111111]">
                     {loading ? "—" : stats.saved}
@@ -206,11 +225,11 @@ export default function WebsitesClient() {
                   {stats.saved === 1 ? "" : "s"} in this workspace.
                 </span>
               </li>
-              <li className="flex gap-2">
-                <ScanLine className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+              <li className="group/snap-row flex gap-2 rounded-lg px-1 py-1 transition-colors duration-300 hover:bg-[#eef6c4]/35 dark:hover:bg-[#2a3218]/50">
+                <ScanLine className="mt-0.5 h-4 w-4 shrink-0 text-[#111111] transition-colors duration-300 group-hover/snap-row:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/snap-row:text-[#c4f542]" {...lucideDefaults} />
                 <span>
                   {loading ? (
-                    "Loading scan coverage…"
+                    toHeadingCase("Loading scan coverage…")
                   ) : stats.stale > 0 ? (
                     <>
                       <span className="font-semibold text-[#111111]">{stats.stale}</span>{" "}
@@ -221,11 +240,11 @@ export default function WebsitesClient() {
                   )}
                 </span>
               </li>
-              <li className="flex gap-2">
-                <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" {...lucideDefaults} />
+              <li className="group/snap-row flex gap-2 rounded-lg px-1 py-1 transition-colors duration-300 hover:bg-[#eef6c4]/35 dark:hover:bg-[#2a3218]/50">
+                <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#111111] transition-colors duration-300 group-hover/snap-row:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/snap-row:text-[#c4f542]" {...lucideDefaults} />
                 <span>
                   {loading ? (
-                    "Checking active runs…"
+                    toHeadingCase("Checking active runs…")
                   ) : stats.activeRuns > 0 ? (
                     <>
                       <span className="font-semibold text-[#111111]">{stats.activeRuns}</span>{" "}
@@ -240,7 +259,7 @@ export default function WebsitesClient() {
           </div>
           <Link
             href={ROUTES.dashboard}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-transparent py-2 text-center text-xs font-semibold text-[#6b7280] transition hover:text-[#111111]"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#c4f542]/25 bg-[#fafaf9]/80 px-3 py-2 text-center text-xs font-semibold text-[#6b7280] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/60 hover:text-[#111111] hover:shadow-[0_6px_16px_rgba(196,245,66,0.15)] dark:border-[rgba(196,245,66,0.2)] dark:bg-[#141416] dark:text-[#d4d4d8] dark:hover:text-[#e8ff9a]"
           >
             {toHeadingCase("Back to dashboard")}
             <ArrowUpRight className="h-3.5 w-3.5" {...lucideDefaults} />
@@ -267,26 +286,26 @@ export default function WebsitesClient() {
           />
         </section>
 
-        <section className="app-workspace mt-6 dash-in dash-d1">
+        <section className="group/ws-workspace app-workspace mt-6 dash-in dash-d1 border border-transparent transition-all duration-300 hover:border-[#c4f542]/15 dark:hover:border-[rgba(196,245,66,0.12)]">
           {error ? (
             <div className="border-b border-[#e5e7eb] bg-red-50 px-5 py-3 sm:px-8 dark:border-[#333338] dark:bg-red-950/30">
               <p className="text-sm text-red-600 dark:text-red-300">{error}</p>
             </div>
           ) : null}
 
-          <div className="border-b border-[#e5e7eb] px-4 py-4 dark:border-[#333338] sm:px-8">
+          <div className="border-b border-[#e5e7eb] px-4 py-4 transition-colors duration-300 group-hover/ws-workspace:border-[#c4f542]/20 dark:border-[#333338] sm:px-8">
             <div className="ws-toolbar">
               <div className="ws-toolbar__search relative min-w-0">
                 <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280] transition-colors duration-300 group-hover/ws-workspace:text-[#637a1c] dark:group-hover/ws-workspace:text-[#c4f542]"
                   {...lucideDefaults}
                 />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by name or domain…"
-                  className="h-11 w-full rounded-full border border-transparent bg-[#f4f5f3] pl-10 pr-4 text-sm text-[#111111] outline-none transition focus:border-[#e5e7eb] focus:bg-white focus:shadow-sm dark:bg-[#141416] dark:text-[#fafafa] dark:focus:border-[#3f3f46] dark:focus:bg-[#171717]"
+                  placeholder={toHeadingCase("Search by name or domain…")}
+                  className="h-11 w-full rounded-full border border-transparent bg-[#f4f5f3] pl-10 pr-4 text-sm text-[#111111] outline-none transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#c4f542]/30 hover:bg-white focus:border-[#c4f542]/50 focus:bg-white focus:shadow-[0_0_0_3px_rgba(196,245,66,0.2)] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.28)] dark:hover:bg-[#1a1c1a] dark:focus:border-[#3f3f46] dark:focus:bg-[#171717]"
                 />
               </div>
               <div className="ws-toolbar__controls">
@@ -307,7 +326,7 @@ export default function WebsitesClient() {
                   onClick={() => void load()}
                   disabled={loading}
                   aria-label="Refresh stores"
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-white text-[#111111] transition hover:bg-[#f4f5f3] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:bg-[#1c1c1f]"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#e5e7eb] bg-white text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:bg-[#eef6c4]/50 hover:shadow-[0_6px_16px_rgba(196,245,66,0.15)] disabled:opacity-50 dark:border-[#3f3f46] dark:bg-[#141416] dark:text-[#fafafa] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#1c1c1f] dark:hover:shadow-[0_0_20px_rgba(196,245,66,0.12)]"
                 >
                   <RefreshCw className={cn("h-4 w-4", loading && "animate-spin")} {...lucideDefaults} />
                 </button>
@@ -315,8 +334,10 @@ export default function WebsitesClient() {
             </div>
             <p className="mt-2 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
               {loading
-                ? "Loading stores…"
-                : `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`}
+                ? toHeadingCase("Loading stores…")
+                : toHeadingCase(
+                    `${filtered.length} active store${filtered.length === 1 ? "" : "s"}`,
+                  )}
             </p>
           </div>
 
@@ -333,16 +354,20 @@ export default function WebsitesClient() {
                   <Store className="h-7 w-7 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
                 </span>
                 <p className="mt-4 text-lg font-semibold text-[#111111] dark:text-[#fafafa]">
-                  {items.length === 0 ? "No stores saved yet" : "No results"}
+                  {items.length === 0
+                    ? toHeadingCase("No stores saved yet")
+                    : toHeadingCase("No results")}
                 </p>
                 <p className="mt-2 max-w-sm text-sm text-[#6b7280] dark:text-[#a1a1aa]">
                   {items.length === 0
-                    ? "Run a scan from Analyze to save a storefront in your workspace."
-                    : "Try another search term."}
+                    ? toHeadingCase(
+                        "Run a scan from Analyze to save a storefront in your workspace.",
+                      )
+                    : toHeadingCase("Try another search term.")}
                 </p>
                 {items.length === 0 && (
                   <Button href={ROUTES.scanner} className="mt-6">
-                    Scan without saving
+                    {toHeadingCase("Scan without saving")}
                   </Button>
                 )}
               </div>
@@ -402,19 +427,26 @@ function StoreCard({
 
   return (
     <li
-      className="checklist-card group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8ebe4] bg-white"
+      className={cn(
+        "checklist-card group/store-card relative flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8ebe4] bg-white",
+        "shadow-[0_8px_24px_rgba(17,17,17,0.06)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "hover:-translate-y-1 hover:border-[#c4f542]/55",
+        "hover:shadow-[0_16px_40px_rgba(17,17,17,0.1),0_0_0_1px_rgba(196,245,66,0.12)]",
+        "dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)]",
+        "dark:hover:border-[rgba(196,245,66,0.45)] dark:hover:shadow-[0_18px_44px_rgba(196,245,66,0.08)]",
+      )}
       style={{ animationDelay: `${Math.min(index, 12) * 45}ms` }}
     >
       <span
         className={cn(
-          "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5",
+          "absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover/store-card:h-1.5",
           accent.bar,
         )}
         aria-hidden
       />
       <div
         className={cn(
-          "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100",
+          "pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover/store-card:opacity-100 dark:group-hover/store-card:opacity-40",
           accent.glow,
         )}
         aria-hidden
@@ -422,17 +454,17 @@ function StoreCard({
       <div className="relative flex h-full flex-col p-4 pt-5">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#111111] text-[11px] font-bold text-[#c4f542]">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#111111] text-[11px] font-bold text-[#c4f542] shadow-[0_4px_12px_rgba(196,245,66,0.2)] transition-all duration-300 group-hover/store-card:scale-110 group-hover/store-card:shadow-[0_6px_16px_rgba(196,245,66,0.35)] dark:bg-[#0a0a0a]">
               {siteMark(site.domain)}
             </span>
             <div className="min-w-0">
               <Link
                 href={websiteDetailPath(site.id)}
-                className="block truncate text-sm font-semibold text-[#111111] hover:underline"
+                className="block truncate text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/store-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/store-card:text-[#e8ff9a]"
               >
                 {name}
               </Link>
-              <p className="truncate text-xs text-[#6b7280]">
+              <p className="truncate text-xs text-[#6b7280] dark:text-[#d4d4d8]">
                 {site.display_name && site.display_name !== site.domain ? site.domain : site.url}
               </p>
             </div>
@@ -445,22 +477,24 @@ function StoreCard({
             {latest ? (
               <StatusBadge status={latest.status} />
             ) : (
-              <span className="inline-flex rounded-full bg-[#fff7ed] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#c2410c]">
-                Needs scan
+              <span className="inline-flex rounded-full bg-[#fff7ed] px-2 py-0.5 text-[10px] font-semibold text-[#c2410c]">
+                {toHeadingCase("Needs scan")}
               </span>
             )}
             <p className="mt-2 text-[11px] text-[#9ca3af]">
               {latest
-                ? `Last run ${new Date(latest.created_at).toLocaleDateString()}`
-                : `Added ${formatAdded(site.created_at)}`}
+                ? toHeadingCase(
+                    `Last run ${new Date(latest.created_at).toLocaleDateString()}`,
+                  )
+                : toHeadingCase(`Added ${formatAdded(site.created_at)}`)}
             </p>
           </div>
-          <p className="text-right">
-            <span className="block text-2xl font-semibold tabular-nums leading-none text-[#111111]">
+          <p className="text-right transition-transform duration-300 group-hover/store-card:scale-105">
+            <span className="block text-2xl font-semibold tabular-nums leading-none text-[#111111] transition-colors duration-300 group-hover/store-card:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/store-card:text-[#c4f542]">
               {score != null ? score : "—"}
             </span>
-            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-[#6b7280]">
-              Score
+            <span className="mt-1 block text-[10px] font-semibold text-[#6b7280]">
+              {toHeadingCase("Score")}
             </span>
           </p>
         </div>
@@ -470,18 +504,24 @@ function StoreCard({
             type="button"
             onClick={onScan}
             disabled={scanning}
-            className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#111111] px-2 text-xs font-semibold text-[#f4f5f3] transition hover:bg-[#222] disabled:opacity-60"
+            className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-transparent bg-[#c4f542] px-2 text-xs font-semibold text-[#111111] shadow-[0_4px_14px_rgba(196,245,66,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#e8ff9a] hover:bg-[#d9f99d] hover:shadow-[0_8px_24px_rgba(196,245,66,0.5)] disabled:opacity-60"
           >
-            <ScanLine className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
-            {scanning ? "Starting…" : "Scan"}
+            <ScanLine className="h-3.5 w-3.5 shrink-0 transition-transform duration-500 group-hover/store-card:scale-110" {...lucideDefaults} />
+            {scanning ? toHeadingCase("Starting…") : toHeadingCase("Scan")}
           </button>
           {reportHref ? (
             <Link
               href={reportHref}
-              className="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-[10px] border border-[#e5e7eb] bg-white px-2 text-xs font-semibold text-[#111111] transition hover:border-[#111111]/20"
+              className={cn(
+                WEBSITES_REPORT_CTA,
+                "inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1 rounded-[10px] px-2 text-xs",
+              )}
             >
-              Report
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+              {toHeadingCase("Report")}
+              <ArrowUpRight
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/report-cta:translate-x-0.5 group-hover/report-cta:-translate-y-0.5"
+                {...lucideDefaults}
+              />
             </Link>
           ) : null}
         </div>
@@ -499,25 +539,25 @@ function StoreCardMenu({
 }) {
   return (
     <details className="group/menu relative">
-      <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-transparent text-[#6b7280] transition hover:border-[#e5e7eb] hover:bg-[#f4f5f3] [&::-webkit-details-marker]:hidden">
+      <summary className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-transparent text-[#6b7280] transition-all duration-300 hover:border-[#c4f542]/40 hover:bg-[#eef6c4]/50 hover:text-[#3f6212] hover:shadow-[0_4px_12px_rgba(196,245,66,0.12)] dark:hover:border-[rgba(196,245,66,0.35)] dark:hover:bg-[#2a3218] dark:hover:text-[#c4f542] [&::-webkit-details-marker]:hidden">
         <MoreHorizontal className="h-4 w-4" {...lucideDefaults} />
       </summary>
       <div className="absolute right-0 z-20 mt-1 min-w-[10.5rem] overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white py-1 shadow-[0_16px_40px_rgba(17,17,17,0.12)]">
         <Link
           href={websiteDetailPath(site.id)}
-          className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
+          className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] transition-colors duration-300 hover:bg-[#eef6c4]/50 hover:text-[#3f6212] dark:hover:bg-[#2a3218] dark:hover:text-[#e8ff9a]"
         >
           <Settings2 className="h-4 w-4" {...lucideDefaults} />
-          Manage
+          {toHeadingCase("Manage")}
         </Link>
         <a
           href={site.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] hover:bg-[#f4f5f3]"
+          className="flex items-center gap-2 px-3 py-2 text-sm text-[#111111] transition-colors duration-300 hover:bg-[#eef6c4]/50 hover:text-[#3f6212] dark:hover:bg-[#2a3218] dark:hover:text-[#e8ff9a]"
         >
           <ExternalLink className="h-4 w-4" {...lucideDefaults} />
-          Visit site
+          {toHeadingCase("Visit site")}
         </a>
         <button
           type="button"
@@ -525,7 +565,7 @@ function StoreCardMenu({
           className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50"
         >
           <Trash2 className="h-4 w-4" {...lucideDefaults} />
-          Archive
+          {toHeadingCase("Archive")}
         </button>
       </div>
     </details>

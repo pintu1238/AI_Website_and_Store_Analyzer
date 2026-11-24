@@ -1,4 +1,4 @@
-import { HeroScanForm } from "@/components/marketing/HeroScanForm";
+import { MarketingAuditCta } from "@/components/marketing/MarketingAuditCta";
 import { MarketingToolsGrid } from "@/components/marketing/MarketingToolsGrid";
 import { Container } from "@/components/layout/Container";
 import { NAV_TOOL_LINKS } from "@/constants/routes";
@@ -24,15 +24,13 @@ export default function ToolsPage() {
           </p>
         </div>
 
-        <section className="home-surface home-panel mx-auto mt-12 max-w-3xl rounded-[1.75rem] border border-[#e5e7eb] bg-white p-6 sm:p-8">
-          <h2 className="text-center text-xl font-semibold text-[#111111] dark:text-[#fafafa]">
-            {toHeadingCase("Run a unified website audit")}
-          </h2>
-          <p className="mt-2 text-center text-sm text-[#6b7280] dark:text-[#d4d4d8]">
-            Enter any public URL — marketing tools and the in-app scanner share the same workspace.
-          </p>
-          <HeroScanForm />
-        </section>
+        <div id="analyze" className="mx-auto mt-12 max-w-3xl scroll-mt-28">
+          <MarketingAuditCta
+            embedded
+            title="Run a unified website audit"
+            description="Enter any public URL — marketing tools and the in-app scanner share the same workspace."
+          />
+        </div>
 
         <MarketingToolsGrid />
         <p className="sr-only">{toolCount} tools in directory</p>

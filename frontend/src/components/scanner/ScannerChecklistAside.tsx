@@ -1,6 +1,16 @@
 "use client";
 
-import { ChevronDown, Clock, Shield, ShoppingBag, ShoppingCart, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  Clock,
+  Compass,
+  Package,
+  Shield,
+  ShoppingBag,
+  ShoppingCart,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 
@@ -16,6 +26,7 @@ import {
 } from "@/constants/shopifyChecklist";
 import { toHeadingCase } from "@/lib/headingCase";
 import { cn } from "@/lib/utils";
+import { ChevronDown } from "lucide-react";
 
 const GROUP_ICONS: Record<ChecklistGroup, LucideIcon> = {
   sale_urgency: Clock,
@@ -57,22 +68,27 @@ export function ScannerChecklistAside({
   const [openGroup, setOpenGroup] = useState<ChecklistGroup | null>("sale_urgency");
 
   const pointsByGroup = useMemo(() => {
-    const next = {} as Record<ChecklistGroup, typeof CHECKLIST_POINTS>;
+    const map = {} as Record<ChecklistGroup, typeof CHECKLIST_POINTS>;
     for (const group of CHECKLIST_GROUPS) {
-      next[group] = CHECKLIST_POINTS.filter((p) => p.group === group);
+      map[group] = CHECKLIST_POINTS.filter((p) => p.group === group);
     }
-    return next;
+    return map;
   }, []);
 
   return (
     <aside
       className={cn(
-        "flex min-h-0 flex-col gap-4 p-4 sm:gap-5 sm:p-5 md:p-6 xl:sticky xl:top-24 xl:self-start",
+        "group/scanner-aside flex min-h-0 flex-col gap-4 p-4 transition-[transform,box-shadow] duration-300 sm:gap-5 sm:p-5 md:p-6 xl:sticky xl:top-24 xl:self-start",
         embedded ? "border-0" : "rounded-[10px] border-0 bg-white shadow-sm dark:bg-[#171717]",
         className,
       )}
     >
-      <div className={cn(scannerTheme.shell, "p-4 text-center sm:p-5")}>
+      <div
+        className={cn(
+          scannerTheme.shell,
+          "p-4 text-center transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-[#c4f542]/45 hover:shadow-[0_14px_36px_rgba(196,245,66,0.16)] sm:p-5 dark:hover:border-[rgba(196,245,66,0.4)] dark:hover:shadow-[0_16px_40px_rgba(196,245,66,0.12)]",
+        )}
+      >
         <div className={scannerTheme.glowOrb} aria-hidden />
         <p
           className={cn(
@@ -84,118 +100,88 @@ export function ScannerChecklistAside({
           {toHeadingCase("Preview report")}
         </p>
         <p className="relative mt-1 text-xs text-[#6b7280] dark:text-[#a1a1aa]">
-          Example layout — not your live score
+          {toHeadingCase("Example layout — not your live score")}
         </p>
 
-        {/* Tablet (stacked): ring + bars side by side. Desktop aside: stacked. */}
-        <div className="relative mt-4 flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-5 md:text-left xl:flex-col xl:items-center xl:text-center">
-          <div className="shrink-0">
-            <ScoreRing
-              size="sm"
-              label="Checklist score"
-              value={EXAMPLE_SCORE}
-              max={100}
-              caption="Out of 100"
-            />
-          </div>
-          <ul
-            className={cn(
-              "relative w-full min-w-0 space-y-3 p-3.5 text-left sm:p-4",
-              scannerTheme.inset,
-            )}
-          >
-            {AUDIT_CATEGORY_PREVIEWS.map((group) => {
-              const g = group.key as ChecklistGroup;
-              const pct = EXAMPLE_BREAKDOWN[g];
-              const theme = CHECKLIST_GROUP_THEME[g];
-              const weight = parseWeightPercent(group.weight);
-              return (
-                <li key={group.key}>
-                  <div className="mb-1.5 flex justify-between gap-2 text-[12px]">
-                    <span className="min-w-0 truncate font-semibold text-[#111111] dark:text-[#fafafa]">
-                      {group.label}
-                    </span>
-                    <span className="shrink-0 tabular-nums text-[#505b3b] dark:text-[#a1a1aa]">
-                      {pct}
-                      <span className="text-[#9ca3af]"> · wt {weight}%</span>
-                    </span>
-                  </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-[#e5e7eb]/80 dark:bg-[#27272a]">
-                    <div
-                      className={cn("h-full rounded-full transition-[width] duration-500", theme.bar)}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="relative mt-4 flex justify-center">
+          <ScoreRing value={EXAMPLE_SCORE} label="Example score" max={100} size="sm" />
         </div>
       </div>
 
-      <div className="min-h-0">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6b7280] dark:text-[#a1a1aa]">
-          {toHeadingCase("Checklist groups")}
-        </p>
-        <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-1">
-          {AUDIT_CATEGORY_PREVIEWS.map((group) => {
-            const g = group.key as ChecklistGroup;
-            const Icon = GROUP_ICONS[g];
-            const isOpen = openGroup === g;
-            const items = pointsByGroup[g];
-            return (
-              <li
-                key={group.key}
-                className={cn(
-                  "overflow-hidden rounded-[10px] border bg-white transition-[box-shadow,border-color] duration-300 dark:bg-[#171717]",
-                  isOpen
-                    ? "border-[#111111]/12 shadow-[0_12px_28px_rgba(17,17,17,0.06)] dark:border-[rgba(196,245,66,0.28)] dark:shadow-none sm:col-span-2 xl:col-span-1"
-                    : "border-[#e5e7eb] shadow-sm hover:border-[#111111]/10 dark:border-[#333338]",
-                )}
+      <div className="space-y-2">
+        {AUDIT_CATEGORY_PREVIEWS.map((group) => {
+          const key = group.key as ChecklistGroup;
+          const Icon = GROUP_ICONS[key];
+          const score = EXAMPLE_BREAKDOWN[key];
+          const theme = CHECKLIST_GROUP_THEME[key];
+          const open = openGroup === key;
+          const points = pointsByGroup[key] ?? [];
+          return (
+            <div key={group.key} className={scannerTheme.checklistGroup}>
+              <button
+                type="button"
+                onClick={() => setOpenGroup(open ? null : key)}
+                className="relative z-[1] flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors duration-300"
               >
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-3 px-3.5 py-3 text-left"
-                  onClick={() => setOpenGroup(isOpen ? null : g)}
-                  aria-expanded={isOpen}
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-[#f4f5f3] transition-all duration-300 group-hover/checklist-group:scale-110 group-hover/checklist-group:border-[#c4f542]/40 group-hover/checklist-group:bg-[#111111] group-hover/checklist-group:text-[#c4f542] group-hover/checklist-group:shadow-[0_0_16px_rgba(196,245,66,0.25)] dark:bg-[#1c1c1c] dark:group-hover/checklist-group:bg-[#c4f542] dark:group-hover/checklist-group:text-[#0a0a0a]">
+                  <Icon className="h-4 w-4 text-[#111111] dark:text-[#fafafa]" {...lucideDefaults} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-[#111111] transition-colors duration-300 group-hover/checklist-group:text-[#3f6212] dark:text-[#fafafa] dark:group-hover/checklist-group:text-[#e8ff9a]">
+                    {toHeadingCase(group.label)}
+                  </p>
+                  <p className="truncate text-[11px] text-[#6b7280] dark:text-[#a1a1aa]">
+                    {group.description}
+                  </p>
+                </div>
+                <span
+                  className={cn(
+                    "rounded-full border px-2 py-0.5 text-[10px] font-bold transition-[transform,box-shadow] duration-200 group-hover/checklist-group:scale-105 group-hover/checklist-group:shadow-[0_2px_10px_rgba(196,245,66,0.2)]",
+                    theme.chip,
+                  )}
                 >
-                  <span className={cn("h-10 w-10 shrink-0 rounded-[10px]", scannerTheme.iconBadge)}>
-                    <Icon className="h-4 w-4" {...lucideDefaults} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
-                      {group.label}
-                    </span>
-                    <span className="block text-[12px] text-[#6b7280] dark:text-[#a1a1aa]">
-                      {items.length} checks · {group.weight}
-                    </span>
-                  </span>
-                  <ChevronDown
+                  {score}
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "h-4 w-4 shrink-0 text-[#6b7280] transition-all duration-300 group-hover/checklist-group:text-[#c4f542] group-hover/checklist-group:drop-shadow-[0_0_6px_rgba(196,245,66,0.5)]",
+                    open && "rotate-180",
+                  )}
+                  {...lucideDefaults}
+                />
+              </button>
+              {open ? (
+                <ul className="space-y-1 border-t border-[#f0f1ef] px-3 py-2 dark:border-[#27272a]">
+                  {points.map((point) => (
+                    <li
+                      key={point.code}
+                      className="group/checklist-point flex items-center justify-between gap-2 rounded-md border border-transparent px-1.5 py-1 text-xs text-[#6b7280] transition-all duration-200 hover:translate-x-0.5 hover:border-[#c4f542]/25 hover:bg-[#f4f5f3] hover:text-[#111111] hover:shadow-[0_2px_8px_rgba(196,245,66,0.08)] dark:text-[#a1a1aa] dark:hover:border-[rgba(196,245,66,0.2)] dark:hover:bg-[#222225] dark:hover:text-[#d9f99d]"
+                    >
+                      <span className="truncate">{point.label}</span>
+                      <span className="tabular-nums font-semibold transition-colors duration-200 group-hover/checklist-point:text-[#c4f542]">
+                        {point.marks.toFixed(1)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <div className="relative z-[1] px-3 pb-2.5">
+                <div className="h-1 overflow-hidden rounded-full bg-[#f3f4f6] transition-colors duration-300 group-hover/checklist-group:bg-[#e5e7eb] dark:bg-[#27272a] dark:group-hover/checklist-group:bg-[#1f1f22]">
+                  <div
                     className={cn(
-                      "h-4 w-4 shrink-0 text-[#6b7280] transition-transform duration-300 dark:text-[#a1a1aa]",
-                      isOpen && "rotate-180",
+                      "h-full rounded-full transition-all duration-500 group-hover/checklist-group:brightness-110 group-hover/checklist-group:shadow-[0_0_10px_rgba(196,245,66,0.45)]",
+                      theme.bar,
                     )}
-                    {...lucideDefaults}
+                    style={{ width: `${score}%` }}
                   />
-                </button>
-                {isOpen ? (
-                  <ul className="divide-y divide-[#e5e7eb] border-t border-[#e5e7eb] bg-[#fafaf9] dark:divide-[#27272a] dark:border-[#27272a] dark:bg-[#141416]">
-                    {items.map((item) => (
-                      <li key={item.code} className="px-4 py-2.5">
-                        <p className="text-[13px] font-semibold text-[#111111] dark:text-[#fafafa]">
-                          {toHeadingCase(item.label)}
-                        </p>
-                        <p className="mt-0.5 text-[12px] leading-snug text-[#6b7280] dark:text-[#a1a1aa]">
-                          {item.description}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
+                </div>
+                <p className="mt-1 text-[10px] text-[#9ca3af]">
+                  Weight {group.weight} · {parseWeightPercent(group.weight)}% of overall
+                </p>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </aside>
   );

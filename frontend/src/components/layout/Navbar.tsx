@@ -56,7 +56,7 @@ function DropdownPanel({
             key={item.href}
             href={item.href}
             role="menuitem"
-            className="block px-4 py-2.5 transition-colors hover:bg-[#f4f5f3] dark:hover:bg-[#27272a]"
+            className="site-nav-dropdown-item block px-4 py-2.5"
           >
             <span className="block text-sm font-medium text-[#111111] dark:text-[#fafafa]">
               {item.label}
@@ -112,13 +112,16 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
   const startHref = isAuthenticated ? ROUTES.dashboard : ROUTES.signup;
   const startLabel = toHeadingCase(isAuthenticated ? "Open dashboard" : "Get started");
 
-  const mobileNavItem =
-    "block rounded-2xl border border-[#e8ebe4] bg-white px-3 py-3 text-sm font-bold text-[#111111] transition-colors hover:border-[#d4d8cc] dark:border-[#2a2a2a] dark:bg-[#171717] dark:text-[#fafafa] dark:hover:border-[#3f3f46] dark:hover:bg-[#1c1c1c]";
+  const mobileNavItem = "site-nav-mobile-item";
+
+  function siteNavLinkClass(active: boolean, menuOpen?: boolean) {
+    return cn("site-nav-link", (active || menuOpen) && "site-nav-link--active", menuOpen && "site-nav-link--open");
+  }
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 dark:border-[#2a2a2a] dark:bg-[#0f0f0f]/94",
+        "site-marketing-header sticky top-0 z-40 border-b border-[#e5e7eb] bg-white/90 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 dark:border-[#2a2a2a] dark:bg-[#0f0f0f]/94",
         open && "max-lg:invisible",
       )}
       aria-hidden={open ? true : undefined}
@@ -136,12 +139,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               <Link
                 href={ROUTES.home}
                 onMouseEnter={() => setDesktopDropdown(null)}
-                className={cn(
-                  "rounded-full px-3 py-2 text-sm font-bold",
-                  pathname === ROUTES.home
-                    ? "text-[#111111] dark:text-[#f3f4f0]"
-                    : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
-                )}
+                className={siteNavLinkClass(pathname === ROUTES.home)}
               >
                 Home
               </Link>
@@ -156,11 +154,9 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                   aria-haspopup="menu"
                   aria-controls="nav-menu-tools"
                   onClick={() => setDesktopDropdown("tools")}
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold",
-                    desktopDropdown === "tools" || pathname.startsWith("/tools")
-                      ? "text-[#111111] dark:text-[#f3f4f0]"
-                      : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
+                  className={siteNavLinkClass(
+                    pathname.startsWith("/tools"),
+                    desktopDropdown === "tools",
                   )}
                 >
                   Tools <Chevron open={desktopDropdown === "tools"} />
@@ -169,21 +165,23 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
               </div>
 
               <Link
+                href={ROUTES.compare}
+                onMouseEnter={() => setDesktopDropdown(null)}
+                className={siteNavLinkClass(pathname.startsWith("/compare"))}
+              >
+                Compare
+              </Link>
+              <Link
                 href="/#pricing"
                 onMouseEnter={() => setDesktopDropdown(null)}
-                className="rounded-full px-3 py-2 text-sm font-bold text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]"
+                className={siteNavLinkClass(false)}
               >
                 Pricing
               </Link>
               <Link
                 href={ROUTES.about}
                 onMouseEnter={() => setDesktopDropdown(null)}
-                className={cn(
-                  "rounded-full px-3 py-2 text-sm font-bold",
-                  pathname === ROUTES.about
-                    ? "text-[#111111] dark:text-[#f3f4f0]"
-                    : "text-[#6b7280] hover:text-[#111111] dark:text-[#a1a8ae] dark:hover:text-[#f3f4f0]",
-                )}
+                className={siteNavLinkClass(pathname === ROUTES.about)}
               >
                 About Us
               </Link>
@@ -295,7 +293,7 @@ export function Navbar({ variant = "marketing" }: NavbarProps) {
                           <Link
                             href={item.href}
                             onClick={() => setOpen(false)}
-                            className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#505b3b] transition-colors hover:bg-[#f4f5f3] hover:text-[#111111] dark:text-[#d4d4d8] dark:hover:bg-[#0a0a0a] dark:hover:text-[#c4f542]"
+                            className="site-nav-mobile-subitem"
                           >
                             {item.label}
                           </Link>

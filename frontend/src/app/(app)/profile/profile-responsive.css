@@ -14,6 +14,33 @@
   background: #fff;
   padding: 1.15rem 1.1rem 1.25rem;
   box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile-page .pf-hero:hover {
+  border-color: rgba(196, 245, 66, 0.35);
+  box-shadow:
+    0 14px 36px rgba(17, 17, 17, 0.07),
+    0 0 0 1px rgba(196, 245, 66, 0.08);
+}
+
+.dark .profile-page .pf-hero:hover {
+  border-color: rgba(196, 245, 66, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.profile-page .pf-hero:hover .pf-hero__glow {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.profile-page .pf-hero__glow {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  opacity: 0.85;
 }
 
 .dark .profile-page .pf-hero {
@@ -68,6 +95,18 @@
   font-size: 0.6875rem;
   font-weight: 600;
   white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.profile-page .pf-hero:hover .pf-chip {
+  transform: translateY(-1px);
+}
+
+.profile-page .pf-hero:hover .pf-chip:hover {
+  box-shadow: 0 4px 12px rgba(196, 245, 66, 0.2);
 }
 
 .profile-page .pf-stat {
@@ -79,6 +118,22 @@
   background: #fff;
   padding: 0.95rem 1rem;
   box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.profile-page .pf-stat:hover {
+  transform: translateY(-2px);
+  border-color: rgba(196, 245, 66, 0.4);
+  box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08);
+}
+
+.dark .profile-page .pf-stat:hover {
+  border-color: rgba(196, 245, 66, 0.32);
+  box-shadow: 0 14px 32px rgba(196, 245, 66, 0.08);
 }
 
 .dark .profile-page .pf-stat {
@@ -94,6 +149,19 @@
   background: #fff;
   padding: 1.1rem 1.1rem 1.2rem;
   box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile-page .pf-panel:hover {
+  border-color: rgba(196, 245, 66, 0.28);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.07);
+}
+
+.dark .profile-page .pf-panel:hover {
+  border-color: rgba(196, 245, 66, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
 }
 
 .dark .profile-page .pf-panel {
@@ -115,11 +183,42 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: #0a0a0a;
-  transition: background 0.15s ease;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px rgba(196, 245, 66, 0.35);
+  transition:
+    transform 0.3s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.3s ease;
 }
 
 .profile-page .pf-cta:hover {
-  background: #b0e030;
+  transform: translateY(-2px) scale(1.02);
+  background: #d9f99d;
+  border-color: rgba(232, 255, 154, 0.8);
+  box-shadow: 0 8px 24px rgba(196, 245, 66, 0.45);
+}
+
+.profile-page .pf-link-chip {
+  border-radius: 8px;
+  padding: 0.2rem 0.45rem;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.profile-page .pf-link-chip:hover {
+  transform: translateY(-1px);
+  color: #3f6212;
+  background: rgba(238, 246, 196, 0.65);
+  box-shadow: 0 4px 12px rgba(196, 245, 66, 0.12);
+}
+
+.dark .profile-page .pf-link-chip:hover {
+  color: #e8ff9a;
+  background: rgba(42, 50, 24, 0.85);
 }
 
 .profile-page .pf-btn {
@@ -132,7 +231,11 @@
   padding: 0 1rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.25s ease;
 }
 
 .profile-page .pf-btn--ghost {
@@ -156,7 +259,13 @@
 }
 
 .profile-page .pf-btn--lime:hover {
-  background: #b0e030;
+  transform: translateY(-1px);
+  background: #d9f99d;
+  box-shadow: 0 6px 16px rgba(196, 245, 66, 0.35);
+}
+
+.profile-page .pf-btn--ghost:hover {
+  border-color: rgba(196, 245, 66, 0.35);
 }
 
 .profile-page .pf-security {
@@ -165,6 +274,13 @@
   background: #111111;
   padding: 1.15rem 1.1rem;
   color: #fff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile-page .pf-security:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .dark .profile-page .pf-security {
@@ -312,10 +428,30 @@
     align-items: stretch;
   }
 
+  .profile-page .pf-activity-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .profile-page .pf-activity-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .profile-page .pf-activity-list {
+    flex: 1 1 auto;
+    min-height: 18.5rem;
+  }
+
   .profile-page .pf-side {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    height: 100%;
   }
 
   .profile-page .pf-lower {

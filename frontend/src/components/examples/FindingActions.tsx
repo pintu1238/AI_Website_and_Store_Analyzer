@@ -14,7 +14,10 @@ type FindingActionsProps = {
 export function FindingActions({ code, className }: FindingActionsProps) {
   return (
     <div
-      className={cn("inline-flex w-fit max-w-full flex-wrap items-center gap-1.5 self-start", className)}
+      className={cn(
+        "group/finding-actions inline-flex w-fit max-w-full flex-wrap items-center gap-2 self-start",
+        className,
+      )}
       onClick={(e) => {
         e.stopPropagation();
       }}

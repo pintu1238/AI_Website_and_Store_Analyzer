@@ -1,3 +1,5 @@
+import { toHeadingCase } from "@/lib/headingCase";
+
 /** Shared High / Medium / Low colors for findings + recommendations. */
 
 function normalizeImpact(level: string) {
@@ -49,8 +51,8 @@ export function recommendationRowSurface() {
 
 export function impactBadgeLabel(level: string) {
   const key = normalizeImpact(level);
-  if (key === "high") return "HIGH";
-  if (key === "medium") return "MEDIUM";
-  if (key === "low") return "LOW";
-  return level.toUpperCase();
+  if (key === "high") return toHeadingCase("High");
+  if (key === "medium") return toHeadingCase("Medium");
+  if (key === "low") return toHeadingCase("Low");
+  return toHeadingCase(level.replace(/_/g, " "));
 }

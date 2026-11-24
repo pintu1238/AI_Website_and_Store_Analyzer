@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useState, Suspense } from "react";
 
+import { ContinueWithGoogleButton, OrContinueWithEmail } from "@/components/auth/ContinueWithGoogleButton";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
@@ -44,6 +45,11 @@ function SignupForm() {
 
   return (
     <AuthLayout title="Create your account" subtitle="Start running website audits in a few seconds.">
+      <div className="mb-5 space-y-5">
+        <ContinueWithGoogleButton nextPath={searchParams.get("next")} />
+        <OrContinueWithEmail />
+      </div>
+
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
           label="Full name"

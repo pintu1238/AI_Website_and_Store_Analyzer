@@ -15,6 +15,7 @@ export type User = {
   email: string;
   full_name: string;
   role?: "user" | "admin" | string;
+  auth_provider: string;
   is_active: boolean;
   is_verified: boolean;
   created_at: string;
@@ -36,6 +37,20 @@ export type RegisterPayload = {
 export type LoginPayload = {
   email: string;
   password: string;
+};
+
+export type MessageResponse = {
+  message: string;
+};
+
+export type ResetPasswordPayload = {
+  token: string;
+  new_password: string;
+};
+
+export type ChangePasswordPayload = {
+  current_password?: string | null;
+  new_password: string;
 };
 
 export function applyAuthResponse(data: AuthResponse): void {
@@ -75,6 +90,36 @@ export async function registerUser(
   return data;
 }
 
+export async function forgotPassword(email: string): Promise<MessageResponse> {
+  return apiFetch<MessageResponse>("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export async function resetPassword(
+  payload: ResetPasswordPayload,
+): Promise<MessageResponse> {
+  return apiFetch<MessageResponse>("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function changePassword(
+  payload: ChangePasswordPayload,
+): Promise<MessageResponse> {
+  const refreshToken = getRefreshToken();
+  return apiFetch<MessageResponse>("/auth/change-password", {
+    method: "POST",
+    auth: true,
+    body: JSON.stringify({
+      ...payload,
+      ...(refreshToken ? { refresh_token: refreshToken } : {}),
+    }),
+  });
+}
+
 export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
   const data = await apiFetch<AuthResponse>("/auth/login", {
     method: "POST",
@@ -82,6 +127,23 @@ export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
   });
   applyAuthResponse(data);
   return data;
+}
+
+/** Store a Google handoff, then load the same user login would set from `/auth/me`. */
+export async function loginWithTokens(accessToken: string, refreshToken: string): Promise<User> {
+  const access = accessToken.trim();
+  const refresh = refreshToken.trim();
+  if (!access || !refresh) {
+    throw new Error("Missing Google sign-in tokens");
+  }
+  setAccessToken(access);
+  setRefreshToken(refresh);
+  try {
+    return await fetchMe();
+  } catch (error) {
+    clearAuthTokens();
+    throw error;
+  }
 }
 
 export async function refreshSession(): Promise<boolean> {

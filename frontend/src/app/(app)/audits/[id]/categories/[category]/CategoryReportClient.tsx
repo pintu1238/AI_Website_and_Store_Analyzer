@@ -39,6 +39,7 @@ import {
 } from "@/constants/shopifyChecklist";
 import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { useTheme } from "@/context/ThemeContext";
+import { categoryWeightPercent } from "@/lib/categoryWeights";
 import { toHeadingCase } from "@/lib/headingCase";
 import { themeForScore } from "@/lib/scoreBandTheme";
 import { cn } from "@/lib/utils";
@@ -194,6 +195,9 @@ export default function CategoryReportClient() {
 
   const known = AUDIT_CATEGORIES.some((item) => item.key === category);
   const preview = AUDIT_CATEGORY_PREVIEWS.find((item) => item.key === category);
+  const groupWeightPct = known
+    ? categoryWeightPercent(category as ChecklistGroup)
+    : 0;
   const [report, setReport] = useState<AuditCategoryReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -283,7 +287,7 @@ export default function CategoryReportClient() {
       ) : !report ? (
         <p className="text-sm text-[#6b7280]">No report.</p>
       ) : (
-        <div className="space-y-5">
+        <div className="audit-report-page audit-category-page dash-sharp space-y-5">
           <AppPageBanner
             className={banner.toneClass}
             badge={report.label}
@@ -309,7 +313,7 @@ export default function CategoryReportClient() {
 
           <section
             className={cn(
-              "relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]",
+              "audit-category-score-panel group/cat-score relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] dark:border-[#333338] dark:bg-[#171717] dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]",
             )}
           >
               <div
@@ -322,7 +326,7 @@ export default function CategoryReportClient() {
             <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(11rem,14rem)] lg:items-center lg:gap-6 lg:p-5">
               <div
                 className={cn(
-                  "mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
+                  "audit-category-score-ring mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
                   band.chip,
                 )}
               >
@@ -340,7 +344,7 @@ export default function CategoryReportClient() {
 
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
+                  <span className="audit-category-score-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
                     <BannerBadgeIcon className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <div className="min-w-0">
@@ -349,7 +353,7 @@ export default function CategoryReportClient() {
                     </p>
                     <p className="text-sm font-semibold text-[#111111] dark:text-[#fafafa]">
                       {presentCount} present · {missingCount} missing · weight{" "}
-                      {(report.weight * 100).toFixed(0)}%
+                      {groupWeightPct}%
                     </p>
                   </div>
                   <span
@@ -408,21 +412,26 @@ export default function CategoryReportClient() {
               </div>
 
               <ul className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 lg:grid-cols-1">
-                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ffffff] text-[#1c1c1c] shadow-sm dark:bg-[#0a0a0a] dark:text-[#f4f4f5] dark:shadow-none">
+                <li
+                  className={cn(
+                    "audit-category-stat flex min-w-0 items-center gap-2.5 rounded-[10px] border px-3 py-2.5",
+                    band.chip,
+                  )}
+                >
+                  <span className="audit-category-stat__icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#ffffff] text-[#1c1c1c] shadow-sm dark:bg-[#0a0a0a] dark:text-[#f4f4f5] dark:shadow-none">
                     <Layers className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <div className="min-w-0 flex-1 overflow-hidden">
                     <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-[#6b7280] dark:text-[#a1a1aa]">
                       Weight
                     </p>
-                    <p className="text-lg font-semibold tabular-nums text-[#1c1c1c] dark:text-[#f4f4f5]">
-                      {(report.weight * 100).toFixed(0)}%
+                    <p className={cn("text-lg font-semibold tabular-nums", band.text)}>
+                      {groupWeightPct}%
                     </p>
                   </div>
                 </li>
-                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
+                <li className="audit-category-stat flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                  <span className="audit-category-stat__icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#111111] text-[#c4f542]">
                     <CheckCircle2 className="h-4 w-4" {...lucideDefaults} />
                   </span>
                   <div className="min-w-0 flex-1 overflow-hidden">
@@ -435,10 +444,10 @@ export default function CategoryReportClient() {
                     </p>
                   </div>
                 </li>
-                <li className="flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
+                <li className="audit-category-stat flex min-w-0 items-center gap-2.5 rounded-[10px] border border-[#e5e7eb] bg-[#f9faf8] px-3 py-2.5 dark:border-[#333338] dark:bg-[#141416]">
                   <span
                     className={cn(
-                      "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px]",
+                      "audit-category-stat__icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px]",
                       missingCount > 0
                         ? "bg-[#fff1f2] text-[#be123c] dark:bg-[#3a1520] dark:text-[#fda4af]"
                         : "bg-[#eef6c4] text-[#3f6212] dark:bg-[#1a220f] dark:text-[#c4f542]",
@@ -460,7 +469,7 @@ export default function CategoryReportClient() {
           </section>
 
           <nav
-            className="dash-in dash-d1 flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] min-[1280px]:grid min-[1280px]:grid-cols-9 min-[1280px]:overflow-visible"
+            className="audit-category-nav dash-in dash-d1 flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] min-[1280px]:grid min-[1280px]:grid-cols-9 min-[1280px]:overflow-visible"
             aria-label="Category groups"
           >
             {AUDIT_CATEGORIES.map((item) => {
@@ -474,27 +483,26 @@ export default function CategoryReportClient() {
                   aria-current={active ? "page" : undefined}
                   title={item.label}
                   className={cn(
-                    "inline-flex h-11 w-full min-w-[7.25rem] shrink-0 items-center justify-center gap-1.5 rounded-[10px] border px-2 min-[1280px]:min-w-0 min-[1280px]:px-1.5",
+                    "audit-category-tab group/cat-tab inline-flex h-11 w-full min-w-[7.25rem] shrink-0 items-center justify-center gap-1.5 rounded-[10px] border px-2 min-[1280px]:min-w-0 min-[1280px]:px-1.5",
                     "text-[12px] font-semibold leading-none tracking-tight",
                     "transition-[transform,border-color,background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    "hover:-translate-y-0.5",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4f542]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0a0a0a]",
                     active
-                      ? "border-[#c4f542] bg-[#c4f542] text-[#111111] shadow-[0_8px_18px_rgba(196,245,66,0.28)]"
-                      : "border-[#e5e7eb] bg-white text-[#111111] shadow-sm hover:border-[#c4f542] hover:bg-[#f7fcec] dark:border-[#333338] dark:bg-[#171717] dark:text-[#fafafa] dark:shadow-none dark:hover:border-[#c4f542] dark:hover:bg-[#1c2214]",
+                      ? "audit-category-tab--active border-[#c4f542] bg-[#c4f542] text-[#111111] shadow-[0_8px_18px_rgba(196,245,66,0.28)]"
+                      : "border-[#e5e7eb] bg-white text-[#111111] shadow-sm dark:border-[#333338] dark:bg-[#171717] dark:text-[#fafafa] dark:shadow-none",
                   )}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
-                  <span className="truncate">{toHeadingCase(item.label)}</span>
+                  <Icon className="audit-category-tab__icon h-3.5 w-3.5 shrink-0" {...lucideDefaults} />
+                  <span className="audit-category-tab__label truncate">{toHeadingCase(item.label)}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <section className="app-lower-surface dash-in dash-d2 p-5 sm:p-6">
+          <section className="audit-category-block app-lower-surface dash-in dash-d2 p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e5e7eb] pb-4 dark:border-[#333338]">
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542]">
+                <span className="audit-category-block__icon inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#111111] text-[#c4f542]">
                   <ClipboardList className="h-4 w-4" {...lucideDefaults} />
                 </span>
                 <div>
@@ -518,14 +526,15 @@ export default function CategoryReportClient() {
                 showSummary={false}
                 viewMode={checklistView}
                 onViewModeChange={setChecklistView}
+                interactiveRows
               />
             </div>
           </section>
 
-          <section className="app-lower-surface dash-in dash-d3 p-5 sm:p-6">
+          <section className="audit-category-block app-lower-surface dash-in dash-d3 p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[#111111]" {...lucideDefaults} />
+                <Layers className="audit-category-block__icon h-4 w-4 text-[#111111] dark:text-[#c4f542]" {...lucideDefaults} />
                 <h2 className="text-base font-semibold text-[#111111]">
                   {toHeadingCase(`Missing findings (${report.findings_total})`)}
                 </h2>
@@ -538,7 +547,7 @@ export default function CategoryReportClient() {
               Only gaps detected in this group.
             </p>
             {report.findings.length === 0 ? (
-              <p className="mt-4 rounded-[10px] border border-dashed border-[#c4f542]/40 bg-[#eef6c4]/30 px-4 py-6 text-center text-sm text-[#3f6212] dark:!border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] dark:!text-[#d9f99d]">
+              <p className="audit-outline-hover audit-outline-surface mt-4 rounded-[10px] border border-dashed border-[#c4f542]/40 bg-[#eef6c4]/30 px-4 py-6 text-center text-sm text-[#3f6212] dark:!border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] dark:!text-[#d9f99d]">
                 All checklist points present in this group.
               </p>
             ) : findingsView === "list" ? (
@@ -548,7 +557,7 @@ export default function CategoryReportClient() {
                   return (
                     <li
                       key={finding.id}
-                      className="flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
+                      className="audit-outline-hover flex flex-col items-start gap-3 border-b border-[#f3f4f6] px-4 py-3.5 last:border-b-0 dark:border-[#27272a] sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -583,7 +592,7 @@ export default function CategoryReportClient() {
                   return (
                     <li
                       key={finding.id}
-                      className="flex h-full flex-col rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
+                      className="audit-outline-hover flex h-full flex-col rounded-[10px] border border-[#e8ebe4] bg-white dark:border-[#333338] dark:bg-[#171717]"
                     >
                       <div className="flex h-full flex-col p-4">
                         <div className="flex flex-wrap items-center gap-2">
