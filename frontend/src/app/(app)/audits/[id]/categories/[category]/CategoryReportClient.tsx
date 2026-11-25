@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Sparkles,
-  Star,
   Timer,
   XCircle,
   type LucideIcon,
@@ -368,7 +367,7 @@ export default function CategoryReportClient() {
                 </div>
                 <div className="mt-3 flex items-center gap-3">
                   <div className="relative min-w-0 flex-1">
-                    <div className="h-3 overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
+                    <div className="h-[8px] overflow-hidden rounded-full bg-[#ececea] shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)] dark:bg-[#27272a] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]">
                       {meterWidth > 0 ? (
                         <div
                           className="h-full overflow-hidden transition-[width] duration-700"
@@ -387,19 +386,12 @@ export default function CategoryReportClient() {
                     </div>
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute top-1/2 z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white shadow-[0_2px_6px_rgba(0,0,0,0.28)] dark:bg-[#0a0a0a] dark:shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
+                      className="pointer-events-none absolute top-1/2 z-10 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white shadow-[0_2px_6px_rgba(0,0,0,0.28)] dark:bg-[#0a0a0a] dark:shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
                       style={{
                         left: `${meterWidth}%`,
                         borderColor: band.tip,
                       }}
                     >
-                      <Star
-                        className="h-3 w-3"
-                        style={{ color: band.tip }}
-                        fill="currentColor"
-                        stroke="currentColor"
-                        strokeWidth={1.5}
-                      />
                     </span>
                   </div>
                   <span className={cn("shrink-0 text-sm font-bold tabular-nums", band.text)}>
