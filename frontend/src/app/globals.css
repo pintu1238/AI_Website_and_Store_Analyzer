@@ -3349,34 +3349,13 @@ html.dark .app-shell .audit-report-page .app-page-banner--audit:hover .app-page-
     box-shadow 0.35s ease;
 }
 
-.audit-report-page .audit-summary-panel::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  z-index: 2;
-  width: 4px;
-  background: transparent;
-  transition: background-color 0.35s ease;
-  border-radius: 10px 0 0 10px;
-  pointer-events: none;
-}
-
 .audit-report-page .audit-summary-panel:hover {
-  border-color: rgba(196, 245, 66, 0.38);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 22px 52px -22px rgba(17, 17, 17, 0.2),
-    0 0 0 1px rgba(196, 245, 66, 0.1);
-}
-
-.audit-report-page .audit-summary-panel:hover::before {
-  background: #c4f542;
+    0 22px 52px -22px rgba(17, 17, 17, 0.2);
 }
 
 html.dark .app-shell .audit-report-page .audit-summary-panel:hover {
-  border-color: rgba(196, 245, 66, 0.32);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
 }
 
@@ -3388,8 +3367,6 @@ html.dark .app-shell .audit-report-page .audit-summary-panel:hover {
 }
 
 .audit-report-page .audit-summary-panel:hover .audit-summary-score {
-  border-color: rgba(196, 245, 66, 0.55);
-  box-shadow: 0 10px 28px rgba(196, 245, 66, 0.14);
   transform: translateY(-2px);
 }
 
@@ -3412,7 +3389,7 @@ html.dark .app-shell .audit-report-page .audit-summary-panel:hover {
 }
 
 .audit-report-page .audit-summary-panel:hover .audit-summary-progress__fill {
-  box-shadow: 0 0 14px rgba(196, 245, 66, 0.45);
+  filter: brightness(1.08);
 }
 
 .audit-report-page .audit-summary-btn-primary {

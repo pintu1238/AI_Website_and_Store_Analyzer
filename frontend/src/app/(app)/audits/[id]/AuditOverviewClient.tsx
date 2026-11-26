@@ -53,7 +53,7 @@ import { AUDIT_CATEGORY_PREVIEWS } from "@/data/auditCategories";
 import { impactAccent } from "@/lib/impactLevelStyles";
 import { usePersistedItemViewMode } from "@/hooks/usePersistedItemViewMode";
 import { toHeadingCase } from "@/lib/headingCase";
-import { faceForScore } from "@/lib/scoreBandTheme";
+import { faceForScore, themeForScore } from "@/lib/scoreBandTheme";
 import { missingCodesFromFindings } from "@/lib/screenshotAnnotations";
 import { useTheme } from "@/context/ThemeContext";
 import { cn } from "@/lib/utils";
@@ -459,6 +459,17 @@ export default function AuditOverviewClient() {
   const weaknesses = audit.weaknesses ?? [];
   const categoryScores = expandCategoryScores(audit.category_scores);
   const overall = score100(audit.overall_score);
+  const overallTheme = overall == null ? null : themeForScore(overall);
+  const overallBox =
+    overall == null
+      ? "border-[#e5e7eb] bg-[#f9faf8] dark:border-[#333338] dark:bg-[#141416]"
+      : Math.round(overall) >= 76
+        ? "border-[#c4f542]/50 bg-[#c4f542]/12 dark:bg-[#c4f542]/14"
+        : Math.round(overall) >= 51
+          ? "border-[#3b82f6]/50 bg-[#3b82f6]/12 dark:bg-[#3b82f6]/16"
+          : Math.round(overall) >= 26
+            ? "border-[#f97316]/50 bg-[#f97316]/12 dark:bg-[#f97316]/16"
+            : "border-[#dc2626]/50 bg-[#dc2626]/12 dark:bg-[#dc2626]/16";
   const displayName =
     audit.website?.display_name ?? audit.website?.domain ?? "Storefront";
   const domain = audit.website?.domain ?? "Website";
@@ -511,11 +522,20 @@ export default function AuditOverviewClient() {
         </AppPageBanner>
 
         <section className="audit-summary-panel group/summary relative overflow-hidden rounded-[10px] border border-[#e5e7eb] bg-white shadow-[0_12px_32px_rgba(17,17,17,0.05)] transition-[border-color,box-shadow] duration-500 dark:border-[#333338] dark:bg-[#171717] dark:shadow-none">
-          <div className="h-1 w-full bg-[#c4f542] transition-[height] duration-300 group-hover/summary:h-1.5" aria-hidden />
           <div className="relative grid gap-4 p-3.5 sm:gap-5 sm:p-5 lg:grid-cols-[auto_minmax(0,1fr)_minmax(12rem,15rem)] lg:items-center lg:gap-6">
-            <div className="audit-summary-score mx-auto flex w-fit flex-col items-center rounded-[10px] border border-[#c4f542]/40 bg-[#eef6c4]/50 px-4 py-3 dark:border-[rgba(196,245,66,0.28)] dark:bg-[rgba(196,245,66,0.08)] sm:mx-0">
-              <HealthRing value={overall} size={108} label="Score" />
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#3f6212] dark:text-[#bef264]">
+            <div
+              className={cn(
+                "audit-summary-score mx-auto flex w-fit flex-col items-center rounded-[10px] border px-4 py-3 sm:mx-0",
+                overallBox,
+              )}
+            >
+              <HealthRing value={overall} size={108} label="Score" tone={overallTheme?.ring} />
+              <p
+                className={cn(
+                  "mt-1 text-[10px] font-bold uppercase tracking-[0.14em]",
+                  overallTheme ? overallTheme.text : "text-[#6b7280] dark:text-[#a1a1aa]",
+                )}
+              >
                 {toHeadingCase("Overall")}
               </p>
             </div>
@@ -545,11 +565,19 @@ export default function AuditOverviewClient() {
               <div className="audit-summary-progress mt-3 flex items-center gap-3">
                 <div className="audit-summary-progress__track h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6] dark:bg-[#27272a]">
                   <div
-                    className="audit-summary-progress__fill h-full rounded-full bg-[#c4f542] transition-[width] duration-700"
-                    style={{ width: `${Math.min(overall ?? 0, 100)}%` }}
+                    className="audit-summary-progress__fill h-full rounded-full transition-[width] duration-700"
+                    style={{
+                      width: `${Math.min(overall ?? 0, 100)}%`,
+                      backgroundColor: overallTheme?.ring ?? "#e5e7eb",
+                    }}
                   />
                 </div>
-                <span className="shrink-0 text-sm font-bold tabular-nums text-[#3f6212] dark:text-[#bef264]">
+                <span
+                  className={cn(
+                    "shrink-0 text-sm font-bold tabular-nums",
+                    overallTheme ? overallTheme.text : "text-[#6b7280] dark:text-[#a1a1aa]",
+                  )}
+                >
                   {overall == null ? "—" : `${overall}%`}
                 </span>
               </div>
