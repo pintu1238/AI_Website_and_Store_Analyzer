@@ -88,7 +88,9 @@ _STICKY_ATC = re.compile(
     r"mobile[-_ ]?sticky[-_ ]?(?:cart|atc|buy)|"
     r"product[-_ ]?sticky|atc[-_ ]?bar|buy[-_ ]?bar|"
     r"sticky-addtocart|fixed-addtocart|"
-    r"klaviyo[-_ ]?sticky|growave[-_ ]?sticky",
+    r"klaviyo[-_ ]?sticky|growave[-_ ]?sticky|"
+    r"compact[-_]?buy|buy[-_]?widget|pinned[-_]?bar|"
+    r"scroll[-_ ]?triggered|product[-_ ]?subnav|pdp[-_ ]?bar",
     re.I,
 )
 _ATC_LABEL = re.compile(
@@ -199,8 +201,17 @@ def detect_sticky_atc(audit: Audit, pages: list[AuditPage]) -> bool:
         "[class*='sticky-atc'],[class*='sticky_atc'],"
         "[class*='sticky-cart'],[class*='fixed-atc'],"
         "[class*='product-form__sticky'],[class*='sticky-product'],"
-        "[data-sticky-atc],[id*='sticky-atc']"
+        "[class*='buy-bar'],[class*='buy_bar'],[class*='compact-buy'],"
+        "[data-sticky-atc],[id*='sticky-atc'],[data-sticky-bar]"
     ):
+        return True
+    atc_hits = 0
+    for tag in soup.find_all(["button", "a", "input"]):
+        label = tag.get_text(" ", strip=True)
+        aria = str(tag.get("aria-label") or "")
+        if _ATC_LABEL.search(label) or _ATC_LABEL.search(aria):
+            atc_hits += 1
+    if atc_hits >= 2:
         return True
     for tag in soup.find_all(True):
         style = str(tag.get("style") or "").lower()

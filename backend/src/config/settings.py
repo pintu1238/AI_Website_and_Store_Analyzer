@@ -97,8 +97,10 @@ class Settings(BaseSettings):
     # Layer 2 — Playwright behavior probes (sticky/FAQ/wallets/reviews). Non-fatal.
     crawl_behavioral_probes_enabled: bool = True
     crawl_behavioral_timeout_ms: int = 20000
-    crawl_behavioral_max_pages: int = 2
+    crawl_behavioral_max_pages: int = 3
     crawl_behavioral_settle_ms: int = 1200
+    # When httpx PDP fetches get 429, try one Playwright rescue before engines.
+    crawl_playwright_rescue_enabled: bool = True
     # Day 20: per-user audit start rate limit
     audit_rate_limit_max: int = 10
     audit_rate_limit_window_seconds: int = 60

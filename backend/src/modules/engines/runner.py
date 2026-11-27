@@ -78,6 +78,25 @@ def run_engines(
 
     overall = compute_overall_score(scores)
 
+    for item in collected:
+        title = format_audit_narrative(item.title) or item.title
+        detail = (
+            format_audit_narrative(item.detail) if item.detail else item.detail
+        )
+        db.add(
+            AuditFinding(
+                audit_id=audit.id,
+                page_id=item.page_id,
+                category=item.category,
+                code=item.code,
+                severity=item.severity,
+                title=title,
+                detail=detail,
+                evidence=item.evidence,
+                score_impact=float(item.score_impact or 0.0),
+            )
+        )
+
     audit.category_scores = scores
     audit.formula_version = FORMULA_VERSION
     audit.overall_score = overall

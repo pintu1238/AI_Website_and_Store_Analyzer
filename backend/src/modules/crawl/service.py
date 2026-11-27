@@ -49,6 +49,7 @@ from modules.crawl.page_types import (
     prioritize_urls,
     shopify_seed_targets,
 )
+from modules.crawl.playwright_fetch import rescue_failed_product_pages
 from modules.crawl.screenshots import capture_desktop_screenshot
 from modules.crawl.storage import cleanup_audit_storage, write_page_html
 from utils.url_validation import UrlSecurityError, validate_public_url
@@ -764,6 +765,16 @@ def start_crawl(
             raise ValueError(
                 format_error("homepage_fetch_failed", "could not fetch seed URL")
             )
+
+        rescued_products = rescue_failed_product_pages(
+            db,
+            audit.id,
+            max_rescues=max(1, int(limits.get("max_product_pages", 1))),
+        )
+        if rescued_products:
+            products_fetched += rescued_products
+            fetched += rescued_products
+            failed = max(0, failed - rescued_products)
 
         if on_progress:
             on_progress(CRAWL_STAGE_LINKS)

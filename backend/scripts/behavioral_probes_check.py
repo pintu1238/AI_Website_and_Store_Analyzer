@@ -33,9 +33,17 @@ PRODUCT_HTML = """<!doctype html>
   <div class="shopify-payment-button additional-checkout-buttons" data-shopify="payment-button">
     <button aria-label="Shop Pay">Shop Pay</button>
   </div>
-  <div id="sticky-atc" class="sticky-atc" style="position:fixed;bottom:0;left:0;right:0;padding:12px;background:#c4f542">
+  <form class="product-form"><button name="add" type="submit">Add to Cart</button></form>
+  <div id="sticky-atc" class="buy-bar" style="position:fixed;top:0;left:0;right:0;padding:12px;background:#111;display:none">
     <button>Add to Cart</button>
   </div>
+  <script>
+    window.addEventListener("scroll", () => {
+      const bar = document.getElementById("sticky-atc");
+      if (!bar) return;
+      bar.style.display = window.scrollY > 200 ? "block" : "none";
+    });
+  </script>
 </body></html>
 """
 

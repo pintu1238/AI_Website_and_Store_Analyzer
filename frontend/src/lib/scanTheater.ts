@@ -35,7 +35,7 @@ const LIVE_CHECK_LINES = [
 const DETAIL_BY_BAND: { max: number; detail: string }[] = [
   { max: 5, detail: "Your store is next — checklist pass starting." },
   { max: 15, detail: "Opening the storefront before the checklist run." },
-  { max: 55, detail: "Crawling home · cart · product for conversion cues." },
+  { max: 55, detail: "Crawling Home · Cart · Product for conversion cues." },
   { max: 65, detail: "Optional snapshot so the report feels grounded." },
   { max: 90, detail: "Reading product & cart structure for scoring." },
   { max: 100, detail: "Equal-weight scoring across the conversion checklist." },
