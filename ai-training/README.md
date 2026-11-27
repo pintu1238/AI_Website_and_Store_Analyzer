@@ -1,40 +1,82 @@
-# AI Training (isolated from SaaS)
+# AI training (optional — not required to run the app)
 
-LoRA fine-tuning workspace for a **Shopify Store Analyzer** recommendation model.
+Isolated **WSL** workspace for LoRA fine-tuning on recommendation copy. The live product runs on Windows: **FastAPI + Celery + Ollama `qwen3.5:9b`** — see the [root `README.md`](../README.md).
 
-**Hard rules**
-- Never use the SaaS Windows `.venv` (Python 3.14) for training.
-- Train only inside WSL with a dedicated Python **3.11** venv at `ai-training/.venv`.
-- Never overwrite Ollama model `qwen3.5:9b`.
-- Do not start training without explicit approval.
-- Official scores stay deterministic engines; AI only explains/recommends.
+**Scoring in production:** 23 checklist points, 9 groups — [`../docs/SHOPIFY_STORE_ANALYZER.md`](../docs/SHOPIFY_STORE_ANALYZER.md).
 
-**Phase status:** Phase **6 partial** — see `SETUP_STATUS.md` / `reports/export_report.md`  
-**Artifacts:** adapter · merged_16bit · GGUF f16/q8 under `outputs/exports/shopify-analyzer-qwen35-2b/`  
-**Ollama:** custom Qwen3.5 GGUF **does not run** on 0.40.16 (`ssm_beta` missing); tag not left installed. Never use `qwen3.5:9b` for specialty export.  
-**Phase 7 (SaaS):** FastAPI explain layer uses official Ollama tag `qwen3.5:9b` via `OLLAMA_*` settings — specialty LoRA/GGUF stays experimental and separate.
+---
 
-## Quick checks (Ubuntu WSL)
+## When you need this folder
+
+- Experimenting with a custom recommendation model  
+- **Not** needed for crawl, engines, or dashboard audits  
+
+---
+
+## Prerequisites (WSL Ubuntu)
+
+| Requirement | Notes |
+|-------------|--------|
+| **WSL2** + Ubuntu | Training runs inside Linux |
+| **Python 3.11** venv at `ai-training/.venv` | Do **not** use Windows `.venv` (3.12+) |
+| **NVIDIA GPU** (optional) | For train/eval; CPU-only for dataset scripts |
+| **Conda GCC** (optional) | If system `gcc` missing for some wheels |
+
+---
+
+## Install (first time in WSL)
+
+```bash
+cd /mnt/c/Users/pintu/Desktop/AI-website-analyzer/ai-training
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt   # if present; else follow SETUP_STATUS.md gates
+```
+
+Use Unsloth install steps from historical Phase 2 if reproducing the environment (`check_environment.py`).
+
+---
+
+## Commands (check only — no training without approval)
 
 ```bash
 cd /mnt/c/Users/pintu/Desktop/AI-website-analyzer/ai-training
 source .venv/bin/activate
+
 python scripts/check_environment.py
 python scripts/check_gpu.py
 python scripts/build_dataset.py
 python scripts/validate_dataset.py
-python scripts/evaluate.py          # base vs LoRA (needs GPU + CC)
-python scripts/rescore_eval.py      # metric tweaks without GPU
+python scripts/evaluate.py
+python scripts/rescore_eval.py
 ```
 
-Dataset: Shopify 21-point checklist SFT seeds → `datasets/processed/{train,val,test}.jsonl`  
-Report: `reports/dataset_report.md`
-
-Download / train remain gated (Phase 4 already ran once successfully):
+**Gated training** (explicit flags required):
 
 ```bash
-export CC=$HOME/miniconda3/bin/x86_64-conda-linux-gnu-gcc   # if no system gcc
+export CC=$HOME/miniconda3/bin/x86_64-conda-linux-gnu-gcc
 export CXX=$HOME/miniconda3/bin/x86_64-conda-linux-gnu-g++
 APPROVE_MODEL_DOWNLOAD=1 python scripts/download_model.py --model 2b
 APPROVE_TRAINING=1 python scripts/train.py --config configs/qwen_2b_config.yaml
 ```
+
+---
+
+## Hard rules
+
+- Never install Unsloth/torch into the Windows SaaS `.venv`.
+- Never overwrite Ollama **`qwen3.5:9b`**.
+- Official audit scores stay on deterministic engines; AI only explains.
+
+---
+
+## Status & artifacts
+
+See [`SETUP_STATUS.md`](SETUP_STATUS.md). Export files live under `outputs/exports/shopify-analyzer-qwen35-2b/` when present.
+
+---
+
+## Related
+
+- [`../docs/AI_IMPLEMENTATION_PLAN.md`](../docs/AI_IMPLEMENTATION_PLAN.md)  
+- [`../docs/AI_IMPLEMENTATION_AUDIT.md`](../docs/AI_IMPLEMENTATION_AUDIT.md)

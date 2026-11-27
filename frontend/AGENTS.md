@@ -1,3 +1,7 @@
+# Frontend agent notes
+
+This file is for **Cursor / Next.js agent tooling**. It is not end-user documentation. Product docs: [`../README.md`](../README.md) and [`../docs/SHOPIFY_STORE_ANALYZER.md`](../docs/SHOPIFY_STORE_ANALYZER.md).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

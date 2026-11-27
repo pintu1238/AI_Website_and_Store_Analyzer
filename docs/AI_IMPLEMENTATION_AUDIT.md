@@ -1,328 +1,131 @@
-# AI Implementation Audit
+# AI integration audit (current codebase)
 
-**Phase:** 1 — Repository inspection only  
-**Date:** 2026-11-17 (revised after Days 21–30 engines shipped)  
-**Scope:** Inspect existing SaaS codebase; identify AI integration points.  
-**Constraints honored:** No package installs, no training, no destructive code/schema changes in this phase.
+**Last updated:** 2026-11-26  
+**Branch:** `master`  
+**Scoring source of truth:** [`SHOPIFY_STORE_ANALYZER.md`](SHOPIFY_STORE_ANALYZER.md) — **not** this file for checklist math.
 
 ---
 
 ## 1. Executive summary
 
-The repository is a working **crawl → deterministic engines → weighted scores** SaaS. Official scores and findings already come from rule-based engines. **LLM / Ollama / fine-tuning / RAG are not implemented yet.**
+The SaaS is **crawl → deterministic Shopify checklist engines → weighted scores → optional Ollama explanations**.
 
 | Area | Status |
 |------|--------|
-| Frontend (Next.js 16 + React 19 + Tailwind 4) | Present — auth, scanner, websites, audit overview, pages, category reports, history |
-| Backend (FastAPI + SQLAlchemy + Alembic) | Present — modular `modules/*` |
-| Auth | Custom JWT + Argon2 + refresh sessions (**not Clerk**) |
-| Crawl + Celery/Redis + Playwright screenshots | Present and wired |
-| Deterministic scoring engines | **Present** — Shopify conversion checklist (urgency / trust / pdp / cart); legacy SEO/Perf engines removed (see `docs/SHOPIFY_STORE_ANALYZER.md`) |
-| Findings + category reports API/UI | Present |
-| Ollama / LLM explanation layer | **Missing** |
-| `audit_recommendations` table | **Missing** |
-| RAG / knowledge base | **Missing** |
-| Fine-tuning / `ai-training/` | **Missing** |
-| Formal pytest suite | **Missing** (manual `backend/scripts/day*_*.py` only) |
-| Lighthouse / PageSpeed / axe-core / Scrapy | **Not in repo** |
-| Stripe / Sentry / ReportLab PDF | **Not in repo** |
-| shadcn/ui / Recharts | **Not installed** (custom UI components) |
+| Crawl + Celery + Redis + Playwright | **Live** |
+| Checklist engines (9 groups, 23 points, `0.6.0-shopify-9groups`) | **Live** |
+| HTML detectors + behavioral Playwright probes | **Live** |
+| Auth (email, Google OAuth, password reset) | **Live** |
+| Admin console (`/admin`, `/admin/*` API) | **Live** |
+| View-store HTML demos | **Live** |
+| Ollama recommendations (`modules/ai/`) | **Live** when `OLLAMA_ENABLED=true` |
+| LoRA specialty model in Ollama | **Experimental** — see `ai-training/` |
+| Marketing `/tools/*` pages | **Frontend only** — not scoring engines |
+| Legacy SEO/Perf/A11y engines | **Removed** |
 
-**Verdict:** AI should be added as a **new modular subsystem** after engines, never replacing crawl or scoring. Day 31–35 (Ollama recommendations) maps to Phase 7A/7B of the master plan; fine-tuning lives in isolated `ai-training/` (Phases 2–6).
+**Hard rule:** LLMs must not set `overall_score`, `category_scores`, or finding severity. Engines own official numbers.
 
 ---
 
-## 2. Repository structure
+## 2. Repository layout (high level)
 
 ```
 AI-website-analyzer/
-├── .venv/                 # Windows app venv — Python 3.14.6 (DO NOT use for training)
-├── backend/               # FastAPI + Celery + Alembic
-│   ├── src/
-│   │   ├── config/        # settings.py
-│   │   ├── constants/     # audit, crawl, errors, findings, report, engine_docs, progress
-│   │   ├── db/            # session, base
-│   │   ├── middlewares/   # CORS, login rate limit
-│   │   ├── modules/
-│   │   │   ├── auth/
-│   │   │   ├── websites/
-│   │   │   ├── audits/    # models, schemas, router, service
-│   │   │   ├── crawl/     # fetch, links, sitemap, storage, screenshots, service
-│   │   │   ├── engines/   # seo, content, security, performance, accessibility, mobile, scoring, runner
-│   │   │   └── health/
-│   │   ├── tasks/         # audit_jobs.py (Celery)
-│   │   ├── workers/       # celery_app.py
-│   │   └── utils/         # url_validation (SSRF), audit_rate_limit, security
-│   ├── migrations/versions/
-│   ├── scripts/           # day*_check.py manual verifiers
-│   ├── requirements.txt
-│   ├── run.py / run_worker.py
-│   └── .env / .env.example
-├── frontend/              # Next.js App Router
-├── tools/redis/           # Local Redis 5 (port 6380)
-├── docs/                  # This audit + plan
-└── README.md
+├── backend/                 # FastAPI + Celery + Alembic
+│   ├── src/modules/
+│   │   ├── auth/            # JWT, Google OAuth, SMTP reset
+│   │   ├── audits/          # Models, router, category reports
+│   │   ├── crawl/           # Fetch, sitemap, screenshots, playwright_fetch
+│   │   ├── engines/         # shopify_conversion, detectors, behavioral, scoring, runner
+│   │   ├── ai/              # Ollama client, prompts, fallbacks, recommendations
+│   │   ├── admin/           # Operator APIs
+│   │   ├── websites/
+│   │   └── view_store/
+│   ├── scripts/             # day*_check.py regression suite
+│   └── tests/               # unittest (auth, Google OAuth)
+├── frontend/                # Next.js — (marketing), (app), (admin)
+├── ai-training/             # Isolated WSL LoRA workspace (optional)
+├── docs/
+└── tools/redis/
 ```
-
-**Not present:** `ai-training/`, `backend/src/modules/ai/`, `src/prompts/` (AI), vector/RAG modules.
 
 ---
 
-## 3. Frontend (relevant)
+## 3. Worker pipeline (where AI hooks)
+
+`tasks/audit_jobs.py`:
+
+1. `start_crawl` — pages + evidence on disk  
+2. `run_engines` — findings + `category_scores` + `formula_version`  
+3. `generate_recommendations_for_audit` — **optional**, fail-soft  
+4. Finalize — `completed` / `failed` / `completed_with_warnings`
+
+**Evidence available to prompts:** page HTML excerpts, headers, screenshots, `audit_findings`, scores, checklist labels.
+
+---
+
+## 4. Backend AI module
 
 | Path | Role |
 |------|------|
-| `frontend/src/app/(app)/scanner/` | Start scan UX |
-| `frontend/src/app/(app)/websites/` | Website CRUD |
-| `frontend/src/app/(app)/audits/[id]/` | Overview (scores, strengths/weaknesses, findings preview) |
-| `frontend/src/app/(app)/audits/[id]/progress/` | Live progress stages |
-| `frontend/src/app/(app)/audits/[id]/pages/` | Crawled pages list |
-| `frontend/src/app/(app)/audits/[id]/categories/[category]/` | Category report UI |
-| `frontend/src/app/(app)/history/` | Audit history + overall score badge |
-| `frontend/src/api/audits.ts` | API client |
-| `frontend/src/constants/report.ts` | Category keys |
+| `modules/ai/service.py` | Orchestrates recommendation generation |
+| `modules/ai/ollama_client.py` | HTTP to local Ollama |
+| `modules/ai/prompts.py` | Grounded prompts (checklist context) |
+| `modules/ai/fallback.py` | Rule-based tips when Ollama off/fails |
+| `modules/ai/validator.py` | Guards against score tampering in model output |
 
-**AI UI gap:** No recommendations panel; overview strengths/weaknesses are template strings from engines, not LLM.
+Config: `OLLAMA_*` in `backend/.env` (see root `README.md`).
+
+Health: `GET /health` can surface Ollama reachability when configured.
 
 ---
 
-## 4. Backend APIs (existing)
+## 5. Frontend AI surfaces
 
-### Auth (`/auth`)
-- `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me`
-
-### Websites (`/websites`)
-- `POST /websites`, `GET /websites`, `GET|PATCH|DELETE /websites/{id}`
-- `POST /websites/{id}/audits` — enqueue crawl+engines job
-
-### Audits
-- `GET /audits`, `GET /audits/{id}`
-- `GET /audits/{id}/pages`, `GET /audits/{id}/pages/{page_id}`
-- `GET /audits/{id}/findings?category=`
-- `GET /audits/{id}/categories/{category}`
-- `POST /audits/{id}/retry`, `POST /audits/{id}/cancel`
-
-### Health
-- `GET /health` — app + DB (no Ollama status yet)
+| Surface | Behavior |
+|---------|----------|
+| Audit overview | Strengths/weaknesses from engines; recommendations section when API returns data |
+| Category report | Checklist + findings; optional recommendation rows |
+| Marketing tools | No LLM scoring — static/educational content |
 
 ---
 
-## 5. Database models & migrations
+## 6. Database (AI-relevant)
 
-### Tables (SQLAlchemy)
-- `users`, `user_sessions`
-- `websites` (+ `archived_at`)
-- `audits` — status, progress, `overall_score`, `formula_version`, `category_scores` JSONB, `summary`, `strengths`, `weaknesses`
-- `audit_jobs` — Celery task id, attempts, last_error
-- `audit_pages` — crawl evidence, `html_storage_key`, `screenshot_path`, `response_headers` JSONB
-- `audit_findings` — category, code, severity, title, detail, evidence JSONB, score_impact
+Recommendations may be persisted on the audit record or served per request depending on version — check `modules/audits/models.py` and `modules/ai/service.py` for the current shape.
 
-### Migrations (Alembic)
-1. `366cc014dfd1` users  
-2. `fb5398b2d06a` user_sessions  
-3. `7ba037eecee0` websites + audits  
-4. `5d7f35dc2061` website archived_at  
-5. `cb82dad0eeed` audit_pages  
-6. `a1b2c3d4e5f6` screenshot_path  
-7. `b2c3d4e5f607` findings + category_scores  
-8. `c3d4e5f60708` response_headers + summary/strengths/weaknesses  
-
-**Missing for AI:** `audit_recommendations` (or equivalent).
+Core tables unchanged: `audits`, `audit_findings`, `audit_pages`, `audit_jobs`.
 
 ---
 
-## 6. Website scanning workflow (current)
+## 7. Tests & verification
 
-```
-POST /websites/{id}/audits
-  → Audit + AuditJob (queued)
-  → Celery audits.run_audit_job
-       1) start_crawl (httpx SSRF-safe fetch, BFS, sitemap, HTML storage, Playwright screenshot)
-       2) progress → analyzing (~90)
-       3) run_engines → findings + category_scores + weighted overall (formula 0.4.0-weighted)
-       4) progress → 100 completed
-```
+- **Auth:** `backend/tests/test_auth_edge_cases.py`, `test_google_oauth.py`
+- **Engines/API:** `backend/scripts/day14_final_verify.py` (aggregates day1–day8 + day12)
+- **Behavioral:** `backend/scripts/behavioral_probes_check.py`
+- **Frontend Google helper:** `frontend/scripts/google-continue.test.mjs`
 
-**Evidence available to AI later:** pages HTML (disk + excerpt), headers, status codes, screenshots, `audit_findings` rows, category scores, formula version.
-
-**Not measured today:** LCP/INP/CLS (true CWV), full axe tree, PageSpeed API, Scrapy spider graphs.
+No full pytest coverage of all engines; day scripts are the regression harness.
 
 ---
 
-## 7. Deterministic engines (already implemented)
+## 8. Fine-tuning workspace (`ai-training/`)
 
-| Engine | File | Category key |
-|--------|------|--------------|
-| SEO | `modules/engines/seo.py` | `seo` |
-| Content / page health | `modules/engines/content.py` | `content` |
-| Security headers | `modules/engines/security.py` | `security` |
-| Performance (HTML signals) | `modules/engines/performance.py` | `performance` |
-| Accessibility (static HTML) | `modules/engines/accessibility.py` | `accessibility` |
-| Mobile (viewport etc.) | `modules/engines/mobile.py` | `mobile` |
-| Rollup | `modules/engines/scoring.py` | weighted overall |
-| Runner | `modules/engines/runner.py` | registry |
+Isolated from SaaS `.venv`. Produces LoRA adapters / GGUF exports. **Does not** replace production scoring.
 
-**Hard rule for AI work:** These remain the **official** score source. LLM must not overwrite `overall_score` / `category_scores` / finding severities.
+See [`../ai-training/README.md`](../ai-training/README.md) and [`AI_IMPLEMENTATION_PLAN.md`](AI_IMPLEMENTATION_PLAN.md).
 
 ---
 
-## 8. Celery / Redis
+## 9. Gaps / future work
 
-- Broker: `REDIS_URL` default `redis://localhost:6380/0`
-- App: `backend/src/workers/celery_app.py`
-- Task: `audits.run_audit_job` in `tasks/audit_jobs.py`
-- Windows: `run_worker.py` uses `--pool=solo`
-- Local Redis binary under `tools/redis/`
-
-**AI integration point:** After `run_engines`, before finalize — optional `recommending` stage (fail-soft).
+- RAG over crawl HTML at scale (not implemented)
+- Dedicated `audit_recommendations` table versioning / history (verify current schema)
+- Public exposure of Ollama (must stay localhost/private)
+- Multi-worker OAuth `state` store (in-memory today — see auth runbook)
 
 ---
 
-## 9. Auth & authorization
+## Historical note
 
-- JWT access + refresh token sessions (`user_sessions`)
-- Ownership checks on websites/audits by `user_id`
-- Login rate limit middleware
-- SSRF guards on website create / audit start / redirect hops
-
-**AI APIs must reuse the same ownership model** — no cross-user audit access.
-
----
-
-## 10. Ollama / AI / env
-
-| Item | Status |
-|------|--------|
-| Ollama in codebase | None |
-| `OLLAMA_*` settings | None in `settings.py` / `.env.example` |
-| AI prompts module | None |
-| User machine (per prompt) | Ollama on Windows `:11434`, Qwen 3.5 9B downloaded — for inference experiments |
-
----
-
-## 11. Environment variables (backend today)
-
-From `.env.example`: `DATABASE_URL`, JWT_*, `REDIS_URL`, crawl/*, screenshot/*, audit rate limit.  
-**No** Ollama, Stripe, Clerk, or external AI keys (correct for local-only AI plan).
-
-App venv: **Python 3.14.6** — incompatible with typical Unsloth/PyTorch training stacks → training must use **separate Python 3.11** env (WSL).
-
----
-
-## 12. Testing infrastructure
-
-- No `tests/` or pytest config found
-- Manual scripts: `backend/scripts/day8_e2e.py` … `day28_30_check.py`
-- Frontend: `eslint` only
-
-AI work should add mocked unit tests without requiring GPU for CI.
-
----
-
-## 13. Missing AI functionality (vs master prompt)
-
-1. Ollama client + health + timeouts  
-2. Grounded prompt builders + versioned system prompts  
-3. Strict AI JSON schema (Pydantic) + parse/retry/fallback  
-4. `audit_recommendations` persistence + API + overview UI  
-5. Worker stage for recommendations (template fallback if Ollama down)  
-6. Isolated `ai-training/` (Unsloth LoRA, dataset, eval, export)  
-7. Optional RAG / pgvector (only if Supabase supports cleanly)  
-8. Competitor compare AI endpoint (later; needs two verified audits)  
-9. Model registry / specialty model name (never overwrite `qwen3.5:9b`)
-
----
-
-## 14. Integration points (recommended)
-
-| Step | Hook |
-|------|------|
-| After engines | `tasks/audit_jobs.py` — call AI recommendations service |
-| Settings | `config/settings.py` + `.env.example` — `OLLAMA_*` only additive |
-| New module | `backend/src/modules/ai/` — client, prompts, schemas, service |
-| DB | New Alembic revision for `audit_recommendations` |
-| API | `GET /audits/{id}/recommendations` (+ optional explain endpoints) |
-| UI | Overview recommendations section; keep category scores as engine data |
-| Training | Top-level `ai-training/` — zero coupling to `.venv` |
-
----
-
-## 15. Risks
-
-| Risk | Mitigation |
-|------|------------|
-| LLM invents scores/CWV | Prompt rules + validate JSON; never write to score columns |
-| Prompt injection via crawled HTML | Treat HTML as untrusted; pass only structured findings to LLM |
-| Ollama timeout blocks worker | Short timeout, retries, template fallback; never fail audit |
-| Training pollutes app venv | Separate WSL Python 3.11 + `ai-training/` |
-| RTX 4060 8GB OOM on 2B LoRA | Conservative settings; fallback 0.8B; no 4B/9B LoRA |
-| Adapter≠9B | Fine-tune 2B → serve 2B(+adapter); do not attach to 9B |
-| Stale docs previously claimed “no scoring” | This audit supersedes earlier Phase 1 draft |
-| Destructive migrations | Additive tables/columns only; no drops of crawl/score data |
-
----
-
-## 16. Files that need modification (later phases — not Phase 1)
-
-**Likely touch (additive):**
-- `backend/src/config/settings.py`, `backend/.env.example`
-- `backend/src/tasks/audit_jobs.py` (post-engines hook)
-- `backend/src/constants/progress.py` / crawl stage constants (optional `recommending`)
-- `backend/src/modules/audits/schemas.py`, `service.py`, `router.py` (recommendations list)
-- `frontend/.../AuditOverviewClient.tsx`, `frontend/src/api/audits.ts`
-- `README.md` (Ollama section)
-- New Alembic migration
-
-**Create new:**
-- `backend/src/modules/ai/**`
-- `docs/AI_*.md` (architecture, training, dataset, eval, Ollama, deployment)
-- `ai-training/**` (Phases 2+)
-
----
-
-## 17. Files / areas that should remain untouched
-
-- Crawl SSRF / fetch / storage core behavior (unless adding safe evidence fields)
-- Engine scoring formulas as source of truth (extend carefully; don’t replace with LLM)
-- Auth JWT model (do not swap to Clerk in this AI workstream)
-- Existing Redis/Celery Windows solo worker pattern
-- User’s Ollama install and `qwen3.5:9b` model
-- Root `.venv` package set for training deps
-- Do not delete migrations or production audit data
-
----
-
-## 18. Stack mismatch notes (prompt vs repo)
-
-| Prompt mentions | Repo reality |
-|-----------------|--------------|
-| Clerk | Custom JWT auth |
-| Stripe / Sentry / ReportLab | Not present |
-| Scrapy / Lighthouse / PSI / axe | Not present; engines use HTML/headers/Playwright screenshot |
-| shadcn / Recharts | Custom components; charts not required for AI Phase 1–7 |
-| `backend/app/` layout | Actual layout is `backend/src/modules/` — **follow existing** |
-
----
-
-## 19. Hardware limitations (from user prompt — not re-measured in Phase 1)
-
-- GPU: RTX 4060 **8 GB** VRAM; Windows already uses some GPU memory  
-- Unsloth Qwen 3.5 BF16 LoRA estimates: 0.8B ~3GB, 2B ~5GB, 4B ~10GB, 9B ~22GB  
-- **Attempt 2B only after Phase 2 GPU script**; default fallback **0.8B**  
-- No 4B/9B LoRA locally; no QLoRA for Qwen 3.5 per current Unsloth guide  
-- Training: WSL Ubuntu + Python 3.11; app stays on Windows Python 3.14  
-- Ollama remains on Windows `localhost:11434` (not public)
-
-**Phase 1 does not claim measured free VRAM** — Phase 2 `check_gpu.py` must produce the go/no-go.
-
----
-
-## 20. Phase 1 conclusion
-
-The SaaS already delivers **verified crawl evidence + deterministic multi-category scores**. The master AI prompt’s highest-value next product work is:
-
-1. **Local Ollama explanations/recommendations** grounded in `audit_findings` (Day 31–35 / Phase 7).  
-2. **Isolated fine-tuning pipeline** for a specialty auditor style model (Phases 2–6), served as a **separate** model name.  
-3. Keep scoring and AI explanation **strictly separated**.
-
-Await approval before Phase 2 (training environment) or before implementing Day 31 backend Ollama wiring.
+Earlier revisions of this audit (2026-11-17) described 4-group scoring and missing `modules/ai/`. That predates the **9-group pivot** and the Ollama service integration on `master`.

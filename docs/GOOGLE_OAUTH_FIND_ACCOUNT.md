@@ -1,42 +1,42 @@
-# Kaunse Google account se OAuth client open karein?
+# Which Google account hosts the OAuth client?
 
-Tumhari `.env` me Client ID:
+Your `backend/.env` Client ID looks like:
 
 ```text
-531478323381-b3rjreiaqto897gadhhd9ir9f9mjk065.apps.googleusercontent.com
+531478323381-xxxxxxxx.apps.googleusercontent.com
 ```
 
-**Project number = `531478323381`** (client ID ke pehle wala hissa).
+The number before the hyphen is the **GCP project number** (`531478323381`).
 
-SMTP bhi **code-crafters** org ka hai: `development@code-crafters.solutions` — isliye OAuth client **zyada tar isi org ke kisi Google account** pe banaya hoga (HRMS / purane project se).
+SMTP is configured for the **code-crafters** org (`development@code-crafters.solutions`), so the OAuth client was likely created under a Google account in that organization (or another account you used for an earlier HRMS / side project).
 
 ---
 
-## Step 1 — Ye link kholo (har account try karo)
+## Step 1 — Open the credentials page (try each account)
 
-Har suspect Gmail se login karke ye URL ek baar open karo:
+Sign in with each suspect Google account and open:
 
 <https://console.cloud.google.com/apis/credentials?project=531478323381>
 
-| Result | Matlab |
-|--------|--------|
-| **Credentials page dikhe** | Sahi account mil gaya |
-| Sign-in / access denied | Galat account — logout karke agla try karo |
+| Result | Meaning |
+|--------|---------|
+| Credentials page loads | Correct account |
+| Access denied or wrong project | Sign out and try the next account |
 
 ---
 
-## Step 2 — Kis order me accounts try karein
+## Step 2 — Suggested account order
 
-1. `development@code-crafters.solutions` (SMTP / dev mail — sabse likely)
-2. Apna work Gmail jisse HRMS / company apps chalate ho
-3. `pintu@...` / personal jahan pehle Google Cloud use kiya ho
-4. **CODEX ACCESS** wala account — ispe abhi **koi project nahi**, isliye yahan client **nahi** milega (naya project = billing/card)
+1. `development@code-crafters.solutions` (same org as SMTP — most likely)
+2. Your work Gmail used for company apps / HRMS
+3. Personal Gmail if you created Google Cloud projects there before
+4. **CODEX ACCESS** or other empty accounts — no project there means **no client** (new project may need billing)
 
 ---
 
-## Step 3 — Sahi account milne ke baad (2 min, free)
+## Step 3 — After you find the right account (~2 minutes)
 
-1. **OAuth 2.0 Client IDs** → Web client (`531478323381-...`) → Edit
+1. **APIs & Services** → **Credentials** → OAuth 2.0 Client IDs → your Web client → **Edit**
 2. **Authorized redirect URIs** → add:
 
    ```text
@@ -49,15 +49,17 @@ Har suspect Gmail se login karke ye URL ek baar open karo:
    http://localhost:3000
    ```
 
-4. **Save** → backend restart → `/login` → **Continue with Google**
+4. **Save** → restart the backend → test **Continue with Google** on `/login`
 
-`.env` me Client ID/Secret **change mat karo** jab tak naya client na banao.
+Do **not** change `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` in `.env` unless you create a new client.
+
+Production: add your live API callback and frontend origin, then update `GOOGLE_REDIRECT_URI`, `FRONTEND_ORIGIN`, and `SMTP_FROM`.
 
 ---
 
-## Agar kisi bhi account se project nahi khulta
+## If no account can open the project
 
-- Org admin se poocho: “GCP project number **531478323381** ka OAuth editor access”
-- Ya naya OAuth (CODEX account + card) — see `docs/AUTH_RUNBOOK.md`
+- Ask your org admin for **Editor** access to GCP project number **531478323381**
+- Or create a **new** OAuth client (new GCP project) and update `.env` — see [`AUTH_RUNBOOK.md`](AUTH_RUNBOOK.md)
 
-**Sign in with Google = free**; sirf Console me redirect URI add karna zaroori hai.
+**Google sign-in is free** for development; you only need the redirect URI in Cloud Console.

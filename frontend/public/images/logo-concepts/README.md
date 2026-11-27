@@ -1,6 +1,8 @@
-# Logo concepts (mark-only)
+# Logo concepts (SignalCart)
 
-Transparent SVG files — no wordmark, no "AI-Analyzer" text.
+Transparent SVG marks and lockups for marketing and app chrome. Production lockups live under `lockups/` (e.g. `05-signalcart-lockup.svg`); the app imports paths from `components/brand/BrandLogo.tsx`.
+
+## Mark-only concepts (`*.svg` in this folder)
 
 | File | Style |
 |------|--------|
@@ -8,7 +10,13 @@ Transparent SVG files — no wordmark, no "AI-Analyzer" text.
 | `02-lens-metrics.svg` | Lens + metric bars |
 | `03-radar-pulse.svg` | Radar sweep |
 | `04-chevron-apex.svg` | Geometric apex |
-| `05-node-constellation.svg` | Hex network hub |
+| `05-node-constellation.svg` | Hex network hub (also used as compact mark) |
 | `06-storewave.svg` | Storefront + wave |
 
-Palette: `#c4f542`, `#637a1c`, `#505b3b`, `#1b2118`
+## Palette
+
+Primary lime `#c4f542`, deep green `#637a1c`, olive text `#505b3b`, dark `#1b2118`, on-brand black `#111111`.
+
+## Dev preview
+
+`/logo-concepts` — marketing page to compare concepts (see `app/(marketing)/logo-concepts/`).

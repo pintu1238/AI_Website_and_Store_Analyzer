@@ -1,14 +1,54 @@
-# Local Redis (Windows)
+# Local Redis for Celery (Windows)
 
-Celery needs Redis. Use the [tporadowski Redis 5.0.14](https://github.com/tporadowski/redis/releases/tag/v5.0.14.1) Windows build in this folder.
+The audit **worker** needs Redis as Celery’s broker. This repo ships a Windows build so you do not need a separate Redis install for local dev.
 
-If missing, download `Redis-x64-5.0.14.1.zip` and extract here.
+---
+
+## Install Redis binaries (once)
+
+1. Download [Redis-x64-5.0.14.1.zip](https://github.com/tporadowski/redis/releases/tag/v5.0.14.1) (tporadowski port).
+2. Extract into this folder (`tools/redis/`) so `redis-server.exe` exists here.
+
+If files are already present, skip this step.
+
+---
+
+## Configure backend
+
+In `backend/.env`:
+
+```text
+REDIS_URL=redis://localhost:6380/0
+```
+
+Port **6380** avoids clashing with a system Redis on **6379** (e.g. winget install).
+
+---
+
+## Start Redis (every dev session)
+
+**Terminal 1** — before API and worker:
 
 ```powershell
-cd backend
+cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
 .\start_redis.ps1
 ```
 
-This starts Redis on **port 6380** (`redis.local.conf`) so it does not conflict with the winget Redis 3 Windows service on 6379.
+This runs `tools/redis/redis-server.exe` with `redis.local.conf` on port 6380.
 
-`REDIS_URL` in `backend/.env` should be `redis://localhost:6380/0`.
+---
+
+## Verify
+
+```powershell
+cd C:\Users\pintu\Desktop\AI-website-analyzer\tools\redis
+.\redis-cli.exe -p 6380 ping
+```
+
+Expected response: `PONG`.
+
+---
+
+## Full project run
+
+See [root `README.md`](../../README.md) for API, worker, and frontend commands.

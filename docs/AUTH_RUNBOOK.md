@@ -1,7 +1,7 @@
 # Auth runbook (email + Google)
 
-Branch: `feat/auth-google-password`  
-Local API: `http://localhost:8000` · Local app: `http://localhost:3000`
+**Branch:** `master` (auth ships on the main line)  
+**Local API:** `http://localhost:8000` · **Local app:** `http://localhost:3000`
 
 ## Google Cloud Console (required for Google sign-in)
 

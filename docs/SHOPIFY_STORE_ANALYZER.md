@@ -1,5 +1,7 @@
 # Shopify Store Analyzer (SignalCart) — Architecture
 
+> **Doc index:** [`README.md`](README.md) in this folder lists all English documentation.
+
 **Product:** AI Website Analyzer / SignalCart — Shopify conversion checklist audits on public store URLs.  
 **Scoring formula:** `0.6.0-shopify-9groups` (`modules.engines.scoring.FORMULA_VERSION`)  
 **Checklist:** **23 equal-weight points** rolled into **9 overview groups** (not the legacy 4-group model).
@@ -282,7 +284,7 @@ Additional: `behavioral_probes_check.py`, `day15_real_stores_qa.py`, `day16_17_c
 | [`../project_run_command.txt`](../project_run_command.txt) | Local ports, admin login, Ollama, Google OAuth |
 | [`AUTH_RUNBOOK.md`](AUTH_RUNBOOK.md) | Auth smoke tests |
 | [`AUDIT_SYSTEM_WORKING_GUIDE.html`](AUDIT_SYSTEM_WORKING_GUIDE.html) | Broader audit system guide (HTML) |
-| [`EXAMPLE_TEMPLATES_DAY1_2.md`](EXAMPLE_TEMPLATES_DAY1_2.md) | View-store / example templates |
+| [`EXAMPLE_TEMPLATE_UNIQUENESS.md`](EXAMPLE_TEMPLATE_UNIQUENESS.md) | Example template mocks + design rules |
 
 ---
 

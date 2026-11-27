@@ -1,82 +1,53 @@
-1) Redis
+# Local run commands (Windows) — see README.md for full install/setup
+
+## 1) Redis (required)
 
 cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
 .\start_redis.ps1
 
-2) Backend API
+## 2) Backend API
 
 cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
 ..\.venv\Scripts\python run.py
-→ http://localhost:8000
+→ http://localhost:8000  (docs: /docs)
 
-3) Celery worker (audits/crawl ke liye zaroori)
+## 3) Celery worker (required for audits)
 
 cd C:\Users\pintu\Desktop\AI-website-analyzer\backend
 ..\.venv\Scripts\python run_worker.py
 
-
-4) Frontend
+## 4) Frontend
 
 cd C:\Users\pintu\Desktop\AI-website-analyzer\frontend
 npm run dev
 → http://localhost:3000
-(Uses webpack so Tailwind/globals.css load correctly — hard-refresh if UI looks unstyled.)
+Uses webpack dev (package.json). Hard-refresh if CSS looks broken.
 
-Agar "Another next dev server is already running" aaye:
-- Option A: browser me http://localhost:3000 kholo (server pehle se chal raha hai).
-- Option B: purana band karke dubara start:
-  taskkill /PID <PID from message> /F
-  npm run dev
+If "Another next dev server is already running":
+- Open http://localhost:3000, OR
+- taskkill /PID <PID from message> /F
+  then npm run dev again
 
-5) Admin dashboard (ops console)
+## 5) Admin dashboard (ops)
 
 URL: http://localhost:3000/admin
+Log in at /login first.
 Email: admin@signalcart.app
 Password: Admin@Analyzer2026!
+(Dev only — rotate for production.)
 
-Login pehle /login se karo, phir /admin open hoga.
-Normal users ko /admin pe redirect dashboard pe milta hai.
+## 6) Ollama (optional — AI recommendations)
 
-6) Ollama AI tips (optional — recommendations on audit page)
-
-# Install/start Ollama, then:
 ollama pull qwen3.5:9b
-# backend/.env already has:
-# OLLAMA_ENABLED=true
-# OLLAMA_MODEL=qwen3.5:9b
-# OLLAMA_TIMEOUT_SECONDS=180
-# API + worker restart after .env change. Naya scan → audit Recommendations badge "AI · qwen3.5:9b"
+backend/.env:
+  OLLAMA_ENABLED=true
+  OLLAMA_MODEL=qwen3.5:9b
+  OLLAMA_TIMEOUT_SECONDS=180
+Restart API + worker after .env change.
 
-7) Auth (email + Google)
+## 7) Google + SMTP (optional — see docs)
 
-Google Cloud Console → Credentials → OAuth 2.0 Client:
-- Client in .env starts with 531478323381 → project number 531478323381
-- Open (try each Google account until Credentials load):
-  https://console.cloud.google.com/apis/credentials?project=531478323381
-- Likely account: development@code-crafters.solutions (same org as SMTP)
-- Full account hunt: docs/GOOGLE_OAUTH_FIND_ACCOUNT.md
-- Authorized redirect URI: http://localhost:8000/auth/google/callback
-- Authorized JavaScript origin: http://localhost:3000
-
-backend/.env keys:
-GOOGLE_CLIENT_ID
-GOOGLE_CLIENT_SECRET
-GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
-FRONTEND_ORIGIN=http://localhost:3000
-SMTP_HOST
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER
-SMTP_PASS
-SMTP_FROM
-
-Pages:
-- Continue with Google: http://localhost:3000/login and http://localhost:3000/signup
-- Forgot password: http://localhost:3000/forgot-password
-- Reset password: http://localhost:3000/reset-password
-- Profile change password: http://localhost:3000/profile (signed in)
-
-Production: add the live origin and redirect URI in Google Console, then set
-GOOGLE_REDIRECT_URI, FRONTEND_ORIGIN, and SMTP_FROM to those hosts.
-
-Smoke tests + troubleshooting: docs/AUTH_RUNBOOK.md
+Redirect URI: http://localhost:8000/auth/google/callback
+JS origin: http://localhost:3000
+Guide: docs/GOOGLE_OAUTH_FIND_ACCOUNT.md
+Smoke: docs/AUTH_RUNBOOK.md
