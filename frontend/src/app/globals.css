@@ -243,6 +243,18 @@ html.dark .theme-marketing .bg-\[\#c4f542\].text-\[\#0a0a0a\] {
   color: #0a0a0a !important;
 }
 
+/* Analyze hover fills black — label must stay lime, including nested spans */
+html.dark .theme-marketing button.hero-analyze-cta:hover:not(:disabled),
+html.dark .theme-marketing button.hero-analyze-cta:hover:not(:disabled) *,
+html.dark .theme-marketing button.hero-analyze-cta:active:not(:disabled),
+html.dark .theme-marketing button.hero-analyze-cta:active:not(:disabled) *,
+html.dark .theme-marketing a.hero-analyze-cta:hover,
+html.dark .theme-marketing a.hero-analyze-cta:hover *,
+html.dark .theme-marketing a.hero-analyze-cta:active,
+html.dark .theme-marketing a.hero-analyze-cta:active * {
+  color: #c4f542 !important;
+}
+
 /* Card hover: dark chip bg — keep Lucide strokes visible (lime) */
 html.dark .theme-marketing .group:hover .icon-chip.icon-chip--dark-hover,
 html.dark .theme-marketing .group:hover .icon-chip.icon-chip--dark-hover *,
@@ -2189,6 +2201,18 @@ html.dark .app-shell a.bg-\[\#c4f542\],
 html.dark .app-shell button.bg-\[\#c4f542\],
 html.dark .app-shell [class*="bg-[var(--brand)]"] {
   color: #0a0a0a !important;
+}
+
+/* Analyze hover fills black — the resting black-ink lock must not hide the label */
+html.dark .app-shell button.hero-analyze-cta:hover:not(:disabled),
+html.dark .app-shell button.hero-analyze-cta:hover:not(:disabled) span,
+html.dark .app-shell button.hero-analyze-cta:active:not(:disabled),
+html.dark .app-shell button.hero-analyze-cta:active:not(:disabled) span,
+html.dark .app-shell a.hero-analyze-cta:hover,
+html.dark .app-shell a.hero-analyze-cta:hover span,
+html.dark .app-shell a.hero-analyze-cta:active,
+html.dark .app-shell a.hero-analyze-cta:active span {
+  color: #c4f542 !important;
 }
 
 .app-lower-surface--dark {
